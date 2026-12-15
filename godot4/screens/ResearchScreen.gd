@@ -313,7 +313,6 @@ func _refresh_catalog() -> void:
 		return
 	ScreenKit.clear(_catalog)
 	var filter: String = FILTERS[_filter.current_tab]
-	var category := _selected_category()
 	var needle := _search.text.strip_edges().to_lower()
 	var shown: Array = []
 	for tech: Dictionary in _techs:

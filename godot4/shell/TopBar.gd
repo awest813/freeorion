@@ -71,6 +71,10 @@ var role := "player"
 var order_count_provider: Callable = func() -> int: return FOOrders.get_order_count()
 ## Returns TurnReadiness.check()'s warnings; the game's by default.
 var readiness_provider: Callable = _game_readiness
+## Whether the screen buttons show only their icons (no room for names).
+var compact: bool:
+	get:
+		return _compact
 
 var _swatch: ColorRect
 var _flag: TextureRect
@@ -207,7 +211,7 @@ func _update_turn_controls() -> void:
 		_end_turn.theme_type_variation = "GhostButton"
 	else:
 		_end_turn.text = tr("TOPBAR_END_TURN")
-		_end_turn.tooltip_text = with_key(tr("MAP_BTN_TURN_TOOLTIP_DESC_SP"), "end_turn")
+		_end_turn.tooltip_text = FOHotkeys.with_key(tr("MAP_BTN_TURN_TOOLTIP_DESC_SP"), "end_turn")
 		_end_turn.disabled = _turn_number < 1
 		_end_turn.theme_type_variation = "PrimaryButton"
 	# As wide as the widest label it has had, so Menu beside it stays put.
@@ -261,16 +265,12 @@ static func timeout_text(seconds: int) -> String:
 	return "%d:%02d" % [seconds / 60, seconds % 60]
 
 
-## \a text with hotkey \a hotkey's key after it: "Production (F2)".
-static func with_key(text: String, hotkey: String) -> String:
-	var key: String = FOHotkeys.shown(hotkey)
-	return text if key.is_empty() else "%s (%s)" % [text, key]
-
-
 func _update_shortcut_tips() -> void:
 	for screen in SCREENS:
-		_screen_buttons[screen[0]].tooltip_text = with_key(tr(screen[1]), "screen_" + screen[0])
-	_messages.tooltip_text = with_key(tr("MESSAGES_PANEL_TITLE"), "messages")
+		_screen_buttons[screen[0]].tooltip_text = FOHotkeys.with_key(
+			tr(screen[1]), "screen_" + screen[0]
+		)
+	_messages.tooltip_text = FOHotkeys.with_key(tr("MESSAGES_PANEL_TITLE"), "messages")
 	_update_turn_controls()
 
 
@@ -435,10 +435,6 @@ func fit_screen_buttons() -> void:
 			_apply_screen_text(button)
 
 
-func is_compact() -> bool:
-	return _compact
-
-
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_RESIZED:
 		fit_screen_buttons.call_deferred()
@@ -513,7 +509,7 @@ func _build() -> void:
 	_messages.add_theme_constant_override("icon_max_width", FOUi.tokens.icon)
 	_messages.add_theme_font_size_override("font_size", FOUi.tokens.font_size_small)
 	_messages.theme_type_variation = "GhostButton"
-	_messages.tooltip_text = with_key(tr("MESSAGES_PANEL_TITLE"), "messages")
+	_messages.tooltip_text = FOHotkeys.with_key(tr("MESSAGES_PANEL_TITLE"), "messages")
 	_messages.shortcut = FOHotkeys.shortcut("messages")
 	_messages.shortcut_in_tooltip = false
 	_messages.pressed.connect(messages_requested.emit)

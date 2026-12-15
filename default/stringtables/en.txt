@@ -2394,6 +2394,12 @@ READINESS_UNHAPPY_MANY
 READINESS_INFLUENCE
 Influence falls by %1% a turn and runs out in %2% turns; then every planet's stability drops. Put a planet on influence focus or drop a policy.
 
+READINESS_INFLUENCE_NEXT_TURN
+Influence falls by %1% a turn and runs out next turn; then every planet's stability drops. Put a planet on influence focus or drop a policy.
+
+READINESS_INFLUENCE_GONE
+Influence is used up and still falls by %1% a turn: every planet's stability is dropping. Put a planet on influence focus or drop a policy.
+
 PANEL_CLOSE
 Close
 
@@ -2834,6 +2840,9 @@ No known planets
 
 SYSTEM_PANEL_FLEETS
 %1% fleets here, %2% yours
+
+SYSTEM_PANEL_FLEETS_ONE
+1 fleet here, %2% yours
 
 SYSTEM_PANEL_FLEET_LINE
 %1% · %2% ships
@@ -3408,6 +3417,9 @@ Queue at %1% selected
 OBJECTS_QUEUED
 Queued at %1% planets.
 
+OBJECTS_QUEUED_ONE
+Queued at 1 planet.
+
 PRODUCTION_FILTER_UNAVAILABLE
 Unavailable
 
@@ -3422,6 +3434,9 @@ Cost %1% PP (%2% PP a turn)
 # %1% turns
 PRODUCTION_TIP_MIN_TURNS
 Takes at least %1% turns
+
+PRODUCTION_TIP_MIN_TURNS_ONE
+Takes at least 1 turn
 
 # %1% PP
 PRODUCTION_TIP_ALLOCATED

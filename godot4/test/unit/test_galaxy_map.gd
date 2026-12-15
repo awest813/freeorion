@@ -13,6 +13,8 @@ var map: GalaxyMap
 func before_each():
 	view = VIEW.instantiate()
 	view.follow_game = false
+	# Its own size, not the window's: drop the full-screen anchors.
+	view.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	view.size = Vector2(1280, 720)
 	add_child_autofree(view)
 	await wait_process_frames(2)

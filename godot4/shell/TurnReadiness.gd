@@ -125,10 +125,15 @@ static func influence_issue(resources: Dictionary) -> Dictionary:
 	var stock: float = resources.get("influence", 0.0)
 	if change >= -EPSILON or stock + change * INFLUENCE_WARN_TURNS > 0.0:
 		return {}
-	var turns := maxi(int(floor(maxf(stock, 0.0) / -change)), 0)
+	# Already used up, gone next turn, or gone in a few turns.
+	var turns := ceili(stock / -change) if stock > 0.0 else 0
+	var key := "READINESS_INFLUENCE"
+	if turns <= 0:
+		key = "READINESS_INFLUENCE_GONE"
+	elif turns == 1:
+		key = "READINESS_INFLUENCE_NEXT_TURN"
 	return {
-		"text":
-		tr_s("READINESS_INFLUENCE").replace("%1%", "%.1f" % -change).replace("%2%", str(turns)),
+		"text": tr_s(key).replace("%1%", "%.1f" % -change).replace("%2%", str(turns)),
 		"screen": "government",
 		"key": "influence",
 	}

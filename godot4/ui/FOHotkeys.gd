@@ -104,6 +104,12 @@ func shown(hotkey: String) -> String:
 	return display(binding(hotkey))
 
 
+## \a text with \a hotkey's key after it: "Production (F2)".
+func with_key(text: String, hotkey: String) -> String:
+	var key := shown(hotkey)
+	return text if key.is_empty() else "%s (%s)" % [text, key]
+
+
 ## Binding \a text with its symbol keys as symbols ("Equal" -> "=").
 static func display(text: String) -> String:
 	var parts := text.split("+")

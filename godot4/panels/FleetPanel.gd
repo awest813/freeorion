@@ -774,21 +774,22 @@ static func _stat_text(key: String, stats: Dictionary) -> String:
 	if not stats.has(key):
 		return ""
 	var value: float = stats[key]
+	var text := LineChart.short_number(value) if value > 0.0 else ""
 	match key:
 		"count":
-			return str(int(value))
+			text = str(int(value))
 		"fighters":
 			var most: float = stats.get("fighters_max", 0.0)
-			return "%d/%d" % [value, most] if most > 0.0 else ""
+			text = "%d/%d" % [value, most] if most > 0.0 else ""
 		"structure":
-			return "%.0f/%.0f" % [value, stats.get("max_structure", value)]
+			text = "%.0f/%.0f" % [value, stats.get("max_structure", value)]
 		"fuel":
-			return "%.1f" % value if is_finite(value) else ""
+			text = "%.1f" % value if is_finite(value) else ""
 		"speed":
-			return "%.0f" % value if is_finite(value) else ""
+			text = "%.0f" % value if is_finite(value) else ""
 		"shield":
-			return "%.1f" % value if value > 0.0 else ""
-	return LineChart.short_number(value) if value > 0.0 else ""
+			text = "%.1f" % value if value > 0.0 else ""
+	return text
 
 
 func _stat_chip(key: String, value: String) -> Control:

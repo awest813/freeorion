@@ -189,6 +189,21 @@ func test_influence_running_out_is_warned_of():
 	assert_eq(TurnReadiness.check({"resources": rising}).size(), 0)
 
 
+func test_influence_warning_says_when_it_is_gone():
+	var next := {"influence": 2.0, "influence_change": -3.0}
+	assert_eq(
+		TurnReadiness.check({"resources": next})[0]["text"],
+		tr("READINESS_INFLUENCE_NEXT_TURN").replace("%1%", "3.0"),
+		"Not 'in 0 turns'"
+	)
+	var gone := {"influence": -4.0, "influence_change": -1.0}
+	assert_eq(
+		TurnReadiness.check({"resources": gone})[0]["text"],
+		tr("READINESS_INFLUENCE_GONE").replace("%1%", "1.0"),
+		"Already spent"
+	)
+
+
 func test_an_issue_ended_anyway_comes_back_after_a_while():
 	var issues := [{"text": "Research queue empty", "key": "READINESS_RP_EMPTY"}]
 	var acknowledged := {"READINESS_RP_EMPTY": 10}

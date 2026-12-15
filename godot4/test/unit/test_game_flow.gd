@@ -117,11 +117,11 @@ func test_screen_buttons_become_icons_when_their_names_dont_fit():
 	bar.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
 	await wait_process_frames(3)
 	bar.fit_screen_buttons()
-	assert_false(bar.is_compact(), "Room for the names")
+	assert_false(bar.compact, "Room for the names")
 	holder.size = Vector2(700, 100)
 	await wait_process_frames(3)
 	bar.fit_screen_buttons()
-	assert_true(bar.is_compact(), "Too narrow: icons")
+	assert_true(bar.compact, "Too narrow: icons")
 	var production: Button = bar._screen_buttons["production"]
 	assert_not_null(production.icon)
 	assert_eq(production.text, "")

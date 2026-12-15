@@ -820,7 +820,8 @@ func _menu_id(
 	if id >= QUEUE_MENU_BASE:
 		for planet_id in planets:
 			source.enqueue(items[id - QUEUE_MENU_BASE], planet_id)
-		_info.text = tr("OBJECTS_QUEUED").replace("%1%", str(planets.size()))
+		var key := "OBJECTS_QUEUED_ONE" if planets.size() == 1 else "OBJECTS_QUEUED"
+		_info.text = tr(key).replace("%1%", str(planets.size()))
 		return
 	if id >= FOCUS_MENU_BASE:
 		for planet_id in planets:

@@ -135,15 +135,17 @@ static func list() -> VBoxContainer:
 
 
 ## Scroll container for \a content that expands vertically and keeps rows
-## clear of the scrollbar.
-static func scrolling(content: Control) -> ScrollContainer:
+## clear of the scrollbar. With \a ring_room, also keeps the focus ring
+## (drawn outside a row) clear of its edges: for a list whose first row takes
+## the focus when its screen opens.
+static func scrolling(content: Control, ring_room := false) -> ScrollContainer:
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	var gutter := MarginContainer.new()
 	gutter.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	for side in ["margin_left", "margin_top", "margin_bottom"]:
-		gutter.add_theme_constant_override(side, 0)
+		gutter.add_theme_constant_override(side, FOUi.tokens.focus_width if ring_room else 0)
 	gutter.add_theme_constant_override("margin_right", FOUi.tokens.space_4)
 	gutter.add_child(content)
 	scroll.add_child(gutter)

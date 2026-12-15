@@ -95,28 +95,35 @@ static func parse_link(meta: String) -> Dictionary:
 static func _open(
 	tag: String, param: String, open_tags: Array[String], image_height: int
 ) -> String:
+	if tag == "img":
+		return _image_code(param, image_height)
+	var code := _opening_code(tag, param)
+	# Unknown or parameterless: keep the content, drop the tag.
+	open_tags.push_back("" if code.is_empty() else tag)
+	return code
+
+
+# The BBCode opening \a tag, or "" for one that isn't shown.
+static func _opening_code(tag: String, param: String) -> String:
 	if SIMPLE_TAGS.has(tag):
-		open_tags.push_back(tag)
 		return "[%s]" % SIMPLE_TAGS[tag]
 	if tag == "rgba":
-		open_tags.push_back(tag)
 		return "[color=%s]" % _rgba_to_html(param)
-	if tag == "img":
-		var src := _img_src_regex.search(param)
-		if src == null:
-			return ""
-		return (
-			"[img height=%d]%s%s[/img]" % [image_height, ART_DIR, src.get_string(1).strip_edges()]
-		)
-	if tag == "url" and not param.is_empty():
-		open_tags.push_back(tag)
+	if param.is_empty():
+		return ""
+	if tag == "url":
 		return "[url=%s]" % param.replace("]", "%5D")
-	if tag in LINK_TAGS and not param.is_empty():
-		open_tags.push_back(tag)
+	if tag in LINK_TAGS:
 		return "[url=%s%s/%s]" % [LINK_SCHEME, tag, param.uri_encode()]
-	# Unknown or parameterless: keep the content, drop the tag.
-	open_tags.push_back("")
 	return ""
+
+
+# An image tag, which has no closing tag; "" without a source.
+static func _image_code(param: String, image_height: int) -> String:
+	var src := _img_src_regex.search(param)
+	if src == null:
+		return ""
+	return "[img height=%d]%s%s[/img]" % [image_height, ART_DIR, src.get_string(1).strip_edges()]
 
 
 static func _close(tag: String, open_tags: Array[String]) -> String:

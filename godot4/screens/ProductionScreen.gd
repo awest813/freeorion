@@ -716,7 +716,7 @@ func queue_tooltip(entry: Dictionary) -> String:
 			)
 		)
 	if turns > 0:
-		lines.push_back(tr("PRODUCTION_TIP_MIN_TURNS").replace("%1%", str(turns)))
+		lines.push_back(_min_turns_text(turns))
 	lines.push_back(
 		tr("PRODUCTION_TIP_ALLOCATED").replace("%1%", "%.1f" % entry.get("allocated_pp", 0.0))
 	)
@@ -768,7 +768,7 @@ func catalog_tooltip(item: Dictionary) -> String:
 			"%2%", "%.1f" % item.get("cost_per_turn", item.get("cost", 0.0))
 		)
 	)
-	lines.push_back(tr("PRODUCTION_TIP_MIN_TURNS").replace("%1%", str(item.get("turns", 0))))
+	lines.push_back(_min_turns_text(item.get("turns", 0)))
 	if item.get("build_type") == "ship" and not item.get("hull", "").is_empty():
 		lines.push_back(
 			tr("PRODUCTION_TIP_DESIGN").replace("%1%", tr(item["hull"])).replace(
@@ -886,3 +886,10 @@ func _display_name(item: Dictionary) -> String:
 	# their display name.
 	var label: String = item.get("label", "")
 	return tr(label) if item.get("build_type") in ["building", "stockpile"] else label
+
+
+# "Takes at least 3 turns" (1 turn: singular).
+static func _min_turns_text(turns: int) -> String:
+	if turns == 1:
+		return TranslationServer.translate("PRODUCTION_TIP_MIN_TURNS_ONE")
+	return TranslationServer.translate("PRODUCTION_TIP_MIN_TURNS").replace("%1%", str(turns))

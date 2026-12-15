@@ -167,7 +167,8 @@ func _build() -> void:
 	visibility_changed.connect(_on_visibility_changed)
 	sidebar.add_child(_search)
 	_results = ScreenKit.list()
-	sidebar.add_child(ScreenKit.scrolling(_results))
+	# Its first entry takes the focus when the Pedia opens.
+	sidebar.add_child(ScreenKit.scrolling(_results, true))
 
 	var content := VBoxContainer.new()
 	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL

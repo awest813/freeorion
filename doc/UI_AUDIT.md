@@ -446,3 +446,21 @@ Checked and not bugs:
 - **The title splash 1–6 px off screen:** this is its slow drift, on purpose.
 - **"The game has ended" in the tour run:** a debug script started alongside the run stopped its server.
 - **Turn-1 production double-click, after the tip fix:** at the moment of the click, Research was open. One of the bot's own research steps had switched screens between picking the row and clicking it. On turns 3 and 4 and on the turn-40 save, the double-click queues the item.
+
+## Lint, wording and a play check
+
+The CI checks (gdformat, gdlint, theme literals), the GUT suite, the visual goldens (100%, de, 150%) and a scripted 8-turn game through every screen were run.
+
+| Found | Fix |
+|-------|-----|
+| gdlint failed in CI, and had for weeks: TopBar had 22 public methods (20 allowed), two functions had more than 6 returns, and Research kept an unused variable. | `with_key` moved to `FOHotkeys`, `is_compact()` became the read-only `compact`, the two functions return once, the variable is gone. |
+| The influence warning said "runs out in 0 turns" with influence already spent, and "in 1 turns" a turn before. | It says "runs out next turn", or that influence is used up and still falling (test added). |
+| "1 fleets here", "Takes at least 1 turns", "Queued at 1 planets". | Singular forms. |
+| On the Pedia, the first index entry takes the focus as the screen opens, and its focus ring had its top edge cut off by the list. | That list leaves room for the ring (`ScreenKit.scrolling(content, true)`). Other lists are unchanged: their first row isn't focused on opening, and the goldens stay as they are. |
+| The galaxy map tests sized a full-screen view before adding it, so Godot warned 18 times and overrode the size. | The tests drop its anchors first. |
+
+Checked and fine:
+- **Placeholders:** every string the client fills in gets all its `%N%`.
+- **"A policy costs influence once":** right for this game: `InfluenceQueue::Update` charges a policy only on the turn it is adopted.
+- **Reminders come back:** in play, the turn-1 reminders (empty queues, idle colony ship, free policy slots) were ended past and came back on turn 6.
+- **Script errors:** none in the 8-turn game or the suite.

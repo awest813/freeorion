@@ -130,7 +130,8 @@ func show_data(data: Dictionary) -> void:
 	_fill_summary(planets)
 	var fleets_total: int = data.get("fleets_total", 0)
 	var fleets_own: int = data.get("fleets_own", 0)
-	_fleets.text = (tr("SYSTEM_PANEL_FLEETS").replace("%1%", str(fleets_total)).replace(
+	var fleets_key := "SYSTEM_PANEL_FLEETS_ONE" if fleets_total == 1 else "SYSTEM_PANEL_FLEETS"
+	_fleets.text = (tr(fleets_key).replace("%1%", str(fleets_total)).replace(
 		"%2%", str(fleets_own)
 	))
 	_notice.visible = false
