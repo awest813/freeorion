@@ -21,6 +21,7 @@ func before_turn() -> void:
 	await _check_galaxy_map()
 	_check_production()
 	_check_research()
+	_check_focus_change()
 	_check_pedia()
 	await _check_options()
 	_check_government()
@@ -203,6 +204,27 @@ func _check_research() -> void:
 	_test.add_child_autofree(screen)
 	screen.refresh()
 	_test.assert_gt(screen._catalog.get_child_count(), 0, "Screen lists real techs")
+
+
+# A focus change moves the empire's totals at once (top bar, queue ETAs),
+# not only the planet's projected meters; then the focus goes back.
+func _check_focus_change() -> void:
+	var capital: FOPlanet = FOUniverse.get_planet(
+		FOUniverse.get_empire_resources().get("capital_id", -1)
+	)
+	_test.assert_not_null(capital, "Capital found")
+	if capital == null or capital.get_focus() == "FOCUS_INDUSTRY":
+		return
+	var old_focus: String = capital.get_focus()
+	var research_before: float = FOUniverse.get_empire_resources()["research"]
+	_test.assert_true(FOPlanetActions.set_focus(capital.get_id(), "FOCUS_INDUSTRY"), "Focus set")
+	_test.assert_lt(
+		FOUniverse.get_empire_resources()["research"], research_before, "Research total follows"
+	)
+	_test.assert_true(FOPlanetActions.set_focus(capital.get_id(), old_focus), "Focus restored")
+	_test.assert_almost_eq(
+		FOUniverse.get_empire_resources()["research"], research_before, 0.01, "And back"
+	)
 
 
 # Pedia: the index covers every kind and each kind's first entry resolves to

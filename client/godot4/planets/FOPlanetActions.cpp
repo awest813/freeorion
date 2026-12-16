@@ -647,8 +647,17 @@ bool FOPlanetActions::set_focus(int planet_id, const godot::String& focus) {
             !ChangeFocusOrder::Check(app->EmpireID(), planet_id, focus_name, context))
         { return false; }
         app->Orders().IssueOrder<ChangeFocusOrder>(context, app->EmpireID(), planet_id, std::move(focus_name));
-        // Show the new focus's effect on the projected meters at once.
+        // Show the new focus's effect on the projected meters at once, and on
+        // the empire's PP, RP and IP and the queues spending them (as
+        // MapWnd's ResourceCenterChangedSignal handler does): without it the
+        // top bar and research ETAs kept the old focus's research until the
+        // turn ended.
         context.ContextUniverse().UpdateMeterEstimates(context);
+        if (auto empire = context.GetEmpire(app->EmpireID()))
+            empire->UpdateResourcePools(context, empire->TechCostsTimes(context),
+                                        empire->PlanetAnnexationCosts(context),
+                                        empire->PolicyAdoptionCosts(context),
+                                        empire->ProductionCostsTimes(context));
         return true;
     } catch (const std::exception& e) {
         ErrorLogger() << "FOPlanetActions::set_focus(" << planet_id << "): " << e.what();
