@@ -464,3 +464,21 @@ Checked and fine:
 - **"A policy costs influence once":** right for this game: `InfluenceQueue::Update` charges a policy only on the turn it is adopted.
 - **Reminders come back:** in play, the turn-1 reminders (empty queues, idle colony ship, free policy slots) were ended past and came back on turn 6.
 - **Script errors:** none in the 8-turn game or the suite.
+
+## Panels, menus and full queues
+
+A second driver opened the map's system, planet and fleet panels, filled the research and production queues, and went through every screen, the game menu, in-game options, save and load, and a species article. It ran at 1280 × 800 and at 1024 × 640 (80 %), and then for 25 turns. There were no script errors.
+
+| Found | Fix |
+|-------|-----|
+| The system panel showed "Hegira" for Hegira β. The ◀ ⌄ ▶ buttons shared the name's row and left the name field about 90 px, and a field can't shorten its text with an ellipsis. The golden had recorded the cut name. The overflowing row also widened the panel past its designed 340 px. | The name shares its row only with ✕. The step buttons sit beside the subtitle, which shortens with an ellipsis and has the whole text as its tooltip. A test checks the layout (headless, the buttons are narrower than in game). The goldens are updated. |
+| Bold and italic text showed in the regular face everywhere: the theme set no rich-text faces, and the bundled Roboto Bold was never used. | Rich text uses Roboto Bold (DejaVu Sans Bold for symbols) and slants the upright faces for italics, as Godot's theme does. A test checks the faces. |
+| A Pedia article's link lists (a species' likes and dislikes) wrapped at the width of their longest name, about 200 px. Names paired up at random, and most of the row stayed empty. | The lists take the article's width. |
+| A queue item that can no longer be built where it is ("CANNOT be produced here"), or a long rally point name, widened the production queue. That pushed the catalogue off the right edge, hiding its search field and Unavailable tab. | The detail line wraps, and the item's text keeps room for the usual line (test added). |
+| On the research cards, "Queued" was wider than "Add", so neighbouring cards' info buttons didn't line up. | The button is as wide for both. |
+| "Show frames per second" was the only option on its page without a description. | It has one. |
+
+Checked and left:
+- **Text at 80 %** has slightly uneven letter spacing. No setting fixed it: subpixel positioning, hinting, or the `canvas_items` stretch mode. Part of it may be the software renderer.
+- **Government's first policy card at 1024 × 640** looked cut off at its top in a scaled-down view. At full size its edge is there.
+- **The focus ring on the Pedia's first entry** stays while an article is read. That is the keyboard focus, not a selection.
