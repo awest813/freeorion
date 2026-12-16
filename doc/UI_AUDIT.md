@@ -526,3 +526,18 @@ Checked and fine:
 
 Left as they are:
 - **Fleet names** such as "Colony Fleet 6993" for new outpost ships come from the game's own fleet naming, not from this client.
+
+## Title screens and keyboard shortcuts
+
+A sixth driver went through the screens outside a game at 1024 × 640 and 1920 × 1080: title, galaxy setup, options, load, About, Pedia, multiplayer connect, and a hosted lobby, which it then left. It walked each with Tab. In a game it pressed every keyboard shortcut and noted what changed. There were no script errors, and Tab didn't move the focus off screen.
+
+| Found | Fix |
+|-------|-----|
+| Ctrl+Tab, the map-mode key, did nothing on the map. With no control focused, Godot read it as Tab, gave a button the focus, and the key never reached the shortcuts. The existing test called the handler directly and missed it. | The map-mode key is taken before Godot's focus moves, while no screen is open. A test sends the key through the viewport, and fails without the fix. |
+
+Checked and fine:
+- **F1–F10** open their screens, and Escape closes them. On the map, Escape opens the game menu.
+- **Zoom keys, Ctrl+H (home), system, fleet and idle-fleet stepping** move the view and select the system or fleet.
+- **Typing in a field** (the objects filter, the message box) doesn't pan or zoom the map.
+
+Not checked: the pan keys and the map-aid toggles (Ctrl+L, Alt+C, Ctrl+M, Ctrl+D) leave nothing the driver could read. Panning reads held keys, which the driver's injected events don't set. Unit tests cover both.
