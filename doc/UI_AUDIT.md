@@ -570,4 +570,4 @@ Checked and fine:
 
 Left as it is:
 - **The placing banner** with a long item name and "1 queued" is wide enough to run a few pixels under the system panel's edge at 1280 × 800.
-- **The top bar after a focus change** keeps this turn's empire totals, and the engine re-totals them at different moments. Industry showed the new 11.0 once something was queued, and research stayed at 9.0 until the turn ended. The numbers aren't wrong for this turn, but the two update on different schedules.
+- **The top bar after a focus change** keeps this turn's empire totals, and the engine re-totals them at different moments. Industry showed the new 11.0 once something was queued, while research still showed 9.0 (the run ended that turn, so whether it catches up at the turn end isn't checked). The two update on different schedules.
