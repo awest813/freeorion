@@ -84,6 +84,12 @@ func test_orders():
 	)
 
 
+func test_moving_down_aims_past_the_next_tech():
+	# The engine inserts before the tech at the index, so first-to-second asks for 2.
+	_button_in(screen._queue_list.get_child(0), "▼").pressed.emit()
+	assert_eq(fake.calls, [["move", "LRN_ALGO_ELEGANCE", 2]])
+
+
 func test_info_button_requests_pedia():
 	watch_signals(screen)
 	_button_in(_row_for(tr("PRO_ROBOTIC_PROD")), "?").pressed.emit()

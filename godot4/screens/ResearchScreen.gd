@@ -477,7 +477,8 @@ func _queue_row(entry: Dictionary, position: int, count: int) -> Control:
 	up.pressed.connect(func(): _order(source.move(tech_name, position - 1)))
 	buttons.add_child(up)
 	var down := ScreenKit.small_button("▼", "PRODUCTION_MOVE_DOWN", position < count - 1)
-	down.pressed.connect(func(): _order(source.move(tech_name, position + 1)))
+	# The engine places a tech before the one now at the index, so one down is two on.
+	down.pressed.connect(func(): _order(source.move(tech_name, position + 2)))
 	buttons.add_child(down)
 	var remove := ScreenKit.small_button("✕", "PRODUCTION_REMOVE")
 	remove.size_flags_vertical = Control.SIZE_SHRINK_CENTER

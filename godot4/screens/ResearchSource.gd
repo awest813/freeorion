@@ -29,6 +29,7 @@ func remove(tech_name: String) -> bool:
 	return FOResearch.remove(tech_name)
 
 
+## Puts \a tech_name before the tech now at \a position (the end if past it).
 func move(tech_name: String, position: int) -> bool:
 	return FOResearch.move(tech_name, position)
 
