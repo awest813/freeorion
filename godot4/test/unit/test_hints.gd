@@ -139,8 +139,16 @@ func test_screen_hint_keeps_clear_of_the_screen_controls():
 	var hidden := Button.new()
 	scroll.add_child(hidden)
 	hidden.custom_minimum_size = Vector2(200, 600)
+	var title := Label.new()
+	title.text = "Production"
+	title.theme_type_variation = "HeadingLabel"
+	screen.add_child(title)
+	title.position = Vector2(400, 0)
+	title.size = Vector2(700, 40)
 	var rects := HintCoach.busy_rects(screen, Rect2(Vector2.ZERO, coach.size))
-	assert_eq(rects.size(), 2)
+	assert_eq(rects.size(), 3, "The button, the one in view in the list, and the heading")
+	var words: Rect2 = rects.filter(func(r): return r.position.x == 400.0)[0]
+	assert_lt(words.size.x, 300.0, "A heading takes only its words' width")
 	assert_true(rects.all(func(r): return r.end.y <= 100.0 or r.position.x >= 1100.0), str(rects))
 	coach.screen_shown("production", screen)
 	await wait_seconds(FOUi.tokens.motion + HintCoach.SETTLE_SECONDS + 0.1)
@@ -221,3 +229,16 @@ func self_control(child: Control) -> Control:
 	add_child_autofree(holder)
 	child.reparent(holder)
 	return holder
+
+
+func test_a_hint_clipping_a_title_moves_past_it():
+	var area := Rect2(0, 0, 1280, 800)
+	var card := Vector2(340, 160)
+	var title := Rect2(340, 100, 160, 40)
+	var close := Rect2(900, 100, 30, 30)
+	var at := HintCoach.clear_of_headings(Vector2(470, 100), card, area, [title], [title, close], 8)
+	assert_eq(at, Vector2(508, 100), "Just right of the title, clear of the close button")
+	# No room to the right without covering more: below the title instead.
+	var wide := Rect2(510, 100, 400, 40)
+	at = HintCoach.clear_of_headings(Vector2(470, 100), card, area, [title], [title, wide], 8)
+	assert_eq(at, Vector2(470, 148))

@@ -236,9 +236,15 @@ func _place() -> void:
 			var inside := _screen_node.get_global_rect()
 			area = area.intersection(Rect2(inside.position - global_position, inside.size))
 		area = area.grow(-gap * 2.0)
-		position = quiet_corner(
-			area, card_size, busy.map(func(r): return Rect2(r.position - global_position, r.size))
+		var local_busy: Array = busy.map(
+			func(r): return Rect2(r.position - global_position, r.size)
 		)
+		position = quiet_corner(area, card_size, local_busy)
+		if is_instance_valid(_screen_node):
+			var headings: Array = busy_rects(_screen_node, get_global_rect(), true).map(
+				func(r): return Rect2(r.position - global_position, r.size)
+			)
+			position = clear_of_headings(position, card_size, area, headings, local_busy, gap)
 	if _anchor and _anchor.is_visible_in_tree():
 		var rect := _anchor.get_global_rect()
 		var local := rect.position - global_position
@@ -286,13 +292,40 @@ static func quiet_corner(area: Rect2, card_size: Vector2, busy: Array) -> Vector
 	return best
 
 
+## A card at \a at that clips a heading moves just past its words, to the
+## right or else below, if that stays in \a area and covers no more of
+## \a busy.
+static func clear_of_headings(
+	at: Vector2, card_size: Vector2, area: Rect2, headings: Array, busy: Array, gap: float
+) -> Vector2:
+	var covered := func(pos: Vector2) -> float:
+		var total := 0.0
+		for rect in busy:
+			total += Rect2(pos, card_size).intersection(rect).get_area()
+		return total
+	for heading: Rect2 in headings:
+		if not Rect2(at, card_size).intersects(heading):
+			continue
+		for moved in [Vector2(heading.end.x + gap, at.y), Vector2(at.x, heading.end.y + gap)]:
+			var inside := area.encloses(Rect2(moved, card_size))
+			if inside and covered.call(moved) <= covered.call(at):
+				if not Rect2(moved, card_size).intersects(heading):
+					return moved
+	return at
+
+
 ## The global rects of \a node's visible controls a player clicks or types
-## in, cut to what their scrolling list shows and to \a clip.
-static func busy_rects(node: Control, clip: Rect2) -> Array:
+## in, and its headings (with \a headings_only, those alone), cut to what
+## their scrolling list shows and to \a clip.
+static func busy_rects(node: Control, clip: Rect2, headings_only := false) -> Array:
 	var rects: Array = []
 	for child in node.find_children("*", "Control", true, false):
 		var control := child as Control
-		if not BUSY_CLASSES.any(func(c): return control.is_class(c)):
+		# The screen's title too: a hint over it hides where the player is.
+		var heading := control is Label and control.theme_type_variation == "HeadingLabel"
+		if headings_only and not heading:
+			continue
+		if not heading and not BUSY_CLASSES.any(func(c): return control.is_class(c)):
 			continue
 		# A list's scroll bar is a thin strip along its edge.
 		if control is ScrollBar:
@@ -300,6 +333,16 @@ static func busy_rects(node: Control, clip: Rect2) -> Array:
 		if not control.is_visible_in_tree():
 			continue
 		var rect := control.get_global_rect()
+		if heading:
+			# Only its words: a title row stretches over the empty header.
+			var font := control.get_theme_font("font")
+			var words := font.get_string_size(
+				control.text,
+				HORIZONTAL_ALIGNMENT_LEFT,
+				-1,
+				control.get_theme_font_size("font_size")
+			)
+			rect.size.x = minf(rect.size.x, words.x * control.get_global_transform().get_scale().x)
 		# A list is busy only down to its last row: below is empty space.
 		rect.end.y = minf(rect.end.y, rect.position.y + filled_height(control))
 		rect = rect.intersection(clip)
