@@ -66,6 +66,18 @@ func test_shows_system_and_planets():
 	assert_string_contains(panel._fleets.text, "2")
 
 
+func test_the_name_has_its_row_but_for_close():
+	# The step buttons once shared the name's row and left it about 90 px:
+	# "Hegira β" showed as "Hegira" (a field has no ellipsis). Headless, the
+	# buttons are narrower than in game, so this checks the layout; the
+	# game_shell_system_panel golden checks the result.
+	panel.show_data(SAMPLE)
+	var row: Node = panel._title.get_parent()
+	assert_eq(row.get_child_count(), 2, "Name and close only")
+	assert_true(row.get_child(1) is Button, "Then the close button")
+	assert_eq(panel._subtitle.get_parent().get_child_count(), 4, "Subtitle and ◀ ⌄ ▶")
+
+
 func test_planet_details_are_translated():
 	panel.show_data(SAMPLE)
 	var details := _texts(panel._planets.get_child(0))

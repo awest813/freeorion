@@ -120,6 +120,7 @@ func show_data(data: Dictionary) -> void:
 		if star_type.is_empty() or star_type == "INVALID_STAR_TYPE"
 		else "%s · %s" % [tr(star_type), tr("OBJ_SYSTEM")]
 	)
+	_subtitle.tooltip_text = _subtitle.text
 	for child in _planets.get_children():
 		child.queue_free()
 	var planets: Array = data.get("planets", [])
@@ -427,27 +428,35 @@ func _build() -> void:
 				rename_requested.emit(_system_id, text.strip_edges())
 	)
 	title_row.add_child(_title)
+	_subtitle = _label("", "SecondaryLabel")
+	_subtitle.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	# Long translations shorten; the tooltip has it all.
+	_subtitle.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	_subtitle.mouse_filter = Control.MOUSE_FILTER_PASS
 	# Pick another system: ◀ ▶ step through them by name, the list jumps.
+	# Beside the subtitle, so the name has its row but for the close button
+	# (a field can't shorten its text with an ellipsis).
+	var sub_row := HBoxContainer.new()
+	sub_row.add_child(_subtitle)
+	titles.add_child(sub_row)
 	var prev := ScreenKit.small_button("◀", "SYSTEM_PANEL_PREV")
 	prev.pressed.connect(step_system.bind(-1))
-	title_row.add_child(prev)
+	sub_row.add_child(prev)
 	_picker = MenuButton.new()
 	_picker.text = "⌄"
 	_picker.tooltip_text = tr("SYSTEM_PANEL_PICK")
 	_picker.about_to_popup.connect(_fill_picker)
 	_picker.get_popup().id_pressed.connect(system_requested.emit)
-	title_row.add_child(_picker)
+	sub_row.add_child(_picker)
 	var next := ScreenKit.small_button("▶", "SYSTEM_PANEL_NEXT")
 	next.pressed.connect(step_system.bind(1))
-	title_row.add_child(next)
-	_subtitle = _label("", "SecondaryLabel")
-	titles.add_child(_subtitle)
+	sub_row.add_child(next)
 	var close := Button.new()
 	close.text = "✕"
 	close.theme_type_variation = "GhostButton"
 	close.tooltip_text = tr("PANEL_CLOSE")
 	close.pressed.connect(close_requested.emit)
-	header.add_child(close)
+	title_row.add_child(close)
 
 	box.add_child(HSeparator.new())
 	box.add_child(ScreenKit.section(tr("SYSTEM_PANEL_PLANETS")))
