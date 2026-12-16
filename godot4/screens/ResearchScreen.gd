@@ -236,17 +236,21 @@ func _build() -> void:
 	_menu.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	_menu.id_pressed.connect(_on_tech_menu)
 	add_child(_menu)
-	# Zoom out, fit, in, over the tree's top right.
+	# Zoom out, fit, in, over the tree's top right, on a panel so the cards
+	# under them don't show through.
+	var zoom_panel := PanelContainer.new()
+	zoom_panel.theme_type_variation = "OverlayPanel"
+	zoom_panel.size_flags_horizontal = Control.SIZE_SHRINK_END
+	zoom_panel.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	frame.add_child(zoom_panel)
 	var zoom_row := HBoxContainer.new()
-	zoom_row.size_flags_horizontal = Control.SIZE_SHRINK_END
-	zoom_row.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	for entry in [
 		["−", "RESEARCH_ZOOM_OUT", -1], ["⤢", "RESEARCH_ZOOM_FIT", 0], ["+", "RESEARCH_ZOOM_IN", 1]
 	]:
 		var button := ScreenKit.small_button(entry[0], entry[1])
 		button.pressed.connect(_tree.zoom_step.bind(entry[2]))
 		zoom_row.add_child(button)
-	frame.add_child(zoom_row)
+	zoom_panel.add_child(zoom_row)
 	var detail := HBoxContainer.new()
 	tree_box.add_child(detail)
 	var detail_text := VBoxContainer.new()
