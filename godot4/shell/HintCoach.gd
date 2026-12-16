@@ -46,6 +46,14 @@ var seen := {}
 var current := ""
 ## The full screen open ("" for the map).
 var screen := ""
+## Map overlays a hint on the map gives way to (the selection and placing
+## banner): it hides while one shows, as the player is busy with it, and
+## comes back after.
+var keep_clear: Array = []:
+	set(value):
+		keep_clear = value
+		for control in keep_clear:
+			control.visibility_changed.connect(_give_way)
 var _queue: Array = []
 var _anchor: Control
 ## The full screen open, whose controls a screen's hint keeps clear of.
@@ -209,6 +217,7 @@ func _show_next() -> void:
 			)
 			return
 		FOUi.fade_in(_card)
+		_give_way()
 		_place.call_deferred()
 		return
 
@@ -263,6 +272,14 @@ func _place() -> void:
 	position.y = clampf(position.y, gap, maxf(gap, size.y - card_size.y - gap))
 	_card.position = position
 	_placing = false
+
+
+func _give_way() -> void:
+	if not current in MAP_HINTS:
+		return
+	var busy := keep_clear.any(func(c): return is_instance_valid(c) and c.is_visible_in_tree())
+	_card.visible = not busy
+	_place()
 
 
 ## Where in \a area a card of \a card_size covers the least of the \a busy

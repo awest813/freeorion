@@ -303,14 +303,14 @@ func _ready() -> void:
 	add_child(message_log)
 	screens.add_child(ModeratorTools.new(self), true)
 
-	# The menu covers everything, the top bar included.
-	# First-time hints, over the map and screens but under the menu; only in
-	# a real game.
+	# First-time hints (in a real game): over the map and screens, under the menu.
 	hints = HintCoach.new()
 	hints.persist = follow_game
 	hints.enabled = follow_game
+	hints.keep_clear = [map_modes.banner]
 	add_child(hints)
 
+	# The menu covers everything, the top bar included.
 	game_menu = GameMenu.new()
 	game_menu.resume_requested.connect(game_menu.close)
 	game_menu.screen_requested.connect(_on_menu_screen_requested)

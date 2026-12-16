@@ -242,3 +242,24 @@ func test_a_hint_clipping_a_title_moves_past_it():
 	var wide := Rect2(510, 100, 400, 40)
 	at = HintCoach.clear_of_headings(Vector2(470, 100), card, area, [title], [title, wide], 8)
 	assert_eq(at, Vector2(470, 148))
+
+
+func test_a_map_hint_gives_way_to_the_selection_banner():
+	var banner := PanelContainer.new()
+	add_child_autofree(banner)
+	banner.visible = false
+	coach.keep_clear = [banner]
+	coach.offer("map")
+	assert_true(coach._card.visible)
+	banner.visible = true
+	assert_false(coach._card.visible, "Hidden while the player selects or places")
+	assert_eq(coach.current, "map", "Not dismissed")
+	banner.visible = false
+	assert_true(coach._card.visible, "Back once the banner goes")
+	coach.screen_shown("production")
+	banner.visible = true
+	assert_eq(coach.current, "production")
+	coach.dismiss()
+	coach.screen_shown("")
+	assert_eq(coach.current, "map", "The map's hint comes back on the map")
+	assert_false(coach._card.visible, "Shown again while the banner shows: waits hidden")
