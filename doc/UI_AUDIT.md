@@ -571,3 +571,17 @@ Checked and fine:
 
 Left as it is:
 - **The placing banner** with a long item name and "1 queued" is wide enough to run a few pixels under the system panel's edge at 1280 × 800.
+
+## Editing queues, diplomacy, the feed and the Pedia
+
+A ninth driver edited both queues. In production it moved an item up, paused it and removed it. In research it moved techs up and down and removed one. It proposed peace to an AI, then withdrew the proposal. It opened notification links, filtered the feed, and walked the Pedia back and forward.
+
+| Found | Fix |
+|-------|-----|
+| The research queue's ▼ did nothing. The engine places a tech before the one now at the given index, so asking for the next index left it where it was. Production corrects for this in its extension, but research didn't. | ▼ aims one further on, and `ResearchSource.move` states the convention. In game the first two techs swap. A unit test checks the index asked for, and it fails without the fix. |
+
+Checked and fine:
+- **Production edits:** a removed item shows "Removed this turn" with Restore, and pausing is shown on the row.
+- **Research to the front and drag and drop** already use the "before this tech" convention.
+- **Diplomacy:** proposing peace shows "At war · You proposed peace" and the button becomes Withdraw proposal.
+- **Feed and Pedia:** links open the article, the filter menu hides and shows kinds, and Back is disabled at the first article.
