@@ -541,3 +541,16 @@ Checked and fine:
 - **Typing in a field** (the objects filter, the message box) doesn't pan or zoom the map.
 
 Not checked in play: the pan keys and the map-aid toggles (Ctrl+L, Alt+C, Ctrl+M, Ctrl+D). The driver could read no change from them. Panning reads held keys, which its injected events don't set. The map aids have unit tests. The pan keys had none, so one was added: a held key moves the view, but not while a text field has the focus.
+
+## Settings changed in a game, and first-visit tips
+
+A seventh driver switched to the high-contrast theme in a game, asked for a 150 % UI scale, and switched the language to German. After each change it opened every screen. A second run opened each screen with its first-visit tip and logged where the tip went. There were no script errors.
+
+| Found | Fix |
+|-------|-----|
+| The ship designer's tip covered the screen's title ("Ship De…"). Every corner of that screen holds controls, so the tip went to the top middle, and titles didn't count as taken space. | Headings count, by the width of their words. A tip that still clips one moves just past it when that covers nothing more. The designer's title now shows in full, and the other screens' tips are where they were (tests added). |
+
+Checked and left:
+- **High contrast** applies to the top bar, every screen and the game menu at once.
+- **150 % in a 1280 × 800 window** stays at 100 %. The scale is capped so the layouts fit, and the options list greys out the sizes that don't fit, with a tooltip saying why.
+- **Language changed in a game:** the lists the screens rebuild switch language, but the top bar, screen titles and menu keep the old one until a restart. The options screen says so when the language changes. Re-translating every screen live would be a larger change.
