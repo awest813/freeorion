@@ -164,7 +164,21 @@ static func _add_button(tech: Dictionary, add: Callable) -> Button:
 	button.disabled = queued
 	button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	button.pressed.connect(add)
+	# As wide for "Add" as for "Queued", so the cards' info buttons line up.
+	button.ready.connect(_fit_add_and_queued.bind(button))
 	return button
+
+
+static func _fit_add_and_queued(button: Button) -> void:
+	var font := button.get_theme_font("font")
+	var font_size := button.get_theme_font_size("font_size")
+	var widest := 0.0
+	for key in ["PRODUCTION_ADD", "RESEARCH_QUEUED"]:
+		widest = maxf(
+			widest, font.get_string_size(_t(key), HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
+		)
+	var style := button.get_theme_stylebox("normal")
+	button.custom_minimum_size.x = ceilf(widest + style.get_minimum_size().x)
 
 
 static func _t(text: String) -> String:

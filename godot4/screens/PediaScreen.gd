@@ -306,6 +306,8 @@ func _show_article(article: Dictionary) -> void:
 		_facts.add_child(caption)
 		var row := HFlowContainer.new()
 		row.add_theme_constant_override("h_separation", FOUi.tokens.space_3)
+		# The whole width: as narrow as its longest name, links pair up at random.
+		row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		for link: Dictionary in group_links:
 			var link_text: String = link.get("label", tr(link["name"]))
 			if str(link.get("kind", "")).is_empty():
