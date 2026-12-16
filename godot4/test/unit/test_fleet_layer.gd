@@ -63,6 +63,28 @@ func test_stacked_markers_are_picked_apart():
 	assert_eq(fleets.pick(Vector2(200, 200), _px()), -1)
 
 
+func test_many_fleets_at_one_star_stack_in_columns():
+	var map := shell.map_view.map
+	var ids := PackedInt32Array()
+	var positions := PackedVector2Array()
+	for i in 10:
+		ids.push_back(100 + i)
+		positions.push_back(Vector2(0, 0))
+	map.fleets.set_fleets(
+		{"fleet_ids": ids, "fleet_positions": positions}, PackedColorArray([Color.BLUE])
+	)
+	var px := _px()
+	var lowest := -INF
+	var seen := {}
+	for id in ids:
+		var at := map.fleets.marker_of(id, px)
+		lowest = maxf(lowest, at.y)
+		assert_eq(map.fleets.pick(at, px), id, "each marker is picked apart")
+		seen[at] = true
+	assert_eq(seen.size(), 10)
+	assert_lt(lowest, (FleetLayer.STACK_ROWS * FleetLayer.STACK_PX) * px, "no long column")
+
+
 func test_clicking_a_marker_emits_not_the_system():
 	var map := shell.map_view.map
 	watch_signals(map)

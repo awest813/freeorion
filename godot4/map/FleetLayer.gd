@@ -18,6 +18,9 @@ const ICON_DIR := "icons/fleet/med-"
 ## place.
 const ICON_PX := 20.0
 const STACK_PX := 18.0
+## Fleets stacked at one place per column; more start a column to the right
+## (a home system's idle fleets stay beside it, not down the map).
+const STACK_ROWS := 4
 
 ## Turn-end markers: radius and number size, in screen pixels.
 const MARK_PX := 7.0
@@ -132,10 +135,13 @@ func pick(world_pos: Vector2, px: float) -> int:
 
 
 ## Where fleet number \a index's marker is drawn: to the upper right of its
-## position, the next fleet at the same place below it.
+## position, the next fleets at the same place below it, in columns of
+## STACK_ROWS.
 func marker_origin(index: int, px: float) -> Vector2:
 	var stack := _stack[index] if index < _stack.size() else 0
-	return _positions[index] + Vector2(20.0, -14.0 + STACK_PX * stack) * px
+	var column := stack / STACK_ROWS
+	var row := stack % STACK_ROWS
+	return _positions[index] + Vector2(20.0 + STACK_PX * column, -14.0 + STACK_PX * row) * px
 
 
 ## The world position of fleet \a fleet_id's marker (tests), or INF.
