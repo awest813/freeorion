@@ -253,6 +253,16 @@ func _input(event: InputEvent) -> void:
 	var key := event as InputEventKey
 	if key and key.keycode == KEY_SHIFT and not key.echo and _shell.follow_game:
 		MoveOrders.preview_route(_shell, _shell.map_view.map.hovered_system_id())
+	# Ctrl+Tab is also Godot's "next control" (Tab, modifiers ignored), taken
+	# before any shortcut handler: cycle the map mode here, first.
+	if (
+		key
+		and key.pressed
+		and _shell.active_screen.is_empty()
+		and FOHotkeys.match_event(event) == "map_mode"
+	):
+		cycle_map_mode()
+		get_viewport().set_input_as_handled()
 
 
 func _update_fleet_banner(note: String) -> void:

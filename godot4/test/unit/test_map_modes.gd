@@ -74,6 +74,17 @@ func test_switching_modes():
 	assert_eq(asked.back(), "standard")
 
 
+func test_ctrl_tab_cycles_the_mode_not_the_focus():
+	shell.map_modes.mode_data_provider = func(_mode: String) -> Dictionary: return {}
+	get_viewport().gui_release_focus()
+	var key: InputEventKey = FOHotkeys.parse(FOHotkeys.binding("map_mode"))
+	key.pressed = true
+	get_viewport().push_input(key)
+	await wait_process_frames(1)
+	assert_eq(shell.map_view.map.map_mode, GalaxyMap.MODES[1], "The hotkey reaches the map")
+	assert_null(get_viewport().gui_get_focus_owner(), "Focus stays where it was")
+
+
 func test_a_mode_explains_itself_on_the_map():
 	shell.map_modes.mode_data_provider = func(_mode): return {}
 	shell.map_modes.set_map_mode("threat")
