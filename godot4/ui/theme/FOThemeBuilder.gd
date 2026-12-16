@@ -8,6 +8,10 @@ extends RefCounted
 
 const DISPLAY_FONT := "res://assets/fonts/Exo2-Variable.ttf"
 const BODY_FONT := "res://assets/fonts/Roboto-Regular.ttf"
+const BODY_BOLD_FONT := "res://assets/fonts/Roboto-Bold.ttf"
+const SYMBOL_BOLD_FONT := "res://assets/fonts/DejaVuSans-Bold.ttf"
+## Italics slant the upright faces, as Godot's own theme does (no italic file).
+const ITALIC_SLANT := Transform2D(Vector2(1.0, 0.2), Vector2(0.0, 1.0), Vector2.ZERO)
 ## Arrows, ticks, crosses and other symbols the UI writes as text (✕ ▲ ↺ ⋯
 ## ✓ ☰ ...), which neither face has. Without it Godot searches the system's
 ## fonts for each one every time a label is shaped: about 2 ms a button,
@@ -80,6 +84,22 @@ static func body_font() -> Font:
 	return body
 
 
+## The bold body face, falling back to the bold symbol face.
+static func body_bold_font() -> Font:
+	var bold: FontFile = load(BODY_BOLD_FONT)
+	if bold.fallbacks.is_empty():
+		bold.fallbacks = [load(SYMBOL_BOLD_FONT)]
+	return bold
+
+
+## \a font slanted for italics.
+static func italic(font: Font) -> Font:
+	var slanted := FontVariation.new()
+	slanted.base_font = font
+	slanted.variation_transform = ITALIC_SLANT
+	return slanted
+
+
 ## The display face (titles, headings, captions): \a t's weight and \a spacing
 ## (extra px between letters), falling back to the body face for missing
 ## glyphs (Greek letters in star names).
@@ -143,6 +163,11 @@ static func _labels(theme: Theme, t: FOTokens) -> void:
 	theme.set_color("default_color", "RichTextLabel", t.text_primary)
 	theme.set_color("font_selected_color", "RichTextLabel", t.text_on_accent)
 	theme.set_color("selection_color", "RichTextLabel", t.accent)
+	# Without these, [b] and [i] in the game's texts (the Pedia, turn
+	# events, tooltips) showed in the regular face.
+	theme.set_font("bold_font", "RichTextLabel", body_bold_font())
+	theme.set_font("italics_font", "RichTextLabel", italic(body_font()))
+	theme.set_font("bold_italics_font", "RichTextLabel", italic(body_bold_font()))
 
 	# Type variations: set Control.theme_type_variation to use them.
 	for variation in ["SecondaryLabel", "TitleLabel", "HeadingLabel", "SmallLabel"]:

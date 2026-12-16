@@ -373,7 +373,7 @@ func _build_display(list: VBoxContainer) -> void:
 	_setting(list, "OPTIONS_FPS_BACKGROUND", "OPTIONS_FPS_BACKGROUND_DESC", _fps_background)
 	_fps_shown = CheckButton.new()
 	_fps_shown.toggled.connect(func(on): _apply(FOWindow.OPTION_FPS_SHOWN, on))
-	_setting(list, "OPTIONS_FPS_SHOWN", "", _fps_shown)
+	_setting(list, "OPTIONS_FPS_SHOWN", "OPTIONS_FPS_SHOWN_DESC", _fps_shown)
 
 
 func _build_interface(list: VBoxContainer) -> void:

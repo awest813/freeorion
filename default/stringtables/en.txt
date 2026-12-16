@@ -2016,6 +2016,9 @@ Draw only a few frames a second while another window is in front.
 OPTIONS_FPS_SHOWN
 Show frames per second
 
+OPTIONS_FPS_SHOWN_DESC
+A counter in the bottom right corner, to see how smoothly the game runs.
+
 OPTIONS_SAVED_AUTO
 Saved.
 

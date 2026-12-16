@@ -66,6 +66,20 @@ func test_empire_colours_make_readable_accents():
 	assert_eq(base.accent, load(TOKEN_SETS[0]).accent, "the token file is left alone")
 
 
+func test_rich_text_has_bold_and_italic_faces():
+	# Without them [b] and [i] showed in the regular face.
+	var theme := FOThemeBuilder.build(load(TOKEN_SETS[0]))
+	var faces := {}
+	for name in ["bold_font", "italics_font", "bold_italics_font"]:
+		assert_true(theme.has_font(name, "RichTextLabel"), name)
+		var font := theme.get_font(name, "RichTextLabel")
+		assert_ne(font, theme.default_font, name + " is not the regular face")
+		faces[font] = true
+	assert_eq(faces.size(), 3, "Three different faces")
+	var bold: Font = theme.get_font("bold_font", "RichTextLabel")
+	assert_ne(bold.get_font_style() & TextServer.FONT_BOLD, 0, "Bold is bold")
+
+
 func test_text_stays_readable_on_glass_over_anything():
 	var t: FOTokens = load(TOKEN_SETS[0])
 	for alpha in [t.glass_alpha, t.glass_alpha_screen]:
