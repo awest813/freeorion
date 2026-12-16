@@ -554,3 +554,19 @@ Checked and left:
 - **High contrast** applies to the top bar, every screen and the game menu at once.
 - **150 % in a 1280 × 800 window** stays at 100 %. The scale is capped so the layouts fit, and the options list greys out the sizes that don't fit, with a tooltip saying why.
 - **Language changed in a game:** the lists the screens rebuild switch language, but the top bar, screen titles and menu keep the old one until a restart. The options screen says so when the language changes. Re-translating every screen live would be a larger change.
+
+## Acting through the panels
+
+An eighth driver changed the capital's focus from the system panel. It box-selected the four starting fleets and merged them, opened a ship from the fleet, split the fleet by design, and renamed one. It asked where a Military Command can be built, chose "Show on map", queued it by clicking the home system, and grouped the Objects list by each choice. Every order went through, and there were no script errors.
+
+| Found | Fix |
+|-------|-----|
+| The map's first-visit tip sat over the banner that box selection and production placement show, so Merge into one, Clear and Done were hidden. Moving the tip below the banner put it over the systems to click. | While the banner shows, a map tip hides. It isn't dismissed, and it comes back when the banner goes (test added). |
+
+Checked and fine:
+- **Focus change:** the planet line and the top bar's industry and research update at once.
+- **Merge and split:** the system panel's fleet count and the fleet panel follow, and the split fleets get the game's names.
+- **"Show on map":** the system that can build is ringed, the banner counts what is queued, and Done ends placing.
+
+Left as it is:
+- **The placing banner** with a long item name and "1 queued" is wide enough to run a few pixels under the system panel's edge at 1280 × 800.
