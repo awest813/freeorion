@@ -497,7 +497,7 @@ Checked and left:
 
 ## Designing, ordering and reloading
 
-A fourth driver made a ship design, queued it, sent fleets to a near and an unreachable system, saved, loaded the save back from the game menu, and played six turns while the design was built. There were no script errors.
+A fourth driver made a ship design, queued it, sent fleets to a near and an unreachable system, saved, loaded the save back from the game menu, and played six turns with the design in the production queue. There were no script errors.
 
 | Found | Fix |
 |-------|-----|
@@ -507,4 +507,4 @@ A fourth driver made a ship design, queued it, sent fleets to a near and an unre
 Checked and fine:
 - **Move orders:** a right-click on a reachable system sets the route and its ETA. An unreachable one is refused, and the fleet panel says why.
 - **Save and load in a game:** the suggested name, the "Saved …" message, the warning about progress since the last save, and the reloaded game on the same turn.
-- **The new design** is in the production list, queued and built over the turns.
+- **The new design** is in the production list and can be queued; after six turns it was still being built.
