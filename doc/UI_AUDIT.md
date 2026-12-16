@@ -494,3 +494,17 @@ A third driver played in German and in Russian. On the title, setup, map, panels
 Checked and left:
 - **Longer German and Russian text** fits: the setup, readiness dialog, panels, screens and options pages show no overlap, and cut text ends in an ellipsis.
 - **Translations are missing.** Of the 1035 strings the client uses, 821 have no German entry, 677 no Russian, 692 no French and 843 no Spanish. They show in English, so these screens mix two languages. This needs translators.
+
+## Designing, ordering and reloading
+
+A fourth driver made a ship design, queued it, sent fleets to a near and an unreachable system, saved, loaded the save back from the game menu, and played six turns while the design was built. There were no script errors.
+
+| Found | Fix |
+|-------|-----|
+| After Create, the designer didn't check the bench again. Create stayed enabled, a second press made the same design again, and the new design could be below the visible part of Your designs. | Creating checks the bench again, so it says the design is a duplicate. Your designs shows the player's own designs and scrolls to the new one (test added). |
+| A design whose hull or parts aren't researched was "Created … It can be built from the production screen", but it isn't in that list. | It says it can be built once its hull and parts are researched (test added). |
+
+Checked and fine:
+- **Move orders:** a right-click on a reachable system sets the route and its ETA. An unreachable one is refused, and the fleet panel says why.
+- **Save and load in a game:** the suggested name, the "Saved …" message, the warning about progress since the last save, and the reloaded game on the same turn.
+- **The new design** is in the production list, queued and built over the turns.
