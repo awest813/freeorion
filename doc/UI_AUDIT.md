@@ -508,3 +508,21 @@ Checked and fine:
 - **Move orders:** a right-click on a reachable system sets the route and its ETA. An unreachable one is refused, and the fleet panel says why.
 - **Save and load in a game:** the suggested name, the "Saved …" message, the warning about progress since the last save, and the reloaded game on the same turn.
 - **The new design** is in the production list and can be queued; after six turns it was still being built.
+
+## Forty turns, map modes and searches
+
+A fifth driver adopted a policy, opened the research tree, searched the Pedia, listed fleets in Objects, went through each map mode, and played 40 turns, queuing outposts, scouts and techs. A scout was lost in combat on turn 36. There were no script errors.
+
+| Found | Fix |
+|-------|-----|
+| Searching the Pedia for "armor" listed "Armor · Article" twice: the ship part class and the armour techs overview. Nothing told them apart. | Same-named results of one kind show their category ("Ship Part", "Ship Engineering") (test added). |
+| By turn 30 the idle fleets at the home system made a column of markers about 200 px long, down over the lanes. | Fleets at one place stack in columns of four, each still picked on its own (test added). |
+
+Checked and fine:
+- **Map modes:** each mode shows its legend beside the mode picker.
+- **The combat report** for the lost scout: the defeat, both sides' forces and losses, and the damage bars.
+- **Pedia search with no match** says that no articles were found.
+- **Late-game screens** (production, research, government, objects, empires) at turn 41 show no overflow.
+
+Left as they are:
+- **Fleet names** such as "Colony Fleet 6993" for new outpost ships come from the game's own fleet naming, not from this client.
