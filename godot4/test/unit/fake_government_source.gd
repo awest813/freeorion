@@ -44,7 +44,7 @@ static func _policy(
 		"adopted_this_turn": false,
 		"current_turns": 3 if adopted else 0,
 		"total_turns": 7 if adopted else 0,
-		"excluded_by": [] if ok else ["PLC_PLANETARY_INFRA"],
+		"excluded_by": PackedStringArray([] if ok else ["PLC_PLANETARY_INFRA"]),
 		"prerequisites": [],
 	}
 

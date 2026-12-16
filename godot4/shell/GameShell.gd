@@ -124,7 +124,7 @@ func _ready() -> void:
 	save_screen = SaveLoadScreen.new()
 	save_screen.mode = "save"
 	load_screen = SaveLoadScreen.new()
-
+	government_screen.refreshed.connect(top_bar.refresh_resources)
 	load_screen.defer_load = true
 	load_screen.load_started.connect(func(path: String): leave_requested.emit("load", path))
 	government_screen.pedia_requested.connect(open_pedia)

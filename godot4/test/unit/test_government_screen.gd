@@ -41,13 +41,49 @@ func test_adopt_blocked_with_reason():
 	var poor := _row(tr("PLC_TECHNOCRACY"))
 	assert_true(_detail(poor).contains(tr("GOVERNMENT_UNAFFORDABLE")))
 	var excluded := _row(tr("PLC_INDUSTRIALISM"))
-	assert_true(_detail(excluded).contains(tr("GOVERNMENT_BLOCKED")))
+	assert_true(_detail(excluded).contains(tr("PLC_PLANETARY_INFRA")), "Names the excluder")
+
+
+func test_restriction_names_what_is_in_the_way():
+	var policy := {"excluded_by": [], "prerequisites": [{"name": "PLC_PROPAGANDA", "met": false}]}
+	assert_eq(
+		GovernmentScreen.restriction(policy),
+		tr("GOVERNMENT_NEEDS").replace("%1%", tr("PLC_PROPAGANDA"))
+	)
+	policy["prerequisites"][0]["met"] = true
+	assert_eq(GovernmentScreen.restriction(policy), tr("GOVERNMENT_BLOCKED"))
+	policy["excluded_by"] = PackedStringArray(["PLC_CENTRALIZATION"])
+	assert_eq(
+		GovernmentScreen.restriction(policy),
+		tr("GOVERNMENT_EXCLUDED_BY").replace("%1%", tr("PLC_CENTRALIZATION"))
+	)
+
+
+func test_a_category_without_slots_says_so():
+	screen.source.slots.push_back({"category": "MILITARY_CATEGORY", "policies": []})
+	screen.source.policies.push_back(
+		screen.source._policy("PLC_FLANKING", "MILITARY_CATEGORY", 9.0, false, true, true)
+	)
+	screen.refresh()
+	assert_true(_detail(_row(tr("PLC_FLANKING"))).contains(tr("GOVERNMENT_NO_SLOT_YET")))
 
 
 func test_adopt_into_free_slot_and_revoke():
 	_button(_row(tr("PLC_CENTRALIZATION")), tr("GOVERNMENT_ADOPT")).pressed.emit()
 	_button(screen._slots, "✕").pressed.emit()
 	assert_eq(fake.calls, [["adopt", "PLC_CENTRALIZATION", 1], ["de_adopt", "PLC_PLANETARY_INFRA"]])
+
+
+func test_an_adoption_tells_the_shell_to_update_the_top_bar():
+	watch_signals(screen)
+	_button(_row(tr("PLC_CENTRALIZATION")), tr("GOVERNMENT_ADOPT")).pressed.emit()
+	await wait_process_frames(1)
+	assert_signal_emitted(screen, "refreshed")
+	var shell := GameShell.new()
+	shell.follow_game = false
+	add_child_autofree(shell)
+	await wait_process_frames(1)
+	assert_true(shell.government_screen.refreshed.is_connected(shell.top_bar.refresh_resources))
 
 
 func test_category_filter():

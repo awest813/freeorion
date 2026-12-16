@@ -4065,6 +4065,15 @@ no free slot
 GOVERNMENT_BLOCKED
 needs prerequisites or excluded
 
+GOVERNMENT_EXCLUDED_BY
+excluded by %1%
+
+GOVERNMENT_NEEDS
+needs %1% adopted first
+
+GOVERNMENT_NO_SLOT_YET
+no slot for it yet
+
 GOVERNMENT_UNAFFORDABLE
 not enough influence
 

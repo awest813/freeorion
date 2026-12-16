@@ -11,6 +11,8 @@ extends PanelContainer
 
 signal close_requested
 signal pedia_requested(kind: String, article_name: String)
+## After each refresh: orders here change the influence the top bar projects.
+signal refreshed
 
 ## GG's availability filters: key, label key.
 const AVAILABILITY := [
@@ -79,6 +81,7 @@ func refresh() -> void:
 	)
 	_refresh_slots()
 	_refresh_catalog()
+	refreshed.emit()
 
 
 ## Which of GG's availability filters \a policy falls under.
@@ -461,12 +464,35 @@ func _blocked_reason(policy: Dictionary) -> String:
 	if not policy.get("available", true):
 		return tr("POLICY_LIST_LOCKED")
 	if free_slot(policy.get("category", "")) < 0:
-		return tr("GOVERNMENT_NO_FREE_SLOT")
+		var has_slots := _slot_data.any(
+			func(s): return s["category"] == policy.get("category") and not s["policies"].is_empty()
+		)
+		return tr("GOVERNMENT_NO_FREE_SLOT" if has_slots else "GOVERNMENT_NO_SLOT_YET")
 	if not policy.get("prerequisites_ok", true):
-		return tr("GOVERNMENT_BLOCKED")
+		return restriction(policy)
 	if not policy.get("affordable", true):
 		return tr("GOVERNMENT_UNAFFORDABLE")
 	return ""
+
+
+## What restricts \a policy: the adopted policies that exclude it, else
+## the prerequisites not adopted by the start of the turn.
+static func restriction(policy: Dictionary) -> String:
+	var t := TranslationServer.translate
+	# A PackedStringArray from the game: Array() for map().
+	var names: Array = Array(policy.get("excluded_by", [])).map(func(n): return t.call(n))
+	var key := "GOVERNMENT_EXCLUDED_BY"
+	if names.is_empty():
+		key = "GOVERNMENT_NEEDS"
+		names = (
+			policy
+			. get("prerequisites", [])
+			. filter(func(p): return not p.get("met", false))
+			. map(func(p): return t.call(p["name"]))
+		)
+	if names.is_empty():
+		return t.call("GOVERNMENT_BLOCKED")
+	return t.call(key).replace("%1%", ", ".join(names))
 
 
 func _policy(policy_name: String) -> Dictionary:
