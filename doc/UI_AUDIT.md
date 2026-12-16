@@ -561,7 +561,7 @@ An eighth driver changed the capital's focus from the system panel. It box-selec
 
 | Found | Fix |
 |-------|-----|
-| After a focus change, the top bar and the research queue kept the old focus's totals. Switching the Research capital to Industry left research at 9.0 RP and the queued techs at 3 and 11 turns until the turn ended. Industry caught up only once something was queued. The client updated the planets' projected meters but not the empire's resource pools, which the original client also updates. | The pools update with the meters. The top bar shows 6.0 RP at once, and the techs show 4 and 16 turns. The integration test checks the research total follows a focus change and returns with it, and it fails without the fix. |
+| After a focus change, the top bar and the research queue kept the old focus's totals. Switching the Research capital to Industry left research at 9.0 RP and the queued techs at 3 and 11 turns. Industry caught up only once something was queued. The client updated the planets' projected meters but not the empire's resource pools, which the original client also updates. | The pools update with the meters. The top bar shows 6.0 RP at once, and the techs show 4 and 16 turns. The integration test checks the research total follows a focus change and returns with it, and it fails without the fix. |
 | The map's first-visit tip sat over the banner that box selection and production placement show, so Merge into one, Clear and Done were hidden. Moving the tip below the banner put it over the systems to click. | While the banner shows, a map tip hides. It isn't dismissed, and it comes back when the banner goes (test added). |
 
 Checked and fine:
