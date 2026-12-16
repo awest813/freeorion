@@ -540,4 +540,4 @@ Checked and fine:
 - **Zoom keys, Ctrl+H (home), system, fleet and idle-fleet stepping** move the view and select the system or fleet.
 - **Typing in a field** (the objects filter, the message box) doesn't pan or zoom the map.
 
-Not checked: the pan keys and the map-aid toggles (Ctrl+L, Alt+C, Ctrl+M, Ctrl+D) leave nothing the driver could read. Panning reads held keys, which the driver's injected events don't set. Unit tests cover both.
+Not checked in play: the pan keys and the map-aid toggles (Ctrl+L, Alt+C, Ctrl+M, Ctrl+D). The driver could read no change from them. Panning reads held keys, which its injected events don't set. The map aids have unit tests. The pan keys had none, so one was added: a held key moves the view, but not while a text field has the focus.

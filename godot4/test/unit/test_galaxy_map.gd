@@ -113,6 +113,23 @@ func _right_click(at: Vector2, drag: Vector2) -> void:
 	map.get_viewport().push_input(release)
 
 
+func test_pan_keys_move_the_camera_but_not_while_typing():
+	var cam := map.camera
+	var start := cam.position
+	Input.action_press("map_pan_right")
+	await wait_process_frames(3)
+	Input.action_release("map_pan_right")
+	assert_gt(cam.position.x, start.x, "Held pan key moves the view")
+	var field := LineEdit.new()
+	add_child_autofree(field)
+	field.grab_focus()
+	var typing_from := cam.position
+	Input.action_press("map_pan_right")
+	await wait_process_frames(3)
+	Input.action_release("map_pan_right")
+	assert_eq(cam.position, typing_from, "Not while a text field has the keys")
+
+
 func test_zoom_keeps_point_under_cursor():
 	var cam := map.camera
 	var cursor := Vector2(900, 300)
