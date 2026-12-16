@@ -50,6 +50,22 @@ func test_invalid_location_and_batch_times():
 	assert_eq(screen.turns_label(entry), ScreenKit.turns_text(9))
 
 
+func test_a_long_detail_line_wraps_instead_of_widening_the_queue():
+	var made := await _production()
+	var screen: ProductionScreen = made[0]
+	var fake: RefCounted = made[1]
+	var before: float = screen._queue_list.get_combined_minimum_size().x
+	fake.queue[0]["location_ok"] = false
+	fake.queue[0]["rally_point_name"] = "A system with a very long name indeed"
+	screen.refresh()
+	await wait_process_frames(1)
+	assert_lte(
+		screen._queue_list.get_combined_minimum_size().x,
+		before + 0.5,
+		"The catalogue beside it stays on the screen"
+	)
+
+
 func test_stockpile_draw_and_waste():
 	var note := ProductionScreen.points_note(
 		{"available": 15.0, "spent": 9.5, "stockpile_used": 1.25}

@@ -412,6 +412,8 @@ func _queue_row(entry: Dictionary, position: int, count: int) -> Control:
 	var text := VBoxContainer.new()
 	text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	text.add_theme_constant_override("separation", FOUi.tokens.space_1)
+	# Room for the usual detail line, which wraps beyond it.
+	text.custom_minimum_size.x = FOUi.tokens.space_8 * 7
 	row.add_child(text)
 	var name_line := HBoxContainer.new()
 	text.add_child(name_line)
@@ -439,6 +441,9 @@ func _queue_row(entry: Dictionary, position: int, count: int) -> Control:
 		detail += " · " + tr("PRODUCTION_PAUSED")
 		card.modulate = Color(1, 1, 1, 0.6)
 	var detail_label := ScreenKit.label(detail, "SmallLabel")
+	# Wraps: a long line (a rally point, the warning below) would widen the
+	# queue and push the catalogue off the screen.
+	detail_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	# Can't be produced where it is any more: it stalls (GG's tooltip says so).
 	if not entry.get("location_ok", true):
 		detail_label.text += " · " + tr("PRODUCTION_LOCATION_INVALID")
