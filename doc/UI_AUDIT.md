@@ -585,3 +585,22 @@ Checked and fine:
 - **Research to the front and drag and drop** already use the "before this tech" convention.
 - **Diplomacy:** proposing peace shows "At war · You proposed peace" and the button becomes Withdraw proposal.
 - **Feed and Pedia:** links open the article, the filter menu hides and shows kinds, and Back is disabled at the first article.
+
+## Government, the tech tree and the empires list
+
+A tenth driver adopted Centralization from the government screen, read the top bar, opened the empires list, and reverted. A second one used the research tree with the mouse: it clicked a card, double-clicked it, right-clicked it and zoomed with the wheel.
+
+| Found | Fix |
+|-------|-----|
+| After adopting a policy, the top bar's influence stayed at +3.0 a turn while the government screen was open. It changed to -10.0 only on going back to the map, though the bar is in view over the screen. | The screen says when it refreshes, and the shell updates the bar then. The chip reads -10.0 at once, and +3.0 again after Revert. A unit test checks the signal and its connection. |
+| A blocked policy said "needs prerequisites or excluded" without saying which. Colonization, excluded by Centralization, showed only that. Military policies said "no free slot" though the category has no slots yet. | The row names what is in the way, for example "excluded by Centralization" or "needs Propaganda adopted first". A category without slots says "no slot for it yet". The game passes exclusions as a PackedStringArray, which has no `map()`, so the first try gave an empty reason in game while the tests passed. The fake source now passes the same type, and the test fails without the fix. |
+| The tree's −, fit and + buttons were drawn over the cards, and the minus sign struck through a card's turn count. | They sit on an overlay panel, like the overview in the other corner. |
+
+Checked and fine:
+- **Revert** undoes the adoption, and the influence line and top bar follow.
+- **Tree:** a click selects and shows the details, a double-click queues, and a right-click offers top, bottom, remove and Pedia. The wheel zooms around the pointer.
+- **Queue rail:** the number under a queued tech's dot is the turn it finishes on, with a tooltip saying so.
+- **Empires list:** each AI shows its stance, "Show on map" and "Propose peace".
+
+Left as it is:
+- **Tree and keyboard:** the tree takes focus only by click and can't be walked with the keyboard. The list view offers the same actions from the keyboard.
