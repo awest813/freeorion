@@ -564,9 +564,10 @@ An eighth driver changed the capital's focus from the system panel. It box-selec
 | The map's first-visit tip sat over the banner that box selection and production placement show, so Merge into one, Clear and Done were hidden. Moving the tip below the banner put it over the systems to click. | While the banner shows, a map tip hides. It isn't dismissed, and it comes back when the banner goes (test added). |
 
 Checked and fine:
-- **Focus change:** the planet line and the top bar's industry and research update at once.
+- **Focus change:** the planet line and its picker update at once.
 - **Merge and split:** the system panel's fleet count and the fleet panel follow, and the split fleets get the game's names.
 - **"Show on map":** the system that can build is ringed, the banner counts what is queued, and Done ends placing.
 
 Left as it is:
 - **The placing banner** with a long item name and "1 queued" is wide enough to run a few pixels under the system panel's edge at 1280 × 800.
+- **The top bar after a focus change** keeps this turn's empire totals, and the engine re-totals them at different moments. Industry showed the new 11.0 once something was queued, and research stayed at 9.0 until the turn ended. The numbers aren't wrong for this turn, but the two update on different schedules.
