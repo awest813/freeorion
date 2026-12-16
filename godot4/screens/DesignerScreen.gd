@@ -875,8 +875,29 @@ func _on_create_pressed() -> void:
 	if design_id < 0:
 		_status.text = tr("DESIGNER_REFUSED")
 		return
-	_status.text = tr("DESIGNER_CREATED").replace("%1%", design_name)
-	_rebuild_design_list()
+	# A design with parts or a hull not yet researched isn't in the production list.
+	var later: bool = not _create.get_meta("stats", {}).get("unavailable", []).is_empty()
+	# The new design is listed, in view, and the bench now matches it (so
+	# Create says it's a copy instead of making it twice).
+	show_design_kind("empire")
+	_refresh_design()
+	_status.text = tr("DESIGNER_CREATED_LATER" if later else "DESIGNER_CREATED").replace(
+		"%1%", design_name
+	)
+	var at := _design_ids.find(design_id)
+	if at >= 0:
+		var row: Control = _design_list.get_child(
+			_design_list.get_child_count() - _design_ids.size() + at
+		)
+		_scroll_to_row.call_deferred(row)
+
+
+func _scroll_to_row(row: Control) -> void:
+	var scroll: Node = row
+	while scroll and not scroll is ScrollContainer:
+		scroll = scroll.get_parent()
+	if scroll:
+		scroll.ensure_control_visible(row)
 
 
 ## Replace the own or saved design started from with the one on the bench.

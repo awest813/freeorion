@@ -147,8 +147,10 @@ func evaluate(hull: String, design_parts: PackedStringArray) -> Dictionary:
 			"AR_STD_PLATE":
 				structure += 24.0
 	var extra := {}
-	if hull == "SH_BASIC_MEDIUM" and design_parts == designs["empire"][0]["parts"]:
-		extra["duplicate_of"] = "Frigate Ms"
+	for own: Dictionary in designs["empire"]:
+		if own["hull"] == hull and own["parts"] == design_parts:
+			extra["duplicate_of"] = own["name"]
+			break
 	if "AR_ZORTRIUM_PLATE" in design_parts:
 		extra["unavailable"] = PackedStringArray(["AR_ZORTRIUM_PLATE"])
 	return (
@@ -172,6 +174,9 @@ func create(
 	design_name: String, hull: String, design_parts: PackedStringArray, description := ""
 ) -> int:
 	created.push_back([design_name, hull, design_parts])
+	designs["empire"].push_back(
+		{"id": 42, "name": design_name, "hull": hull, "parts": design_parts.duplicate()}
+	)
 	if not description.is_empty():
 		calls.push_back(["describe", description])
 	return 42

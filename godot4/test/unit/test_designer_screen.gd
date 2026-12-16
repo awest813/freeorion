@@ -66,6 +66,29 @@ func test_create_needs_a_name():
 	assert_eq(screen._status.text, tr("DESIGNER_CREATED").replace("%1%", "Raider"))
 
 
+func test_a_created_design_is_listed_and_not_made_twice():
+	screen._name.text = "Raider"
+	screen._name.text_changed.emit("Raider")
+	screen.place_part("SR_WEAPON_1_1")
+	screen._create.pressed.emit()
+	await wait_process_frames(2)
+	var listed := screen._design_list.find_children("*", "Button", true, false).filter(
+		func(b): return b.text.begins_with("Raider\n")
+	)
+	assert_eq(listed.size(), 1, "The new design is in Your designs")
+	assert_true(screen._create.disabled, "The same design again is a copy")
+	assert_string_contains(screen._create.tooltip_text, "Raider")
+
+
+func test_creating_a_design_not_yet_buildable_says_so():
+	screen._name.text = "Later"
+	screen._name.text_changed.emit("Later")
+	screen.place_part("AR_ZORTRIUM_PLATE")
+	screen._create.pressed.emit()
+	assert_eq(fake.created.size(), 1, "Made all the same")
+	assert_eq(screen._status.text, tr("DESIGNER_CREATED_LATER").replace("%1%", "Later"))
+
+
 func test_load_existing_design():
 	screen.load_design(fake.get_designs("empire")[0])
 	assert_eq(screen.parts, PackedStringArray(["SR_WEAPON_1_1", "AR_STD_PLATE", ""]))

@@ -4149,6 +4149,9 @@ Not a valid design yet: every part must fit its slot.
 DESIGNER_CREATED
 Created %1%. It can be built from the production screen.
 
+DESIGNER_CREATED_LATER
+Created %1%. It can be built from the production screen once its hull and parts are researched.
+
 DESIGNER_REFUSED
 That design couldn't be created. Is the name already used?
 
