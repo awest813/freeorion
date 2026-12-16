@@ -320,6 +320,7 @@ func _build() -> void:
 	_filter.pressed.connect(open_filter_menu)
 	header_row.add_child(_filter)
 	_scroll = ScrollContainer.new()
+	_scroll.follow_focus = true
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_scroll.custom_minimum_size.y = 0
 	box.add_child(_scroll)

@@ -482,3 +482,15 @@ Checked and left:
 - **Text at 80 %** has slightly uneven letter spacing. No setting fixed it: subpixel positioning, hinting, or the `canvas_items` stretch mode. Part of it may be the software renderer.
 - **Government's first policy card at 1024 × 640** looked cut off at its top in a scaled-down view. At full size its edge is there.
 - **The focus ring on the Pedia's first entry** stays while an article is read. That is the keyboard focus, not a selection.
+
+## Keyboard walk in German and Russian
+
+A third driver played in German and in Russian. On the title, setup, map, panels, every screen, each options page and the game menu, it pressed Tab 30 times and logged any control that took the focus off screen or hidden. There were no script errors.
+
+| Found | Fix |
+|-------|-----|
+| Tab moved the focus past the bottom of a list without scrolling it, so the focused control couldn't be seen: the designer's "Your designs" rows, and "Propose peace" on the lower empire rows. | The screens' lists, the side panel column, the fleet panel's ships, the turn events and the production locations dialog scroll to the focused control. A second walk found nothing off screen (tests added). |
+
+Checked and left:
+- **Longer German and Russian text** fits: the setup, readiness dialog, panels, screens and options pages show no overlap, and cut text ends in an ellipsis.
+- **Translations are missing.** Of the 1035 strings the client uses, 821 have no German entry, 677 no Russian, 692 no French and 843 no Spanish. They show in English, so these screens mix two languages. This needs translators.

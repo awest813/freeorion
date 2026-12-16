@@ -130,6 +130,7 @@ func test_big_fleets_scroll():
 		panel._ships.size.y,
 		"Fourteen ships don't all fit; the list scrolls"
 	)
+	assert_true(panel._ships_scroll.follow_focus, "Tabbing down the ships keeps the row in view")
 
 
 func test_drag_ships():

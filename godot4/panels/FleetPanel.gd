@@ -318,6 +318,7 @@ func _build() -> void:
 	_ships = VBoxContainer.new()
 	_ships.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_ships_scroll = ScrollContainer.new()
+	_ships_scroll.follow_focus = true
 	_ships_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_ships_scroll.add_child(_ships)
 	# Rows know their height once laid out (the stats wrap to the width):

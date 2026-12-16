@@ -220,9 +220,9 @@ func _ready() -> void:
 	for side in ["margin_left", "margin_right", "margin_top", "margin_bottom"]:
 		panel_margin.add_theme_constant_override(side, _gap())
 	body.add_child(panel_margin)
-	# The panels scroll when they're taller than the screen. The scroll area
-	# is only as tall as the panels, so the map below them stays clickable.
+	# Scrolls panels taller than the screen; only as tall as them (the map stays clickable).
 	_side_scroll = ScrollContainer.new()
+	_side_scroll.follow_focus = true
 	_side_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_side_scroll.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	_side_scroll.mouse_filter = Control.MOUSE_FILTER_PASS

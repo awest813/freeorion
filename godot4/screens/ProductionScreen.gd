@@ -845,6 +845,7 @@ func open_locations(item: Dictionary) -> FODialog:
 		list.add_child(check)
 		checks.push_back(check)
 	var scroll := ScrollContainer.new()
+	scroll.follow_focus = true
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.custom_minimum_size.y = mini(locations.size(), 10) * 32
 	scroll.add_child(list)

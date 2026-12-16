@@ -140,6 +140,8 @@ static func list() -> VBoxContainer:
 ## the focus when its screen opens.
 static func scrolling(content: Control, ring_room := false) -> ScrollContainer:
 	var scroll := ScrollContainer.new()
+	# Keyboard focus moving down the list brings its row into view.
+	scroll.follow_focus = true
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	var gutter := MarginContainer.new()

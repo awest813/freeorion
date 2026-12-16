@@ -90,3 +90,9 @@ func test_player_status_refreshes_the_empires_list():
 	assert_true(
 		marks.any(func(m): return m.tooltip_text == tr("MP_TURN_PLAYING")), "Ready mark updated"
 	)
+
+
+func test_screen_lists_follow_the_keyboard_focus():
+	var scroll := ScreenKit.scrolling(VBoxContainer.new())
+	assert_true(scroll.follow_focus, "Tab past the bottom row scrolls it into view")
+	scroll.free()
