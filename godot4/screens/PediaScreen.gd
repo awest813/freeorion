@@ -424,15 +424,23 @@ func _refresh_results() -> void:
 
 
 # Results with the same title (a part and its article, "Armor Plating")
-# say which kind each is, so the list doesn't show the same name twice.
+# say which kind each is, so the list doesn't show the same name twice;
+# twins of one kind (two "Armor" articles) say their category instead.
 static func _name_kinds_of_twins(matches: Array) -> void:
 	var count := {}
+	var twin_kinds := {}
 	for entry: Array in matches:
 		count[entry[0]] = count.get(entry[0], 0) + 1
+		var key: String = entry[0] + "/" + entry[1]["kind"]
+		twin_kinds[key] = twin_kinds.get(key, 0) + 1
 	for entry: Array in matches:
-		if count[entry[0]] > 1:
-			var kind := TranslationServer.translate("PEDIA_KIND_" + entry[1]["kind"].to_upper())
-			entry[0] = "%s  ·  %s" % [entry[0], kind]
+		if count[entry[0]] < 2:
+			continue
+		var tag := TranslationServer.translate("PEDIA_KIND_" + entry[1]["kind"].to_upper())
+		var category: String = entry[1].get("category", "")
+		if twin_kinds[entry[0] + "/" + entry[1]["kind"]] > 1 and not category.is_empty():
+			tag = TranslationServer.translate(category)
+		entry[0] = "%s  ·  %s" % [entry[0], tag]
 
 
 # Browsing entry point: one button per kind with its article count.

@@ -197,6 +197,19 @@ func test_search_results_with_the_same_name_say_their_kind():
 	assert_eq(matches[2][0], "Zortrium", "unique names stay as they are")
 
 
+func test_twin_articles_of_one_kind_say_their_category():
+	var matches := [
+		["Armor", {"kind": "article", "name": "PC_ARMOUR", "category": "ENC_SHIP_PART"}],
+		[
+			"Armor",
+			{"kind": "article", "name": "ARMOR_PART_TECHS", "category": "SHIP_PARTS_CATEGORY"}
+		],
+	]
+	PediaScreen._name_kinds_of_twins(matches)
+	assert_eq(matches[0][0], "Armor  ·  " + tr("ENC_SHIP_PART"))
+	assert_eq(matches[1][0], "Armor  ·  " + tr("SHIP_PARTS_CATEGORY"))
+
+
 func test_a_long_link_list_counts_itself_in_its_caption():
 	var links: Array = screen.source.articles["shipdesign/7"]["links"]
 	for part in ["AR_STD_PLATE", "DT_DETECTOR_1", "SH_DEFENSE_GRID"]:
