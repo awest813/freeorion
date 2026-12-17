@@ -118,22 +118,30 @@ static func unhappy_issue(planets: Array) -> Dictionary:
 	}
 
 
-## The warning when influence (\a resources: influence, influence_change)
-## falls fast enough to run out within INFLUENCE_WARN_TURNS. {} if not.
+## The warning when influence (\a resources: influence, influence_change,
+## influence_spent) falls fast enough to run out within
+## INFLUENCE_WARN_TURNS. What adopting policies and annexing planets spends
+## is paid this turn only: the fall that recurs is the income. {} if not.
 static func influence_issue(resources: Dictionary) -> Dictionary:
 	var change: float = resources.get("influence_change", 0.0)
 	var stock: float = resources.get("influence", 0.0)
-	if change >= -EPSILON or stock + change * INFLUENCE_WARN_TURNS > 0.0:
+	var income: float = change + resources.get("influence_spent", 0.0)
+	if income >= -EPSILON:
 		return {}
 	# Already used up, gone next turn, or gone in a few turns.
-	var turns := ceili(stock / -change) if stock > 0.0 else 0
+	var after := stock + change
+	var turns := 0
+	if stock > 0.0:
+		turns = 1 if after <= 0.0 else 1 + ceili(after / -income)
+	if turns > INFLUENCE_WARN_TURNS:
+		return {}
 	var key := "READINESS_INFLUENCE"
 	if turns <= 0:
 		key = "READINESS_INFLUENCE_GONE"
 	elif turns == 1:
 		key = "READINESS_INFLUENCE_NEXT_TURN"
 	return {
-		"text": tr_s(key).replace("%1%", "%.1f" % -change).replace("%2%", str(turns)),
+		"text": tr_s(key).replace("%1%", "%.1f" % -income).replace("%2%", str(turns)),
 		"screen": "government",
 		"key": "influence",
 	}

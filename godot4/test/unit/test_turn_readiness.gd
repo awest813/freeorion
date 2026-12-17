@@ -189,6 +189,18 @@ func test_influence_running_out_is_warned_of():
 	assert_eq(TurnReadiness.check({"resources": rising}).size(), 0)
 
 
+func test_a_one_off_adoption_cost_is_not_a_fall_in_influence():
+	# Centralization adopted on turn 1: 20 IP, +3 income, 13 spent this turn only.
+	var adopting := {"influence": 20.0, "influence_change": -10.0, "influence_spent": 13.0}
+	assert_eq(TurnReadiness.check({"resources": adopting}).size(), 0)
+	# Spending that leaves a falling income short sooner counts, though.
+	var short := {"influence": 20.0, "influence_change": -14.0, "influence_spent": 13.0}
+	assert_eq(
+		TurnReadiness.check({"resources": short})[0]["text"],
+		tr("READINESS_INFLUENCE").replace("%1%", "1.0").replace("%2%", "7")
+	)
+
+
 func test_influence_warning_says_when_it_is_gone():
 	var next := {"influence": 2.0, "influence_change": -3.0}
 	assert_eq(
