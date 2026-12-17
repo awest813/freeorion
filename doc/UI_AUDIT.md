@@ -682,7 +682,7 @@ Earlier checks of colonising and annexing stalled because an idle player never g
 Checked and fine:
 - **Dutch turn counter:** after last pass's fix the top bar reads "Beurt 1".
 - **Turn 1 colony ship:** nothing in reach is known yet, before and after the change. The fleet panel says so ("No known free planet these ships can settle is in reach. Explore further…").
-- **Settling:** six colonies and outposts were ordered from the list and founded.
+- **Settling:** ten colonies and outposts were ordered from the list and founded, taking the empire from 1 planet to 11.
 
 Left as it is:
 - **Annexing:** in 80 turns no native planet came within this empire's supply, so the annex path and its influence projection are still unchecked in play.
