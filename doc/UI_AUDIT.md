@@ -620,3 +620,19 @@ Checked and fine:
 
 Left as it is:
 - **Annexing and the projection:** the influence projection counts pending annexations only when it is recomputed. The government screen recomputes it after each order, but an annex order doesn't, and the original client doesn't either. This couldn't be checked: with an idle player no native planet came within supply in 56 turns, so all three stayed "restricted".
+
+## The end-turn check, and the guides' titles
+
+A driver adopted Centralization on turn 1, read the end-turn reminders, and ended four turns while noting the influence each time. A second opened the reminder dialog, then the Greetings article the first turn event links to, then the Pedia's list of articles.
+
+| Found | Fix |
+|-------|-----|
+| Right after adopting Centralization, the end-turn check warned "Influence falls by 10.0 a turn and runs out in 2 turns". The 13 IP are paid on the turn of adoption only: the stockpile then went 10, 13, 16, 19. The check had taken next turn's change as the rate. | The check projects with the income, after this turn's one-off spending (adoptions and annexations). The false warning is gone in game, and the existing cases give the same answers. A test covers an adoption, and an adoption that does bring the end closer. |
+| A new player's first turn event began "\*\*Greetings\*\*" and asked them to click on the word "\*\*Greetings\*\*". The Pedia showed "\*\*Greetings\*\*", "\*\*Quick Start Guide\*\*", "\*Interface\*" and "Category \*\*Guides\*\*". The stringtables wrap these titles in asterisks so they head the index, in every language. The original client shows them as they are too. | Rich text unwraps "\*\*" pairs, which the stringtables use only for these titles, and a link's label loses single asterisks as well. The Pedia shows titles, facts, links and its list the same way. Sorting still uses the asterisks, so the guides stay first (tests added). |
+
+Checked and fine:
+- **Reminder dialog:** five reminders fit at 1280 × 800 and at 1024 × 640, since the UI is laid out at 1280 × 800 and scaled. Each is a link, and "End turn anyway" and "Back to the game" are there.
+- **Reminders after an adoption:** "free Social policy slot" goes away once the 7 IP left can't pay for any Social policy.
+
+Left as it is:
+- **The Greetings article** still says the Pedia opens from "the purple icon … in the upper right" and is navigated by "the arrows in the lower right corner". That describes the original client. The text is shared game data used by both clients, so it is not changed here.
