@@ -272,7 +272,7 @@ Tur %1%
 # %1% size of the population this planet is colonized with.
 # %2% maximum population this planet can support.
 PL_COLONIZE
-Kolonisér
+Kolonisér (%1% / %2%)
 
 
 ##

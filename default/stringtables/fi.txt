@@ -1046,12 +1046,12 @@ Alus <i>%1%</i> Osa <i>%2%</i>
 # %1% FIXME
 # %2% FIXME
 TT_SPECIAL
-Erikoisuus <i>%1%</i>
+Erikoisuus <i>%2%</i>
 
 # %1% name of the species.
 # %2% FIXME
 TT_SPECIES
-Laji <i>%1%</i>
+Laji <i>%2%</i>
 
 TT_UNKNOWN
 Tuntematon

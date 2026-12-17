@@ -3719,12 +3719,12 @@ Nave <i>%1%</i> Parte <i>%2%</i>
 # %1% source of effect
 # %2% name of special
 TT_SPECIAL
-Especial <i>%1%</i>
+Especial <i>%2%</i>
 
 # %1% source of effect
 # %2% name of species
 TT_SPECIES
-Especies <i>%1%</i>
+Especies <i>%2%</i>
 
 # %1% name of this fields field type.
 # %2% name of field

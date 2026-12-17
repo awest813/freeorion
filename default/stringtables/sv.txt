@@ -579,7 +579,7 @@ Ljudfiler
 
 # %1% current turn number.
 MAP_BTN_TURN_UPDATE
-Drag
+Drag %1%
 
 MAP_BTN_MENU
 Meny
@@ -612,7 +612,7 @@ Planetpanel
 # %1% size of the population this planet is colonized with.
 # %2% maximum population this planet can support.
 PL_COLONIZE
-Kolonisera
+Kolonisera (%1% / %2%)
 
 
 ##
@@ -660,7 +660,7 @@ TT_SHIP_PART
 # %1% FIXME
 # %2% FIXME
 TT_SPECIAL
-Special <i>%1%</i>
+Special <i>%2%</i>
 
 TT_UNKNOWN
 Okänd

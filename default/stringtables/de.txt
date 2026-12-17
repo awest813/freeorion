@@ -2207,7 +2207,7 @@ Außenposten errichten
 
 # %1% number of ground troops that will be deployed on the planet.
 PL_INVADE
-Einmarschieren (+%1%)
+Einmarschieren (+%1% / %2%)
 
 PL_CANCEL_INVADE
 Einmarschieren abbrechen

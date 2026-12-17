@@ -750,7 +750,7 @@ Panel planety
 # %1% size of the population this planet is colonized with.
 # %2% maximum population this planet can support.
 PL_COLONIZE
-Kolonizovat (%1%)
+Kolonizovat (%1% / %2%)
 
 
 ##

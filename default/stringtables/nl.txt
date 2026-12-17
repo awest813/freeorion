@@ -734,7 +734,7 @@ Geluidbestanden
 
 # %1% current turn number.
 MAP_BTN_TURN_UPDATE
-'''Beurt '''
+Beurt %1%
 
 MAP_BTN_SITREP
 SitRap
@@ -764,7 +764,7 @@ Planeet Paneel
 # %1% size of the population this planet is colonized with.
 # %2% maximum population this planet can support.
 PL_COLONIZE
-Koloniseren
+Koloniseren (%1% / %2%)
 
 
 ##
@@ -802,7 +802,7 @@ TT_BUILDING
 # %1% FIXME
 # %2% FIXME
 TT_SPECIAL
-Speciaal <i>%1%</i>
+Speciaal <i>%2%</i>
 
 TT_UNKNOWN
 Onbekend

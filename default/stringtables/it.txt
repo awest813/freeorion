@@ -1353,7 +1353,7 @@ PL_ASTEROID_BELT_OF_SYSTEM
 # %1% size of the population this planet is colonized with.
 # %2% maximum population this planet can support.
 PL_COLONIZE
-Colonizza (%1%)
+Colonizza (%1% / %2%)
 
 PL_CANCEL_COLONIZE
 Annulla Colonizzazione
@@ -1363,7 +1363,7 @@ Piazza Avamposto
 
 # %1% number of ground troops that will be deployed on the planet.
 PL_INVADE
-Invadi (+%1%)
+Invadi (+%1% / %2%)
 
 PL_CANCEL_INVADE
 Annulla Invasione
