@@ -670,3 +670,20 @@ Checked and fine:
 Left as it is:
 - **36 placeholder mismatches** remain in text this client doesn't show, across eleven languages: condition descriptions, Spanish list formats, French combat log lines, and others. They need translators. A placeholder comparison in `check/st-tool.py check` would list them and stop new ones, but as an error it would fail CI on these at once, so it is left for a separate change.
 - **Running `st-tool.py format` on translations** rewrites thousands of their lines, comments included, so translations were edited line by line. CI formats only `en.txt`.
+
+## A growing empire: settling, and a translation checked in play
+
+Earlier checks of colonising and annexing stalled because an idle player never grows. A driver played 80 turns as a modest empire: it kept research and outpost ships queued, adopted Propaganda and Planetary Infrastructure, sent scouts exploring, and settled wherever its fleets' places-to-settle lists pointed. It reached 11 planets. A second driver switched the language to Dutch and read the top bar.
+
+| Found | Fix |
+|-------|-----|
+| The places-to-settle list offered asteroid fields that the empire saw only in outline, too stealthy for its detection strength ("obscured from sensors… never thoroughly scanned"). Settling needs a scan, so the order was refused every turn: from turn 61 two outpost fleets were refused at two such fields for ten turns. In the final save the top target of one fleet was such a field. | A planet whose system is seen in detail, but which is itself only outlined, is left out. On the final save that fleet's list drops the field and offers planets it can settle. Planets out of range now still count, as before, since they are scanned when a ship arrives. A first try, "only planets ever scanned", emptied lists that early colonies are settled from, and was dropped. |
+
+Checked and fine:
+- **Dutch turn counter:** after last pass's fix the top bar reads "Beurt 1".
+- **Turn 1 colony ship:** nothing in reach is known yet, before and after the change. The fleet panel says so ("No known free planet these ships can settle is in reach. Explore further…").
+- **Settling:** six colonies and outposts were ordered from the list and founded.
+
+Left as it is:
+- **Annexing:** in 80 turns no native planet came within this empire's supply, so the annex path and its influence projection are still unchecked in play.
+- **Unspent influence:** with every slot full, influence piled up to over 450 IP with nothing to spend it on, and nothing says so. The original client doesn't either.
