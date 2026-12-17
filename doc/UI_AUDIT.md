@@ -636,3 +636,19 @@ Checked and fine:
 
 Left as it is:
 - **The Greetings article** still says the Pedia opens from "the purple icon … in the upper right" and is navigated by "the arrows in the lower right corner". That describes the original client. The text is shared game data used by both clients, so it is not changed here.
+
+## Raw markup sweep: every Pedia article and 20 turns of events
+
+A driver converted every Pedia article (938: title, text, facts and requirements) and every turn event over 20 turns the way the client shows them. It looked for leftovers: "[[…]]" references, "%1%" placeholders, stray tags, "\*\*", and "ERROR".
+
+| Found | Fix |
+|-------|-----|
+| 76 specials' articles began "ERROR: …", for example "ERROR: An old abandoned colony…". A special's description comes already translated, with its effects' descriptions added, and the article looked it up again as a stringtable key. Full-text search did the same, so searching "error" matched every special. | Specials' text is used as it comes, as the original client does. 76 of the 79 "ERROR" texts are gone. The integration test checks that article text isn't such a lookup, and fails without the fix. |
+
+Checked and fine:
+- **Turn events:** 20 turns of them showed no leftover markup.
+- **"<" and "->" in articles** are prose ("Uninhabitable < Hostile < Poor", "Completed PP -> Projected next turn"), not tags.
+
+Left as it is (gaps in the game data, shown the same way by the original client):
+- **`UNSTEALTHED_STEALTH_SPECIAL`**, an internal stealth mechanic, has no name or description in any stringtable, so its article reads "ERROR: UNSTEALTHED_STEALTH_SPECIAL".
+- **`DESC_VAR_NEXTBESTPLANETTYPE`** is missing, so the requirements of BLD_TERRAFORM_BEST end in "ERROR: DESC_VAR_NEXTBESTPLANETTYPE".
