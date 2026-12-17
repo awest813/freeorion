@@ -604,3 +604,19 @@ Checked and fine:
 
 Left as it is:
 - **Tree and keyboard:** the tree takes focus only by click and can't be walked with the keyboard. The list view offers the same actions from the keyboard.
+
+## Influence: what the top bar's figure is made of
+
+Drivers read the influence chip before and after adopting a policy, checked whether a pending annexation reaches it, and clicked the industry chip while PP were going unspent. To find a planet to annex, one played 56 turns.
+
+| Found | Fix |
+|-------|-----|
+| Adopting Centralization turns the chip from +3.0 to -10.0, but its tooltip gave only the stockpile and the change, not the reason. The original client's tooltip splits it into income and spending. | The tooltip adds this turn's income, and, when something is spent, what adopting policies and annexing planets costs: "+3.0 IP income this turn, less 13.0 IP for adopting policies and annexing planets". With nothing spent it gives the income alone. |
+| No test checked that a falling stockpile is coloured red. A slip while making the change above removed the colour, and the tests still passed. | A unit test checks the colour. |
+
+Checked and fine:
+- **Industry chip with unspent PP:** a click selects the system wasting them and opens the production screen, which builds there, as in the original client.
+- **Block reasons at 1024 × 640:** the longer reasons from the last pass, such as "excluded by Centralization", fit without widening the screen.
+
+Left as it is:
+- **Annexing and the projection:** the influence projection counts pending annexations only when it is recomputed. The government screen recomputes it after each order, but an annex order doesn't, and the original client doesn't either. This couldn't be checked: with an idle player no native planet came within supply in 56 turns, so all three stayed "restricted".
