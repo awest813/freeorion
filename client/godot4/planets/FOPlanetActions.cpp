@@ -735,6 +735,18 @@ godot::Array FOPlanetActions::colony_targets(int fleet_id, int count) {
             Initial(*planet, MeterType::METER_POPULATION) > 0.0f ||
             !CanColonizePlanetType(*settler, planet->Type(), context))
         { continue; }
+        // In detection range (its system is seen in detail) yet only outlined:
+        // too stealthy for the empire's detection, as some asteroid fields are.
+        // Settling needs it scanned, and would be refused on arrival. Planets
+        // out of range now still count: they are scanned once a ship is there.
+        if (context.ContextUniverse().GetObjectVisibilityByEmpire(planet->ID(), empire_id) <
+            Visibility::VIS_PARTIAL_VISIBILITY)
+        {
+            const auto* system = objects.getRaw<System>(planet->SystemID());
+            if (system && system->GetVisibility(empire_id, context.ContextUniverse()) >=
+                Visibility::VIS_PARTIAL_VISIBILITY)
+            { continue; }
+        }
         const int system_id = planet->SystemID();
         auto it = eta_by_system.find(system_id);
         if (it == eta_by_system.end()) {
