@@ -145,6 +145,9 @@ func on_planet_action(planet_id: int, action: String) -> void:
 		"bombard":
 			done = FOPlanetActions.bombard(planet_id)
 	_shell.system_panel.refresh()
+	if action == "annex":
+		# An annexation's cost comes out of next turn's influence.
+		_shell.top_bar.refresh_resources()
 	if not done:
 		_shell.system_panel.show_notice(_shell.tr(FOPlanetActions.last_refusal()))
 	if _shell.fleet_panel.visible:

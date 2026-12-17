@@ -687,3 +687,15 @@ Checked and fine:
 Left as it is:
 - **Annexing:** in 80 turns no native planet came within this empire's supply, so the annex path and its influence projection are still unchecked in play.
 - **Unspent influence:** with every slot full, influence piled up to over 450 IP with nothing to spend it on, and nothing says so. The original client doesn't either.
+
+## Annexing, checked in play
+
+The annex path was left unchecked last pass because no native planet came within supply. This time the galaxy was set up for it: 40 stars, high native frequency, high planet density, one AI player and no monsters. The same growing-empire driver ran (setup options were restored afterwards). By turn 72 it held 12 planets and had 423.6 IP, and a native planet, Lagash β III, could be annexed for 233.1 IP.
+
+| Found | Fix |
+|-------|-----|
+| Ordering the annexation left the influence forecast as it was. The top bar went on reading "423.6 (+6.2)", and so did the end-turn check and the Government screen, while 233.1 IP would be gone next turn (it opened on 195.6). A policy adoption re-projects influence spending at once; an annex order didn't. | Ordering or cancelling an annexation re-projects the influence queue, as policy changes do, and the shell refreshes the top bar. Straight after the order the chip reads "423.6 (-226.9)", in red, and its tooltip lists the 233.1 IP spent. That forecast, 196.7, is off by 1.1 from what next turn opened on, which is the new planet's upkeep. |
+
+Checked and fine:
+- **The annexation itself:** it went through next turn, and the empire went from 12 to 14 planets (an outpost was also founded that turn).
+- **The free-slot reminder after the order:** it still says there is enough influence to adopt a policy. That is right: the engine adopts policies before annexing, so a policy is charged first, and its affordability doesn't count the annexation.

@@ -575,11 +575,20 @@ bool FOPlanetActions::annex(int planet_id) {
         const int empire_id = app->EmpireID();
         const auto pending = PendingOrderIDs<AnnexOrder>(
             app->Orders(), [&](const AnnexOrder& o) { return o.PlanetID() == planet_id; });
+        const auto empire = context.GetEmpire(empire_id);
+        // The order's cost comes out of next turn's IP: re-project the
+        // influence queue, as policy changes do, or the top bar went on
+        // showing the stockpile growing until the turn ended.
+        const auto reproject = [&] {
+            if (empire)
+                empire->UpdateInfluenceSpending(context, empire->PlanetAnnexationCosts(context),
+                                                empire->PolicyAdoptionCosts(context));
+        };
         if (!pending.empty()) {
             Rescind(pending, *app);
+            reproject();
             return true;
         }
-        const auto empire = context.GetEmpire(empire_id);
         const auto* source = empire ? empire->Source(context.ContextObjects()).get() : nullptr;
         if (!source)
             return false;
@@ -592,6 +601,7 @@ bool FOPlanetActions::annex(int planet_id) {
             return Refuse(cost > stockpile ? "PLANET_REFUSED_ANNEX_IP" : "PLANET_REFUSED_ANNEX");
         }
         app->Orders().IssueOrder<AnnexOrder>(empire_context, empire_id, planet_id);
+        reproject();
         return true;
     } catch (const std::exception& e) {
         ErrorLogger() << "FOPlanetActions::annex(" << planet_id << "): " << e.what();
