@@ -230,3 +230,39 @@ func test_a_planet_article_shows_the_planet():
 	assert_false(screen._icon.visible, "The planet stands in for an icon")
 	screen.open("shipdesign", "7")
 	assert_false(screen._planet.visible, "Only planets")
+
+
+func test_guides_show_without_the_asterisks_that_sort_them_first():
+	screen.source.articles["encyclopedia/GREETINGS"] = {
+		"kind": "encyclopedia",
+		"name": "GREETINGS",
+		"title": "**Greetings**",
+		"icon": "",
+		"text": "See the <encyclopedia QUICK>**Quick Start Guide**</encyclopedia>.",
+		"facts": [["PEDIA_FACT_CATEGORY", "**Guides**"]],
+		"links": [],
+	}
+	screen.source.index.push_back(
+		{"kind": "encyclopedia", "name": "GREETINGS", "label": "**Greetings**", "category": ""}
+	)
+	screen.source.index.push_back(
+		{"kind": "encyclopedia", "name": "ABOUT", "label": "About", "category": ""}
+	)
+	screen._index = []  # read again, with the guides
+	assert_true(screen.open("encyclopedia", "GREETINGS"))
+	assert_eq(screen._title.text, "Greetings")
+	var facts: Array = screen._facts.find_children("*", "Label", true, false).map(
+		func(l): return l.text
+	)
+	assert_has(facts, "Guides")
+	assert_false(screen._text.text.contains("*"), "The link's label too")
+	screen.browse("encyclopedia")
+	await wait_process_frames(1)
+	var listed: Array = (
+		screen
+		. _results
+		. get_children()
+		. filter(func(b): return b is Button)
+		. map(func(b): return b.text)
+	)
+	assert_eq(listed.slice(1, 3), ["Greetings", "About"], "Still sorted first")

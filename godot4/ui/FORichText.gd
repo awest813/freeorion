@@ -43,6 +43,7 @@ const SIMPLE_TAGS := {"i": "i", "u": "u", "b": "b", "s": "s"}
 
 static var _tag_regex: RegEx
 static var _img_src_regex: RegEx
+static var _starred_regex: RegEx
 
 
 ## Convert FreeOrion markup to BBCode. Inline images are \a image_height px high.
@@ -53,7 +54,7 @@ static func to_bbcode(text: String, image_height := 16) -> String:
 	var open_tags: Array[String] = []
 	var pos := 0
 	for match in _tag_regex.search_all(text):
-		out += _escape(text.substr(pos, match.get_start() - pos))
+		out += _escape(_link_label(text.substr(pos, match.get_start() - pos), open_tags))
 		pos = match.get_end()
 		var closing := match.get_string(1) == "/"
 		var tag := match.get_string(2).to_lower()
@@ -62,11 +63,22 @@ static func to_bbcode(text: String, image_height := 16) -> String:
 			out += _close(tag, open_tags)
 		else:
 			out += _open(tag, param, open_tags, image_height)
-	out += _escape(text.substr(pos))
+	out += _escape(_link_label(text.substr(pos), open_tags))
 	# Close anything left open so the BBCode stays balanced.
 	while not open_tags.is_empty():
 		out += _closing_code(open_tags.pop_back())
 	return out
+
+
+## \a title without the asterisks some stringtable titles are wrapped in
+## ("**Greetings**", "*Interface*"), which sort them first in the Pedia but
+## would show.
+static func title(text: String) -> String:
+	for stars in ["**", "*"]:
+		var n: int = stars.length()
+		if text.length() > 2 * n and text.begins_with(stars) and text.ends_with(stars):
+			return text.substr(n, text.length() - 2 * n)
+	return text
 
 
 ## \a text with its FreeOrion markup tags removed (for the clipboard).
@@ -90,6 +102,14 @@ static func parse_link(meta: String) -> Dictionary:
 		if slash > 0:
 			return {"kind": rest.substr(0, slash), "arg": rest.substr(slash + 1).uri_decode()}
 	return {"kind": "url", "arg": meta}
+
+
+# \a text as shown. Titles are written into text as well as linked
+# ("click on the word "**Greetings**""): "**" pairs, used only for them,
+# go everywhere, and a link's label is a title (title()).
+static func _link_label(text: String, open_tags: Array[String]) -> String:
+	text = _starred_regex.sub(text, "$1", true)
+	return title(text) if not open_tags.is_empty() and open_tags.back() in LINK_TAGS else text
 
 
 static func _open(
@@ -166,3 +186,4 @@ static func _compile() -> void:
 		return
 	_tag_regex = RegEx.create_from_string("<(/?)([A-Za-z_]+)([^<>]*)>")
 	_img_src_regex = RegEx.create_from_string('src\\s*=\\s*"([^"]*)"')
+	_starred_regex = RegEx.create_from_string("\\*\\*([^*\\n]+)\\*\\*")

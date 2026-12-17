@@ -28,6 +28,26 @@ func test_object_links():
 	)
 
 
+func test_starred_titles_show_without_their_asterisks():
+	# Stringtables wrap the guides' titles in ** to sort them first.
+	assert_eq(
+		FORichText.to_bbcode(
+			"See <encyclopedia GREETINGS_GUIDE_TITLE>**Greetings**</encyclopedia>"
+		),
+		"See [url=fo://encyclopedia/GREETINGS_GUIDE_TITLE]Greetings[/url]"
+	)
+	assert_eq(
+		FORichText.to_bbcode('click on the word "**Greetings**" for advice'),
+		'click on the word "Greetings" for advice',
+		"Titles written into the text too"
+	)
+	assert_eq(FORichText.to_bbcode("a *b* 2 * 3"), "a *b* 2 * 3", "Single ones only in links")
+	assert_eq(FORichText.title("**Quick Start Guide**"), "Quick Start Guide")
+	assert_eq(FORichText.title("*Interface*"), "Interface")
+	assert_eq(FORichText.title("**"), "**")
+	assert_eq(FORichText.title("*"), "*")
+
+
 func test_web_link():
 	assert_eq(
 		FORichText.to_bbcode("<url  http://freeorion.org/guide>guide</url>"),

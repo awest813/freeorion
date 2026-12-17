@@ -258,7 +258,7 @@ func _show_article(article: Dictionary) -> void:
 		ScreenKit.clear(_links)
 		_fill_environments([])
 		return
-	_title.text = tr(article.get("title", ""))
+	_title.text = FORichText.title(tr(article.get("title", "")))
 	_object = (
 		[article["kind"], str(article["name"])] if article.get("kind", "") in OBJECT_KINDS else []
 	)
@@ -288,7 +288,7 @@ func _show_article(article: Dictionary) -> void:
 	ScreenKit.clear(_facts)
 	for fact: Array in article.get("facts", []):
 		_facts.add_child(ScreenKit.label(tr(fact[0]), "SecondaryLabel"))
-		_facts.add_child(ScreenKit.label(str(fact[1])))
+		_facts.add_child(ScreenKit.label(FORichText.title(str(fact[1]))))
 	ScreenKit.clear(_links)
 	for group in LINK_GROUPS:
 		var group_links: Array = article.get("links", []).filter(
@@ -309,7 +309,7 @@ func _show_article(article: Dictionary) -> void:
 		# The whole width: as narrow as its longest name, links pair up at random.
 		row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		for link: Dictionary in group_links:
-			var link_text: String = link.get("label", tr(link["name"]))
+			var link_text := FORichText.title(link.get("label", tr(link["name"])))
 			if str(link.get("kind", "")).is_empty():
 				row.add_child(ScreenKit.label(link_text))  # nothing to open
 				continue
@@ -415,7 +415,8 @@ func _refresh_results() -> void:
 		_results.add_child(up)
 	var limit := MAX_RESULTS if not needle.is_empty() else matches.size()
 	for match in matches.slice(0, limit):
-		var button := _result_button(match[0])
+		# Sorted with the asterisks, which put the guides first; shown without.
+		var button := _result_button(FORichText.title(match[0]))
 		button.tooltip_text = tr("PEDIA_KIND_" + match[1]["kind"].to_upper())
 		button.pressed.connect(open.bind(match[1]["kind"], match[1]["name"]))
 		_results.add_child(button)
@@ -439,7 +440,7 @@ static func _name_kinds_of_twins(matches: Array) -> void:
 		var tag := TranslationServer.translate("PEDIA_KIND_" + entry[1]["kind"].to_upper())
 		var category: String = entry[1].get("category", "")
 		if twin_kinds[entry[0] + "/" + entry[1]["kind"]] > 1 and not category.is_empty():
-			tag = TranslationServer.translate(category)
+			tag = FORichText.title(TranslationServer.translate(category))
 		entry[0] = "%s  ·  %s" % [entry[0], tag]
 
 
