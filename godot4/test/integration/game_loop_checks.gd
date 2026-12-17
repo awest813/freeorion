@@ -245,6 +245,8 @@ func _check_pedia() -> void:
 		var article := FOPedia.get_article(kind, first_by_kind[kind])
 		_test.assert_false(article.is_empty(), "Article for %s %s" % [kind, first_by_kind[kind]])
 		_test.assert_false(article.get("text", "").is_empty(), "%s has text" % kind)
+		# Not a translation looked up as a key ("ERROR: An old abandoned colony").
+		_test.assert_false(article["text"].begins_with("ERROR"), "%s text translated" % kind)
 	var algo := FOPedia.get_article("tech", "LRN_ALGO_ELEGANCE")
 	_test.assert_gt(algo["facts"].size(), 1, "Tech facts")
 	_test.assert_gt(algo["links"].size(), 0, "Tech links to unlocks")

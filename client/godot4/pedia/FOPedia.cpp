@@ -266,7 +266,8 @@ namespace {
                 return {};
             a["title"] = ToGodot(name);
             a["icon"] = ToGodot(special->Graphic());
-            a["text"] = Text(special->Description());
+            // Already translated, with its effects' descriptions: not a key.
+            a["text"] = ToGodot(special->Description());
         } else if (kind == "shippart") {
             const auto* part = GetShipPart(name);
             if (!part)
@@ -738,13 +739,11 @@ godot::Array FOPedia::search(const godot::String& needle_text) {
     const std::string needle = ToStd(needle_text.to_lower());
     if (needle.size() < 3)
         return result;
-    const auto matches = [&](const std::string& key) {
-        if (key.empty())
-            return false;
-        auto text = UserString(key);
+    const auto contains = [&](std::string text) {
         std::transform(text.begin(), text.end(), text.begin(), [](unsigned char c) { return std::tolower(c); });
         return text.find(needle) != std::string::npos;
     };
+    const auto matches = [&](const std::string& key) { return !key.empty() && contains(UserString(key)); };
     try {
         for (const auto& [name, tech] : GetTechManager())
             if (tech.Researchable() && matches(tech.Description()))
@@ -757,7 +756,7 @@ godot::Array FOPedia::search(const godot::String& needle_text) {
                 if (matches(species.Description()))
                     Index(result, "species", name);
         for (const auto name : SpecialNames())
-            if (const auto* special = GetSpecial(name); special && matches(special->Description()))
+            if (const auto* special = GetSpecial(name); special && contains(special->Description()))
                 Index(result, "special", name);
         for (const auto& [name, part] : GetShipPartManager())
             if (matches(part->Description()))
