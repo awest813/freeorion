@@ -972,6 +972,10 @@ godot::Dictionary FOUniverse::get_empire_resources() {
     const float influence = empire->GetInfluencePool().Stockpile();
     result["influence"] = influence;
     result["influence_change"] = empire->GetInfluenceQueue().ExpectedNewStockpileAmount() - influence;
+    // What the change is made of: this turn's income, less what adopting
+    // policies and annexing planets this turn spends.
+    result["influence_income"] = empire->ResourceOutput(ResourceType::RE_INFLUENCE);
+    result["influence_spent"] = empire->GetInfluenceQueue().TotalIPsSpent();
     result["population"] = empire->GetPopulationPool().Population();
     // Census, as the GG population tooltip: population by species and by
     // species tag.

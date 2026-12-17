@@ -132,7 +132,28 @@ func test_resources_show_values_and_warnings():
 	var research: Button = bar._resource_chips["research"]
 	assert_false(research.has_theme_color_override("font_color"), "All RP spent")
 	assert_eq(bar._resource_chips["influence"].text, "23.0 (-1.5)")
+	assert_true(
+		bar._resource_chips["influence"].has_theme_color_override("font_color"),
+		"A falling stockpile stands out"
+	)
 	assert_eq(bar._resource_chips["ships"].text, "6")
+
+
+func test_influence_tooltip_says_where_the_change_comes_from():
+	var data := RESOURCES.duplicate()
+	data["influence_income"] = 3.0
+	data["influence_spent"] = 4.5
+	bar.set_resources(data)
+	assert_string_contains(
+		bar._resource_chips["influence"].tooltip_text,
+		tr("TOPBAR_INFLUENCE_DETAIL").replace("%1%", "+3.0").replace("%2%", "4.5")
+	)
+	data["influence_spent"] = 0.0
+	bar.set_resources(data)
+	assert_string_contains(
+		bar._resource_chips["influence"].tooltip_text,
+		tr("TOPBAR_INFLUENCE_INCOME").replace("%1%", "+3.0")
+	)
 
 
 func test_resource_chips_open_their_screens():

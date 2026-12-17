@@ -2587,6 +2587,12 @@ TOPBAR_WASTED
 TOPBAR_INFLUENCE
 Influence: %1% IP in stock, %2% next turn.
 
+TOPBAR_INFLUENCE_DETAIL
+%1% IP income this turn, less %2% IP for adopting policies and annexing planets.
+
+TOPBAR_INFLUENCE_INCOME
+%1% IP income this turn.
+
 TOPBAR_STOCKPILE
 Imperial stockpile of PP.
 

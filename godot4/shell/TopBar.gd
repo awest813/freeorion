@@ -319,6 +319,17 @@ func _fill_chip(chip: Button, entry: Array, data: Dictionary) -> void:
 			var change: float = data.get("influence_change", 0.0)
 			text = "%.1f (%+.1f)" % [value, change]
 			tooltip = tooltip.replace("%1%", "%.1f" % value).replace("%2%", "%+.1f" % change)
+			if data.has("influence_income"):
+				var spent: float = data.get("influence_spent", 0.0)
+				var detail := (
+					"TOPBAR_INFLUENCE_DETAIL" if spent > 0.0 else "TOPBAR_INFLUENCE_INCOME"
+				)
+				tooltip += (
+					"\n"
+					+ (tr(detail).replace("%1%", "%+.1f" % data["influence_income"]).replace(
+						"%2%", "%.1f" % spent
+					))
+				)
 			if change < 0.0:
 				color = FOUi.tokens.negative
 		"population":

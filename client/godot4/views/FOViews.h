@@ -162,7 +162,9 @@ public:
 
     /** The player's empire at a glance, as the GG map toolbar shows it:
       * industry / industry_spent (PP), research / research_spent (RP),
-      * influence (IP stockpile) and influence_change (expected next turn),
+      * influence (IP stockpile), influence_change (expected next turn) and
+      * what makes it: influence_income less influence_spent (adoptions and
+      * annexations this turn),
       * pp_stockpile, population, ships, detection, capital_id; eliminated
       * and won.
       * {} without an empire. */
