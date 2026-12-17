@@ -652,3 +652,21 @@ Checked and fine:
 Left as it is (gaps in the game data, shown the same way by the original client):
 - **`UNSTEALTHED_STEALTH_SPECIAL`**, an internal stealth mechanic, has no name or description in any stringtable, so its article reads "ERROR: UNSTEALTHED_STEALTH_SPECIAL".
 - **`DESC_VAR_NEXTBESTPLANETTYPE`** is missing, so the requirements of BLD_TERRAFORM_BEST end in "ERROR: DESC_VAR_NEXTBESTPLANETTYPE".
+
+## Raw keys in the interface, and translations' placeholders
+
+A driver opened every screen and every tab on it, the system, planet, fleet and ship panels, the research tree, the menu and the end-turn dialog, after three turns. It read every label, button, rich text (as shown), tooltip, placeholder, tab title, option and menu item, and looked for raw stringtable keys (`SOME_KEY`) and unfilled "%1%". It ran again looking for broken numbers ("-0.0", "nan", "inf", exponents), then checked the tooltips of all 206 techs and 52 policies. A script then compared every translation's placeholders with the English text's.
+
+| Found | Fix |
+|-------|-----|
+| Fifteen translated texts the client shows had placeholders that had fallen behind the English text. The turn counter in Dutch and Swedish had no "%1%", so the top bar read "Beurt" or "Drag" with no number. Colonize (Czech, Danish, Italian, Dutch, Polish, Swedish) and Invade (German, Italian) dropped the planet's capacity or defending troops. The meter breakdown's special and species lines (Spanish, Finnish, Dutch, Swedish) named the planet where English names the special or species. | The placeholders were brought in line, and the translated words kept. CI's stringtable check still passes. |
+| `en.txt` failed the stringtable format check that CI runs, over one doubled blank line. It predates this branch. | Removed. |
+
+Checked and fine:
+- **Interface text:** no raw keys or unfilled placeholders on any screen, tab, panel or menu. The one hit was a rule name, `RULE_ENABLE_SUPER_TESTER`, in a debug-only building's requirements, which is game data.
+- **Numbers:** no "-0.0", "nan", "inf" or exponent notation anywhere, nor in any tech or policy tooltip.
+- **German, Russian, French and Spanish:** after the German fix, no placeholder mismatches in text this client shows.
+
+Left as it is:
+- **36 placeholder mismatches** remain in text this client doesn't show, across eleven languages: condition descriptions, Spanish list formats, French combat log lines, and others. They need translators. A placeholder comparison in `check/st-tool.py check` would list them and stop new ones, but as an error it would fail CI on these at once, so it is left for a separate change.
+- **Running `st-tool.py format` on translations** rewrites thousands of their lines, comments included, so translations were edited line by line. CI formats only `en.txt`.
