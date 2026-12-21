@@ -75,6 +75,14 @@ func test_idle_scouts_and_free_policy_slots():
 				"armed": false,
 				"tasked": true,
 			},
+			{
+				"id": 11,
+				"name": "Waiting troops",
+				"system_name": "Sol",
+				"system_id": 5,
+				"armed": false,
+				"has_troops": true,
+			},
 		],
 		"free_policy_slots": ["ECONOMIC_CATEGORY"],
 	}

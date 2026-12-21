@@ -301,3 +301,14 @@ func test_an_invasion_that_cannot_win_says_so():
 		SystemPanel.invade_tooltip(entry),
 		tr("PLANET_INVADE_DETAIL").replace("%1%", "2").replace("%2%", "12.0").replace("%3%", "6.0")
 	)
+
+
+func test_shields_keep_troops_off():
+	var entry := {"state": "shielded", "ships": 2, "troops": 12.0, "defenders": 6.0}
+	assert_eq(
+		SystemPanel.action_text("invade", entry),
+		tr("PL_INVADE").replace("%1%", "12.0").replace("%2%", "6.0")
+	)
+	assert_eq(SystemPanel.invade_tooltip(entry), tr("PLANET_REFUSED_SHIELDED"))
+	var row: Control = autofree(panel._planet_actions({"id": 1, "actions": {"invade": entry}}))
+	assert_true((row.get_child(0) as Button).disabled, "Shown with the reason, but not offered")

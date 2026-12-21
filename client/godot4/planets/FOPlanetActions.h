@@ -21,7 +21,8 @@ class FOPlanetActions : public godot::Object {
 public:
     /** Actions for planet \a planet_id; each entry has "state": "" (not
       * offered), "available", "pending" (ordered this turn, can be
-      * cancelled) or, for annex, "unaffordable" / "restricted".
+      * cancelled), for annex "unaffordable" / "restricted", or for invade
+      * "shielded" (troops are there, but its shields are up).
       * - colonize: outpost, ship_id, ship_name, species, capacity,
       *   target_population
       * - invade: defenders; when offered or pending, also troops and ships

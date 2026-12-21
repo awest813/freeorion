@@ -351,12 +351,12 @@ namespace {
         const bool visible = context.ContextUniverse().GetObjectVisibilityByEmpire(planet.ID(), empire_id) >=
             Visibility::VIS_PARTIAL_VISIBILITY;
         const bool shielded = Initial(planet, MeterType::METER_SHIELD) > 0.0f;
-        if (!AtWarWith(planet, empire_id, context) || shielded || !visible || planet.IsAboutToBeInvaded())
+        if (!AtWarWith(planet, empire_id, context) || !visible || planet.IsAboutToBeInvaded())
             return result;
         const auto ships = InvasionShips(planet, ship_ids, empire_id, context);
         if (ships.empty())
             return result;
-        result["state"] = "available";
+        result["state"] = shielded ? "shielded" : "available";
         describe(ships);
         return result;
     }

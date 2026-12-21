@@ -61,7 +61,12 @@ static func check(data: Dictionary) -> Array:
 			key = "READINESS_COLONY_SHIPS"
 		elif fleet.get("age", 1) == 0:
 			key = "READINESS_NEW_FLEET"
-		elif not fleet.get("armed", true) and not fleet.get("exploring", false):
+		elif (
+			not fleet.get("armed", true)
+			and not fleet.get("exploring", false)
+			# Troop ships wait for others, or for shields to fall.
+			and not fleet.get("has_troops", false)
+		):
 			key = "READINESS_IDLE_SCOUT"
 		if key != "":
 			(

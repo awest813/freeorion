@@ -196,6 +196,7 @@ namespace {
                 row["idle_colony_ships"] = idle_colony_ships;
                 row["tasked"] = tasked_ships > 0 && row["ships"] == godot::Variant(tasked_ships);
                 row["armed"] = fleet->HasArmedShips(context);
+                row["has_troops"] = fleet->HasTroopShips(universe);
                 row["can_colonize"] = colony_ships > 0;
                 row["speed"] = fleet->Speed(objects);
                 row["fuel"] = fleet->Fuel(objects);

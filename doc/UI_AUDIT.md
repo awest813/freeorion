@@ -714,5 +714,18 @@ From the annexing game's save, three troop ships (6 troops each) were built and 
 | When a fleet's last ship had landed, its panel stayed open with 0 ships, offering to merge it. The ship's panel stayed too, and the map kept the fleet selected. | Both panels close and the selection clears. |
 
 Left as it is:
-- **Troop ships waiting for reinforcements** are still called "unarmed and idle", with the advice to send them somewhere or set them to explore.
-- **Invading another empire's planet**, with shields to shoot down first, wasn't played.
+- **Invading another empire's planet**, with shields to shoot down first, wasn't played (it was in the next pass, below).
+
+## Invading another empire's planet
+
+From the troop ships' save (turn 98) the capital switched to industry and built three cruisers. They and the starting warship sailed ten turns to Huachuca, the other empire's system: four planets, up to 88 shields each. Shields were down after the first turn of combat, and the troop ships were sent for then. On arrival two of them (12 troops) took Huachuca IV from 10.2 defenders. The third landed alone on Huachuca I, against its warning, and failed.
+
+| Found | Fix |
+|-------|-----|
+| Troop ships at a planet with its shields up had no Invade button and no reason why. The text for it existed, but this panel never showed it. | The button shows greyed out, with "Its shields are up: bring them down before landing troops." The original client hides it. Checked at Lagash β III, a shielded native planet. |
+| Troop ships waiting for warships were called "unarmed and idle" at the end of the turn, with the advice to set them to explore. | Fleets with troop ships are left out of that reminder. |
+
+Checked and fine:
+- **The siege:** the combat reports, the attacked planets in the feed, and the ground battle and capture alerts all appeared and named the right planets and empires.
+- **After the capture:** the planet was listed as the player's, with its focus picker, and its defence, shields and troops grew again from the next turn.
+- **Several targets:** once two ships were ordered to Huachuca IV, the other planets' buttons offered only the third ship's 6 troops, in amber.
