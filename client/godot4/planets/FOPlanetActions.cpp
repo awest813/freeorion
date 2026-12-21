@@ -173,6 +173,38 @@ namespace {
         return ships;
     }
 
+    // The ships an invade order lands: those of \a ship_ids (the player's
+    // selection) that can, else enough of the troop ships there.
+    std::vector<const Ship*> InvasionShips(const Planet& planet, const godot::PackedInt32Array& ship_ids,
+                                           int empire_id, const ScriptingContext& context)
+    {
+        std::vector<const Ship*> ships;
+        for (int64_t i = 0; i < ship_ids.size(); ++i) {
+            const auto* ship = context.ContextObjects().getRaw<Ship>(ship_ids[i]);
+            if (ship && AvailableToInvade(*ship, planet.SystemID(), empire_id, context))
+                ships.push_back(ship);
+        }
+        return ships.empty() ? ChooseInvasionShips(planet, empire_id, context) : ships;
+    }
+
+    // The ship a colonise order uses: the first of \a ship_ids (the player's
+    // selection) that can, else the best there.
+    ColonyChoice ColonyShipFor(Planet& planet, const godot::PackedInt32Array& ship_ids,
+                               int empire_id, ScriptingContext& context)
+    {
+        for (int64_t i = 0; i < ship_ids.size(); ++i) {
+            const auto* ship = context.ContextObjects().getRaw<Ship>(ship_ids[i]);
+            if (ship && AvailableToColonize(*ship, planet.SystemID(), empire_id, context) &&
+                CanColonizePlanetType(*ship, planet.Type(), context) &&
+                ColonizeOrder::Check(empire_id, ship->ID(), planet.ID(), context))
+            {
+                return {ship, ColonyCapacity(*ship, context.ContextUniverse()) > 0.0f ?
+                    ProjectedTargetPopulation(planet, ship->SpeciesName(), empire_id, context) : 0.0f};
+            }
+        }
+        return ChooseColonyShip(planet, empire_id, context);
+    }
+
     constexpr std::string_view TAG_BOMBARD_ALWAYS = "CTRL_ALWAYS_BOMBARD";
     constexpr std::string_view TAG_BOMBARD_PREFIX = "CTRL_BOMBARD_";
 
@@ -246,7 +278,9 @@ namespace {
             app.Orders().RescindOrder(id, app.GetContext());
     }
 
-    godot::Dictionary ColonizeAction(Planet& planet, int empire_id, ClientApp& app) {
+    godot::Dictionary ColonizeAction(Planet& planet, const godot::PackedInt32Array& ship_ids,
+                                     int empire_id, ClientApp& app)
+    {
         auto& context = app.GetContext();
         godot::Dictionary result;
         result["state"] = "";
@@ -262,7 +296,7 @@ namespace {
         const bool free = planet.Unowned() || planet.OwnedBy(empire_id);
         if (!visible || populated || !free || planet.IsAboutToBeColonized())
             return result;
-        const auto choice = ChooseColonyShip(planet, empire_id, context);
+        const auto choice = ColonyShipFor(planet, ship_ids, empire_id, context);
         if (!choice.ship)
             return result;
         const float capacity = ColonyCapacity(*choice.ship, context.ContextUniverse());
@@ -287,15 +321,31 @@ namespace {
         return context.ContextDiploStatus(empire_id, planet.Owner()) == DiplomaticStatus::DIPLO_WAR;
     }
 
-    godot::Dictionary InvadeAction(const Planet& planet, int empire_id, ClientApp& app) {
+    godot::Dictionary InvadeAction(const Planet& planet, const godot::PackedInt32Array& ship_ids,
+                                   int empire_id, ClientApp& app)
+    {
         const auto& context = app.GetContext();
         godot::Dictionary result;
         result["state"] = "";
         result["defenders"] = Initial(planet, MeterType::METER_TROOPS);
-        const auto pending = PendingOrderIDs<InvadeOrder>(
-            app.Orders(), [&](const InvadeOrder& o) { return o.PlanetID() == planet.ID(); });
+        const auto describe = [&](const std::vector<const Ship*>& ships) {
+            float troops = 0.0f;
+            for (const auto* ship : ships)
+                troops += ship->TroopCapacity(context.ContextUniverse());
+            result["troops"] = troops;
+            result["ships"] = static_cast<int>(ships.size());
+        };
+        std::vector<const Ship*> landing;
+        const auto pending = PendingOrderIDs<InvadeOrder>(app.Orders(), [&](const InvadeOrder& o) {
+            if (o.PlanetID() != planet.ID())
+                return false;
+            if (const auto* ship = context.ContextObjects().getRaw<Ship>(o.ShipID()))
+                landing.push_back(ship);
+            return true;
+        });
         if (!pending.empty()) {
             result["state"] = "pending";
+            describe(landing);
             return result;
         }
         const bool visible = context.ContextUniverse().GetObjectVisibilityByEmpire(planet.ID(), empire_id) >=
@@ -303,15 +353,11 @@ namespace {
         const bool shielded = Initial(planet, MeterType::METER_SHIELD) > 0.0f;
         if (!AtWarWith(planet, empire_id, context) || shielded || !visible || planet.IsAboutToBeInvaded())
             return result;
-        const auto ships = ChooseInvasionShips(planet, empire_id, context);
+        const auto ships = InvasionShips(planet, ship_ids, empire_id, context);
         if (ships.empty())
             return result;
-        float troops = 0.0f;
-        for (const auto* ship : ships)
-            troops += ship->TroopCapacity(context.ContextUniverse());
         result["state"] = "available";
-        result["troops"] = troops;
-        result["ships"] = static_cast<int>(ships.size());
+        describe(ships);
         return result;
     }
 
@@ -425,7 +471,8 @@ namespace {
 void FOPlanetActions::_bind_methods() {
     using godot::ClassDB, godot::D_METHOD;
     const auto cls = get_class_static();
-    ClassDB::bind_static_method(cls, D_METHOD("get_actions", "planet_id"), &FOPlanetActions::get_actions);
+    ClassDB::bind_static_method(cls, D_METHOD("get_actions", "planet_id", "ship_ids"),
+                                &FOPlanetActions::get_actions, DEFVAL(godot::PackedInt32Array()));
     ClassDB::bind_static_method(cls, D_METHOD("colonize", "planet_id", "ship_ids"), &FOPlanetActions::colonize,
                                 DEFVAL(godot::PackedInt32Array()));
     ClassDB::bind_static_method(cls, D_METHOD("invade", "planet_id", "ship_ids"), &FOPlanetActions::invade,
@@ -440,7 +487,7 @@ void FOPlanetActions::_bind_methods() {
     ClassDB::bind_static_method(cls, D_METHOD("is_scrapping", "object_id"), &FOPlanetActions::is_scrapping);
 }
 
-godot::Dictionary FOPlanetActions::get_actions(int planet_id) {
+godot::Dictionary FOPlanetActions::get_actions(int planet_id, const godot::PackedInt32Array& ship_ids) {
     godot::Dictionary result;
     auto* app = ClientApp::GetApp();
     if (!app || app->EmpireID() == ALL_EMPIRES)
@@ -450,8 +497,8 @@ godot::Dictionary FOPlanetActions::get_actions(int planet_id) {
         if (!planet)
             return result;
         const int empire_id = app->EmpireID();
-        result["colonize"] = ColonizeAction(*planet, empire_id, *app);
-        result["invade"] = InvadeAction(*planet, empire_id, *app);
+        result["colonize"] = ColonizeAction(*planet, ship_ids, empire_id, *app);
+        result["invade"] = InvadeAction(*planet, ship_ids, empire_id, *app);
         result["annex"] = AnnexAction(*planet, empire_id, *app);
         result["bombard"] = BombardAction(*planet, empire_id, *app);
         result["focus"] = FocusAction(*planet, empire_id, app->GetContext());
@@ -496,19 +543,7 @@ bool FOPlanetActions::colonize(int planet_id, const godot::PackedInt32Array& shi
         auto* planet = context.ContextObjects().getRaw<Planet>(planet_id);
         if (!planet)
             return false;
-        // A selected ship that can colonise it first, as GG's side panel.
-        for (int64_t i = 0; i < ship_ids.size(); ++i) {
-            const int ship_id = ship_ids[i];
-            const auto* ship = context.ContextObjects().getRaw<Ship>(ship_id);
-            if (ship && AvailableToColonize(*ship, planet->SystemID(), empire_id, context) &&
-                CanColonizePlanetType(*ship, planet->Type(), context) &&
-                ColonizeOrder::Check(empire_id, ship_id, planet_id, context))
-            {
-                app->Orders().IssueOrder<ColonizeOrder>(context, empire_id, ship_id, planet_id);
-                return true;
-            }
-        }
-        const auto choice = ChooseColonyShip(*planet, empire_id, context);
+        const auto choice = ColonyShipFor(*planet, ship_ids, empire_id, context);
         if (!choice.ship)
             return Refuse("PLANET_REFUSED_NO_COLONY_SHIP");
         if (!ColonizeOrder::Check(empire_id, choice.ship->ID(), planet_id, context))
@@ -538,15 +573,7 @@ bool FOPlanetActions::invade(int planet_id, const godot::PackedInt32Array& ship_
         const auto* planet = context.ContextObjects().getRaw<Planet>(planet_id);
         if (!planet)
             return false;
-        // The selected troop ships that can land, else enough of those there.
-        std::vector<const Ship*> ships;
-        for (int64_t i = 0; i < ship_ids.size(); ++i) {
-            const auto* ship = context.ContextObjects().getRaw<Ship>(static_cast<int>(ship_ids[i]));
-            if (ship && AvailableToInvade(*ship, planet->SystemID(), empire_id, context))
-                ships.push_back(ship);
-        }
-        if (ships.empty())
-            ships = ChooseInvasionShips(*planet, empire_id, context);
+        const auto ships = InvasionShips(*planet, ship_ids, empire_id, context);
         if (ships.empty())
             return Refuse("PLANET_REFUSED_NO_TROOPS");
         if (Initial(*planet, MeterType::METER_SHIELD) > 0.0f)

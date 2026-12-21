@@ -172,3 +172,15 @@ func test_other_empires_fleets_are_read_only():
 	panel.show_data(SAMPLE)
 	assert_true(panel._name.editable, "own fleets are editable again")
 	assert_false(panel._owner.visible)
+
+
+func test_closing_the_panel_unticks_its_ships():
+	watch_signals(panel)
+	_check(0, true)
+	assert_signal_emit_count(panel, "selection_changed", 1)
+	assert_eq(panel.selected_ship_ids().size(), 1)
+	panel.show_data({})
+	assert_eq(panel.selected_ship_ids().size(), 0, "Unseen, they'd still pick who lands")
+	assert_signal_emit_count(panel, "selection_changed", 2)
+	panel.show_data({})
+	assert_signal_emit_count(panel, "selection_changed", 2, "Nothing changed")

@@ -694,8 +694,25 @@ The annex path was left unchecked last pass because no native planet came within
 
 | Found | Fix |
 |-------|-----|
-| Ordering the annexation left the influence forecast as it was. The top bar went on reading "423.6 (+6.2)", and so did the end-turn check and the Government screen, while 233.1 IP would be gone next turn (it opened on 195.6). A policy adoption re-projects influence spending at once; an annex order didn't. | Ordering or cancelling an annexation re-projects the influence queue, as policy changes do, and the shell refreshes the top bar. Straight after the order the chip reads "423.6 (-226.9)", in red, and its tooltip lists the 233.1 IP spent. That forecast, 196.7, is off by 1.1 from what next turn opened on, which is the new planet's upkeep. |
+| Ordering the annexation left the influence forecast as it was. The top bar went on reading "423.6 (+6.2)", and so did the end-turn check and the Government screen, while 233.1 IP would be gone next turn (it opened on 195.6). A policy adoption re-projects influence spending at once; an annex order didn't. | Ordering or cancelling an annexation re-projects the influence queue, as policy changes do, and the shell refreshes the top bar. Straight after the order the chip reads "423.6 (-226.9)", in red, and its tooltip lists the 233.1 IP spent. That forecast, 196.7, is off by 1.1 from what next turn opened on, probably the two new planets' upkeep. |
 
 Checked and fine:
 - **The annexation itself:** it went through next turn, and the empire went from 12 to 14 planets (an outpost was also founded that turn).
 - **The free-slot reminder after the order:** it still says there is enough influence to adopt a policy. That is right: the engine adopts policies before annexing, so a policy is charged first, and its affordability doesn't count the annexation.
+- **Cancelling, and saving:** cancelling puts the chip back to "+6.2". A pending annexation survives saving and loading, forecast included, and can still be cancelled afterwards.
+
+## Invading, checked in play
+
+From the annexing game's save, three troop ships (6 troops each) were built and sent to Shams β III, a native planet with 6.5 troops and no shield. One ship landed alone and failed, then another took the planet.
+
+| Found | Fix |
+|-------|-----|
+| The Invade button's troops were those of ships the game would pick itself, while pressing it lands the ships ticked in the fleet panel. With one ship ticked it read "+12.0 / 6.5" and would have landed 6. Settling had the same mismatch between the ship offered and the ship sent. | The buttons describe what the order will do with the ticked ships, and follow the ticks as they change. |
+| Ships stayed ticked after their fleet's panel closed, and unseen still decided who landed. | Closing the panel unticks them. |
+| Nothing said that a landing was too small to work, though the ships are lost either way. | The button turns amber and its tooltip says that more troops must land than defend. The tooltip also gives the ships, troops and defenders, and stays on the Cancel button. Defenders are rounded up and troops down, so a near miss doesn't read as a draw (the original client rounds defenders up too). |
+| The end-turn check called fleets idle, or colony ships without orders, when they were ordered to land or settle that turn. | Fleets whose every ship settles, lands, bombards or is being scrapped are left out, as are colony ships with such an order. |
+| When a fleet's last ship had landed, its panel stayed open with 0 ships, offering to merge it. The ship's panel stayed too, and the map kept the fleet selected. | Both panels close and the selection clears. |
+
+Left as it is:
+- **Troop ships waiting for reinforcements** are still called "unarmed and idle", with the advice to send them somewhere or set them to explore.
+- **Invading another empire's planet**, with shields to shoot down first, wasn't played.

@@ -129,6 +129,35 @@ func on_give(object_id: int, empire_id: int) -> void:
 			_shell.planet_panel.refresh()
 
 
+## After a turn: re-read the fleet and ship shown, or close what is gone
+## (ships that settled, landed or were destroyed).
+func refresh_fleet_and_ship() -> void:
+	if _shell.fleet_panel.visible:
+		_shell.fleet_panel.refresh()
+		if not _shell.fleet_panel.visible:
+			_shell._on_fleet_selected(-1)
+	if _shell.ship_panel.visible:
+		if _ship_gone(_shell.ship_panel.ship_id):
+			_shell.ship_panel.show_data({})
+		else:
+			_shell.ship_panel.refresh()
+
+
+# Whether no fleet has \a ship_id any more.
+func _ship_gone(ship_id: int) -> bool:
+	var ship: FOShip = FOUniverse.get_ship(ship_id) if _shell.follow_game else null
+	var fleet: FOFleet = FOUniverse.get_fleet(ship.get_fleet_id()) if ship else null
+	return _shell.follow_game and (fleet == null or not fleet.get_ship_ids().has(ship_id))
+
+
+## Planets' buttons give orders with the ships ticked in the fleet panel, and
+## say what those would do.
+func connect_planet_actions() -> void:
+	_shell.system_panel.planet_action_requested.connect(on_planet_action)
+	_shell.system_panel.ships_provider = _shell.fleet_panel.selected_ship_ids
+	_shell.fleet_panel.selection_changed.connect(_shell.system_panel.refresh)
+
+
 ## Colonise, invade, annex or bombard (each toggles the order), then show
 ## the result, or why not.
 func on_planet_action(planet_id: int, action: String) -> void:

@@ -170,20 +170,31 @@ namespace {
                 row["moving"] = fleet->SystemID() == INVALID_OBJECT_ID;
                 row["aggression"] = ToGodot(AggressionName(fleet->Aggression()));
                 float structure = 0.0f, max_structure = 0.0f;
-                int colony_ships = 0;
+                int colony_ships = 0, idle_colony_ships = 0, tasked_ships = 0;
                 for (const auto* ship : objects.findRaw<Ship>(fleet->ShipIDs())) {
                     if (!ship)
                         continue;
                     structure += MeterValue(*ship, MeterType::METER_STRUCTURE);
                     max_structure += MeterValue(*ship, MeterType::METER_MAX_STRUCTURE);
-                    if (ship->CanColonize(universe, context.species))
+                    // Settling, landing, bombarding or being scrapped this turn.
+                    const bool tasked = ship->OrderedColonizePlanet() != INVALID_OBJECT_ID ||
+                        ship->OrderedInvadePlanet() != INVALID_OBJECT_ID ||
+                        ship->OrderedBombardPlanet() != INVALID_OBJECT_ID || ship->OrderedScrapped();
+                    if (tasked)
+                        ++tasked_ships;
+                    if (ship->CanColonize(universe, context.species)) {
                         ++colony_ships;
+                        if (!tasked)
+                            ++idle_colony_ships;
+                    }
                 }
                 row["structure"] = structure;
                 row["max_structure"] = max_structure;
                 // Colony and outpost ships, and turns since the fleet was formed
                 // (0 for ships built or split off this turn).
                 row["colony_ships"] = colony_ships;
+                row["idle_colony_ships"] = idle_colony_ships;
+                row["tasked"] = tasked_ships > 0 && row["ships"] == godot::Variant(tasked_ships);
                 row["armed"] = fleet->HasArmedShips(context);
                 row["can_colonize"] = colony_ships > 0;
                 row["speed"] = fleet->Speed(objects);

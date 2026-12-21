@@ -3742,6 +3742,15 @@ This planet can't be settled now.
 PLANET_REFUSED_NO_TROOPS
 No troop ships here can land.
 
+# %1% number of troop ships
+# %2% number of troops they carry
+# %3% number of defending troops
+PLANET_INVADE_DETAIL
+Troop ships landing: %1%, with %2% troops against %3% defenders. Ships that land are used up.
+
+PLANET_INVADE_TOO_FEW
+Not enough to take the planet: more troops must land than defend it.
+
 PLANET_REFUSED_SHIELDED
 Its shields are up: bring them down before landing troops.
 

@@ -24,11 +24,13 @@ public:
       * cancelled) or, for annex, "unaffordable" / "restricted".
       * - colonize: outpost, ship_id, ship_name, species, capacity,
       *   target_population
-      * - invade: troops, defenders, ships
+      * - invade: defenders; when offered or pending, also troops and ships
       * - annex: cost
       * - bombard: ships
-      * - focus: current, options (focus names), icons */
-    static godot::Dictionary get_actions(int planet_id);
+      * - focus: current, options (focus names), icons
+      * colonize and invade describe what colonize() and invade() would do
+      * with the selected \a ship_ids. */
+    static godot::Dictionary get_actions(int planet_id, const godot::PackedInt32Array& ship_ids);
 
     /** Order (or cancel) colonising \a planet_id, with the first of
       * \a ship_ids that can, else the best colony ship there. */

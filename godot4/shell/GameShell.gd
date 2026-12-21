@@ -286,7 +286,7 @@ func _ready() -> void:
 				fleet_panel.refresh()
 	)
 	column.add_child(ship_panel)
-	system_panel.planet_action_requested.connect(panel_orders.on_planet_action)
+	panel_orders.connect_planet_actions()
 	system_panel.focus_requested.connect(_on_focus_requested)
 	system_panel.planet_selected.connect(_on_planet_selected)
 	system_panel.ships_dropped.connect(panel_orders.on_fleet_merge)
@@ -913,12 +913,9 @@ func _on_turn_update() -> void:
 	map_modes.set_map_mode(map_view.map.map_mode)
 	_on_diplomacy_changed()
 	system_panel.refresh()
-	if fleet_panel.visible:
-		fleet_panel.refresh()
+	panel_orders.refresh_fleet_and_ship()
 	if planet_panel.visible:
 		planet_panel.refresh()
-	if ship_panel.visible:
-		ship_panel.refresh()
 	if production_screen.visible:
 		production_screen.refresh()
 	if research_screen.visible:

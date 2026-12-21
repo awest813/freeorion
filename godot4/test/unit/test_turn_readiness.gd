@@ -7,7 +7,13 @@ const DATA := {
 	"research_queue": 0,
 	"fleets":
 	[
-		{"id": 1, "name": "Colony Fleet", "system_name": "Sol", "system_id": 5, "colony_ships": 1},
+		{
+			"id": 1,
+			"name": "Colony Fleet",
+			"system_name": "Sol",
+			"system_id": 5,
+			"idle_colony_ships": 1
+		},
 		{"id": 2, "name": "New Fleet", "system_name": "Sol", "system_id": 5, "age": 0},
 		{"id": 3, "name": "Old Fleet", "system_name": "Sol", "system_id": 5, "age": 4},
 		{
@@ -15,7 +21,7 @@ const DATA := {
 			"name": "Moving Colony",
 			"system_name": "Sol",
 			"system_id": -1,
-			"colony_ships": 2,
+			"idle_colony_ships": 2,
 			"moving": true,
 		},
 		{
@@ -61,6 +67,14 @@ func test_idle_scouts_and_free_policy_slots():
 				"exploring": true,
 			},
 			{"id": 9, "name": "Guard", "system_name": "Sol", "system_id": 5, "armed": true},
+			{
+				"id": 10,
+				"name": "Landing",
+				"system_name": "Sol",
+				"system_id": 5,
+				"armed": false,
+				"tasked": true,
+			},
 		],
 		"free_policy_slots": ["ECONOMIC_CATEGORY"],
 	}

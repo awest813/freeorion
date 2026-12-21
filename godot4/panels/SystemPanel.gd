@@ -43,6 +43,9 @@ const SUMMARY := [
 
 ## Systems to pick from: [[id, name]] by name; GameShell sets it.
 var systems_provider: Callable = func() -> Array: return []
+## The ships ticked in the fleet panel, which settle or land first;
+## PanelOrders sets it.
+var ships_provider: Callable = func() -> PackedInt32Array: return PackedInt32Array()
 var system_id := -1
 
 var _title: LineEdit
@@ -74,7 +77,7 @@ func show_system(id: int) -> void:
 	if id < 0:
 		visible = false
 		return
-	show_data(from_universe(id))
+	show_data(from_universe(id, ships_provider.call()))
 
 
 ## Re-read the shown system, e.g. after a turn update.
@@ -323,8 +326,9 @@ static func _planet_meters(planet: FOPlanet) -> Dictionary:
 	return meters
 
 
-## Panel data for system \a id from the client universe.
-static func from_universe(id: int) -> Dictionary:
+## Panel data for system \a id from the client universe, with what the
+## selected \a ship_ids could do there.
+static func from_universe(id: int, ship_ids := PackedInt32Array()) -> Dictionary:
 	var system: FOSystem = FOUniverse.get_system(id)
 	if system == null:
 		return {}
@@ -340,7 +344,7 @@ static func from_universe(id: int) -> Dictionary:
 			. push_back(
 				{
 					"id": planet_id,
-					"actions": FOPlanetActions.get_actions(planet_id),
+					"actions": FOPlanetActions.get_actions(planet_id, ship_ids),
 					"name": planet.get_name(),
 					"type": planet.get_planet_type(),
 					"size": planet.get_planet_size(),
@@ -612,9 +616,40 @@ func _planet_actions(planet: Dictionary) -> HFlowContainer:
 			)
 		elif action == "annex":
 			button.tooltip_text = annex_tooltip(entry)
+		elif action == "invade":
+			button.tooltip_text = invade_tooltip(entry)
+			if too_few_troops(entry):
+				button.add_theme_color_override("font_color", FOUi.tokens.warning)
 		button.pressed.connect(planet_action_requested.emit.bind(planet_id, action))
 		flow.add_child(button)
 	return flow
+
+
+## Whether \a entry's landing (offered or ordered) can't take the planet.
+static func too_few_troops(entry: Dictionary) -> bool:
+	return entry.get("troops", 0.0) <= entry.get("defenders", 0.0)
+
+
+## The invade button's tooltip: how many ships land with how many troops, and
+## whether they are too few.
+static func invade_tooltip(entry: Dictionary) -> String:
+	var text := (
+		_tr("PLANET_INVADE_DETAIL")
+		. replace("%1%", str(int(entry.get("ships", 0))))
+		. replace("%2%", _troops_text(entry.get("troops", 0.0)))
+		. replace("%3%", _defenders_text(entry.get("defenders", 0.0)))
+	)
+	return text + ("\n" + _tr("PLANET_INVADE_TOO_FEW") if too_few_troops(entry) else "")
+
+
+# Troops are rounded down and defenders up, as more must land than defend.
+# The hundredth forgives meters' float errors (6.1 is 6.0999999).
+static func _troops_text(troops: float) -> String:
+	return "%.1f" % (floorf(troops * 10.0 + 0.01) / 10.0)
+
+
+static func _defenders_text(defenders: float) -> String:
+	return "%.1f" % (ceilf(defenders * 10.0 - 0.01) / 10.0)
 
 
 ## The annex button's tooltip: why it can't be pressed (if so), then GG's
@@ -668,8 +703,8 @@ static func action_text(action: String, entry: Dictionary) -> String:
 		["colonize", "pending"]:
 			text = _tr("PL_CANCEL_COLONIZE")
 		["invade", "available"]:
-			text = (_tr("PL_INVADE").replace("%1%", "%.1f" % entry.get("troops", 0.0)).replace(
-				"%2%", "%.1f" % entry.get("defenders", 0.0)
+			text = (_tr("PL_INVADE").replace("%1%", _troops_text(entry.get("troops", 0.0))).replace(
+				"%2%", _defenders_text(entry.get("defenders", 0.0))
 			))
 		["invade", "pending"]:
 			text = _tr("PL_CANCEL_INVADE")

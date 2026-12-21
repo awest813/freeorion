@@ -54,7 +54,10 @@ static func check(data: Dictionary) -> Array:
 		if fleet.get("moving", false) or fleet.get("destination", "") != "":
 			continue
 		var key := ""
-		if fleet.get("colony_ships", 0) > 0:
+		# Every ship of it settles, lands, bombards or is scrapped this turn.
+		if fleet.get("tasked", false):
+			continue
+		if fleet.get("idle_colony_ships", 0) > 0:
 			key = "READINESS_COLONY_SHIPS"
 		elif fleet.get("age", 1) == 0:
 			key = "READINESS_NEW_FLEET"

@@ -15,6 +15,8 @@ signal merge_requested(dest_fleet_id: int, ship_ids: PackedInt32Array)
 signal scrap_requested(ship_ids: PackedInt32Array)
 ## A ship's name was clicked: show its details.
 signal ship_selected(ship_id: int)
+## Other ships are ticked (selected_ship_ids()).
+signal selection_changed
 ## Make a new fleet of each group of ships (PackedInt32Array each).
 signal split_groups_requested(groups: Array)
 ## Move the ships of every other own fleet here into fleet \a fleet_id.
@@ -139,6 +141,7 @@ func show_data(data: Dictionary) -> void:
 	visible = not data.is_empty()
 	if data.is_empty():
 		settle_targets.show_fleet({}, false)
+		_keep_selected({})
 		return
 	fleet_id = data.get("id", fleet_id)
 	if was_hidden:
@@ -172,16 +175,23 @@ func show_data(data: Dictionary) -> void:
 		ship_ids[ship["id"]] = true
 		_ships.add_child(_ship_row(ship))
 	_fit_ship_list()
-	# Keep the split selection for ships still in the fleet.
-	for id in _selected.keys():
-		if not ship_ids.has(id):
-			_selected.erase(id)
+	_keep_selected(ship_ids)
 	_merge_target.clear()
 	for target: Dictionary in data.get("merge_targets", []):
 		_merge_target.add_item(target["name"], target["id"])
 	_merge_target.visible = _merge_target.item_count > 0
 	_merge.visible = _merge_target.item_count > 0
 	_update_buttons()
+
+
+# Untick the ships not among \a ship_ids (id -> true): they left the fleet, or
+# another fleet or none is shown. Unseen, they'd still pick who lands.
+func _keep_selected(ship_ids: Dictionary) -> void:
+	var gone := _selected.keys().filter(func(id): return not ship_ids.has(id))
+	for id in gone:
+		_selected.erase(id)
+	if not gone.is_empty():
+		selection_changed.emit()
 
 
 # Big fleets scroll instead of pushing the panel off the screen.
@@ -205,10 +215,11 @@ func selected_ship_ids() -> PackedInt32Array:
 	return PackedInt32Array(_selected.keys())
 
 
-## Panel data for fleet \a id from the client universe ({} if unknown).
+## Panel data for fleet \a id from the client universe ({} if unknown, or
+## its last ship is gone: it settled, landed or was destroyed).
 static func from_universe(id: int) -> Dictionary:
 	var fleet: FOFleet = FOUniverse.get_fleet(id)
-	if fleet == null:
+	if fleet == null or fleet.get_ship_ids().is_empty():
 		return {}
 	var ships: Array[Dictionary] = []
 	for ship_id in fleet.get_ship_ids():
@@ -504,6 +515,7 @@ func _on_ship_toggled(pressed: bool, ship_id: int) -> void:
 	else:
 		_selected.erase(ship_id)
 	_update_buttons()
+	selection_changed.emit()
 
 
 func _on_stance_pressed(stance: String) -> void:
