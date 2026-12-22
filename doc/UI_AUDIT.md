@@ -748,3 +748,18 @@ Checked and fine:
 Left as it is:
 - **Hidden attackers:** a ship too stealthy to detect shows itself only while it shoots, so it is listed with the turn before, among the fleets not detected now.
 - **Losing the capital, or the game:** the AIs never got that far.
+
+## Losing the capital and the game
+
+Played to defeat by evacuating the capital and scrapping the last ships. An AI
+capturing the capital was simulated client-side (owner changed, capital
+cleared): no AI took one in over 180 turns.
+
+- Fleets that fought in a system as the turn began but aren't detected now
+  count as there, marked "(undetected)", from the combat log.
+- Home did nothing without a capital. It goes to the most populous planet.
+- End turn stayed active for an eliminated empire, whose turns run without it.
+  It is greyed, with the reason as its tooltip.
+- The defeat dialog said "1 planets"; its summary reads "planets: 1".
+- Queue items at a lost planet say they can't be produced there, and every
+  screen opens without a capital.

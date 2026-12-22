@@ -234,6 +234,9 @@ func _rebuild_fleet_list(fleets: Array) -> void:
 			button.theme_type_variation = "GhostButton"
 			button.icon = FOArt.swatch(fleet.get("owner_color", Color.WHITE), 10)
 			button.tooltip_text = fleet.get("owner_name", "")
+			if fleet.get("hidden", false):
+				button.text += " " + tr("SYSTEM_PANEL_FLEET_HIDDEN")
+				button.tooltip_text += "\n" + tr("SYSTEM_PANEL_FLEET_HIDDEN_DESC")
 			if fleet.get("ghost", false):
 				# It may be long gone: say when it was last detected.
 				var seen := str(fleet.get("last_seen", 0))
@@ -380,6 +383,7 @@ static func from_universe(id: int, ship_ids := PackedInt32Array()) -> Dictionary
 		)
 	var fleets_own := 0
 	var fleets_seen := 0
+	var fought := FOCombat.get_fleets_in_combat(id)
 	var fleets: Array[Dictionary] = []
 	var fleet_ids := system.get_fleet_ids()
 	for fleet_id in fleet_ids:
@@ -390,7 +394,9 @@ static func from_universe(id: int, ship_ids := PackedInt32Array()) -> Dictionary
 		if own:
 			fleets_own += 1
 		var ghost := not own and FOOrders.is_sensor_ghost(fleet_id)
-		if not ghost:
+		# Not detected now, yet it fought here as the turn began.
+		var hidden: bool = ghost and fought.has(fleet_id)
+		if not ghost or hidden:
 			fleets_seen += 1
 		var destination := ""
 		var destination_id := fleet.get_final_destination_id()
@@ -420,7 +426,8 @@ static func from_universe(id: int, ship_ids := PackedInt32Array()) -> Dictionary
 						else TranslationServer.translate("MONSTERS")
 					),
 					"destination": destination,
-					"ghost": ghost,
+					"ghost": ghost and not hidden,
+					"hidden": hidden,
 					"last_seen": FOOrders.last_seen_turn(fleet_id),
 				}
 			)

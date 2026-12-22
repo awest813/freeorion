@@ -4,6 +4,7 @@
 #include <godot_cpp/classes/object.hpp>
 #include <godot_cpp/variant/array.hpp>
 #include <godot_cpp/variant/dictionary.hpp>
+#include <godot_cpp/variant/packed_int32_array.hpp>
 
 /** Static combat report API for GDScript: FOCombat.list_combats(), ...
   *
@@ -27,6 +28,10 @@ public:
       * {kind, text, details, children}; kind is "bout" (a round), "attack",
       * "destroyed", "fighters" or "other". {} if the log isn't known (yet). */
     static godot::Dictionary get_combat(int log_id);
+
+    /** Fleets that fought at \a system_id as this turn began (so are still
+      * there, even if undetected since). Empty until the log arrives. */
+    static godot::PackedInt32Array get_fleets_in_combat(int system_id);
 
     /** Number of combat logs still being fetched from the server. */
     static int get_pending_count();

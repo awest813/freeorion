@@ -309,6 +309,7 @@ void FOCombat::_bind_methods() {
     const auto cls = get_class_static();
     ClassDB::bind_static_method(cls, D_METHOD("list_combats"), &FOCombat::list_combats);
     ClassDB::bind_static_method(cls, D_METHOD("get_combat", "log_id"), &FOCombat::get_combat);
+    ClassDB::bind_static_method(cls, D_METHOD("get_fleets_in_combat", "system_id"), &FOCombat::get_fleets_in_combat);
     ClassDB::bind_static_method(cls, D_METHOD("get_pending_count"), &FOCombat::get_pending_count);
 }
 
@@ -345,6 +346,37 @@ godot::Dictionary FOCombat::get_combat(int log_id) {
         ErrorLogger() << "FOCombat::get_combat(" << log_id << "): " << e.what();
     }
     return {};
+}
+
+godot::PackedInt32Array FOCombat::get_fleets_in_combat(int system_id) {
+    godot::PackedInt32Array result;
+    const auto* app = ClientApp::GetApp();
+    if (!app)
+        return result;
+    try {
+        const auto& manager = GetCombatLogManager();
+        const auto& context = app->GetContext();
+        const auto& objects = context.ContextObjects();
+        std::set<int> fleet_ids;
+        for (int id = manager.LatestLogID(); id >= 0; --id) {
+            const auto log = manager.GetLog(id);
+            if (!log)
+                continue;
+            if (log->turn < context.current_turn - 1)
+                break;  // older ones follow
+            if (log->system_id != system_id)
+                continue;
+            for (const int object_id : log->object_ids)
+                if (const auto* ship = objects.getRaw<Ship>(object_id);
+                    ship && !log->destroyed_object_ids.contains(object_id))
+                { fleet_ids.insert(ship->FleetID()); }
+        }
+        for (const int id : fleet_ids)
+            result.push_back(id);
+    } catch (const std::exception& e) {
+        ErrorLogger() << "FOCombat::get_fleets_in_combat(" << system_id << "): " << e.what();
+    }
+    return result;
 }
 
 int FOCombat::get_pending_count()

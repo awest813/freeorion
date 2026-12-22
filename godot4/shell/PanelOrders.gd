@@ -129,6 +129,18 @@ func on_give(object_id: int, empire_id: int) -> void:
 			_shell.planet_panel.refresh()
 
 
+## Of the player's \a planets (FOObjects rows) the capital, or the most
+## populous where it was lost; {} without any.
+static func home_of(planets: Array) -> Dictionary:
+	var home := {}
+	for planet: Dictionary in planets:
+		if planet.get("capital", false):
+			return planet
+		if home.is_empty() or planet.get("population", 0.0) > home.get("population", 0.0):
+			home = planet
+	return home
+
+
 ## After a turn: re-read the fleet and ship shown, or close what is gone
 ## (ships that settled, landed or were destroyed).
 func refresh_fleet_and_ship() -> void:

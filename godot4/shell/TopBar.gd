@@ -224,6 +224,10 @@ func _update_turn_controls() -> void:
 			_end_turn.tooltip_text = tr("MAP_BTN_TURN_TOOLTIP_DESC_OBS")
 		"moderator":
 			_end_turn.tooltip_text = tr("MAP_BTN_TURN_TOOLTIP_DESC_MOD")
+	# The server no longer waits for an eliminated empire.
+	if _resources.get("eliminated", false):
+		_end_turn.disabled = true
+		_end_turn.tooltip_text = tr("TOPBAR_ELIMINATED_TIP")
 
 
 ## Messages that came in while the chat was closed, as a count on its button.
@@ -282,6 +286,7 @@ func set_resources(data: Dictionary) -> void:
 		chip.visible = data.has(entry[0]) and role == "player"
 		if chip.visible:
 			_fill_chip(chip, entry, data)
+	_update_turn_controls()
 
 
 ## Re-read the resources, e.g. after the queues changed.

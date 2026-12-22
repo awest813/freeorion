@@ -88,3 +88,23 @@ func test_fleets_no_longer_detected_say_when_they_were():
 		panel._fleets.text,
 		tr("SYSTEM_PANEL_FLEETS_UNSEEN").replace("%1%", "1").replace("%2%", "0").replace("%3%", "1")
 	)
+
+
+func test_a_hidden_attacker_is_listed_as_here():
+	var fleet := {"id": 1, "name": "Dominion", "ships": 1, "own": false, "hidden": true}
+	panel.show_data({"id": 5, "name": "Sol", "fleets": [fleet], "fleets_total": 1})
+	var button: Button = panel._fleet_list.get_child(0)
+	assert_true(button.text.ends_with(" " + tr("SYSTEM_PANEL_FLEET_HIDDEN")))
+	assert_string_contains(button.tooltip_text, tr("SYSTEM_PANEL_FLEET_HIDDEN_DESC"))
+	assert_eq(panel._fleet_list.get_child_count(), 1, "Nothing to dismiss")
+
+
+func test_home_is_the_largest_planet_once_the_capital_is_lost():
+	var planets := [
+		{"id": 1, "population": 3.0},
+		{"id": 2, "population": 11.0},
+		{"id": 3, "population": 5.0, "capital": true},
+	]
+	assert_eq(PanelOrders.home_of(planets)["id"], 3)
+	assert_eq(PanelOrders.home_of(planets.slice(0, 2))["id"], 2)
+	assert_eq(PanelOrders.home_of([]), {})

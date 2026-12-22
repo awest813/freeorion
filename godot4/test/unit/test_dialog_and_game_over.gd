@@ -122,3 +122,15 @@ func test_game_over_shows_the_outcome_and_what_the_empire_came_to():
 	assert_eq(verdict.text, tr("GAME_OVER_VICTORY_TITLE"))
 	assert_true(verdict.uppercase)
 	dialog.queue_free()
+
+
+func test_an_eliminated_empire_cannot_end_turns():
+	var bar := TopBar.new()
+	bar.follow_game = false
+	add_child_autofree(bar)
+	bar._turn_number = 12
+	bar.set_resources({"eliminated": false})
+	assert_false(bar.get_end_turn_button().disabled)
+	bar.set_resources({"eliminated": true})
+	assert_true(bar.get_end_turn_button().disabled)
+	assert_eq(bar.get_end_turn_button().tooltip_text, tr("TOPBAR_ELIMINATED_TIP"))

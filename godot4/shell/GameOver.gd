@@ -66,8 +66,8 @@ static func open(
 	return dialog
 
 
-## What the empire came to: "Turn 120 · 14 planets · 52 ships · population
-## 230.5".
+## What the empire came to: "Turn 120 · planets: 14 · ships: 52 ·
+## population: 230.5".
 static func summary(turn: int, stats: Dictionary) -> String:
 	return (
 		TranslationServer

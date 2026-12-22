@@ -2560,7 +2560,7 @@ GAME_OVER_DEFEAT
 Your empire has been eliminated.
 
 GAME_OVER_SUMMARY
-Turn %1% · %2% planets · %3% ships · population %4%
+Turn %1% · planets: %2% · ships: %3% · population: %4%
 
 GAME_OVER_KEEP_PLAYING
 Keep playing
@@ -2869,6 +2869,12 @@ SYSTEM_PANEL_FLEET_LINE_ONE_SHIP
 # %1% turn number it was last detected
 SYSTEM_PANEL_FLEET_LAST_SEEN
 (turn %1%)
+
+SYSTEM_PANEL_FLEET_HIDDEN
+(undetected)
+
+SYSTEM_PANEL_FLEET_HIDDEN_DESC
+It fought here as this turn began, but none of your detectors can see it now.
 
 SYSTEM_PANEL_FLEET_DESTINATION
 → %1%
@@ -6297,6 +6303,9 @@ MAP_BTN_TURN_TOOLTIP_DESC_MP
 
 MAP_BTN_TURN_TOOLTIP_DESC_OBS
 Observers are unable to start turn processing.
+
+TOPBAR_ELIMINATED_TIP
+Your empire has been eliminated. The turns go on without it.
 
 MAP_BTN_TURN_TOOLTIP_DESC_MOD
 '''Starts turn processing even if some players have not sent their orders to the server.

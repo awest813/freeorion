@@ -457,15 +457,12 @@ func go_to(target: Dictionary) -> void:
 			_on_fleet_selected(fleet_id)
 
 
-## Centre on the capital's system.
+## Centre on the capital's system (without one, the most populous planet's).
 func go_home() -> void:
-	if not follow_game:
-		return
-	var capital: FOPlanet = FOUniverse.get_planet(
-		FOUniverse.get_empire_resources().get("capital_id", -1)
-	)
-	if capital:
-		map_view.map.focus_system(capital.get_system_id())
+	if follow_game:
+		var home := PanelOrders.home_of(FOObjects.list_objects("planets", true))
+		if not home.is_empty():
+			map_view.map.focus_system(home["system_id"])
 
 
 ## Show or hide detection ranges, and remember it.
@@ -814,6 +811,7 @@ func _on_save_completed(filename: String, _bytes: int) -> void:
 func _on_combat_logs_updated() -> void:
 	if combat_screen.visible:
 		combat_screen.refresh()
+	system_panel.refresh()  # it lists hidden fleets that fought
 	update_combat_badge(FOCombat.list_combats(), GlobalFreeOrionNode.get_current_turn())
 
 
