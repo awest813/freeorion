@@ -811,3 +811,38 @@ Checked and fine: the text on planets out of range or last seen earlier, the
 detection map mode, rivals' detection strengths, and ten Intelligence techs'
 articles. Left as it is: SPY_CUSTOM_ADVISORIES' article describes hiding events
 by double-clicking their icon, which is the original client's way.
+
+## All features
+
+A sweep of what no earlier pass had used: the production queue's remaining
+actions, designs with odd names, loading from within a game, and multiplayer
+with up to three real clients (host, player, moderator) and an AI on one server.
+
+| Found | Fix |
+|-------|-----|
+| In a multiplayer game, opening the save screen, or the question on quitting or conceding, crashed the client: the server's list of saves went to the lobby, which is gone by then. | It goes to the lobby only while there is one. The list is asked for as the game starts, so the first question already says when it was last saved. |
+| The server often crashed on exit (3 of 4 loaded games): connections were closed on a thread that could outlive what it used. | Closed directly, without lingering. |
+| A host leaving a game that goes on killed the server for everyone: a child process left on its own was still ended with its parent. | It is detached. |
+| Conceding left the player in a game the server had dropped them from, unsaid. | The server says so; the client returns to the title with "You conceded". |
+| Two lobby changes at the same moment undid each other: a player's Ready was lost, or one who had just joined dropped. | The server keeps the other players' entries as it has them; only the host changes or drops them. |
+| "… entered game" and "… left game" were sent to that player instead of the others. | Sent to the others. |
+| In a loaded multiplayer game, a player could be ready without an empire, and entered the game with none. | The button waits for the pick. |
+| A saved design with a double quote in its name or description couldn't be read again, listed or deleted. | Saved with a single quote; the file format has no way to write a double one. |
+| A rally point at an unexplored system wasn't shown. | Shown as "(unexplored)". |
+
+Checked and fine: block size, quantity, pause, split, duplicate, reorder and the
+stockpile in production; pausing research; making, renaming, saving, reordering
+and retiring designs; reverting orders; lobby and private chat; peace; taking
+back an ended turn; gifts of fleets; a moderator's edits; saving on the server
+and loading that save with each player picking their empire.
+
+Left as it is:
+
+- The host's rules don't apply to a multiplayer game: the server uses its own
+  configuration (`setup.rules.*`), as with the original client. Conceding, off
+  by default, can only be allowed there.
+- Players who join may edit the galaxy until the host switches "All Can Edit
+  Settings" on and off again: the server's default roles (`auth.py`) allow it.
+- If the host and a player pick their saved empires in the same instant, the
+  player's pick can be undone and has to be made again.
+- Not tried: observers, passwords, finding servers on the network, bombardment.

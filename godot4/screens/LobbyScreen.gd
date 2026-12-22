@@ -164,6 +164,9 @@ func _update_ready() -> void:
 	else:
 		ready_button.text = tr("READY_BN")
 	ready_button.disabled = me.is_empty() or _lobby.get("start_locked", false)
+	# Ready without a saved empire, one would enter the loaded game without any.
+	if not me_ready and not _lobby.get("new_game", true) and _picks_no_empire(me):
+		ready_button.disabled = true
 	# Everyone is ready: the game is starting, and a ready sent now would be
 	# refused by the server (it disconnects the player).
 	if me_ready and others_ready:

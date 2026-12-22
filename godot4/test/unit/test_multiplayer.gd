@@ -236,3 +236,13 @@ func test_loaded_game_asks_me_to_pick_my_empire():
 	source.lobby_data["players"][0]["save_empire_id"] = 3
 	screen.refresh()
 	assert_ne(screen.conditions_text(), tr("MP_PICK_EMPIRE"), "Picked: the server's word")
+
+
+func test_loaded_game_waits_for_my_empire_before_ready():
+	source.lobby_data["new_game"] = false
+	var screen := _lobby_screen()
+	assert_true(screen.ready_button.disabled, "No empire picked: not ready to start")
+	assert_eq(screen.ready_button.tooltip_text, tr("MP_PICK_EMPIRE"))
+	source.lobby_data["players"][0]["save_empire_id"] = 3
+	screen.refresh()
+	assert_false(screen.ready_button.disabled, "Picked")
