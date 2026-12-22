@@ -503,6 +503,9 @@ func open_menu() -> void:
 	)
 	var turn: int = GlobalFreeOrionNode.get_current_turn() if follow_game else 0
 	var is_multiplayer: bool = follow_game and not GlobalFreeOrionNode.get_single_player_game()
+	# Ask a multiplayer server for its saves now: the note on quitting uses them.
+	if is_multiplayer:
+		save_screen.source.list_saves()
 	game_menu.last_save = func() -> Dictionary:
 		return (
 			SavesSource.newest_for(save_screen.source.list_saves(), empire) if follow_game else {}

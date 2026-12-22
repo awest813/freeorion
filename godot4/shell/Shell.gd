@@ -49,8 +49,7 @@ func _ready() -> void:
 	GlobalFreeOrionNode.turn_progress.connect(_on_turn_progress)
 	GlobalFreeOrionNode.mp_joined.connect(_on_mp_joined)
 	GlobalFreeOrionNode.lobby_changed.connect(_on_lobby_changed)
-	# The lobby is rebuilt after each game: reach the current one.
-	GlobalFreeOrionNode.server_saves.connect(func(): lobby.saves_changed())
+	GlobalFreeOrionNode.server_saves.connect(_on_server_saves)
 	GlobalFreeOrionNode.returned_to_lobby.connect(_on_returned_to_lobby)
 	# --auto-quit: the auto-advanced turns are done and saved.
 	GlobalFreeOrionNode.auto_quit.connect(_on_auto_quit)
@@ -446,6 +445,13 @@ func _on_returned_to_lobby() -> void:
 	_build_menus()
 	title.set_content_ready(_content_ready)
 	_on_mp_joined(FOMultiplayer.get_player_id())
+
+
+# The server's saves arrived, asked for by the lobby or by a running game
+# (its save screen and the note on quitting), when there's no lobby.
+func _on_server_saves() -> void:
+	if not game and is_instance_valid(lobby):
+		lobby.saves_changed()
 
 
 func _on_lobby_changed() -> void:

@@ -242,9 +242,9 @@ void FreeOrionNode::emit_start_game(bool is_new_game) {
         emit_signal("start_game", is_new_game);
 }
 
-void FreeOrionNode::AbortGame(const std::string& message) {
+void FreeOrionNode::AbortGame(const std::string& message, bool dropped_by_server) {
     ErrorLogger() << "FreeOrionNode::AbortGame: " << message;
-    m_app->StartQuitting();
+    m_app->StartQuitting(dropped_by_server);
     emit_signal("game_aborted", godot::String::utf8(message.c_str()));
 }
 
@@ -616,6 +616,14 @@ void FreeOrionNode::HandleMessage(Message&& msg) {
             std::string player_name;
             ExtractEndGameMessageData(msg, reason, player_name);
             std::string text;
+            // The server names this player only when they conceded.
+            const auto empire = m_app->GetEmpire(m_app->EmpireID());
+            const bool conceded = reason == Message::EndGameReason::PLAYER_DISCONNECT &&
+                empire && !player_name.empty() && empire->PlayerName() == player_name;
+            if (conceded) {
+                AbortGame(UserString("MP_GAME_ENDED_CONCEDED"), true);
+                break;
+            }
             switch (reason) {
             case Message::EndGameReason::LOCAL_CLIENT_DISCONNECT:
                 text = UserString("SERVER_LOST");

@@ -67,7 +67,7 @@ public:
     /** Starts leaving the game: asks the local server to shut down. Call
       * UpdateQuitting() each frame until it returns true; the client is then
       * back at its pre-game state, ready for a new or loaded game. */
-    void StartQuitting();
+    void StartQuitting(bool dropped_by_server = false);
 
     /** Advances a quit started by StartQuitting() without blocking: waits up
       * to a few seconds for the server to disconnect, then terminates it and

@@ -498,19 +498,21 @@ namespace {
     constexpr auto QUITTING_TIMEOUT = std::chrono::seconds(5);
 }
 
-void GodotClientApp::StartQuitting() {
+void GodotClientApp::StartQuitting(bool dropped_by_server) {
     if (m_quitting)
         return;
     DebugLogger() << "GodotClientApp::StartQuitting";
     // A player who doesn't host a multiplayer game just leaves it; the
-    // host (or single player) shuts the server down.
-    const bool hosting = m_single_player_game || m_networking->PlayerIsHost(m_networking->PlayerID());
+    // host (or single player) shuts the server down. One the server dropped
+    // (having conceded) only leaves: another player hosts from then on.
+    const bool hosting = !dropped_by_server &&
+        (m_single_player_game || m_networking->PlayerIsHost(m_networking->PlayerID()));
     // Leaving keeps the orders given so far, as GG's Resign, and the exit
     // save has them; the server saves before it handles the shutdown sent
     // after this.
-    if (m_game_started && m_networking->IsTxConnected())
+    if (m_game_started && !dropped_by_server && m_networking->IsTxConnected())
         SendPartialOrders();
-    if (m_game_started)
+    if (m_game_started && !dropped_by_server)
         Autosave(AutosaveMoment::EXIT);
     m_quitting = true;
     m_game_started = false;

@@ -189,8 +189,10 @@ godot::Array FOProduction::get_queue() {
             entry["total_cost"] = cost * element.blocksize;
             entry["min_turns"] = turns;
         }
-        const auto* rally = universe.Objects().getRaw(element.rally_point_id);
-        entry["rally_point_name"] = rally ? ToGodot(rally->Name()) : godot::String();
+        // Unexplored systems have no name of their own.
+        const auto* rally = universe.Objects().getRaw<System>(element.rally_point_id);
+        entry["rally_point_name"] = rally ?
+            ToGodot(rally->ApparentName(app->EmpireID(), universe)).strip_edges() : godot::String();
         result.push_back(entry);
     }
     return result;

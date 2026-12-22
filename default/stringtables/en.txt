@@ -5244,6 +5244,9 @@ Accept
 NOT_READY_BN
 Decline
 
+MP_GAME_ENDED_CONCEDED
+You conceded: your empire was removed from the game.
+
 MP_GAME_ENDED_PLAYER_LEFT
 A player lost their connection to the server, so the server ended the game.
 

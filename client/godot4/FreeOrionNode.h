@@ -97,7 +97,7 @@ private:
 
     /** Leaves the game because of \a message (server lost, game ended by the
       * server): starts quitting and emits game_aborted. */
-    void AbortGame(const std::string& message);
+    void AbortGame(const std::string& message, bool dropped_by_server = false);
 
     std::unique_ptr<GodotClientApp> m_app;
     bool m_turn_auto_ended = false;

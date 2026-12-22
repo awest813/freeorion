@@ -314,7 +314,7 @@ void ServerFSM::HandleNonLobbyDisconnection(const Disconnection& d) {
         // send message to other players
         for (const auto& est_player : m_server.m_networking.EstablishedPlayerConnections()) {
             if (player_connection != est_player)
-                player_connection->SendMessage(ServerPlayerChatMessage(Networking::INVALID_PLAYER_ID, timestamp, data));
+                est_player->SendMessage(ServerPlayerChatMessage(Networking::INVALID_PLAYER_ID, timestamp, data));
         }
     } else {
         DebugLogger(FSM) << "Client quit before id was assigned.";
@@ -540,7 +540,7 @@ bool ServerFSM::EstablishPlayer(PlayerConnectionPtr player_connection,
             // send message to other players
             for (const auto& est_player : m_server.m_networking.EstablishedPlayerConnections()) {
                 if (player_connection != est_player)
-                    player_connection->SendMessage(ServerPlayerChatMessage(
+                    est_player->SendMessage(ServerPlayerChatMessage(
                         Networking::INVALID_PLAYER_ID, timestamp, data));
             }
 
@@ -1311,6 +1311,24 @@ sc::result MPLobby::react(const LobbyUpdate& msg) {
     if (sender->HasAuthRole(Networking::RoleType::ROLE_GALAXY_SETUP)) {
         DebugLogger(FSM) << "Get message from host or allowed player " << sender->PlayerID();
 
+        // The sender's copy of the other players may be out of date: they alone
+        // say whether they are ready, and only the host changes or drops them.
+        const bool sender_is_host = sender->HasAuthRole(Networking::RoleType::ROLE_HOST);
+        for (const auto& [current_id, current] : m_lobby_data->players) {
+            if (current_id == Networking::INVALID_PLAYER_ID || current_id == sender->PlayerID())
+                continue;
+            const auto is_id = [id{current_id}](const auto& id_p) noexcept { return id_p.first == id; };
+            const auto incoming_it = range_find_if(incoming_lobby_data.players, is_id);
+            if (incoming_it == incoming_lobby_data.players.end()) {
+                if (!sender_is_host)
+                    incoming_lobby_data.players.emplace_back(current_id, current);
+            } else if (sender_is_host) {
+                incoming_it->second.player_ready = current.player_ready;
+            } else {
+                incoming_it->second = current;
+            }
+        }
+
         // assign unique names / colours to any lobby entry that lacks them, or
         // remove empire / colours from observers
         for (auto& psd: incoming_lobby_data.players | range_values) {
@@ -1534,7 +1552,7 @@ sc::result MPLobby::react(const LobbyUpdate& msg) {
                         has_important_changes = true;
                         player_setup_data_changed = true;
                     } else {
-                        // ToDo: non-host player should change only AI and himself
+                        // non-host player changes only AI and himself (see above)
                         m_lobby_data->players = incoming_lobby_data.players;
                     }
                 }
@@ -3007,6 +3025,10 @@ sc::result PlayingGame::react(const EliminateSelf& msg) {
         return discard_event();
     }
 
+    // The game is over for this player: say so, as nothing else does. Their
+    // client then closes the connection, which Disconnect only forgets.
+    player_connection->SendMessage(EndGameMessage(Message::EndGameReason::PLAYER_DISCONNECT,
+                                                  player_connection->PlayerName()));
     server.Networking().Disconnect(std::move(player_connection));
 
     // check conditions for ending this turn
