@@ -49,6 +49,7 @@ var _status_text: RichTextLabel
 var _visibility: RichTextLabel
 var _producing: VBoxContainer
 var _meters: MeterGrid
+var _stealth: StealthLine
 var _buildings_title: Label
 var _buildings: VBoxContainer
 var _specials_title: Label
@@ -118,6 +119,7 @@ func show_data(data: Dictionary) -> void:
 	_visibility.visible = not visibility.is_empty()
 	_visibility.text = FORichText.to_bbcode(visibility)
 	_meters.fill(data.get("meters", []))
+	_stealth.show_data(data)
 	_fill_buildings(data.get("buildings", []), data.get("own", false))
 	_fill_producing(data.get("producing", []))
 	_fill_specials(data.get("specials", []))
@@ -259,6 +261,8 @@ func _build() -> void:
 	_meters = MeterGrid.new()
 	_meters.meter_clicked.connect(func(meter): link_activated.emit("metertype", meter))
 	box.add_child(_meters)
+	_stealth = StealthLine.new()
+	box.add_child(_stealth)
 	_buildings_title = ScreenKit.section(tr("PLANET_PANEL_BUILDINGS"))
 	box.add_child(_buildings_title)
 	_buildings = VBoxContainer.new()

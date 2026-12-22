@@ -133,3 +133,14 @@ func test_fleet_panel_names_open_the_ship():
 	assert_eq(link.text, "Pronghorn")
 	link.pressed.emit()
 	assert_signal_emitted_with_parameters(fleet, "ship_selected", [71])
+
+
+func test_own_stealth_shows_at_zero():
+	var data := SAMPLE.duplicate(true)
+	data["meters"] = [{"meter": "METER_STEALTH", "now": 0.0, "next": 0.0}]
+	panel.show_data(data)
+	assert_string_contains(_texts(panel._meters), tr("METER_STEALTH"))
+	data["own"] = false
+	panel.show_data(data)
+	await wait_process_frames(1)
+	assert_false(_texts(panel._meters).contains(tr("METER_STEALTH")), "Others' may be unknown")

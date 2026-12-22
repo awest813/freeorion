@@ -353,7 +353,8 @@ static func summary_values(empire: Dictionary) -> Array:
 	var no_planets: bool = other and empire.get("planets", 0) == 0
 	for entry: Array in SUMMARY:
 		var value: float = empire.get(entry[0], 0.0)
-		var text := str(int(value)) if entry[0] in ["ships", "planets"] else "%.1f" % value
+		var whole: bool = entry[0] in ["ships", "planets", "detection"]
+		var text := str(int(value)) if whole else "%.1f" % value
 		if (entry[0] == "ships" and no_ships) or (entry[0] in PLANET_VALUES and no_planets):
 			text = "?"
 		values.push_back([entry[0], text])

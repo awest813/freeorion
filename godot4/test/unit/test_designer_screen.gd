@@ -225,3 +225,11 @@ func test_a_long_status_wraps_instead_of_widening_the_screen():
 	screen._status.text = "Created a design with a very long name indeed. ".repeat(4)
 	await wait_process_frames(2)
 	assert_lte(screen.get_combined_minimum_size().x, 1280.0, "Still fits the window")
+
+
+func test_stealthy_design_says_who_it_hides_from():
+	fake.stealth = 25.0
+	screen.empires_provider = func(): return [{"id": 2, "name": "Weak", "detection": 10.0}]
+	screen.place_part("SR_WEAPON_1_1")
+	var tips := screen._stats.get_children().map(func(c): return c.tooltip_text)
+	assert_has(tips, tr("STEALTH_HIDDEN_FROM_ALL"))

@@ -119,7 +119,7 @@ func test_player_marks_and_summary_numbers():
 	var ai_marks: Array = EmpiresScreen.player_marks(screen.source.empires[1])
 	assert_eq(ai_marks[0][0], "icons/ai.png")
 	var values: Array = EmpiresScreen.summary_values(own).map(func(v): return v[1])
-	assert_eq(values, ["12", "4", "31.5", "18.2", "3.0", "30.0"])
+	assert_eq(values, ["12", "4", "31.5", "18.2", "3.0", "30"])
 	var texts := screen._list.find_children("*", "Label", true, false).map(func(l): return l.text)
 	assert_has(texts, "31.5", "Shown on the card")
 

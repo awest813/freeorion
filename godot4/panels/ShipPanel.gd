@@ -41,6 +41,7 @@ var _swatch: ColorRect
 var _subtitle: RichTextLabel
 var _stats: HFlowContainer
 var _meters: MeterGrid
+var _stealth: StealthLine
 var _parts_title: Label
 var _parts: GridContainer
 
@@ -84,7 +85,9 @@ func show_data(data: Dictionary) -> void:
 	_swatch.color = data.get("owner_color", Color.WHITE)
 	_subtitle.text = FORichText.to_bbcode(subtitle(data))
 	_fill_stats(data.get("stats", []))
-	_meters.fill(data.get("meters", []))
+	# An own ship's stealth even at 0: its breakdown says what gives it away.
+	_meters.fill(data.get("meters", []), ["METER_STEALTH"] if data.get("own", false) else [])
+	_stealth.show_data(data)
 	_fill_parts(data.get("parts", []))
 
 
@@ -169,6 +172,8 @@ func _build() -> void:
 	_meters = MeterGrid.new()
 	_meters.meter_clicked.connect(func(meter): link_activated.emit("metertype", meter))
 	box.add_child(_meters)
+	_stealth = StealthLine.new()
+	box.add_child(_stealth)
 	_parts_title = ScreenKit.label(tr("SHIP_PANEL_PARTS"), "SecondaryLabel")
 	box.add_child(_parts_title)
 	_parts = GridContainer.new()

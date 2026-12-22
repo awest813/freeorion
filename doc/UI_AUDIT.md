@@ -794,3 +794,20 @@ through to victory.
 - One rival's elimination is announced, greys its row and doesn't end the game.
 - Defeated among several AIs, the player keeps watching while they play on. The
   Empires screen still offered it "Propose peace"; it offers nothing now.
+
+## Espionage: stealth and detection
+
+The game's espionage is detection strength against stealth, the "Intelligence"
+techs, and what each empire can see. Played by script against three "Beginner"
+AIs for 49 turns at 0.3 tech cost, researching both sides of it.
+
+| Found | Fix |
+|-------|-----|
+| Nothing said whom stealth hides from: the panels gave the player's stealth, the Empires screen each rival's detection. With SPY_STEALTH_2 the whole empire was hidden from all three rivals, unsaid. | The player's planets and ships say "Hidden from …", counting what rivals' allies see; a design's stealth says it as a tooltip. Nothing is shown when every rival can detect them. |
+| A ship at stealth 0 lost its Stealth row, and with it the breakdown saying why (each own ship in the system takes 1 off). | The player's own ships always show it. |
+| Tooltips said detection finds objects "whose stealth is lower"; equal is enough, and only in range. | Reworded, also on the Empires screen, where detection is now a whole number as in the top bar. |
+
+Checked and fine: the text on planets out of range or last seen earlier, the
+detection map mode, rivals' detection strengths, and ten Intelligence techs'
+articles. Left as it is: SPY_CUSTOM_ADVISORIES' article describes hiding events
+by double-clicking their icon, which is the original client's way.

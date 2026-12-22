@@ -33,16 +33,18 @@ func _init() -> void:
 
 
 ## Show \a meters: {meter, now, next, target (if any), accounting_meter},
-## as FOUniverse.get_planet_detail() and get_ship_detail() give them.
-func fill(meters: Array) -> void:
+## as FOUniverse.get_planet_detail() and get_ship_detail() give them. The
+## meters in \a keep show at zero too.
+func fill(meters: Array, keep: Array = []) -> void:
 	ScreenKit.clear(self)
 	for meter: Dictionary in meters:
 		var now: float = meter.get("now", 0.0)
 		var next: float = meter.get("next", 0.0)
 		var target: float = meter.get("target", next)
-		if absf(now) < STEADY and absf(next) < STEADY and absf(target) < STEADY:
-			continue
 		var key: String = meter.get("meter", "")
+		var zero := absf(now) < STEADY and absf(next) < STEADY and absf(target) < STEADY
+		if zero and key not in keep:
+			continue
 		var icon_name: String = METER_ICONS.get(key, key.trim_prefix("METER_").to_lower())
 		add_child(ScreenKit.icon("icons/meter/%s.png" % icon_name, FOUi.tokens.icon_small))
 		# Hovering the name explains the value, effect by effect.

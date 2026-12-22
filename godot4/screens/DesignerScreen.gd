@@ -60,6 +60,8 @@ const STATS := [
 ]
 
 var source: Variant = DesignerSource.new()
+## Returns the empires a design may hide from; tests replace it.
+var empires_provider := func() -> Array: return FODiplomacy.get_empires()
 ## Where the "add at game start" choices are kept.
 var options: Variant = OptionsSource.new()
 
@@ -693,6 +695,10 @@ func _refresh_design() -> void:
 		name_cell.add_child(ScreenKit.icon("icons/meter/%s.png" % stat[2], FOUi.tokens.icon_small))
 		name_cell.add_child(ScreenKit.label(tr(stat[1]), "SecondaryLabel"))
 		_stats.add_child(name_cell)
+		if stat[0] == "stealth" and stats.get("valid"):
+			name_cell.tooltip_text = StealthLine.describe(
+				stats.get("stealth", 0.0), empires_provider.call()
+			)
 		var cell := HBoxContainer.new()
 		cell.add_child(
 			ScreenKit.label(_number(stats.get(stat[0], 0.0)) if stats.get("valid") else "–")

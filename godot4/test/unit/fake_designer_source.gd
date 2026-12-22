@@ -2,6 +2,8 @@ extends RefCounted
 ## In-memory stand-in for DesignerSource (tests and screenshots); slot
 ## positions and art follow the real SH_BASIC_MEDIUM hull.
 
+## Every design's stealth.
+var stealth := 0.0
 var hulls: Array = [
 	{
 		"name": "SH_BASIC_MEDIUM",
@@ -146,7 +148,7 @@ func evaluate(hull: String, design_parts: PackedStringArray) -> Dictionary:
 				attack += 18.0
 			"AR_STD_PLATE":
 				structure += 24.0
-	var extra := {}
+	var extra := {"stealth": stealth}
 	for own: Dictionary in designs["empire"]:
 		if own["hull"] == hull and own["parts"] == design_parts:
 			extra["duplicate_of"] = own["name"]

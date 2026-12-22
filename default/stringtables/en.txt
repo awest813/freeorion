@@ -2603,7 +2603,7 @@ TOPBAR_SHIPS
 Your ships.
 
 TOPBAR_DETECTION
-Detection strength: you see objects whose stealth is lower.
+Detection strength: in range, you see objects whose stealth is no higher.
 
 COMBAT_TAB
 Combat
@@ -3077,6 +3077,16 @@ No species of yours could live here.
 
 PLANET_PANEL_SUITABILITY_POP
 Population it would reach here, with your techs and policies
+
+# On your planets and ships; %1% names of empires.
+STEALTH_HIDDEN_FROM
+Hidden from %1%
+
+STEALTH_HIDDEN_FROM_ALL
+Hidden from every rival empire
+
+STEALTH_HIDDEN_TIP
+Its stealth is higher than their detection strength, and their allies'. Attacking can give it away, and so can better detection technology.
 
 PLANET_PANEL_TARGET
 Target or maximum this meter grows towards
@@ -3727,7 +3737,7 @@ EMPIRES_SUMMARY_INFLUENCE
 Influence of the planets known
 
 EMPIRES_SUMMARY_DETECTION
-Detection strength
+Detection strength: in range, it sees objects whose stealth is no higher.
 
 EMPIRES_HUMAN_PLAYER
 Human player
