@@ -780,3 +780,17 @@ the capture of the rival's capital, won on turn 160. Two games against a
   turn's events for each. Repeats are dropped.
 - An empire's reports were cleared as it was eliminated, so the loser never
   read that the capital was captured. They are kept.
+
+## Several AIs
+
+Played by script against four "Beginner" AIs (40 systems, default rules, 290
+turns, a stalemate) and against three (18 systems, ship costs at 0.2, about
+270 turns). One rival of the three was eliminated, on turn 104; the others
+outbuilt the script's fleets, so conquering several AIs hasn't been seen
+through to victory.
+
+- Peace with some and war with others, renewed peace, alliances, and battles
+  with a third side are shown correctly. Turns took about 2 s by turn 200.
+- One rival's elimination is announced, greys its row and doesn't end the game.
+- Defeated among several AIs, the player keeps watching while they play on. The
+  Empires screen still offered it "Propose peace"; it offers nothing now.

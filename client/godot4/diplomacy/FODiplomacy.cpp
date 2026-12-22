@@ -131,6 +131,8 @@ godot::Array FODiplomacy::get_empires() {
         return result;
     const auto& empires = app->Empires();
     const int self = app->EmpireID();
+    const auto own_empire = empires.GetEmpire(self);
+    const bool self_out = own_empire && own_empire->Eliminated();  // no diplomacy left to do
     for (const auto& [id, empire] : empires) {
         if (!empire)
             continue;
@@ -159,7 +161,8 @@ godot::Array FODiplomacy::get_empires() {
         entry["status"] = other ? ToGodot(StatusName(empires.GetDiplomaticStatus(self, id))) : godot::String();
         entry["incoming"] = other ? ToGodot(ProposalName(PendingType(empires, id, self))) : godot::String();
         entry["outgoing"] = other ? ToGodot(ProposalName(PendingType(empires, self, id))) : godot::String();
-        entry["actions"] = other && !empire->Eliminated() ? Actions(empires, self, id) : godot::PackedStringArray();
+        entry["actions"] = other && !empire->Eliminated() && !self_out
+            ? Actions(empires, self, id) : godot::PackedStringArray();
         entry["won"] = empire->Won();
         // Its status with every other empire, so the log can tell wars and
         // treaties between others too, as GG's messages window does.
