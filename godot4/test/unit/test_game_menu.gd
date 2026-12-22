@@ -130,3 +130,12 @@ func test_leaving_says_when_the_game_was_last_saved():
 	menu.request_leave("title")
 	assert_true(menu._saved_note.visible)
 	assert_string_contains(menu._saved_note.text, "40")
+
+
+func test_someone_watching_cannot_concede():
+	var menu := GameMenu.new()
+	add_child_autofree(menu)
+	menu.open("Observer", true, true, true)
+	assert_true(menu._concede.visible)
+	menu.set_playing(false)
+	assert_false(menu._concede.visible, "No empire to give up")

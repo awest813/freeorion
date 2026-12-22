@@ -226,6 +226,13 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
+## Without an empire (observer, moderator) nothing is "mine": list everything.
+func set_spectating(spectating: bool) -> void:
+	_only_mine.visible = not spectating
+	if spectating:
+		_only_mine.set_pressed_no_signal(false)
+
+
 ## Reload the rows of the shown kind from the game.
 func refresh() -> void:
 	if _column_choice.is_empty():

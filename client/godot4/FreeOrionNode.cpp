@@ -709,8 +709,10 @@ void FreeOrionNode::HandleMessage(Message&& msg) {
             ChatHistoryEntity entry;
             entry.text = std::move(text);
             entry.timestamp = timestamp;
-            // The sender's name: from the game's players, else the lobby's.
-            if (const auto it = m_app->Players().find(sender); it != m_app->Players().end()) {
+            // The sender's name: from the game's players, else the lobby's. The
+            // server's own messages have none (nor do AIs in the lobby an ID).
+            if (sender == Networking::INVALID_PLAYER_ID) {
+            } else if (const auto it = m_app->Players().find(sender); it != m_app->Players().end()) {
                 entry.player_name = it->second.name;
                 if (const auto* empire = m_app->GetEmpire(it->second.empire_id))
                     entry.text_color = empire->Color();

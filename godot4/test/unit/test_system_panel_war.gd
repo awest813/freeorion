@@ -108,3 +108,12 @@ func test_home_is_the_largest_planet_once_the_capital_is_lost():
 	assert_eq(PanelOrders.home_of(planets)["id"], 3)
 	assert_eq(PanelOrders.home_of(planets.slice(0, 2))["id"], 2)
 	assert_eq(PanelOrders.home_of([]), {})
+
+
+func test_hidden_planet_says_why_it_cannot_be_attacked():
+	var entry := {"state": "hidden", "ships": 2, "troops": 9.0, "defenders": 3.0}
+	assert_false(SystemPanel.action_text("bombard", entry).is_empty(), "Shown, not left out")
+	assert_eq(SystemPanel.bombard_tooltip(entry), tr("PLANET_REFUSED_HIDDEN"))
+	assert_eq(SystemPanel.invade_tooltip(entry), tr("PLANET_REFUSED_HIDDEN"))
+	entry["state"] = "available"
+	assert_string_contains(SystemPanel.bombard_tooltip(entry), "2")

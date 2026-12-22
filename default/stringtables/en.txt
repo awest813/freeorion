@@ -2685,7 +2685,7 @@ DIPLOMACY_REFUSED
 The game rules don't allow that.
 
 COMBAT_REPORTS_EMPTY
-No combats involving your empire yet.
+No combats to report yet.
 
 COMBAT_REPORTS_FETCHING
 Fetching combat reports…
@@ -3777,6 +3777,12 @@ Troop ships landing: %1%, with %2% troops against %3% defenders. Ships that land
 
 PLANET_INVADE_TOO_FEW
 Not enough to take the planet: more troops must land than defend it.
+
+PLANET_REFUSED_HIDDEN
+Your empire can't detect this planet well enough: its stealth is above your detection strength, or none of your detectors is in range.
+
+PLANET_BOMBARD_DETAIL
+Ships bombarding: %1%. They go on every turn until you cancel it or they leave.
 
 PLANET_REFUSED_SHIELDED
 Its shields are up: bring them down before landing troops.

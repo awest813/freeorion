@@ -98,6 +98,11 @@ func _set_can_save(can_save: bool) -> void:
 	_save.tooltip_text = "" if can_save else tr("GAME_MENU_SAVE_WAIT")
 
 
+## Whether an empire is played: an observer or moderator can't concede.
+func set_playing(playing: bool) -> void:
+	_concede.visible = _concede.visible and playing
+
+
 func close() -> void:
 	visible = false
 	pending_leave = ""

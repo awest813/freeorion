@@ -33,6 +33,8 @@ const SCREENS := [
 	["empires", "EMPIRES_TAB"],
 	["pedia", "MAP_BTN_PEDIA"],
 ]
+## Those only an empire has, not an observer or moderator.
+const EMPIRE_SCREENS := ["production", "research", "government", "design"]
 ## The game's button art for the screens, shown instead of their names when
 ## the names don't fit (narrow windows, long translations).
 const SCREEN_ICONS := {
@@ -158,7 +160,7 @@ func set_state(empire_name: String, color: Color, turn: int, waiting: bool) -> v
 func set_role(new_role: String) -> void:
 	role = new_role
 	var spectating := role != "player"
-	for key in ["production", "research", "government", "design"]:
+	for key in EMPIRE_SCREENS:
 		_screen_buttons[key].visible = not spectating
 	_auto_turn.visible = role != "observer"
 	# No empire: no resources to show (the row keeps the messages button).

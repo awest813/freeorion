@@ -498,30 +498,27 @@ func _report_view() -> void:
 
 ## Open the in-game menu over the map (and any open screen).
 func open_menu() -> void:
-	var empire: String = (
-		FOUniverse.get_empire_name(FOUniverse.get_empire_id()) if follow_game else ""
-	)
+	var playing := top_bar.role == "player"
+	var empire: String = FOUniverse.get_empire_name(FOUniverse.get_empire_id()) if playing else ""
 	var turn: int = GlobalFreeOrionNode.get_current_turn() if follow_game else 0
+	var turn_text := tr("MAP_BTN_TURN_UPDATE").replace("%1%", str(turn))
+	var who := empire if playing else tr(top_bar.role.to_upper())
 	var is_multiplayer: bool = follow_game and not GlobalFreeOrionNode.get_single_player_game()
 	# Ask a multiplayer server for its saves now: the note on quitting uses them.
 	if is_multiplayer:
 		save_screen.source.list_saves()
-	game_menu.last_save = func() -> Dictionary:
-		return (
-			SavesSource.newest_for(save_screen.source.list_saves(), empire) if follow_game else {}
-		)
+	# Someone only watching has nothing to lose by leaving.
+	var newest := func(): return SavesSource.newest_for(save_screen.source.list_saves(), empire)
+	game_menu.last_save = newest if follow_game and playing else Callable()
 	game_menu.save_check = func() -> bool:
 		return not top_bar.is_waiting() and (not follow_game or FOSaves.can_save())
 	game_menu.open(
-		(
-			"%s  ·  %s" % [empire, tr("MAP_BTN_TURN_UPDATE").replace("%1%", str(turn))]
-			if follow_game
-			else ""
-		),
+		"%s  ·  %s" % [who, turn_text] if follow_game else "",
 		game_menu.save_check.call(),
 		is_multiplayer,
 		is_multiplayer and FOMultiplayer.can_concede()
 	)
+	game_menu.set_playing(playing)
 
 
 func _on_menu_screen_requested(screen_name: String) -> void:
@@ -532,6 +529,8 @@ func _on_menu_screen_requested(screen_name: String) -> void:
 ## Show the full screen \a screen_name ("production", "research") over the
 ## map, or return to the map with "".
 func show_screen(screen_name: String) -> void:
+	if top_bar.role != "player" and screen_name in TopBar.EMPIRE_SCREENS:  # e.g. double-click
+		return
 	# Opening a screen ends placing production on the map.
 	if not screen_name.is_empty() and map_modes.is_placing():
 		map_modes.cancel_placement()
@@ -593,6 +592,7 @@ func _prepare_screen(screen_name: String) -> void:
 		"pedia":
 			pass
 		"objects":
+			objects_screen.set_spectating(top_bar.role != "player")
 			# Distances are measured from the map's selected system.
 			var selected := map_view.map.selected_system_id()
 			objects_screen.selection_position = (

@@ -234,11 +234,13 @@ namespace {
         return ships;
     }
 
-    // Own ships already set to bombard \a planet (orders persist over turns).
+    // Own ships already set to bombard \a planet (orders persist over turns),
+    // but not those that left: they only go on if they come back.
     std::vector<const Ship*> BombardingShips(const Planet& planet, int empire_id, const ScriptingContext& context) {
         std::vector<const Ship*> ships;
         for (const auto* ship : context.ContextObjects().allRaw<Ship>())
-            if (ship && ship->OwnedBy(empire_id) && ship->OrderedBombardPlanet() == planet.ID())
+            if (ship && ship->OwnedBy(empire_id) && ship->SystemID() == planet.SystemID() &&
+                ship->OrderedBombardPlanet() == planet.ID())
                 ships.push_back(ship);
         return ships;
     }
@@ -351,12 +353,12 @@ namespace {
         const bool visible = context.ContextUniverse().GetObjectVisibilityByEmpire(planet.ID(), empire_id) >=
             Visibility::VIS_PARTIAL_VISIBILITY;
         const bool shielded = Initial(planet, MeterType::METER_SHIELD) > 0.0f;
-        if (!AtWarWith(planet, empire_id, context) || !visible || planet.IsAboutToBeInvaded())
+        if (!AtWarWith(planet, empire_id, context) || planet.IsAboutToBeInvaded())
             return result;
         const auto ships = InvasionShips(planet, ship_ids, empire_id, context);
         if (ships.empty())
             return result;
-        result["state"] = shielded ? "shielded" : "available";
+        result["state"] = !visible ? "hidden" : shielded ? "shielded" : "available";
         describe(ships);
         return result;
     }
@@ -365,18 +367,19 @@ namespace {
         const auto& context = app.GetContext();
         godot::Dictionary result;
         result["state"] = "";
-        if (!BombardingShips(planet, empire_id, context).empty()) {
+        if (const auto bombarding = BombardingShips(planet, empire_id, context); !bombarding.empty()) {
             result["state"] = "pending";
+            result["ships"] = static_cast<int>(bombarding.size());
             return result;
         }
         const bool visible = context.ContextUniverse().GetObjectVisibilityByEmpire(planet.ID(), empire_id) >=
             Visibility::VIS_PARTIAL_VISIBILITY;
-        if (!AtWarWith(planet, empire_id, context) || !visible)
+        if (!AtWarWith(planet, empire_id, context))
             return result;
         const auto ships = ChooseBombardShips(planet, empire_id, context);
         if (ships.empty())
             return result;
-        result["state"] = "available";
+        result["state"] = visible ? "available" : "hidden";
         result["ships"] = static_cast<int>(ships.size());
         return result;
     }

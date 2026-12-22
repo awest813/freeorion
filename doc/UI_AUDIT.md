@@ -846,3 +846,31 @@ Left as it is:
 - If the host and a player pick their saved empires in the same instant, the
   player's pick can be undone and has to be made again.
 - Not tried: observers, passwords, finding servers on the network, bombardment.
+
+
+## Observers, passwords, finding servers, bombardment
+
+Played by script: a host, a player whose name needs a password, an observer and
+an AI on one server; and a single-player game bombarding natives.
+
+| Found | Fix |
+|-------|-----|
+| An observer's Objects screen was empty: "Only mine" was on, and nothing is theirs. | Everything is listed, without that box. |
+| Double-clicking a system took an observer to an empty production screen. | Screens only an empire has don't open. |
+| The observer's menu named no one and offered to concede; quitting warned of a game never saved. | It says "Observer", without either. |
+| In a game with AIs, "… left game" was shown as said by an AI. | The server's messages have no sender. |
+| Ships that could bombard or invade a planet too stealthy to detect got no button and no reason. | The button is shown disabled, saying why. |
+| Bombard had no explanation, and "Cancel Bombarding" stayed after the ships left. | A tooltip says how many ships, and until when. Only ships still there count. |
+
+Checked and fine: a server on the network is found and fills in the address; a
+wrong password is refused with the reason and can be tried again; an observer
+sees all empires on the map, their planets and fleets, can chat, leave, and join
+a running game again; bombarding, cancelling it, and its effect each turn.
+
+Left as it is:
+
+- Bombarding goes on over a planet whose population is gone, until cancelled,
+  and the attacker isn't told: the game's content only tells the owner.
+- Bombard ships carry no detector of their own: without another ship or planet
+  of the player's in range, even an easily seen planet is out of their sight.
+- Finding servers was tried with the server on the same computer only.

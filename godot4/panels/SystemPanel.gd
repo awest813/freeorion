@@ -656,7 +656,7 @@ func _planet_actions(planet: Dictionary) -> HFlowContainer:
 		button.text = text
 		var state: String = entry.get("state", "")
 		button.theme_type_variation = "GhostButton" if state == "pending" else "SegmentButton"
-		button.disabled = state in ["unaffordable", "restricted", "shielded"]
+		button.disabled = state in ["unaffordable", "restricted", "shielded", "hidden"]
 		if action == "colonize" and state == "available":
 			button.tooltip_text = (
 				"%s (%s)" % [entry.get("ship_name", ""), tr(entry.get("species", ""))]
@@ -667,6 +667,8 @@ func _planet_actions(planet: Dictionary) -> HFlowContainer:
 			button.tooltip_text = invade_tooltip(entry)
 			if too_few_troops(entry) and not button.disabled:
 				button.add_theme_color_override("font_color", FOUi.tokens.warning)
+		elif action == "bombard":
+			button.tooltip_text = bombard_tooltip(entry)
 		button.pressed.connect(planet_action_requested.emit.bind(planet_id, action))
 		flow.add_child(button)
 	return flow
@@ -680,8 +682,11 @@ static func too_few_troops(entry: Dictionary) -> bool:
 ## The invade button's tooltip: how many ships land with how many troops, and
 ## whether they are too few; or that shields keep them off.
 static func invade_tooltip(entry: Dictionary) -> String:
-	if entry.get("state", "") == "shielded":
-		return _tr("PLANET_REFUSED_SHIELDED")
+	match entry.get("state", ""):
+		"shielded":
+			return _tr("PLANET_REFUSED_SHIELDED")
+		"hidden":
+			return _tr("PLANET_REFUSED_HIDDEN")
 	var text := (
 		_tr("PLANET_INVADE_DETAIL")
 		. replace("%1%", str(int(entry.get("ships", 0))))
@@ -689,6 +694,14 @@ static func invade_tooltip(entry: Dictionary) -> String:
 		. replace("%3%", _defenders_text(entry.get("defenders", 0.0)))
 	)
 	return text + ("\n" + _tr("PLANET_INVADE_TOO_FEW") if too_few_troops(entry) else "")
+
+
+## The bombard button's tooltip: how many ships, and that they go on doing it;
+## or that the planet is hidden from the player.
+static func bombard_tooltip(entry: Dictionary) -> String:
+	if entry.get("state", "") == "hidden":
+		return _tr("PLANET_REFUSED_HIDDEN")
+	return _tr("PLANET_BOMBARD_DETAIL").replace("%1%", str(int(entry.get("ships", 0))))
 
 
 # Troops are rounded down and defenders up, as more must land than defend.
@@ -751,7 +764,7 @@ static func action_text(action: String, entry: Dictionary) -> String:
 				)
 		["colonize", "pending"]:
 			text = _tr("PL_CANCEL_COLONIZE")
-		["invade", "available"], ["invade", "shielded"]:
+		["invade", "available"], ["invade", "shielded"], ["invade", "hidden"]:
 			text = (_tr("PL_INVADE").replace("%1%", _troops_text(entry.get("troops", 0.0))).replace(
 				"%2%", _defenders_text(entry.get("defenders", 0.0))
 			))
@@ -770,7 +783,7 @@ static func action_text(action: String, entry: Dictionary) -> String:
 			text = _tr("PL_ANNEXABLE").replace("%1%", "%.1f" % entry.get("cost", 0.0))
 		["annex", "restricted"]:
 			text = _tr("PL_ANNEXATION_RESTRICTED")
-		["bombard", "available"]:
+		["bombard", "available"], ["bombard", "hidden"]:
 			text = _tr("PL_BOMBARD")
 		["bombard", "pending"]:
 			text = _tr("PL_CANCEL_BOMBARD")

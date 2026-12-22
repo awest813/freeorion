@@ -115,3 +115,10 @@ func test_focus_and_queue_on_selected_planets():
 		PackedInt32Array(own)
 	)
 	assert_eq(fake.enqueued.size(), own.size())
+
+
+func test_someone_watching_sees_everyones_objects():
+	assert_true(screen._only_mine.button_pressed)
+	screen.set_spectating(true)
+	assert_false(screen._only_mine.button_pressed)
+	assert_false(screen._only_mine.visible, "Nothing is theirs")
