@@ -27,6 +27,13 @@ namespace {
         return meter ? meter->Current() : 0.0f;
     }
 
+    // What there is to fight with now. Next turn's estimate (MeterValue)
+    // regrows or repairs what attackers shot down.
+    float MeterNow(const UniverseObject& object, MeterType type) {
+        const auto* meter = object.GetMeter(type);
+        return meter ? meter->Initial() : 0.0f;
+    }
+
     std::string_view AggressionName(FleetAggression aggression) {
         switch (aggression) {
         case FleetAggression::FLEET_PASSIVE:     return "passive";
@@ -110,9 +117,9 @@ namespace {
                 row["influence"] = MeterValue(*planet, MeterType::METER_INFLUENCE);
                 row["stability"] = MeterValue(*planet, MeterType::METER_HAPPINESS);
                 row["supply"] = MeterValue(*planet, MeterType::METER_SUPPLY);
-                row["defense"] = MeterValue(*planet, MeterType::METER_DEFENSE);
-                row["shield"] = MeterValue(*planet, MeterType::METER_SHIELD);
-                row["troops"] = MeterValue(*planet, MeterType::METER_TROOPS);
+                row["defense"] = MeterNow(*planet, MeterType::METER_DEFENSE);
+                row["shield"] = MeterNow(*planet, MeterType::METER_SHIELD);
+                row["troops"] = MeterNow(*planet, MeterType::METER_TROOPS);
                 // More meters, as columns to choose (GG's object list has them all).
                 row["target_population"] = MeterValue(*planet, MeterType::METER_TARGET_POPULATION);
                 row["construction"] = MeterValue(*planet, MeterType::METER_CONSTRUCTION);
@@ -174,8 +181,8 @@ namespace {
                 for (const auto* ship : objects.findRaw<Ship>(fleet->ShipIDs())) {
                     if (!ship)
                         continue;
-                    structure += MeterValue(*ship, MeterType::METER_STRUCTURE);
-                    max_structure += MeterValue(*ship, MeterType::METER_MAX_STRUCTURE);
+                    structure += MeterNow(*ship, MeterType::METER_STRUCTURE);
+                    max_structure += MeterNow(*ship, MeterType::METER_MAX_STRUCTURE);
                     // Settling, landing, bombarding or being scrapped this turn.
                     const bool tasked = ship->OrderedColonizePlanet() != INVALID_OBJECT_ID ||
                         ship->OrderedInvadePlanet() != INVALID_OBJECT_ID ||
@@ -223,8 +230,8 @@ namespace {
                 row["fleet_id"] = ship->FleetID();
                 row["fleet_name"] = Name(ship->FleetID());
                 row["species"] = ToGodot(ship->SpeciesName());
-                row["structure"] = MeterValue(*ship, MeterType::METER_STRUCTURE);
-                row["max_structure"] = MeterValue(*ship, MeterType::METER_MAX_STRUCTURE);
+                row["structure"] = MeterNow(*ship, MeterType::METER_STRUCTURE);
+                row["max_structure"] = MeterNow(*ship, MeterType::METER_MAX_STRUCTURE);
                 row["armed"] = ship->IsArmed(context);
                 row["can_colonize"] = ship->CanColonize(universe, context.species);
                 row["hull"] = design ? ToGodot(UserString(design->Hull())) : godot::String();

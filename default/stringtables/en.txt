@@ -2853,11 +2853,22 @@ SYSTEM_PANEL_FLEETS
 SYSTEM_PANEL_FLEETS_ONE
 1 fleet here, %2% yours
 
+# %1% number of fleets detected in the system
+# %2% number of those that are the player's
+# %3% number of others' fleets that were there but aren't detected now
+SYSTEM_PANEL_FLEETS_UNSEEN
+Fleets detected: %1%, yours: %2%, unseen: %3%
+
 SYSTEM_PANEL_FLEET_LINE
 %1% · %2% ships
 
 SYSTEM_PANEL_FLEET_LINE_ONE_SHIP
 %1% · 1 ship
+
+# Another empire's fleet that was here but isn't detected now.
+# %1% turn number it was last detected
+SYSTEM_PANEL_FLEET_LAST_SEEN
+(turn %1%)
 
 SYSTEM_PANEL_FLEET_DESTINATION
 → %1%

@@ -37,9 +37,14 @@ const SUMMARY := [
 	["influence", "influence", "METER_INFLUENCE", true],
 	["stockpile", "stockpile", "METER_STOCKPILE", true],
 	["defense", "defense", "METER_DEFENSE", true],
+	["shield", "shield", "METER_SHIELD", false],
 	["troops", "troops", "METER_TROOPS", true],
 	["supply", "supply", "METER_SUPPLY", false],
 ]
+## Those listed for each own planet, and those of them that attackers wear
+## down: still shown at 0 where the planet has a maximum.
+const PLANET_METERS := ["industry", "research", "influence", "defense", "shield", "troops"]
+const BATTLE_METERS := ["defense", "shield", "troops"]
 
 ## Systems to pick from: [[id, name]] by name; GameShell sets it.
 var systems_provider: Callable = func() -> Array: return []
@@ -135,9 +140,16 @@ func show_data(data: Dictionary) -> void:
 	var fleets_total: int = data.get("fleets_total", 0)
 	var fleets_own: int = data.get("fleets_own", 0)
 	var fleets_key := "SYSTEM_PANEL_FLEETS_ONE" if fleets_total == 1 else "SYSTEM_PANEL_FLEETS"
-	_fleets.text = (tr(fleets_key).replace("%1%", str(fleets_total)).replace(
-		"%2%", str(fleets_own)
-	))
+	# Ones not detected now may be gone, or hidden and shooting.
+	var unseen: int = data.get("fleets", []).filter(func(f): return f.get("ghost", false)).size()
+	if unseen > 0:
+		fleets_key = "SYSTEM_PANEL_FLEETS_UNSEEN"
+	_fleets.text = (
+		tr(fleets_key)
+		. replace("%1%", str(fleets_total))
+		. replace("%2%", str(fleets_own))
+		. replace("%3%", str(unseen))
+	)
 	_notice.visible = false
 	_rebuild_fleet_list(data.get("fleets", []))
 
@@ -222,6 +234,12 @@ func _rebuild_fleet_list(fleets: Array) -> void:
 			button.theme_type_variation = "GhostButton"
 			button.icon = FOArt.swatch(fleet.get("owner_color", Color.WHITE), 10)
 			button.tooltip_text = fleet.get("owner_name", "")
+			if fleet.get("ghost", false):
+				# It may be long gone: say when it was last detected.
+				var seen := str(fleet.get("last_seen", 0))
+				button.text += " " + tr("SYSTEM_PANEL_FLEET_LAST_SEEN").replace("%1%", seen)
+				button.tooltip_text += "\n" + tr("PL_LAST_TURN_SEEN").replace("%1%", seen)
+				button.add_theme_color_override("font_color", FOUi.tokens.text_secondary)
 		_fleet_list.add_child(button)
 		still_listed = still_listed or fleet["id"] == _selected_fleet
 	# Fleets last seen on earlier turns can all be dismissed at once.
@@ -323,6 +341,8 @@ static func _planet_meters(planet: FOPlanet) -> Dictionary:
 	var meters := {}
 	for entry in SUMMARY:
 		meters[entry[0]] = planet.get_meter("METER_" + entry[0].to_upper())
+	for key in BATTLE_METERS:
+		meters["max_" + key] = planet.get_meter("METER_MAX_" + key.to_upper())
 	return meters
 
 
@@ -359,6 +379,7 @@ static func from_universe(id: int, ship_ids := PackedInt32Array()) -> Dictionary
 			)
 		)
 	var fleets_own := 0
+	var fleets_seen := 0
 	var fleets: Array[Dictionary] = []
 	var fleet_ids := system.get_fleet_ids()
 	for fleet_id in fleet_ids:
@@ -368,6 +389,9 @@ static func from_universe(id: int, ship_ids := PackedInt32Array()) -> Dictionary
 		var own := fleet.get_owner_id() == empire_id
 		if own:
 			fleets_own += 1
+		var ghost := not own and FOOrders.is_sensor_ghost(fleet_id)
+		if not ghost:
+			fleets_seen += 1
 		var destination := ""
 		var destination_id := fleet.get_final_destination_id()
 		if destination_id >= 0 and destination_id != fleet.get_system_id():
@@ -378,7 +402,13 @@ static func from_universe(id: int, ship_ids := PackedInt32Array()) -> Dictionary
 			. push_back(
 				{
 					"id": fleet_id,
-					"name": fleet.get_name(),
+					# Whose it is says more than "Foreign fleet".
+					"name":
+					(
+						fleet.get_name()
+						if own or fleet.get_owner_id() < 0
+						else FOUniverse.get_empire_name(fleet.get_owner_id())
+					),
 					"ships": fleet.get_ship_ids().size(),
 					"ship_ids": fleet.get_ship_ids(),
 					"own": own,
@@ -390,7 +420,8 @@ static func from_universe(id: int, ship_ids := PackedInt32Array()) -> Dictionary
 						else TranslationServer.translate("MONSTERS")
 					),
 					"destination": destination,
-					"ghost": not own and FOOrders.is_sensor_ghost(fleet_id),
+					"ghost": ghost,
+					"last_seen": FOOrders.last_seen_turn(fleet_id),
 				}
 			)
 		)
@@ -401,7 +432,7 @@ static func from_universe(id: int, ship_ids := PackedInt32Array()) -> Dictionary
 		"name": system.get_name(),
 		"star_type": system.get_star_type(),
 		"planets": planets,
-		"fleets_total": fleet_ids.size(),
+		"fleets_total": fleets_seen,
 		"fleets_own": fleets_own,
 	}
 
@@ -473,6 +504,8 @@ func _build() -> void:
 	box.add_child(_planets)
 	box.add_child(HSeparator.new())
 	_fleets = _label("", "SecondaryLabel")
+	# Long translations must not widen the panel.
+	_fleets.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	box.add_child(_fleets)
 	_fleet_list = VBoxContainer.new()
 	box.add_child(_fleet_list)
@@ -572,11 +605,18 @@ func _planet_row(planet: Dictionary) -> Control:
 		chips.add_theme_constant_override("h_separation", FOUi.tokens.space_2)
 		for entry in SUMMARY:
 			var value: float = meters.get(entry[0], 0.0)
-			if (
-				value > 0.0
-				and entry[0] in ["industry", "research", "influence", "defense", "troops"]
-			):
-				chips.add_child(_meter_chip(entry, "%.1f" % value, tr(entry[2])))
+			var most: float = meters.get("max_" + entry[0], 0.0)
+			if not entry[0] in PLANET_METERS or (value <= 0.0 and most <= 0.0):
+				continue
+			var tooltip := tr(entry[2])
+			if most > 0.0:
+				tooltip += ": %.1f / %.1f" % [value, most]
+			var chip := _meter_chip(entry, "%.1f" % value, tooltip)
+			if value <= 0.0:
+				(chip.get_child(1) as Label).add_theme_color_override(
+					"font_color", FOUi.tokens.warning
+				)
+			chips.add_child(chip)
 		if chips.get_child_count() > 0:
 			text.add_child(chips)
 		else:

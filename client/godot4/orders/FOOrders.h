@@ -54,6 +54,9 @@ public:
     /** Whether \a object_id is a sensor ghost: not the player's, and not
         seen this turn (GG's "dismiss sensor ghost"). */
     static bool is_sensor_ghost(int object_id);
+
+    /** The turn \a object_id was last detected by the player's empire. */
+    static int last_seen_turn(int object_id);
     /** Forget sensor ghost \a object_id (a fleet; a lone ship's fleet). */
     static bool forget(int object_id);
     /** Empires at peace with the player that have something at the own

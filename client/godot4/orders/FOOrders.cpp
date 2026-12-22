@@ -25,6 +25,7 @@ void FOOrders::_bind_methods() {
     ClassDB::bind_static_method(cls, D_METHOD("get_order_count"), &FOOrders::get_order_count);
     ClassDB::bind_static_method(cls, D_METHOD("revert_all"), &FOOrders::revert_all);
     ClassDB::bind_static_method(cls, D_METHOD("is_sensor_ghost", "object_id"), &FOOrders::is_sensor_ghost);
+    ClassDB::bind_static_method(cls, D_METHOD("last_seen_turn", "object_id"), &FOOrders::last_seen_turn);
     ClassDB::bind_static_method(cls, D_METHOD("forget", "object_id"), &FOOrders::forget);
     ClassDB::bind_static_method(cls, D_METHOD("get_give_targets", "object_id"), &FOOrders::get_give_targets);
     ClassDB::bind_static_method(cls, D_METHOD("give_to_empire", "object_id", "recipient"), &FOOrders::give_to_empire);
@@ -190,9 +191,14 @@ bool FOOrders::is_sensor_ghost(int object_id) {
     const auto* object = context.ContextObjects().getRaw(object_id);
     if (!object || object->OwnedBy(app->EmpireID()))
         return false;
-    const int last_seen = context.ContextUniverse().GetObjectVisibilityTurnByEmpire(
-        object_id, app->EmpireID(), Visibility::VIS_BASIC_VISIBILITY);
+    const int last_seen = last_seen_turn(object_id);
     return last_seen != INVALID_GAME_TURN && last_seen < context.current_turn;
+}
+
+int FOOrders::last_seen_turn(int object_id) {
+    const auto* app = ClientApp::GetApp();
+    return app ? app->GetContext().ContextUniverse().GetObjectVisibilityTurnByEmpire(
+        object_id, app->EmpireID(), Visibility::VIS_BASIC_VISIBILITY) : INVALID_GAME_TURN;
 }
 
 bool FOOrders::forget(int object_id) {

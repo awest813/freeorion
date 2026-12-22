@@ -729,3 +729,22 @@ Checked and fine:
 - **The siege:** the combat reports, the attacked planets in the feed, and the ground battle and capture alerts all appeared and named the right planets and empires.
 - **After the capture:** the planet was listed as the player's, with its focus picker, and its defence, shields and troops grew again from the next turn.
 - **Several targets:** once two ships were ordered to Huachuca IV, the other planets' buttons offered only the third ship's 6 troops, in amber.
+
+## Defending against an attack
+
+A game set up to be attacked: 16 stars, three AIs at the highest aggression, no natives or monsters (setup options were restored afterwards). A player who builds only outposts was first attacked on turn 30, and besieged at Ireta α from turn 67. It had lost all five planets there by turn 132, and nothing more by turn 260. From saves of that game the player then fought. With cruisers posted there before the siege the Dominion never came. Sent into the siege, one relief fleet was wiped out on turn 103, a second destroyed some attackers on turn 125, and its survivors were gone by turn 142.
+
+| Found | Fix |
+|-------|-----|
+| A besieged planet looked defended. The system panel and the objects list gave next turn's estimate of defence, shields and troops, which regrows what attackers shot down: 6 and 8 where the planet had 0 and 0. Ship structure likewise included next turn's repairs. The same estimate made the objects list disagree with the Invade button (2.5 troops against 1.5). | These show what there is now. The planet panel still gives now and next. |
+| The system panel didn't list a planet's shields, and a meter at 0 vanished. | Shields are listed on own planets. Defence, shields and troops that are down to 0 still show, in amber, with the maximum in the tooltip. |
+| Other empires' fleets had no name in the system panel: "· 3 ships". | They are listed by empire: "Dominion · 3 ships". Elsewhere they are "Foreign fleet" or "Monsters", as in the original client. |
+| Fleets last detected dozens of turns ago were listed and counted as if they were there. | They are dimmed and give the turn they were last detected, "Administration · 6 ships (turn 103)". The line above counts detected and undetected fleets apart. |
+
+Checked and fine:
+- **Alerts and the feed:** attacked planets, destroyed and damaged ships, ground battles and captures were all reported, with the right names.
+- **After losing planets or a whole fleet:** no stale panels, and the top bar's ship count followed.
+
+Left as it is:
+- **Hidden attackers:** a ship too stealthy to detect shows itself only while it shoots, so it is listed with the turn before, among the fleets not detected now.
+- **Losing the capital, or the game:** the AIs never got that far.

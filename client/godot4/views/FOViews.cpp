@@ -170,7 +170,9 @@ bool FOFleet::is_valid() const
 
 godot::String FOFleet::get_name() const {
     const auto* fleet = Lookup<Fleet>(m_id);
-    return fleet ? ToGodot(fleet->Name()) : godot::String();
+    const auto* app = ClientApp::GetApp();
+    // Others' fleets have no name the player knows: "Foreign fleet", "Monsters".
+    return fleet && app ? ToGodot(fleet->PublicName(app->EmpireID(), app->GetUniverse())) : godot::String();
 }
 
 godot::Vector2 FOFleet::get_position() const {
@@ -413,7 +415,8 @@ bool FOShip::is_valid() const
 
 godot::String FOShip::get_name() const {
     const auto* ship = Lookup<Ship>(m_id);
-    return ship ? ToGodot(ship->Name()) : godot::String();
+    const auto* app = ClientApp::GetApp();
+    return ship && app ? ToGodot(ship->PublicName(app->EmpireID(), app->GetUniverse())) : godot::String();
 }
 
 int FOShip::get_fleet_id() const {
@@ -458,13 +461,13 @@ godot::String FOShip::get_species_name() const {
 double FOShip::get_structure() const {
     const auto* ship = Lookup<Ship>(m_id);
     const auto* meter = ship ? ship->GetMeter(MeterType::METER_STRUCTURE) : nullptr;
-    return meter ? meter->Current() : 0.0;
+    return meter ? meter->Initial() : 0.0;  // now, not after next turn's repairs
 }
 
 double FOShip::get_max_structure() const {
     const auto* ship = Lookup<Ship>(m_id);
     const auto* meter = ship ? ship->GetMeter(MeterType::METER_MAX_STRUCTURE) : nullptr;
-    return meter ? meter->Current() : 0.0;
+    return meter ? meter->Initial() : 0.0;
 }
 
 double FOShip::get_speed() const {
@@ -595,7 +598,13 @@ double FOPlanet::get_meter(const godot::String& meter_name) const {
         const auto type = static_cast<MeterType>(i);
         if (::to_string(type) == wanted) {
             const auto* meter = planet->GetMeter(type);
-            return meter ? meter->Current() : 0.0;
+            if (!meter)
+                return 0.0;
+            // What a planet fights with is what it has now: next turn's
+            // estimate regrows what attackers shot down.
+            const bool now = type == MeterType::METER_DEFENSE || type == MeterType::METER_SHIELD ||
+                type == MeterType::METER_TROOPS;
+            return now ? meter->Initial() : meter->Current();
         }
     }
     return 0.0;
