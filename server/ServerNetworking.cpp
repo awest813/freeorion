@@ -147,26 +147,6 @@ PlayerConnection::PlayerConnection(boost::asio::io_context& io_context,
     m_disconnected_callback(disconnected_callback)
 {}
 
-namespace {
-    struct AsyncCloseClosure {
-        AsyncCloseClosure(boost::optional<boost::asio::ip::tcp::socket> &&socket, int id) :
-            m_socket(std::move(socket)),
-            m_id(id)
-        {}
-
-        void operator()() {
-            if (m_socket) {
-                TraceLogger(network) << "Asynchronously closing socket for player id " << m_id;
-                m_socket->close();
-                TraceLogger(network) << "Socket closed for player id " << m_id;
-            }
-        }
-    private:
-        boost::optional<boost::asio::ip::tcp::socket> m_socket;
-        const int m_id;
-    };
-}
-
 PlayerConnection::~PlayerConnection() {
     boost::system::error_code error;
     m_socket->shutdown(boost::asio::ip::tcp::socket::shutdown_both, error);
@@ -191,7 +171,10 @@ PlayerConnection::~PlayerConnection() {
         }
     }
 
-    std::thread(AsyncCloseClosure(std::move(m_socket), m_ID)).detach();
+    // Without lingering, closing doesn't wait, and what was sent still arrives.
+    // Not left to another thread: it could outlive the io_context at exit.
+    m_socket->set_option(boost::asio::socket_base::linger(false, 0), error);
+    m_socket->close(error);
 }
 
 bool PlayerConnection::EstablishedPlayer() const noexcept
@@ -789,7 +772,9 @@ void ServerNetworking::AcceptPlayerMessagingConnection(PlayerConnectionPtr playe
 void ServerNetworking::DisconnectImpl(PlayerConnectionPtr player_connection) {
     DebugLogger(network) << "ServerNetworking::DisconnectImpl : disconnecting player "
                          << player_connection->PlayerID();
-    m_player_connections.erase(player_connection);
+    // The server may have disconnected the player itself before the socket closed.
+    if (m_player_connections.erase(player_connection) == 0)
+        return;
     m_disconnected_callback(player_connection);
 }
 

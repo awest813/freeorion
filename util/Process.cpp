@@ -216,5 +216,10 @@ void Process::Impl::Kill() {
     DebugLogger() << "Process::Impl::Kill done";
 }
 
-void Process::Impl::Free()
-{ m_free = true; }
+void Process::Impl::Free() {
+    if (m_free)
+        return;
+    m_free = true;
+    // Else destroying m_child terminates the process.
+    m_child.detach();
+}

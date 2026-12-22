@@ -847,11 +847,19 @@ void ShipDesign::BuildStatCaches() {
     }
 }
 
+namespace {
+    // FOCS strings can't contain a double quote, nor escape one.
+    std::string Unquoted(std::string text) {
+        std::replace(text.begin(), text.end(), '"', '\'');
+        return text;
+    }
+}
+
 std::string ShipDesign::Dump(uint8_t ntabs) const {
     std::string retval = DumpIndent(ntabs) + "ShipDesign\n";
-    retval += DumpIndent(ntabs+1) + "name = \"" + m_name + "\"\n";
+    retval += DumpIndent(ntabs+1) + "name = \"" + Unquoted(m_name) + "\"\n";
     retval += DumpIndent(ntabs+1) + "uuid = \"" + boost::uuids::to_string(m_uuid) + "\"\n";
-    retval += DumpIndent(ntabs+1) + "description = \"" + m_description + "\"\n";
+    retval += DumpIndent(ntabs+1) + "description = \"" + Unquoted(m_description) + "\"\n";
 
     if (!m_name_desc_in_stringtable)
         retval += DumpIndent(ntabs+1) + "NoStringtableLookup\n";
