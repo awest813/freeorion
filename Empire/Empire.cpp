@@ -1022,7 +1022,7 @@ void Empire::Eliminate(EmpireManager& empires, int current_turn) {
     // m_available_ship_hulls;
     // m_explored_systems;
     // m_known_ship_designs;
-    m_blobbed_sitreps.clear();
+    // m_blobbed_sitreps; the last ones tell the player how the empire fell
 
     m_industry_pool.SetObjects({});
     m_research_pool.SetObjects({});

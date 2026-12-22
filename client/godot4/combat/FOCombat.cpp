@@ -95,6 +95,20 @@ namespace {
         return nodes;
     }
 
+    // Who owned each object that shot or was shot at, at the time: a planet may
+    // have been captured since.
+    void OwnersThen(const CombatEvent& event, int viewing_empire_id, std::map<int, int>& owners, int depth) {
+        if (const auto* fire = dynamic_cast<const WeaponFireEvent*>(&event)) {
+            owners.emplace(fire->attacker_id, fire->attacker_owner_id);
+            owners.emplace(fire->target_id, fire->target_owner_id);
+        }
+        if (event.IsEmpty() || depth >= MAX_EVENT_DEPTH)
+            return;
+        for (const auto* sub_event : event.SubEvents(viewing_empire_id))
+            if (sub_event)
+                OwnersThen(*sub_event, viewing_empire_id, owners, depth + 1);
+    }
+
     // Damage dealt per attacking empire, from every weapon fired in the log.
     void SumDamage(const CombatEvent& event, int viewing_empire_id, std::map<int, float>& damage, int depth) {
         if (const auto* fire = dynamic_cast<const WeaponFireEvent*>(&event))
@@ -221,17 +235,23 @@ namespace {
 
         // Sides: one per owner of a participant; the player's side first.
         // Ships and planets fight; the log also lists the system and fleets.
+        std::map<int, int> owners_then;
+        for (const auto& event : log.combat_events)
+            if (event)
+                OwnersThen(*event, viewer, owners_then, 0);
         std::map<int, std::vector<int>> units_by_owner;
         for (const int object_id : log.object_ids) {
             const auto* object = context.ContextObjects().getRaw(object_id);
             if (object && (object->ObjectType() == UniverseObjectType::OBJ_SHIP ||
                            object->ObjectType() == UniverseObjectType::OBJ_PLANET))
             {
-                units_by_owner[object->Owner()].push_back(object_id);
+                const auto then_it = owners_then.find(object_id);
+                units_by_owner[then_it != owners_then.end() ? then_it->second : object->Owner()].push_back(object_id);
             }
         }
 
         godot::Array sides;
+        godot::Array unowned;  // often bystanders: listed last
         for (const auto& [owner, unit_ids] : units_by_owner) {
             godot::Dictionary side;
             side["empire_id"] = owner;
@@ -288,9 +308,12 @@ namespace {
                 side["unit_list"] = units;
             if (owner == viewer)
                 sides.push_front(side);
+            else if (owner == ALL_EMPIRES)
+                unowned.push_back(side);
             else
                 sides.push_back(side);
         }
+        sides.append_array(unowned);
         result["sides"] = sides;
 
         if (with_details) {

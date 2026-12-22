@@ -763,3 +763,20 @@ cleared): no AI took one in over 180 turns.
 - The defeat dialog said "1 planets"; its summary reads "planets: 1".
 - Queue items at a lost planet say they can't be produced there, and every
   screen opens without a capital.
+
+## A game played to victory
+
+Played from turn 1 by a script giving a player's orders (15 systems, one
+"Beginner" AI, default rules): expansion, research, own designs, a siege and
+the capture of the rival's capital, won on turn 160. Two games against a
+"Typical" AI before it weren't won; one was lost on turn 190, capital captured.
+
+- The victory dialog, Keep playing, further turns, and saving and reloading a
+  won game work; the dialog isn't repeated.
+- Combat reports sorted planets by who owns them today, so a captured capital
+  joined its captor's side of the battles for it. They go by the owner at the
+  time, from the log's shots, and list unowned bystanders last.
+- A fleet stopped by several blockading fleets had one identical line in the
+  turn's events for each. Repeats are dropped.
+- An empire's reports were cleared as it was eliminated, so the loser never
+  read that the capital was captured. They are kept.

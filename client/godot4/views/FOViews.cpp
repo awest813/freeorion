@@ -690,6 +690,9 @@ godot::Array FOUniverse::get_sitreps(int turn) {
         turn = app->CurrentTurn();
     const auto& context = app->GetContext();
     const auto& fixed_infos = empire->SitRepFixedInfos();
+    // The server reports a blockade once per blockading fleet, in the same
+    // words (links included): repeats say nothing new.
+    std::set<std::string> seen;
     for (const auto& [turn_and_fixed_idx, params_lists] : empire->SitReps()) {
         const auto [sitrep_turn, fixed_idx] = turn_and_fixed_idx;
         if (sitrep_turn != turn || fixed_idx >= fixed_infos.size())
@@ -697,7 +700,7 @@ godot::Array FOUniverse::get_sitreps(int turn) {
         for (const auto& params : params_lists) {
             SitRepEntry sitrep(fixed_infos[fixed_idx], SitRepEntry::UniqueInfo(params.ToStringVector(), turn));
             auto [text, valid] = sitrep.GetTextAndValidity(context);
-            if (!valid)
+            if (!valid || !seen.insert(text).second)
                 continue;
             godot::Dictionary entry;
             entry["text"] = ToGodot(text);
