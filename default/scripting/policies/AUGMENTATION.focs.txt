@@ -12,6 +12,7 @@ Policy
             scope = And [
                 Planet
                 OwnedBy empire = Source.Owner
+                Species
                 Not Planet environment = [Uninhabitable]
             ]
             priority = [[TARGET_POPULATION_OVERRIDE_PRIORITY]]

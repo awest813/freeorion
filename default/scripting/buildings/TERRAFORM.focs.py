@@ -220,19 +220,13 @@ _build_cost = (
     )
     # Giving a discount to amend opportunity cost by not multi-stepping
     # per extra step 10%, fast linear formula
+    * (1 - 0.1 * (PlanetTypeDifference(from_=Target.PlanetType, to=Target.NextBestPlanetType) - 1))
+    * BUILDING_COST_MULTIPLIER
     * (
         1
-        - 0.1
-        * (PlanetTypeDifference(from_=Target.PlanetType, to=Target.NextBestPlanetType) - 1)
-        * BUILDING_COST_MULTIPLIER
-        * (
-            1
-            + (
-                2
-                * StatisticIf(
-                    float, condition=IsSource & EmpireHasAdoptedPolicy(empire=Source.Owner, name="PLC_ENVIRONMENTALISM")
-                )
-            )
+        + 2
+        * StatisticIf(
+            float, condition=IsSource & EmpireHasAdoptedPolicy(empire=Source.Owner, name="PLC_ENVIRONMENTALISM")
         )
     )
 )

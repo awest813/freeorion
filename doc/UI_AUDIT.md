@@ -965,3 +965,28 @@ The sound was measured by recording the Master bus while each sound played.
 
 Not heard by ear: the container has no audio device, so levels are measured,
 not judged.
+
+## What each policy does
+
+Every policy's script was read against its description, then two games with a
+rotation of policies logged each change a policy made to planets and ships, and
+the production and research costs before and after.
+
+| Found | Fix |
+|-------|-----|
+| "Terraform to best type" ignored the building cost rule and Environmentalism's 3x: both had slipped into its discount for several steps, so Environmentalism made long projects cheaper. | Both multiply the whole cost, as for the other terraform projects; seen at 3x. |
+| Augmentation gave outposts a target population. | Only planets with a species. |
+| Martial Law's text says per maximum troops; the game uses the troops there now. | Text (en, fr, ru). |
+| Terraforming's text multiplies its research bonus by the square root of population; the game doesn't. The 40% lower cost was not mentioned. | Text (en, fr, ru; the cost in en). |
+| Insurgency also unsettles natives, Capital Markets' debt penalty spares Exobots, Necessity stops below 0 stability; none was mentioned. | Text (en). |
+| "Decreases ... by -10" in seven texts. | "Decreases ... (-10)", as other texts do. |
+
+Measured as described: all others but those below. Propaganda's -1 to enemies
+needs them to see something of the adopter now; seen with the capital's
+detection range raised for the test. Charge was seen with its speed limit lowered from
+120 to 70, as no ship in the game reached it.
+
+Read, not seen in play: Allied Repair (needs an ally), Black Markets (an unhappy
+influence planet near a luxury its people like), Feudalism (natives of the
+player's own species), Capital Markets' exports and debt penalty, Bureaucracy's
+cost of changing focus and Racial Purity's block on foci.

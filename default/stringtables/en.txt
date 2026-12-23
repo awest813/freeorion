@@ -15467,7 +15467,7 @@ The highest-populated of the qualified planets will receive, regardless of focus
 • Increases [[metertype METER_TARGET_CONSTRUCTION]] by [[value METROPOLES_TARGET_CONSTRUCTION_FLAT]].
 • Increases [[metertype METER_MAX_SUPPLY]] by [[value METROPOLES_MAX_SUPPLY_FLAT]].
 but also has a penalty:
-• Decreases [[metertype METER_MAX_STOCKPILE]] by [[value METROPOLES_MAX_STOCKPILE_FLAT]].
+• Decreases [[metertype METER_MAX_STOCKPILE]] ([[value METROPOLES_MAX_STOCKPILE_FLAT]]).
 
 Additionally, other planets (with lower than the highest population planets, including all with less than [[value METROPOLES_MINIMUM_POPULATION]] population or less than [[value METROPOLES_MIN_STABILITY]] stability) have a penalty applied:
 • Decreases [[metertype METER_TARGET_HAPPINESS]] by [[value METROPOLES_STABILITY_PENALTY]].'''
@@ -15584,8 +15584,8 @@ PLC_ENVIRONMENTALISM
 Environmentalism
 
 PLC_ENVIRONMENTALISM_DESC
-'''• Decreases [[metertype METER_CONSTRUCTION]] by [[value PLC_ENVIRONMENTALISM_TARGET_CONSTRUCTION_TERRAFORMED_FLAT]], [[metertype METER_TARGET_HAPPINESS]] by [[value PLC_ENVIRONMENTALISM_TARGET_HAPPINESS_FLAT]] and [[metertype METER_TARGET_INFLUENCE]] by [[value PLC_ENVIRONMENTALISM_TARGET_INFLUENCE_FLAT]] on planets that have been terraformed, or otherwise changed from their original environment.
-• Decreases [[metertype METER_TARGET_INDUSTRY]] by [[value PLC_ENVIRONMENTALISM_TARGET_INDUSTRY_FLAT]] and [[metertype METER_CONSTRUCTION]] by [[value PLC_ENVIRONMENTALISM_TARGET_CONSTRUCTION_FLAT]] on populated planets.
+'''• Decreases [[metertype METER_CONSTRUCTION]] ([[value PLC_ENVIRONMENTALISM_TARGET_CONSTRUCTION_TERRAFORMED_FLAT]]), [[metertype METER_TARGET_HAPPINESS]] ([[value PLC_ENVIRONMENTALISM_TARGET_HAPPINESS_FLAT]]) and [[metertype METER_TARGET_INFLUENCE]] ([[value PLC_ENVIRONMENTALISM_TARGET_INFLUENCE_FLAT]]) on planets that have been terraformed, or otherwise changed from their original environment.
+• Decreases [[metertype METER_TARGET_INDUSTRY]] ([[value PLC_ENVIRONMENTALISM_TARGET_INDUSTRY_FLAT]]) and [[metertype METER_CONSTRUCTION]] ([[value PLC_ENVIRONMENTALISM_TARGET_CONSTRUCTION_FLAT]]) on populated planets.
 • Boosts [[metertype METER_TARGET_HAPPINESS]] by [[value PLC_ENVIRONMENTALISM_TARGET_HAPPINESS_ORIGINAL_FLAT]], [[metertype METER_TARGET_INFLUENCE]] by [[value PLC_ENVIRONMENTALISM_TARGET_INFLUENCE_ORIGINAL_FLAT]], [[metertype METER_TARGET_RESEARCH]] by [[value PLC_ENVIRONMENTALISM_TARGET_RESEARCH_ORIGINAL_FLAT]] and [[metertype METER_STEALTH]] by [[value PLC_ENVIRONMENTALISM_STEALTH_ORIGINAL_FLAT]] on planets that have not been terraformed, contain no buildings and are not industry-focused.
 • Makes terraforming a planet 3x as expensive.'''
 
@@ -15596,11 +15596,11 @@ PLC_TERRAFORMING
 Terraforming
 
 PLC_TERRAFORMING_DESC
-'''• Decreases the minimum time to produce Terraforming projects on planets. Projects are unlocked by [[tech GRO_TERRAFORM]].
+'''• Decreases the cost of Terraforming projects on planets by 40% and halves their minimum time. Projects are unlocked by [[tech GRO_TERRAFORM]].
 • Boosts [[metertype METER_TARGET_HAPPINESS]] on terraformed planets by [[value PLC_TERRAFORMING_TARGET_HAPPINESS_ORIGINAL_FLAT]] per step they have been terraformed away from their original planet type
 • Boosts [[metertype METER_TARGET_INFLUENCE]] on planets set to [[encyclopedia INFLUENCE_FOCUS_TITLE]] by [[value PLC_TERRAFORMING_TARGET_INFLUENCE_ORIGINAL_FLAT]] per step they have been terraformed away from their original planet type
-• Boosts [[metertype METER_TARGET_RESEARCH]] on planets set to [[encyclopedia RESEARCH_FOCUS_TITLE]] by the square root of [[metertype METER_POPULATION]] times [[value PLC_TERRAFORMING_TARGET_RESEARCH_SCALING]] per step they have been terraformed away from their original planet type
-Artificial planets count as having been terraformed [[value PLC_TERRAFORMING_ARTIFICIAL_PLANET_DISTANCE]] steps regardless of there current environment.'''
+• Boosts [[metertype METER_TARGET_RESEARCH]] on planets set to [[encyclopedia RESEARCH_FOCUS_TITLE]] by [[value PLC_TERRAFORMING_TARGET_RESEARCH_SCALING]] per step they have been terraformed away from their original planet type
+Artificial planets count as having been terraformed [[value PLC_TERRAFORMING_ARTIFICIAL_PLANET_DISTANCE]] steps regardless of their current environment.'''
 
 PLC_TERRAFORMING_SHORT_DESC
 Speeds up terraforming
@@ -15635,7 +15635,7 @@ PLC_CHECKPOINTS_DESC
 
 The decrease depends on the time this policy is adopted, decreasing [[metertype METER_STEALTH]] by 1 per turn up to [[value PLC_CHECKPOINTS_MAX_STEALTH_MALUS]].
 
-Decreases [[metertype METER_TARGET_INFLUENCE]] by [[value PLC_CHECKPOINTS_TARGET_INFLUENCE_FLAT]] on populated planets owned by empire.'''
+Decreases [[metertype METER_TARGET_INFLUENCE]] ([[value PLC_CHECKPOINTS_TARGET_INFLUENCE_FLAT]]) on populated planets owned by empire.'''
 
 PLC_CHECKPOINTS_SHORT_DESC
 Improves Detection / Costs Influence
@@ -15656,7 +15656,7 @@ PLC_ENGINEERING
 Engineering Corps
 
 PLC_ENGINEERING_DESC
-Reduces the "upkeep" cost of ships by half, so that the cost of producing more ships does not increase as quickly with fleet size, at the cost of [[value PLC_ENGINEERING_TARGET_INFLUENCE_FLAT]] IP per turn per ship.
+Reduces the "upkeep" cost of ships by half, so that the cost of producing more ships does not increase as quickly with fleet size, but each ship costs influence ([[value PLC_ENGINEERING_TARGET_INFLUENCE_FLAT]] IP per turn).
 
 PLC_ENGINEERING_SHORT_DESC
 Reduces Fleet Upkeep / Costs Influence
@@ -15697,9 +15697,9 @@ Planets with the capital's species have various bonuses applied:
 • Increases [[metertype METER_TARGET_INFLUENCE]] of influence-focused planets by [[value PLC_RACIAL_PURITY_TARGET_INFLUENCE_SELF]].
 • If the capital species is xenophobic, removes the xenophobic harassment and frenzy between that species and the rest of owned planets.
 
-Planets with species different from [[species SP_EXOBOT]] or the capital's species have various penalities applied:
-• Reduces [[metertype METER_TARGET_HAPPINESS]] by [[value PLC_RACIAL_PURITY_TARGET_STABILITY_OTHER]]
-• Reduces [[metertype METER_TARGET_INFLUENCE]] by [[value PLC_RACIAL_PURITY_TARGET_INFLUENCE_OTHER]]
+Planets with species different from [[species SP_EXOBOT]] or the capital's species have various penalties applied:
+• Reduces [[metertype METER_TARGET_HAPPINESS]] ([[value PLC_RACIAL_PURITY_TARGET_STABILITY_OTHER]])
+• Reduces [[metertype METER_TARGET_INFLUENCE]] ([[value PLC_RACIAL_PURITY_TARGET_INFLUENCE_OTHER]])
 • Disables [[encyclopedia INFLUENCE_FOCUS_TITLE]] and [[encyclopedia RESEARCH_FOCUS_TITLE]]
 
 Oppression also allows the empire to force other species to work harder, increasing their [[metertype METER_TARGET_INDUSTRY]] by [[value PLC_RACIAL_PURITY_TARGET_INDUSTRY_OTHER]] per [[metertype METER_POPULATION]].
@@ -15796,8 +15796,8 @@ Martial Law
 
 PLC_MARTIAL_LAW_DESC
 '''• Decreases populated planets' supply range by [[value PLC_MARTIAL_LAW_SUPPLY_PENALTY]]
-• Increases populated planets' [[metertype METER_TARGET_HAPPINESS]] by [[value PLC_MARTIAL_LAW_STABILITY_PER_TROOPS]] per [[metertype METER_MAX_TROOPS]]
-• Decreases populated planets' [[metertype METER_TARGET_RESEARCH]] by [[value PLC_MARTIAL_LAW_STABILITY_PER_TROOPS]] per [[metertype METER_MAX_TROOPS]]'''
+• Increases populated planets' [[metertype METER_TARGET_HAPPINESS]] by [[value PLC_MARTIAL_LAW_STABILITY_PER_TROOPS]] per [[metertype METER_TROOPS]]
+• Decreases populated planets' [[metertype METER_TARGET_RESEARCH]] by [[value PLC_MARTIAL_LAW_STABILITY_PER_TROOPS]] per [[metertype METER_TROOPS]]'''
 
 PLC_MARTIAL_LAW_SHORT_DESC
 Increases stability with troops
@@ -15818,7 +15818,7 @@ PLC_INSURGENCY
 Insurgency
 
 PLC_INSURGENCY_DESC
-Decreases [[metertype METER_TARGET_HAPPINESS]] by [[value PLC_INSURGENCY_EFFECT]] on planets owned by enemies of and within the supply network of the empire that adopts this policy.
+Decreases [[metertype METER_TARGET_HAPPINESS]] by [[value PLC_INSURGENCY_EFFECT]] on natives' planets and on planets owned by enemies, if they are within the supply network of the empire that adopts this policy.
 
 PLC_INSURGENCY_SHORT_DESC
 Decreases enemy stability
@@ -15903,7 +15903,7 @@ PLC_CAPITAL_MARKETS_DESC
 '''• Planets with a luxury resource special and that are set to [[encyclopedia INFLUENCE_FOCUS_TITLE]] will export the resource to supply-connected planets. This boosts the stability of planets with species that like the resource by [[value SPECIAL_CAPITAL_MARKETS_STABILITY_FOCUS_BONUS]].
 • Increases [[metertype METER_TARGET_INFLUENCE]] on influence-focused planets with at least [[value CAPITAL_MARKETS_INFLUENCE_MIN_STABILITY]] [[metertype METER_HAPPINESS]] by [[value CAPITAL_MARKETS_INFLUENCE_BONUS_SCALING]] per the lesser of [[metertype METER_CONSTRUCTION]] and [[metertype METER_POPULATION]].
 • Increases the rate of growth or decay of [[metertype METER_INFLUENCE]] and [[metertype METER_HAPPINESS]] by [[value PLC_CAPITAL_MARKETS_INFLUENCE_RATE]] / turn towards [[metertype METER_TARGET_INFLUENCE]] or [[metertype METER_TARGET_HAPPINESS]].
-• Reduces [[metertype METER_TARGET_HAPPINESS]] on populated empire planets by [[value CAPITAL_MARKETS_DEBT_INSTABILITY]] times the size of the empire's influence debt.'''
+• Reduces [[metertype METER_TARGET_HAPPINESS]] on populated empire planets, except those of [[species SP_EXOBOT]]s, by [[value CAPITAL_MARKETS_DEBT_INSTABILITY]] times the size of the empire's influence debt.'''
 
 PLC_CAPITAL_MARKETS_SHORT_DESC
 Boosts stability with resource export
@@ -15948,7 +15948,7 @@ PLC_PROPAGANDA_DESC
 
 Increases imperial capital influence of allied empires by [[value PROPAGANDA_INFLUENCE_ALLIED_FLAT]], if they have not also adopted this policy.
 
-Decreases imperial capital influence of enemy empires by [[value PROPAGANDA_INFLUENCE_ENEMY_FLAT]], if they have not also adopted this policy and they have visibility of at least one object owned by the empire that adopts this policy.'''
+Decreases imperial capital influence of enemy empires ([[value PROPAGANDA_INFLUENCE_ENEMY_FLAT]]), if they have not also adopted this policy and they have visibility of at least one object owned by the empire that adopts this policy.'''
 
 PLC_PROPAGANDA_SHORT_DESC
 Increases capital influence
@@ -15994,7 +15994,7 @@ Necessity
 PLC_NECESSITY_DESC
 '''Necessity is the mother of invention.
 
-On research focused planets with [[metertype METER_HAPPINESS]] less than [[value PLC_NECESSITY_MAX_STABILITY]]:
+On research focused planets with [[metertype METER_HAPPINESS]] less than [[value PLC_NECESSITY_MAX_STABILITY]], but not below 0:
 • Increases [[metertype METER_TARGET_RESEARCH]] by [[value PLC_NECESSITY_TARGET_RESEARCH_FACTOR]] multiplied by the power to 1.5 of how far [[metertype METER_HAPPINESS]] is below [[value PLC_NECESSITY_MAX_STABILITY]] multiplied by [[metertype METER_POPULATION]].
 • Increases [[metertype METER_RESEARCH]] growth by [[value PLC_NECESSITY_RESEARCH_GROWTH_BOOST]] per turn.'''
 

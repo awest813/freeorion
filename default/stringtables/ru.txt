@@ -12694,7 +12694,7 @@ PLC_TERRAFORMING_DESC
 '''• Уменьшается минимальный срок терраформирования планет. Терраформирование открывается [[tech GRO_TERRAFORM]].
 • Повышается [[metertype METER_TARGET_HAPPINESS]] терраформированных планет на [[value PLC_TERRAFORMING_TARGET_HAPPINESS_ORIGINAL_FLAT]] на каждый шаг терраформирования от изначального состояния.
 • Повышается [[metertype METER_TARGET_INFLUENCE]] на планетах с [[encyclopedia INFLUENCE_FOCUS_TITLE]] на [[value PLC_TERRAFORMING_TARGET_INFLUENCE_ORIGINAL_FLAT]] на каждый шаг терраформирования от изначального состояния.
-• Повышается [[metertype METER_TARGET_RESEARCH]] на планетах с [[encyclopedia RESEARCH_FOCUS_TITLE]] на квадратный корень из [[metertype METER_POPULATION]] умноженный на [[value PLC_TERRAFORMING_TARGET_RESEARCH_SCALING]] на каждый шаг терраформирования от изначального состояния.
+• Повышается [[metertype METER_TARGET_RESEARCH]] на планетах с [[encyclopedia RESEARCH_FOCUS_TITLE]] на [[value PLC_TERRAFORMING_TARGET_RESEARCH_SCALING]] на каждый шаг терраформирования от изначального состояния.
 Искусственные планеты учитываются как терраформированные на [[value PLC_TERRAFORMING_ARTIFICIAL_PLANET_DISTANCE]] ступеней независимо от из среды.'''
 
 PLC_TERRAFORMING_SHORT_DESC
@@ -12890,8 +12890,8 @@ PLC_MARTIAL_LAW
 
 PLC_MARTIAL_LAW_DESC
 '''• Уменьшает расстояние снабжения населённых планет на [[value PLC_MARTIAL_LAW_SUPPLY_PENALTY]]
-• Увеличивает [[metertype METER_TARGET_HAPPINESS]] населённых планет на [[value PLC_MARTIAL_LAW_STABILITY_PER_TROOPS]] на единицу [[metertype METER_MAX_TROOPS]]
-• Уменьшает [[metertype METER_TARGET_RESEARCH]] населённых планет на [[value PLC_MARTIAL_LAW_STABILITY_PER_TROOPS]] на единицу [[metertype METER_MAX_TROOPS]]'''
+• Увеличивает [[metertype METER_TARGET_HAPPINESS]] населённых планет на [[value PLC_MARTIAL_LAW_STABILITY_PER_TROOPS]] на единицу [[metertype METER_TROOPS]]
+• Уменьшает [[metertype METER_TARGET_RESEARCH]] населённых планет на [[value PLC_MARTIAL_LAW_STABILITY_PER_TROOPS]] на единицу [[metertype METER_TROOPS]]'''
 
 PLC_MARTIAL_LAW_SHORT_DESC
 Повышает устойчивость с помощью гарнизонов

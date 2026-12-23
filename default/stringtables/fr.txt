@@ -12662,7 +12662,7 @@ PLC_TERRAFORMING_DESC
 '''• Diminue le temps minimum pour mener à bien les projets de Terraformation sur une planète. Ces projets sont débloqués par la technologie [[tech GRO_TERRAFORM]].
 • Améliore la [[metertype METER_TARGET_HAPPINESS]] sur les planètes terraformées de [[value PLC_TERRAFORMING_TARGET_HAPPINESS_ORIGINAL_FLAT]] par palier les séparant de leur type planétaire d'origine après terraformation.
 • Améliore la [[metertype METER_TARGET_INFLUENCE]] sur les planètes en [[encyclopedia INFLUENCE_FOCUS_TITLE]] de [[value PLC_TERRAFORMING_TARGET_INFLUENCE_ORIGINAL_FLAT]] par palier les séparant de leur type planétaire d'origine après terraformation.
-• Améliore la [[metertype METER_TARGET_RESEARCH]] sur les planètes en [[encyclopedia RESEARCH_FOCUS_TITLE]] de la racine carrée de la [[metertype METER_POPULATION]] x [[value PLC_TERRAFORMING_TARGET_RESEARCH_SCALING]] par palier les séparant de leur type planétaire d'origine après terraformation.
+• Améliore la [[metertype METER_TARGET_RESEARCH]] sur les planètes en [[encyclopedia RESEARCH_FOCUS_TITLE]] de [[value PLC_TERRAFORMING_TARGET_RESEARCH_SCALING]] par palier les séparant de leur type planétaire d'origine après terraformation.
 Les planètes artificielles comptent comme ayant été terraformées sur [[value PLC_TERRAFORMING_ARTIFICIAL_PLANET_DISTANCE]] paliers, quel que soit leur [[encyclopedia ENVIRONMENT_TITLE]] actuel.'''
 
 PLC_TERRAFORMING_SHORT_DESC
@@ -12858,8 +12858,8 @@ Loi Martiale
 
 PLC_MARTIAL_LAW_DESC
 '''• Diminue la portée de l'[[metertype METER_SUPPLY]] des planètes habitées de [[value PLC_MARTIAL_LAW_SUPPLY_PENALTY]].
-• Augmente la [[metertype METER_TARGET_HAPPINESS]] des planètes habitées de [[value PLC_MARTIAL_LAW_STABILITY_PER_TROOPS]] par la valeur de l'indicateur [[metertype METER_MAX_TROOPS]].
-• Diminue la [[metertype METER_TARGET_RESEARCH]] des planètes habitées de [[value PLC_MARTIAL_LAW_STABILITY_PER_TROOPS]] par la valeur de l'indicateur [[metertype METER_MAX_TROOPS]].'''
+• Augmente la [[metertype METER_TARGET_HAPPINESS]] des planètes habitées de [[value PLC_MARTIAL_LAW_STABILITY_PER_TROOPS]] par la valeur de l'indicateur [[metertype METER_TROOPS]].
+• Diminue la [[metertype METER_TARGET_RESEARCH]] des planètes habitées de [[value PLC_MARTIAL_LAW_STABILITY_PER_TROOPS]] par la valeur de l'indicateur [[metertype METER_TROOPS]].'''
 
 PLC_MARTIAL_LAW_SHORT_DESC
 Augmente la Stabilité à l'aide de l'Infanterie
