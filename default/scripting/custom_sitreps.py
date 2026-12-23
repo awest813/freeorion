@@ -167,7 +167,7 @@ effectsgroups = [
             effects=[
                 GenerateSitRepMessage(
                     message="SITREP_GAS_GIANT_GENERATION_REMINDER",
-                    label="CUSTOM_2",
+                    label="SITREP_GAS_GIANT_GENERATION_REMINDER_LABEL",
                     icon="icons/building/gas-giant-generator.png",
                     parameters={"buildingtype": "BLD_GAS_GIANT_GEN", "planet": Target.ID},
                     empire=Source.Owner,
@@ -176,7 +176,7 @@ effectsgroups = [
             else_=[
                 GenerateSitRepMessage(
                     message="SITREP_GAS_GIANT_GENERATION_PRIME_REMINDER",
-                    label="CUSTOM_2",
+                    label="SITREP_GAS_GIANT_GENERATION_REMINDER_LABEL",
                     icon="icons/building/gas-giant-generator.png",
                     parameters={"buildingtype": "BLD_GAS_GIANT_GEN", "planet": Target.ID},
                     empire=Source.Owner,

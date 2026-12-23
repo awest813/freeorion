@@ -700,6 +700,8 @@ godot::Array FOUniverse::get_sitreps(int turn) {
         for (const auto& params : params_lists) {
             SitRepEntry sitrep(fixed_infos[fixed_idx], SitRepEntry::UniqueInfo(params.ToStringVector(), turn));
             auto [text, valid] = sitrep.GetTextAndValidity(context);
+            if (!valid)
+                WarnLogger() << "FOUniverse::get_sitreps: dropped " << sitrep.GetLabel() << ": " << text;
             if (!valid || !seen.insert(text).second)
                 continue;
             godot::Dictionary entry;

@@ -10495,6 +10495,9 @@ Incoming Enemies
 SITREP_GAS_GIANT_GENERATION_REMINDER
 %planet% could be a good location for a %buildingtype%, but the gas giant is inhabited. If you want to get rid of this type of sitrep [[encyclopedia SITREP_IGNORE_BLOCK_TITLE]].
 
+SITREP_GAS_GIANT_GENERATION_REMINDER_LABEL
+Gas Giant Generator Reminder
+
 SITREP_GAS_GIANT_GENERATION_PRIME_REMINDER
 %planet% is a prime location for a %buildingtype%, but none is being built there.
 
@@ -10836,6 +10839,9 @@ Foreign Fleet Arrived
 
 SITREP_FLEET_BLOCKADED
 At %system%: the %empire:blockaded% fleet %fleet% was forced to halt by a %empire:blockader% blockade.
+
+SITREP_FLEET_BLOCKADED_BY_MONSTERS
+At %system%: the %empire:blockaded% fleet %fleet% was forced to halt by monsters.
 
 SITREP_FLEET_BLOCKADED_NEUTRAL
 At %system%: the fleet %fleet% was forced to halt by a blockade.
@@ -17713,13 +17719,12 @@ SPY_CUSTOM_ADVISORIES
 Empire Intelligence Agency
 
 SPY_CUSTOM_ADVISORIES_DESC
-'''The Empire Intelligence Agency gathers and organizes information from many sources, including spies, common informers, and official chains of command reporting. The most important items of information are presented each turn as Situation Reports (SitReps). If a SitRep is repeated from turn to turn, more often than needed for remembering the information, it can be ignored for the current turn by double-clicking its icon, or for multiple turns via right-click menu on the SitRep's icon.
+'''The Empire Intelligence Agency gathers and organizes information from many sources, including spies, common informers, and official chains of command reporting. The most important items of information are presented each turn as Situation Reports (SitReps). If a SitRep is repeated more often than needed, it can be dismissed for the current turn by double-clicking it, or snoozed for several turns through its right-click menu.
 
-Many of the SitReps are determined automatically, but additional custom SitReps can be specified by editing the file default/customizations/custom_sitreps.txt
+Many of the SitReps are determined automatically, but additional custom SitReps can be specified by editing the file default/scripting/custom_sitreps.py
 (Note: in a multiplayer game, the content files of the Server are the ones which determine what SitReps are sent to empires.)
 More particulars on the FreeOrion scripting language, such as for these custom SitReps, can be found at our wiki:  http://www.freeorion.org/index.php/Free_Orion_Content_Script_(FOCS)
-There are four preset (possibly translated) labels for use with custom sitreps, so that they get placement at the top of the SitRep window. More information on how to use the labels can be found on the wiki, and in the custom_sitreps.txt.
-These four labels are
+There are four preset (possibly translated) labels for use with custom SitReps, so that they are listed first:
 "[[CUSTOM_1]]"
 "[[CUSTOM_2]]"
 "[[CUSTOM_3]]"

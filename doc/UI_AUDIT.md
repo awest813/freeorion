@@ -920,9 +920,24 @@ report it; the last technology brings the victory screen on the next turn. 15
 technologies and two buildings have no picture of their own in the content:
 technologies show their category's.
 
-Not seen: the fractal and quantum energy hulls and the solar hull (they need a
-blue star or black hole), neutronium plating in all but one game, robotic
-interface shields (robotic species only), Psychogenic Domination taking over a
-ship, and the effects of Microgravity Industry, Force-Energy Structures,
-Force-Energy Camouflage and Trans-Organic Sentience, which leave no line of
-their own in a meter's breakdown.
+Not seen: neutronium plating in all but one game, robotic interface shields
+(robotic species only), Psychogenic Domination taking over a ship, and the
+effect of Trans-Organic Sentience on how fast influence changes.
+
+## Policies, reports and the rest of the technologies
+
+Games with the palace's influence at its highest, adopting each policy for a
+turn or more; every report was checked by script for broken text.
+
+| Found | Fix |
+|-------|-----|
+| A fleet stopped by monsters gave no report: its text names the blockading empire, there is none, and the client drops texts it can't fill in. | "... was forced to halt by monsters."; a report that is dropped is noted in the client's log. |
+| The gas giant generator reminder was called "Custom_2" in the filter and right-click menus of the reports. | "Gas Giant Generator Reminder". |
+| The Empire Intelligence Agency's description named a file that doesn't exist and told to click on report icons. | The right file, and the reports' own double-click and right-click menu. |
+
+Checked and fine: all policies but Vassalization and Colonialism (which it
+unlocks) were adopted and dropped again; names, descriptions and Pedia pages of
+all policies, buildings, parts and hulls; the last three hulls can be ordered, at a red star
+turned into a black hole; Microgravity Industry (+2 industry), Force-Energy
+Structures (meters grow by 3 more) and Force-Energy Camouflage (+20 stealth for
+buildings). Six monster parts have no picture of their own.

@@ -635,21 +635,23 @@ SitRepEntry CreateFleetArrivedAtDestinationSitRep(int system_id, int fleet_id, i
 SitRepEntry CreateFleetBlockadedSitRep(int system_id, int blockaded_fleet_id, int blockaded_empire_id,
                                        int blockading_empire_id, const ScriptingContext& context)
 {
-    const auto template_label = (blockaded_empire_id != ALL_EMPIRES) ?
-        std::pair{UserStringNop("SITREP_FLEET_BLOCKADED"), UserStringNop("SITREP_FLEET_BLOCKADED_LABEL")} :
-        std::pair{UserStringNop("SITREP_FLEET_BLOCKADED_NEUTRAL"), UserStringNop("SITREP_FLEET_BLOCKADED_LABEL")};
+    // An unowned blockader has no empire to name: a text that names one would
+    // fail to substitute, and clients drop such reports.
+    const auto template_string = (blockaded_empire_id == ALL_EMPIRES) ?
+        UserStringNop("SITREP_FLEET_BLOCKADED_NEUTRAL") :
+        (blockading_empire_id == ALL_EMPIRES) ?
+        UserStringNop("SITREP_FLEET_BLOCKADED_BY_MONSTERS") : UserStringNop("SITREP_FLEET_BLOCKADED");
 
     SitRepEntry sitrep(
-        template_label.first,
+        template_string,
         context.current_turn + 1,
         "icons/sitrep/blockade.png",
-        template_label.second,
+        UserStringNop("SITREP_FLEET_BLOCKADED_LABEL"),
         true);
     sitrep.AddVariable(VarText::SYSTEM_ID_TAG,  std::to_string(system_id));
     sitrep.AddVariable(VarText::FLEET_ID_TAG,   std::to_string(blockaded_fleet_id));
     sitrep.AddVariable("blockaded",             std::to_string(blockaded_empire_id));
-    //if (blockading_empire_id != ALL_EMPIRES)
-        sitrep.AddVariable("blockader",        std::to_string(blockading_empire_id));
+    sitrep.AddVariable("blockader",             std::to_string(blockading_empire_id));
     return sitrep;
 }
 
