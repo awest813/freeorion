@@ -22,6 +22,7 @@ Special
         EffectsGroup
             scope = NumberOf number = 1 condition = And [
                 Ship
+                OwnedBy affiliation = AnyEmpire
                 InSystem id = Source.SystemID
                 Not WithinStarlaneJumps jumps = 2 condition = And [
                     System

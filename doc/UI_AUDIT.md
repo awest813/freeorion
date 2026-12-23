@@ -1035,3 +1035,29 @@ rebuilding a palace, the Cultural Library, Nest Reserve, Nova Bomb Activator,
 terraforming (played with the policies), the neutronium and shipyard buildings
 (which only unlock hulls and parts), capturing a planet with an evacuation or a
 camp on it, and a planet drive without a lighthouse.
+
+## What each special and field does
+
+The scripts of all planet and system specials and of the space fields were read
+against their descriptions. Two games then gave most of them to colonies,
+outposts and systems, and laid the fields over the capital and its ships.
+
+| Found | Fix |
+|-------|-----|
+| A nebula that became a star should leave its system an accretion disc (-1 supply). The special went to the dying nebula itself, so nothing happened, though the map showed the disc and its text claimed the penalty. | The system gets it. Seen: the new star's four planets have -1 supply. |
+| Studying the planet-wide glyphs could fall to a monster in orbit, so the empire's ship beside it got nothing. | Only empires' ships are picked. Seen: +2 for the scout with a Floater beside it. |
+| Burrowing monsters lower a planet's target population by 4. No text said so, and the figure's breakdown calls it "Unknown", as the empire can't see the cause. | The rift's text says it (en). The breakdown stays, not to give the monsters away. |
+| Missing in texts: the disc a nebula leaves, the Head on a Spike's +1 shield and defense, Khakturians gaining nothing from the World Tree. A note to the author stood in "Void". "This dimensional integrity". | Text (en). |
+
+Measured as described: Ancient Ruins and their excavation, Asteroid Coating,
+Computronium, Eccentric Orbit, Fortress (its shields by script only), Fruit,
+Minerals and Spice, Gaia, Honeycomb, Panopticon's detection range, Philosopher
+Planet, Polar Vortex, Resonant Moon, Temporal Anomaly, Tidal Lock, World Tree;
+the derelicts; ion storm, molecular cloud, nanite swarm, void rift, meteor
+blizzard and nebula.
+
+A derelict with troops gives one troop ship for each ship in the system, not one
+in all. No text says which is meant, so it was left alone.
+
+Read but not played: the monster nests' hatching, Equatorial Modons, the
+Panopticon's +10 detection strength and the supernova's leftovers.

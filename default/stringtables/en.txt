@@ -881,7 +881,7 @@ FLD_NEBULA_1
 Nebula
 
 FLD_NEBULA_1_DESC
-Cloud of hydrogen gas that could coalesce to form a new star. Ship [[metertype METER_SPEED]] is reduced by [[value FLD_NEBULA_SPEED_MALUS]], [[metertype METER_DETECTION]] is reduced by [[value FLD_NEBULA_DETECTION_MALUS]], [[metertype METER_STEALTH]] is increased by [[value FLD_NEBULA_STEALTH_BONUS]].
+Cloud of hydrogen gas that can coalesce to form a new star, leaving an [[fieldtype FLD_ACCRETION_DISC]] in its system. Ship [[metertype METER_SPEED]] is reduced by [[value FLD_NEBULA_SPEED_MALUS]], [[metertype METER_DETECTION]] is reduced by [[value FLD_NEBULA_DETECTION_MALUS]], [[metertype METER_STEALTH]] is increased by [[value FLD_NEBULA_STEALTH_BONUS]].
 
 FLD_NEBULA_2
 [[FLD_NEBULA_1]]
@@ -12628,7 +12628,7 @@ WORLDTREE_SPECIAL
 World Tree
 
 WORLDTREE_SPECIAL_DESC
-'''Increases [[metertype METER_SUPPLY]] by +1, [[metertype METER_DETECTION]] by +10, [[metertype METER_TARGET_POPULATION]] by +1, and [[metertype METER_TARGET_HAPPINESS]] on the planet that has the special by +5. Increases [[metertype METER_TARGET_HAPPINESS]] on all other planets owned by the same empire by +1.
+'''Increases [[metertype METER_SUPPLY]] by +1, [[metertype METER_DETECTION]] by +10, [[metertype METER_TARGET_POPULATION]] by +1, and [[metertype METER_TARGET_HAPPINESS]] on the planet that has the special by +5. Increases [[metertype METER_TARGET_HAPPINESS]] on all other planets owned by the same empire by +1. [[species SP_KHAKTURIAN]] planets gain none of this.
 
 A gigantic tree has grown so large that its crown has left the atmosphere of the planet. Scientists suspect that it was planted by the Caretakers in ancient times.'''
 
@@ -12855,7 +12855,7 @@ Head on a Spike
 HEAD_ON_A_SPIKE_SPECIAL_DESC
 '''The head of the former emperor rests on a spike for all to see, striking fear in the hearts of the current empire's foes.
 
-Non-empire ships, both enemies and allies, within 100 uu will have slightly reduced [[metertype METER_SHIELD]], [[metertype METER_STRUCTURE]] and weapons.
+Non-empire ships, both enemies and allies, within 100 uu will have slightly reduced [[metertype METER_SHIELD]], [[metertype METER_STRUCTURE]] and weapons. The planet itself gains 1 maximum [[metertype METER_SHIELD]] and [[metertype METER_DEFENSE]].
 '''
 
 HEAD_ON_A_SPIKE_SPECIAL_EFFECT
@@ -12913,19 +12913,19 @@ DIM_RIFT_MASTER_SPECIAL
 Dimensional Burrowers
 
 DIM_RIFT_MASTER_SPECIAL_DESC
-This planet has monsters burrowing around in its core causing dimensional tears in and around the planet. Later on, these monsters will mature and begin dragging the planet into the void.
+This planet has monsters burrowing around in its core causing dimensional tears in and around the planet, which lower its [[metertype METER_TARGET_POPULATION]] by 4. Later on, these monsters will mature and begin dragging the planet into the void.
 
 DIM_RIFT_SLAVE_SPECIAL
 Dimensional Rift
 
 DIM_RIFT_SLAVE_SPECIAL_DESC
-This planet is partially concealed by a dimensional rift, increasing its [[metertype METER_STEALTH]] by 60. This may be naturally occurring, the result of a space creature, or caused by technology such as [[tech SPY_STEALTH_3]].
+This planet is partially concealed by a dimensional rift, increasing its [[metertype METER_STEALTH]] by 60. If a space creature is the cause, [[metertype METER_TARGET_POPULATION]] is lowered by 4. This may be naturally occurring, the result of a space creature, or caused by technology such as [[tech SPY_STEALTH_3]].
 
 VOID_MASTER_SPECIAL
 Void Monsters
 
 VOID_MASTER_SPECIAL_DESC
-Monsters inside the core of this planet are dragging it into the void. There should perhaps be some impending doom associated with this special.
+Monsters inside the core of this planet are dragging it into the void.
 
 VOID_SLAVE_SPECIAL
 Void Metamorphosis
@@ -12970,7 +12970,7 @@ NOVA_BOMB_ACTIVATOR_SPECIAL
 Nova Bomb Activator
 
 NOVA_BOMB_ACTIVATOR_SPECIAL_DESC
-This dimensional integrity of this region of space is highly unstable, causing any Nova Bombs in the vicinity to detonate.
+The dimensional integrity of this region of space is highly unstable, causing any Nova Bombs in the vicinity to detonate.
 
 PROBIOTIC_SPECIAL
 Probiotic Soup

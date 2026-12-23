@@ -66,14 +66,18 @@ FieldType(
                 SetDetection(value=Value - NamedRealLookup(name="FLD_NEBULA_DETECTION_MALUS")),
             ],
         ),
-        EffectsGroup(  # dissipate when small
-            scope=IsSource,
+        EffectsGroup(  # leave an accretion disc in the system when small
+            scope=System & Object(id=Source.SystemID),
             activation=Size(high=5),
             effects=[
-                Destroy,
                 CreateField(type="FLD_ACCRETION_DISC", size=20),
                 AddSpecial(name="ACCRETION_DISC_SPECIAL"),
             ],
+        ),
+        EffectsGroup(  # dissipate when small
+            scope=IsSource,
+            activation=Size(high=5),
+            effects=Destroy,
         ),
     ],
     graphic="fields/star_forming_nebula_3.png",
