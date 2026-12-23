@@ -7363,7 +7363,7 @@ SP_SOLAR_CONCENTRATOR
 Solarkonzentrator
 
 SP_SOLAR_CONCENTRATOR_DESC
-Nutzt den phototropischen Effekt von Schiffen mit [[encyclopedia HULL_LINE_ORGANIC]], um [[tech SHP_WEAPON_2_1]]n zu verstärken. Die Effizienz hängt von der Helligkeit des örtlichen Sterns ab. Zu erwarten ist ein Schadensbonus zwischen 1,5 und 4,5. Die Erforschung von [[tech SHP_SOLAR_CONNECTION]]-Technologie wird empfohlen, um den Effekt zu maximieren.
+Nutzt den phototropischen Effekt von Schiffen mit [[encyclopedia HULL_LINE_ORGANIC]], um [[tech SHP_WEAPON_2_1]]n zu verstärken. Die Effizienz hängt von der Helligkeit des örtlichen Sterns ab. Zu erwarten ist ein Schadensbonus zwischen [[value SP_SOLAR_CONCENTRATOR_MIN]] und [[value SP_SOLAR_CONCENTRATOR_MAX]] pro Schuss. Die Erforschung von [[tech SHP_SOLAR_CONNECTION]]-Technologie wird empfohlen, um den Effekt zu maximieren.
 
 SHP_SOLAR_CONNECTION
 Solarnetz
@@ -7570,7 +7570,7 @@ SH_SCATTERED_ASTEROID
 Streuasteroidenrumpf
 
 SH_SCATTERED_ASTEROID_DESC
-'''Flaggschiff, gebaut aus mehreren großen Asteroiden, von denen einige zum eigentlichen Rumpf kombiniert wurden und andere in Mini-Asteroiden zerbrochen wurden, die wiederum vom Rumpf aus gesteuert werden. Diese Asteroiden schützen nicht nur das Schiff selbst, sondern alle verbündeten Schiffe im System und verleihen ihnen allen einen Bonus auf [[metertype METER_SHIELD]]. Dieser Rumpf verfügt über fünfzehn externe und vier interne Steckplätze. [[metertype METER_STRUCTURE]] ist hoch.
+'''Flaggschiff, gebaut aus mehreren großen Asteroiden, von denen einige zum eigentlichen Rumpf kombiniert wurden und andere in Mini-Asteroiden zerbrochen wurden, die wiederum vom Rumpf aus gesteuert werden. Diese Asteroiden schützen nicht nur das Schiff selbst, sondern alle verbündeten Schiffe im System und verleihen ihnen allen einen Bonus auf [[metertype METER_SHIELD]]. Dieser Rumpf verfügt über dreizehn externe und vier interne Steckplätze sowie einen Kernsteckplatz. [[metertype METER_STRUCTURE]] ist hoch.
 
 [[metertype METER_STEALTH]] ist durchschnittlich, steigt aber deutlich in Systemen mit Asteroidengürteln und im Kampf beim Verstecken in Asteroidengürteln. [[metertype METER_DETECTION]] ist durchschnittlich und [[metertype METER_SPEED]] ist gering.
 
@@ -7650,7 +7650,7 @@ SH_PROTOPLASMIC_DESC
 '''Ein lebender Rumpf mit zwei externen und drei internen Steckplätzen
 Organisches Wachstum: Startet mit 5 [[metertype METER_STRUCTURE]], aber wächst um 25 [[metertype METER_STRUCTURE]] über 50 Züge.
 
-[[metertype METER_STEALTH]] ist sehr hoch, [[metertype METER_DETECTION]] ist hoch und [[metertype METER_SPEED]] ist hoch.
+[[metertype METER_STEALTH]] ist hoch, [[metertype METER_DETECTION]] ist hoch und [[metertype METER_SPEED]] ist hoch.
 
 Mit wenigen externen Steckplätzen ist dieser Rumpf für die Frontlinie ungeeignet, aber die internen Steckplätze, [[METER_DETECTION]] und [[METER_STEALTH]] verleihen ihm Potential als Aufklärer oder Plünderer. 
 

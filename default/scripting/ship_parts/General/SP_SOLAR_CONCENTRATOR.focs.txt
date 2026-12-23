@@ -13,7 +13,7 @@ Part
     effectsgroups = [
         /// @content_tag{ORGANIC_HULL} Ships with this part contribute towards increased weapon damage of other Ships with this part within 0 starlane jumps
         EffectsGroup
-            scope = Source
+            scope = And [ Source [[CONCENTRATOR_HULL]] ]
             activation = Star type = [ Red ]
             stackinggroup = "SOLAR_CONCENTRATOR_PART_STACK"
             effects = [
@@ -23,7 +23,7 @@ Part
                 SetCapacity partname = "SR_ICE_BEAM" value = Value + [[SOLAR_CONCENTRATOR_EFFECT]] * 0.5
             ]
         EffectsGroup
-            scope = Source
+            scope = And [ Source [[CONCENTRATOR_HULL]] ]
             activation = Star type = [ Orange ]
             stackinggroup = "SOLAR_CONCENTRATOR_PART_STACK"
             effects = [
@@ -33,7 +33,7 @@ Part
                 SetCapacity partname = "SR_ICE_BEAM" value = Value + [[SOLAR_CONCENTRATOR_EFFECT]] * 0.75
             ]
         EffectsGroup
-            scope = Source
+            scope = And [ Source [[CONCENTRATOR_HULL]] ]
             activation = Star type = [ Yellow ]
             stackinggroup = "SOLAR_CONCENTRATOR_PART_STACK"
             effects = [
@@ -43,7 +43,7 @@ Part
                 SetCapacity partname = "SR_ICE_BEAM" value = Value + [[SOLAR_CONCENTRATOR_EFFECT]]
             ]
         EffectsGroup
-            scope = Source
+            scope = And [ Source [[CONCENTRATOR_HULL]] ]
             activation = Star type = [ White ]
             stackinggroup = "SOLAR_CONCENTRATOR_PART_STACK"
             effects = [
@@ -53,7 +53,7 @@ Part
                 SetCapacity partname = "SR_ICE_BEAM" value = Value + [[SOLAR_CONCENTRATOR_EFFECT]] * 1.25
             ]
         EffectsGroup
-            scope = Source
+            scope = And [ Source [[CONCENTRATOR_HULL]] ]
             activation = Star type = [ Blue ]
             stackinggroup = "SOLAR_CONCENTRATOR_PART_STACK"
             effects = [
@@ -66,6 +66,11 @@ Part
     icon = "icons/ship_parts/solarcollector.png"
 
 
+// only these hulls react to light
+CONCENTRATOR_HULL
+'''Or [ HasTag name = "ORGANIC_HULL" HasTag name = "SNOWFLAKE_HULL" ]
+'''
+
 COUNT_OF_LOCAL_SOLAR_CONCENTRATOR
 '''
 Statistic Count condition = And [
@@ -73,10 +78,7 @@ Statistic Count condition = And [
                 Ship
                 OwnedBy empire = Source.Owner
                 VisibleToEmpire empire = Source.Owner
-                Or [
-                    HasTag name = "ORGANIC_HULL"
-                    HasTag name = "SNOWFLAKE_HULL"
-                ]
+                [[CONCENTRATOR_HULL]]
                 DesignHasPart low = 1 high = 999 name = "SP_SOLAR_CONCENTRATOR"
                 WithinStarlaneJumps jumps = 0 condition = Source
             ]

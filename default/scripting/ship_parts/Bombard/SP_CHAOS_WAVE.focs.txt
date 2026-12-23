@@ -12,6 +12,7 @@ Part
         EffectsGroup    // players can order chaos wave used on enemies
             scope = And [
                 Planet
+                Species
                 InSystem id = Source.SystemID
                 OrderedBombardedBy condition = Source
                 Or [

@@ -23,7 +23,8 @@ Part
                 /// @content_tag{ROBOTIC_HULL} Combined with ROBOTIC tag, allows shield increase from this ShipPart
                 HasTag name = "ROBOTIC_HULL"
             ]
-            activation = ([[ROBOTIC_SHIELD_EFFECT]] >= [[BEST_SHIELD_EFFECT]])
+            // PartCapacity is scaled by the rule already, the count of ships is not
+            activation = ([[ROBOTIC_SHIELD_EFFECT]] * [[SHIP_SHIELD_FACTOR]] >= [[BEST_SHIELD_EFFECT]])
             stackinggroup = "ROBOTIC_SHIELD_PART_STACK"
             accountinglabel = "ROBOTIC_INTERFACE_EFFECT"
             effects = SetMaxShield value = Value - [[BEST_SHIELD_EFFECT]] + ( [[ROBOTIC_SHIELD_EFFECT]] * [[SHIP_SHIELD_FACTOR]] )

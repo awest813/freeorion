@@ -19649,7 +19649,7 @@ SP_CHAOS_WAVE
 Chaos Wave
 
 SP_CHAOS_WAVE_DESC
-A powerful weapon [[SHIP_WEAPON_QUICKLY_REDUCE]] [[ENEMY_PLANET_ANY_POP]]. WARNING: Also kills [[special GAIA_SPECIAL]] specials.
+A powerful weapon [[SHIP_WEAPON_QUICKLY_REDUCE]] [[ENEMY_PLANET_ANY_POP]]. Outposts are lost to their owner. WARNING: Also kills [[special GAIA_SPECIAL]] specials.
 
 SP_NOVA_BOMB
 Nova Bomb
@@ -19673,7 +19673,7 @@ SP_SOLAR_CONCENTRATOR
 Solar Concentrator
 
 SP_SOLAR_CONCENTRATOR_DESC
-The Solar Concentrator uses the phototropic effect of [[encyclopedia HULL_LINE_ORGANIC]] ships to increase the strength of [[tech SHP_WEAPON_2_1]]. The effectiveness depends on the brightness of the star at the current location. It is expected to increase the weapons strength between 1.5 and 4.5. The research of [[tech SHP_SOLAR_CONNECTION]] suggest to increase the collecting surface to maximize the effect.
+The Solar Concentrator uses the phototropic effect of [[encyclopedia HULL_LINE_ORGANIC]] ships to increase the strength of [[tech SHP_WEAPON_2_1]]. The effectiveness depends on the brightness of the star at the current location. One concentrator adds [[value SP_SOLAR_CONCENTRATOR_MIN]] damage per shot at a red star, up to [[value SP_SOLAR_CONCENTRATOR_MAX]] at a blue one. With [[tech SHP_SOLAR_CONNECTION]], seven or more ships with concentrators in one place raise this further.
 
 SHP_SOLAR_CONNECTION
 Solarweb
@@ -19726,7 +19726,7 @@ SH_ROBOTIC
 Robotic Hull
 
 SH_ROBOTIC_DESC
-'''This hull is completely automated and functions under the principals of [[tech SHP_MIL_ROBO_CONT]]. It has four external slots and one internal slot, and repairs [[value SHP_ROBOTIC_REPAIR]] points of [[metertype METER_STRUCTURE]] each turn as long as the ship has not been in combat.
+'''This hull is completely automated and functions under the principles of [[tech SHP_MIL_ROBO_CONT]]. It has four external slots and one internal slot, and repairs [[value SHP_ROBOTIC_REPAIR]] points of [[metertype METER_STRUCTURE]] each turn as long as the ship has not been in combat.
 
 [[metertype METER_STEALTH]] is medium, [[metertype METER_DETECTION]] is medium and [[metertype METER_SPEED]] is average.
 
@@ -19736,7 +19736,7 @@ SH_SMALL_ROBOTIC
 Small Robotic Hull
 
 SH_SMALL_ROBOTIC_DESC
-'''This automated hull while small is surprisingly spacious making it well suited to many auxiliary roles. It has three internal slot, and repairs [[value SHP_ROBOTIC_REPAIR]] points of [[metertype METER_STRUCTURE]] each turn as long as the ship has not been in combat.
+'''This automated hull while small is surprisingly spacious making it well suited to many auxiliary roles. It has three internal slots, and repairs [[value SHP_ROBOTIC_REPAIR]] points of [[metertype METER_STRUCTURE]] each turn as long as the ship has not been in combat.
 
 [[metertype METER_STEALTH]] is medium, [[metertype METER_DETECTION]] is medium and [[metertype METER_SPEED]] is average.
 
@@ -19801,7 +19801,7 @@ Nano-Robotic Hull
 SH_NANOROBOTIC_DESC
 '''This automated hull is large and repairs damage to itself using millions of nano-robots. It has six external slots and one internal slot. When not engaged in combat, the nanorobots are able to effect fast repairs, doubling current [[metertype METER_STRUCTURE]] (up to maximum) on every turn the ship is not in combat.
 
-[[metertype METER_STEALTH]] and is medium, [[metertype METER_DETECTION]] is medium and [[metertype METER_SPEED]] is average.
+[[metertype METER_STEALTH]] is medium, [[metertype METER_DETECTION]] is medium and [[metertype METER_SPEED]] is average.
 
 Can only be built at a location with a [[buildingtype BLD_SHIPYARD_BASE]], an [[buildingtype BLD_SHIPYARD_ORBITAL_DRYDOCK]], and a [[buildingtype BLD_SHIPYARD_CON_NANOROBO]].'''
 
@@ -19871,7 +19871,7 @@ Camouflage Asteroid Hull
 SH_CAMOUFLAGE_ASTEROID_DESC
 '''This hull is designed to look exactly like a real asteroid. It has four internal slots, but no external slots.
 
-[[metertype METER_STEALTH]] is high and the hull gets a large bonus on the galaxy map when it is in a system with an asteroid belt, and in combat when it is hiding in an asteroid belt. [[metertype METER_DETECTION]] is medium [[metertype METER_SPEED]] is low.
+[[metertype METER_STEALTH]] is high and the hull gets a large bonus on the galaxy map when it is in a system with an asteroid belt, and in combat when it is hiding in an asteroid belt. [[metertype METER_DETECTION]] is medium and [[metertype METER_SPEED]] is low.
 
 [[BLD_SHIPYARD_BASE_AST_REQUIRED]]'''
 
@@ -19909,7 +19909,7 @@ SH_SCATTERED_ASTEROID
 Scattered Asteroid Hull
 
 SH_SCATTERED_ASTEROID_DESC
-'''This flagship is constructed from several large asteroids, some of which have been combined to form the main hull, and some of which have been broken apart to form numerous tiny asteroids, which are controlled by the main hull. These asteroids protect not only the main ship, but every accompanying friendly ship, giving a bonus to [[metertype METER_SHIELD]] for all owned ships and allies' ships in the vicinity. This hull has fifteen external slots and four internal slots. [[metertype METER_STRUCTURE]] is high.
+'''This flagship is constructed from several large asteroids, some of which have been combined to form the main hull, and some of which have been broken apart to form numerous tiny asteroids, which are controlled by the main hull. These asteroids protect not only the main ship, but every accompanying friendly ship, giving a bonus to [[metertype METER_SHIELD]] for all owned ships and allies' ships in the vicinity. This hull has thirteen external slots, four internal slots and a core slot. [[metertype METER_STRUCTURE]] is high.
 
 [[metertype METER_STEALTH]] is medium but the hull gets a large bonus on the galaxy map when it is in a system with an asteroid belt, and in combat when it is hiding in an asteroid belt. [[metertype METER_DETECTION]] is medium and [[metertype METER_SPEED]] is low.
 
@@ -19948,7 +19948,7 @@ SH_STATIC_MULTICELLULAR_DESC
 
 [[metertype METER_STEALTH]] is medium, [[metertype METER_DETECTION]] is medium and [[metertype METER_SPEED]] is high.
 
-Cheap and versatile hull able to fill many fleet roles without excelling at any. This hull regenerates neither [[metertype METER_STRUCTURE]] nor [[metertype METER_FUEL]] between combats.
+Cheap and versatile hull able to fill many fleet roles without excelling at any. This hull has no bonuses to [[metertype METER_STRUCTURE]] or [[metertype METER_FUEL]] regeneration.
 
 [[BLD_SHIPYARD_BASE_ORG_ORB_INC_REQUIRED]]'''
 
@@ -19963,7 +19963,7 @@ Organic Growth: starts with [[value SH_ENDOMORPHIC_STRUCTURE]] [[metertype METER
 
 Potentially a capable warship.
 
-This hull regenerates neither [[metertype METER_STRUCTURE]] nor [[metertype METER_FUEL]] between combats.
+This hull has no bonuses to [[metertype METER_STRUCTURE]] or [[metertype METER_FUEL]] regeneration.
 
 [[BLD_SHIPYARD_BASE_ORG_ORB_INC_ORG_XENO_FAC_REQUIRED]]'''
 
@@ -19989,9 +19989,11 @@ SH_PROTOPLASMIC_DESC
 '''A living hull with three internal slots and two external slots.
 Organic Growth: starts with [[value SH_PROTOPLASMIC_STRUCTURE]] [[metertype METER_STRUCTURE]], but grows an additional [[value SH_PROTOPLASMIC_GROWTH_STRUCTURE]] structure over [[value SH_PROTOPLASMIC_GROWTH_TURNS]] turns.
 
-[[metertype METER_STEALTH]] is very high, [[metertype METER_DETECTION]] is high and [[metertype METER_SPEED]] is high.
+[[metertype METER_STEALTH]] is high, [[metertype METER_DETECTION]] is high and [[metertype METER_SPEED]] is high.
 
 Less external slots makes this hull unsuited for a frontline combat role, but the internal slots, detection range and stealth give it potential as a scout or commerce raider.
+
+[[LIVING_HULL_AUTO_REGEN]]
 
 [[BLD_SHIPYARD_BASE_ORG_ORB_INC_ORG_CELL_GRO_CHAMB_REQUIRED]]'''
 
@@ -20041,7 +20043,7 @@ Organic Growth: starts with [[value SH_BIOADAPTIVE_STRUCTURE]] [[metertype METER
 
 Potentially a powerful and fast commerce raider, stealth attacker or scout.
 
-This living hull regenerates [[metertype METER_STRUCTURE]] quickly, gaining its current structure every turn (even when involved in combat), meaning if it is at half strength or greater, it will be fully repaired next turn. In addition, it regains 0.2 [[metertype METER_FUEL]] per turn.
+This living hull regenerates [[metertype METER_STRUCTURE]] quickly, gaining its current structure every turn (even when involved in combat), meaning if it is at half strength or greater, it will be fully repaired next turn. In addition, it regains [[value SHP_LIVING_HULL_FUEL_REGEN]] [[metertype METER_FUEL]] per turn while stationary.
 
 [[BLD_SHIPYARD_BASE_ORG_ORB_INC_ORG_CELL_GRO_CHAMB_REQUIRED]]
 '''
@@ -20050,7 +20052,7 @@ SH_SENTIENT
 Sentient Hull
 
 SH_SENTIENT_DESC
-'''This self-aware organic flagship with powerful analytical abilities and a tremendous memory capacity, which allow it to direct friendly vessels and provide them with useful information and subtle tactical cues in combat, giving a [[metertype METER_STEALTH]] and [[metertype METER_DETECTION]] bonus to all accompanying friendly ships. It has six external slots, three internal slots, and a core slot.
+'''This self-aware organic flagship has powerful analytical abilities and a tremendous memory capacity, which allow it to direct friendly vessels and provide them with useful information and subtle tactical cues in combat, giving a [[metertype METER_STEALTH]] and [[metertype METER_DETECTION]] bonus to all accompanying friendly ships. It has six external slots, three internal slots, and a core slot.
 Organic Growth: starts with [[value SH_SENTIENT_STRUCTURE]] [[metertype METER_STRUCTURE]], but grows an additional [[value SH_SENTIENT_GROWTH_STRUCTURE]] structure over [[value SH_SENTIENT_GROWTH_TURNS]] turns.
 
 [[metertype METER_STEALTH]] is very high, [[metertype METER_DETECTION]] is very high and [[metertype METER_SPEED]] is high.
@@ -20075,7 +20077,7 @@ SH_ENERGY_FRIGATE
 Energy Frigate
 
 SH_ENERGY_FRIGATE_DESC
-'''This fast hull combines compressed energy and warship technology to create a fast but fragile attack ship.
+'''This fast hull combines compressed energy and warship technology to create a fast but fragile attack ship. It has four external slots and one internal slot.
 
 [[metertype METER_STRUCTURE]] and [[metertype METER_STEALTH]] are medium, [[metertype METER_DETECTION]] is medium and [[metertype METER_SPEED]] is very high.
 

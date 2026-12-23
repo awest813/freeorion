@@ -16599,7 +16599,7 @@ SP_SOLAR_CONCENTRATOR
 Concentrateur Solaire
 
 SP_SOLAR_CONCENTRATOR_DESC
-Le Concentrateur Solaire utilise la capacité phototropique des astronefs de [[encyclopedia HULL_LINE_ORGANIC]] afin d'augmenter la puissance des [[tech SHP_WEAPON_2_1]]. Son efficacité dépend de la luminosité de l'étoile locale, pour un gain de puissance estimé entre 1.5 et 4.5. La recherche de la [[tech SHP_SOLAR_CONNECTION]] permet d'accroître la surface collectrice du Concentrateur Solaire afin d'en maximiser l'effet.
+Le Concentrateur Solaire utilise la capacité phototropique des astronefs de [[encyclopedia HULL_LINE_ORGANIC]] afin d'augmenter la puissance des [[tech SHP_WEAPON_2_1]]. Son efficacité dépend de la luminosité de l'étoile locale, pour un gain de puissance estimé entre [[value SP_SOLAR_CONCENTRATOR_MIN]] et [[value SP_SOLAR_CONCENTRATOR_MAX]] par tir. La recherche de la [[tech SHP_SOLAR_CONNECTION]] permet d'accroître la surface collectrice du Concentrateur Solaire afin d'en maximiser l'effet.
 
 SHP_SOLAR_CONNECTION
 Toile Solaire
@@ -16835,7 +16835,7 @@ SH_SCATTERED_ASTEROID
 Coque Astéroïdale Multiple
 
 SH_SCATTERED_ASTEROID_DESC
-'''Cet astronef amiral est conçu à partir de plusieurs grands astéroïdes, certains ayant été fusionnés pour former la coque principale, d'autres fragmentés en plusieurs petits astéroïdes, lesquels sont contrôlés par la coque astéroïdale principale. Ces astéroïdes protègent non seulement l'astronef, mais également tous les bâtiments alliés, conférant un bonus aux [[metertype METER_SHIELD]] de tous les astronefs impériaux et alliés se trouvant à proximité. Cette coque dispose de quinze niches externes et de quatre niches internes. Sa [[metertype METER_STRUCTURE]] est élevée.
+'''Cet astronef amiral est conçu à partir de plusieurs grands astéroïdes, certains ayant été fusionnés pour former la coque principale, d'autres fragmentés en plusieurs petits astéroïdes, lesquels sont contrôlés par la coque astéroïdale principale. Ces astéroïdes protègent non seulement l'astronef, mais également tous les bâtiments alliés, conférant un bonus aux [[metertype METER_SHIELD]] de tous les astronefs impériaux et alliés se trouvant à proximité. Cette coque dispose de treize niches externes, de quatre niches internes et d'une niche centrale. Sa [[metertype METER_STRUCTURE]] est élevée.
 
 Sa [[metertype METER_STEALTH]] est standard mais cette coque bénéficie d'un bonus conséquent de Furtivité lorsqu'elle se trouve dans un système abritant une Ceinture d'Astéroïdes, ou en combat lorsqu'elle se dissimule dans une Ceinture d'Astéroïdes. Son [[metertype METER_DETECTION]] est standard et sa [[metertype METER_SPEED]] est faible.
 
@@ -16915,7 +16915,7 @@ SH_PROTOPLASMIC_DESC
 '''Une coque vivante disposant de deux niches externes et de trois niches internes.
 Croissance Organique: débute avec une [[metertype METER_STRUCTURE]] égale à 40, mais bénéficie d'un bonus additionnel de 200 après 50 tours.
 
-Sa [[metertype METER_STEALTH]] est très élevée, son [[metertype METER_DETECTION]] est élevée de même que sa [[metertype METER_SPEED]].
+Sa [[metertype METER_STEALTH]] est élevée, son [[metertype METER_DETECTION]] est élevée de même que sa [[metertype METER_SPEED]].
 
 Le nombre réduit de niches externes rend cette coque inadaptée au combat en première ligne, mais ses niches internes, son Champ de Détection et sa Furtivité lui confèrent un bon potentiel pour la reconnaissance ou le piratage commercial.
 
@@ -16967,7 +16967,7 @@ Sa [[metertype METER_STEALTH]] est très élevée de même que son [[metertype M
 
 Bon potentiel comme astronef rapide et puissant pour le piratage commercial, l'attaque furtive ou la reconnaissance.
 
-Cette coque vivante régénère rapidement sa [[metertype METER_STRUCTURE]], regagnant sa valeur actuelle de Résistance à chaque tour (même lorsqu'elle est engagée dans un combat). Cela signifie que si l'astronef dispose encore au moins de la moitié de sa Résistance, il sera complètement réparé au tour suivant. D'autre part, cette coque régénère son [[metertype METER_FUEL]] de 0.2 par tour.
+Cette coque vivante régénère rapidement sa [[metertype METER_STRUCTURE]], regagnant sa valeur actuelle de Résistance à chaque tour (même lorsqu'elle est engagée dans un combat). Cela signifie que si l'astronef dispose encore au moins de la moitié de sa Résistance, il sera complètement réparé au tour suivant. D'autre part, cette coque régénère son [[metertype METER_FUEL]] de [[value SHP_LIVING_HULL_FUEL_REGEN]] par tour.
 
 [[BLD_SHIPYARD_BASE_ORG_ORB_INC_ORG_CELL_GRO_CHAMB_REQUIRED]]
 '''

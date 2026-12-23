@@ -1162,7 +1162,7 @@ LoadShipDesignsAndManifestOrderFromParseResults(
         const auto in_ordering = [&ordering](const auto& uuid) { return range_contains(ordering, uuid); };
 
         for (auto& [uuid, design_and_filename] : saved_designs) {
-            if (!in_ordering(uuid)) // using range_filter above may cause an internal compiler error in MSVC
+            if (in_ordering(uuid)) // using range_filter above may cause an internal compiler error in MSVC
                 continue;
             ship_manifest_inconsistent = true;
             names_and_missing_uuids.emplace_back(design_and_filename.first->Name(), uuid);

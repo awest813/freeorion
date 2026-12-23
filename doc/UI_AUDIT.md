@@ -1061,3 +1061,34 @@ in all. No text says which is meant, so it was left alone.
 
 Read but not played: the monster nests' hatching, Equatorial Modons, the
 Panopticon's +10 detection strength and the supernova's leftovers.
+
+## What each hull and part does
+
+Every hull and part an empire can build was read against its English text, and
+21 hull and part combinations were flown in a game with the meter accounting logged.
+
+Faults fixed:
+
+- **Designs missing from the ordering list were dropped.** The check in
+  `LoadShipDesignsAndManifestOrderFromParseResults` was inverted: listed designs
+  were added twice and unlisted ones never. All shipped designs are listed, so
+  this only hit designs added later.
+- **Robotic Interface: Shields** compared a count of ships with a shield strength
+  that already had the damage factor in it, so beside a Defense Grid (18) it did
+  nothing until there were many more ships. Five ships now give 24, as the text says.
+- **Solar Concentrator** worked on any hull. Now only on organic (and snowflake)
+  hulls, as its text says. At a blue star a laser goes from 30 to 57 on a Symbiotic
+  Hull and stays at 30 on a Robotic one.
+- **Chaos Wave** ordered on an outpost no longer reports lost population there.
+- Texts: Solar Concentrator (1.5 to 4.5 was before the damage factor; it is 9 to 27),
+  Scattered Asteroid Hull (13 external slots and a core slot, not 15), Bio-Adaptive
+  Hull (0.3 fuel, only while stationary), Protoplasmic Hull (stealth and
+  regeneration), Endomorphic and Static Multicellular (they do get the ordinary
+  fuel regeneration), slots of the Energy Frigate, and typing errors.
+
+Left as it is: one Ash, Dim Rift or Void monster turns the weaker cloud specials of
+every planet in the galaxy into its own kind, not only those in its system. No text
+says whether that is meant.
+
+Read but not played: bombard parts (Chaos Wave included), fighters, close-range
+weapons and the asteroid and energy hulls other than those in the list above.
