@@ -874,3 +874,26 @@ Left as it is:
 - Bombard ships carry no detector of their own: without another ship or planet
   of the player's in range, even an easily seen planet is out of their sight.
 - Finding servers was tried with the server on the same computer only.
+
+## Single player: every people, odd galaxies, saves after defeat
+
+Played by script: a game started with each of the 15 playable species, in seven
+galaxy shapes; galaxies of 10 to 700 systems with 0 to 6 AIs, empty and full
+ones; 40 turns against two maniacal AIs; and games with costs at a tenth, for
+many technologies, buildings and policies in few turns.
+
+| Found | Fix |
+|-------|-----|
+| A game saved after a defeat could never be loaded: the save left out the player, the server gave up without a word, and the title said "Loading" for good. | The save keeps the defeated player, who goes on watching. A save without one (made before this) is refused with a message. |
+| The rules of the last game played, loaded or joined were used for the next new game; Quick start didn't show it. | Back on the title they are the defaults again, as in the original client. |
+| A save that couldn't be loaded was announced as "The game has ended". | "The game couldn't start". |
+| Setup without AIs didn't say that the game counts as won at once. | The room line says so. |
+
+Checked and fine: a game saved and loaded comes back with the same resources,
+queues, policies, fleets and planets; scrapping ships and taking it back;
+splitting and merging fleets; no screen or panel showed an error text or an
+unfilled placeholder every tenth turn; automatic turns stop at a battle and say
+why.
+
+Left as it is: watching after a defeat, the turns run on without a pause, also
+right after loading such a game.

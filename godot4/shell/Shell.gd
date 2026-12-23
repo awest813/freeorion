@@ -27,6 +27,7 @@ var _content_ready := false
 var _leaving: Array = []
 ## Why the game ended, shown on the title once it's back.
 var _notice := ""
+var _notice_title := "GAME_ABORTED_TITLE"
 
 
 func _ready() -> void:
@@ -110,6 +111,10 @@ func leave_game(action: String, path := "") -> void:
 
 
 func _build_menus() -> void:
+	# The last game's rules stay behind in the client: without this the next
+	# new game would be played by them (the GG client resets them here too).
+	if _content_ready:
+		FOGameRules.set_rules({})
 	title = TitleScreen.new()
 	add_child(title)
 	setup = GalaxySetupScreen.new()
@@ -342,7 +347,7 @@ func _on_game_ended() -> void:
 		_:
 			title.set_busy("")
 	if not _notice.is_empty():
-		FODialog.open_on(self, tr("GAME_ABORTED_TITLE"), _notice, [[tr("OK"), "PrimaryButton"]])
+		FODialog.open_on(self, tr(_notice_title), _notice, [[tr("OK"), "PrimaryButton"]])
 		_notice = ""
 
 
@@ -360,6 +365,7 @@ func _on_turn_progress(_phase: String, text: String) -> void:
 # The server ended the game or went away: back to the title, saying why.
 func _on_game_aborted(message: String) -> void:
 	_notice = message
+	_notice_title = "GAME_ABORTED_TITLE"
 	if game:
 		leave_game("title")
 	else:
@@ -382,6 +388,7 @@ func _on_server_error(message: String, fatal: bool) -> void:
 		return
 	if fatal:
 		_notice = message
+		_notice_title = "GAME_NOT_STARTED_TITLE"
 		title.set_busy(tr("MENU_LEAVING"))
 		GlobalFreeOrionNode.quit_game()
 	else:

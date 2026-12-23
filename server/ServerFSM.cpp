@@ -653,6 +653,8 @@ sc::result Idle::react(const HostSPGame& msg) {
     // validate host name (was found and wasn't empty)
     if (host_player_name.empty()) {
         ErrorLogger(FSM) << "Idle::react(const HostSPGame& msg) got an empty host player name or couldn't find a human player";
+        // else the client would wait for the game for good
+        player_connection->SendMessage(ErrorMessage(UserStringNop("UNABLE_TO_READ_SAVE_FILE"), true));
         return discard_event();
     }
 
@@ -3561,12 +3563,23 @@ sc::result WaitingForTurnEnd::react(const SaveGameRequest& msg) {
         ErrorLogger() << "WaitingForTurnEnd::react(const SaveGameRequest& msg): don't have save state string for AI(s). Loaded save will lack AI state info, such as aggression setting.";
     }
 
+    // The turn's player data leave out eliminated empires, but a single player
+    // who was defeated still plays the saved game, watching: without them it
+    // couldn't be loaded.
+    auto player_data = server.GetPlayerSaveGameData();
+    if (server.m_single_player_game && range_none_of(player_data, Networking::is_human)) {
+        for (const auto& player : server.m_networking.EstablishedPlayerConnections() | range_filter(Networking::is_human)) {
+            player_data.emplace_back(player->PlayerName(), server.PlayerEmpireID(player->PlayerID()),
+                                     Networking::ClientType::CLIENT_TYPE_HUMAN_PLAYER);
+        }
+    }
+
     // save game...
     try {
         ServerSaveGameData server_data{server.m_current_turn};
         const auto& save_filename = message.Text();
         auto save_path = StringToPath(save_filename);
-        int bytes_written = SaveGame(save_path,             server_data,        server.GetPlayerSaveGameData(),
+        int bytes_written = SaveGame(save_path,             server_data,        player_data,
                                      server.GetUniverse(),  server.Empires(),   server.GetSpeciesManager(),
                                      GetCombatLogManager(), server.m_galaxy_setup_data,
                                      !server.m_single_player_game);

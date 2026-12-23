@@ -2544,6 +2544,9 @@ Leaving the game…
 GAME_ABORTED_TITLE
 The game has ended
 
+GAME_NOT_STARTED_TITLE
+The game couldn't start
+
 SERVER_ERROR_TITLE
 Server error
 
@@ -2900,7 +2903,7 @@ GSETUP_ROOM
 %1% systems · %2% empires · about %3% systems each
 
 GSETUP_ROOM_ALONE
-%1% systems, and no other empires: the galaxy is yours to explore.
+%1% systems, and no other empires: the game counts as won at once, and the galaxy is yours to explore.
 
 GSETUP_ROOM_CROWDED
 Crowded: neighbours close by, early wars likely.

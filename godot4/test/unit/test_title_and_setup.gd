@@ -227,3 +227,19 @@ func test_a_tiny_galaxy_looks_tiny():
 	preview.systems = 10
 	assert_eq(preview._points.size(), 40, "Four stars a system")
 	preview.free()
+
+
+# The title resets the rules a played or loaded game left behind this way.
+func test_empty_rules_restore_the_defaults():
+	var toggles := FOGameRules.list_rules().filter(func(r): return r["type"] == "toggle")
+	if toggles.is_empty():
+		pending("no game rules without content")
+		return
+	var rule: Dictionary = toggles[0]
+	var value := func() -> bool:
+		var same := func(r: Dictionary) -> bool: return r["name"] == rule["name"]
+		return FOGameRules.list_rules().filter(same)[0]["value"]
+	assert_true(FOGameRules.set_rules({rule["name"]: not rule["default"]}))
+	assert_eq(value.call(), not rule["default"])
+	assert_true(FOGameRules.set_rules({}))
+	assert_eq(value.call(), rule["default"])
