@@ -1005,7 +1005,12 @@ godot::Dictionary FOUniverse::get_empire_resources() {
             const auto name = ToGodot(planet->SpeciesName());
             by_species[name] = double(by_species.get(name, 0.0)) + pop;
             if (const auto* species = context.species.GetSpecies(planet->SpeciesName())) {
+                // Only the traits meant for a census, as GG's: most tags are
+                // internal ("PEDIA_...", "AVERAGE_SUPPLY").
+                const auto& order = context.species.census_order();
                 for (const auto& tag : species->Tags()) {
+                    if (std::find(order.begin(), order.end(), tag) == order.end())
+                        continue;
                     const auto key = ToGodot(tag);
                     by_tag[key] = double(by_tag.get(key, 0.0)) + pop;
                 }

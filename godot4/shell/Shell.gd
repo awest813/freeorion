@@ -103,6 +103,7 @@ func leave_game(action: String, path := "") -> void:
 	_leaving = [action, path]
 	game.queue_free()
 	game = null
+	FOAudio.set_tension(false)
 	_build_menus()
 	title.set_content_ready(_content_ready)
 	_offer_continue()
@@ -449,6 +450,7 @@ func _on_returned_to_lobby() -> void:
 		return
 	game.queue_free()
 	game = null
+	FOAudio.set_tension(false)
 	_build_menus()
 	title.set_content_ready(_content_ready)
 	_on_mp_joined(FOMultiplayer.get_player_id())

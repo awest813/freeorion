@@ -98,6 +98,7 @@ var _status: Label
 var _scale: OptionButton
 var _theme: OptionButton
 var _motion: CheckButton
+var _chime: CheckButton
 var _language: OptionButton
 var _fullscreen: CheckButton
 var _window_size: OptionButton
@@ -196,6 +197,10 @@ func refresh() -> void:
 	_master.set_value_no_signal(float(master))
 	for slider: HSlider in [_master] + _audio.map(func(pair): return pair[1]):
 		slider.changed.emit()  # the percentage follows
+	_chime.get_parent().visible = source.exists(FOAudio.OPTION_NEW_TURN)
+	if source.exists(FOAudio.OPTION_NEW_TURN):
+		_chime.set_pressed_no_signal(bool(source.get_value(FOAudio.OPTION_NEW_TURN)))
+		_chime.disabled = not _audio[1][0].button_pressed
 	for i in LOOK.size():
 		_look[i].get_parent().visible = source.exists(LOOK[i][0])
 		if source.exists(LOOK[i][0]):
@@ -416,10 +421,15 @@ func _build_sound(list: VBoxContainer) -> void:
 		on.toggled.connect(
 			func(pressed: bool):
 				volume.editable = pressed
+				if entry[0] == FOAudio.OPTION_EFFECTS:
+					_chime.disabled = not pressed
 				_apply(entry[0], pressed)
 		)
 		_setting(list, entry[2], entry[2] + "_DESC", box)
 		_audio.push_back([on, volume])
+	_chime = CheckButton.new()
+	_chime.toggled.connect(func(on): _apply(FOAudio.OPTION_NEW_TURN, on))
+	_setting(list, "OPTIONS_NEW_TURN_CHIME", "OPTIONS_NEW_TURN_CHIME_DESC", _chime)
 
 
 # A 0-255 volume slider for \a option with its percentage beside it, in a

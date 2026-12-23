@@ -920,9 +920,10 @@ report it; the last technology brings the victory screen on the next turn. 15
 technologies and two buildings have no picture of their own in the content:
 technologies show their category's.
 
-Not seen: neutronium plating in all but one game, robotic interface shields
-(robotic species only), Psychogenic Domination taking over a ship, and the
-effect of Trans-Organic Sentience on how fast influence changes.
+Trans-Organic Sentience moves influence a point faster; four ships with robotic
+interface shields get +18 each. Psychogenic Domination takes enemy ships over:
+seen with its exception for empires that know the technology themselves lifted
+for the test, as the opponent did.
 
 ## Policies, reports and the rest of the technologies
 
@@ -935,9 +936,32 @@ turn or more; every report was checked by script for broken text.
 | The gas giant generator reminder was called "Custom_2" in the filter and right-click menus of the reports. | "Gas Giant Generator Reminder". |
 | The Empire Intelligence Agency's description named a file that doesn't exist and told to click on report icons. | The right file, and the reports' own double-click and right-click menu. |
 
-Checked and fine: all policies but Vassalization and Colonialism (which it
-unlocks) were adopted and dropped again; names, descriptions and Pedia pages of
+Checked and fine: all policies were adopted; names, descriptions and Pedia pages of
 all policies, buildings, parts and hulls; the last three hulls can be ordered, at a red star
 turned into a black hole; Microgravity Industry (+2 industry), Force-Energy
 Structures (meters grow by 3 more) and Force-Energy Camouflage (+20 stealth for
 buildings). Six monster parts have no picture of their own.
+
+## Every playable species, and the sound
+
+A game as each of the 15 playable species (cheap and fast rules, one beginner
+opponent, about 20 turns): settling, building, all or nearly all technologies,
+every focus on offer, all screens. No script errors, no broken texts.
+
+| Found | Fix |
+|-------|-----|
+| The population tooltip listed internal tags as species traits ("Pedia Artistic", "Average Supply"). | Only the traits in the content's census list, as GG. |
+| The Sly, who live only on gas giants, were told each turn that each of their homes would be a good place for a gas giant generator. | Not for planets the Sly live on. |
+
+The sound was measured by recording the Master bus while each sound played.
+
+| Found | Fix |
+|-------|-----|
+| The files' loudness differs by over 40 dB: the new-turn chime was 35 dB above a click and clipped, every turn; the alert was quieter than the chime by 20 dB; the hover tick couldn't be heard. | A gain for each sound: signals at -23 to -29 dB (loudest 50 ms), clicks around -31, hover ticks at -40, music around -35. Nothing clips. |
+| Four players shared all sounds, so moving the mouse over some buttons cut off the chime, a battle or an alert. | Signals have players of their own. |
+| The music grew tense with a battle and never settled: it was looked at only when battle reports came, and peace brings none. It also stayed tense on the title screen. | Looked at each turn, and calm after leaving a game. |
+| A battle was silent unless there were more new ones than the turn before. | Each turn with new battles sounds. |
+| The chime couldn't be switched off alone (GG can). | A switch on the Sound page. |
+
+Not heard by ear: the container has no audio device, so levels are measured,
+not judged.

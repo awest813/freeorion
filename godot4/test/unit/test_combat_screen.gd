@@ -113,6 +113,13 @@ func test_shell_badge_counts_last_turn_combats_until_seen():
 	await wait_process_frames(1)
 	var button: Button = shell.top_bar._screen_buttons["combat"]
 	shell.update_combat_badge(fake.combats, 24)
+	assert_eq(FOAudio.last_sound, "combat")
+	FOAudio.last_sound = ""
+	shell.update_combat_badge(fake.combats, 24)
+	assert_eq(FOAudio.last_sound, "", "The same battles stay quiet")
+	shell._heard_combat_id -= 1
+	shell.update_combat_badge(fake.combats, 24)
+	assert_eq(FOAudio.last_sound, "combat", "As many as before, but a new one")
 	assert_eq(button.text, "%s (1)" % tr("COMBAT_TAB"), "Only the turn-23 combat is new")
 	shell.combat_screen.source = fake
 	shell.combat_screen.refresh()

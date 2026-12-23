@@ -28,6 +28,7 @@ var options := {
 	"audio.music.volume": {"value": 127, "default": 127, "description": "OPTIONS_DB_MUSIC_VOLUME"},
 	"audio.effects.enabled":
 	{"value": false, "default": true, "description": "OPTIONS_DB_SOUND_ON"},
+	"audio.new-turn.enabled": {"value": true, "default": true, "description": ""},
 	"audio.effects.volume":
 	{"value": 200, "default": 255, "description": "OPTIONS_DB_UI_SOUND_VOLUME"},
 	"save.format.binary":

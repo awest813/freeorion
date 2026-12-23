@@ -2037,6 +2037,12 @@ The soundtrack; it grows tense in turns with battles.
 OPTIONS_SOUNDS_DESC
 Clicks, alerts and the new-turn chime.
 
+OPTIONS_NEW_TURN_CHIME
+New-turn chime
+
+OPTIONS_NEW_TURN_CHIME_DESC
+A sound as each turn begins.
+
 OPTIONS_DB_VSYNC
 Synchronise drawing with the screen's refresh rate.
 
@@ -13981,6 +13987,9 @@ planet type
 
 DESC_VAR_ORIGINALTYPE
 original planet type
+
+DESC_VAR_NEXTBESTPLANETTYPE
+best planet type for planet's species
 
 DESC_VAR_NEXTBETTERPLANETTYPE
 next better planet type for planet's species

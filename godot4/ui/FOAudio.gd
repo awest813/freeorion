@@ -13,6 +13,8 @@ const OPTION_MUSIC := "audio.music.enabled"
 const OPTION_MUSIC_VOLUME := "audio.music.volume"
 const OPTION_EFFECTS := "audio.effects.enabled"
 const OPTION_EFFECTS_VOLUME := "audio.effects.volume"
+## The chime as a turn begins (part of the effects).
+const OPTION_NEW_TURN := "audio.new-turn.enabled"
 ## Everything's volume (the Master bus), 0-255.
 const OPTION_MASTER_VOLUME := "audio.master.volume"
 ## Seconds the music takes to come in or go.
@@ -59,9 +61,37 @@ const PANELS := [
 	"PediaScreen",
 	"ChatWindow",
 ]
+## The files differ in loudness by over 40 dB (the new turn's is the loudest,
+## and clips; the hover tick can't be heard next to it). These gains, from
+## recordings of the Master bus, bring them near each other: signals (new
+## turn, combat, alert) a little above clicks, clicks above hover ticks.
+const GAINS := {
+	"click": 9.0,
+	"rollover": 21.0,
+	"turn": -10.0,
+	"new_turn": -20.0,
+	"alert": 4.0,
+	"combat": -17.0,
+	"close": 15.0,
+	"open": 4.0,
+	"list_select": 13.0,
+	"drop": 13.0,
+	"pulldown": 1.0,
+	"fleet_click": -15.0,
+	"fleet_rollover": -7.0,
+	"system_rollover": -7.0,
+	"focus_industry": 9.0,
+	"focus_research": 8.0,
+	"focus_growth": 12.0,
+	"focus_stockpile": 11.0,
+	"focus": 8.0,
+}
+## Sounds that say something happened: ticks and clicks don't cut them off.
+const SIGNALS := ["new_turn", "alert", "combat", "turn"]
 ## Hover ticks are quieter than clicks.
 const ROLLOVER_DB := -9.0
 const EFFECT_PLAYERS := 4
+const SIGNAL_PLAYERS := 3
 ## The music's bus, and its low-pass cutoff in peace and when fighting.
 const MUSIC_BUS := "Music"
 const CALM_HZ := 3200.0
@@ -70,6 +100,7 @@ const TENSION_SECONDS := 4.0
 
 var music_enabled := true
 var effects_enabled := true
+var new_turn_enabled := true
 ## 0-255, as the options store them.
 var music_volume := 127
 var effects_volume := 255
@@ -85,6 +116,9 @@ var _music_fade: Tween
 var _lowpass: AudioEffectLowPassFilter
 var _effects: Array[AudioStreamPlayer] = []
 var _next_effect := 0
+var _signals: Array[AudioStreamPlayer] = []
+var _next_signal := 0
+var _tension: Tween
 var _streams := {}
 
 
@@ -92,14 +126,15 @@ func _ready() -> void:
 	_music = AudioStreamPlayer.new()
 	_music.bus = _music_bus()
 	add_child(_music)
-	for i in EFFECT_PLAYERS:
-		var player := AudioStreamPlayer.new()
-		add_child(player)
-		_effects.push_back(player)
+	for players: Array in [[_effects, EFFECT_PLAYERS], [_signals, SIGNAL_PLAYERS]]:
+		for i in players[1]:
+			var player := AudioStreamPlayer.new()
+			add_child(player)
+			players[0].push_back(player)
 	_read_options()
 	get_tree().node_added.connect(_on_node_added)
 	if is_instance_valid(get_node_or_null("/root/GlobalFreeOrionNode")):
-		get_node("/root/GlobalFreeOrionNode").turn_update.connect(play.bind("new_turn"))
+		get_node("/root/GlobalFreeOrionNode").turn_update.connect(_on_turn)
 		get_node("/root/GlobalFreeOrionNode").combat_logs_updated.connect(_on_combats)
 	_apply_music()
 
@@ -112,7 +147,7 @@ func _exit_tree() -> void:
 ## Stop and drop every sound. The audio server frees playbacks on its next
 ## mix, so quit a few frames later (Shell.quit()) or they leak at exit.
 func stop_all() -> void:
-	for player: AudioStreamPlayer in [_music] + _effects:
+	for player: AudioStreamPlayer in [_music] + _effects + _signals:
 		player.stop()
 		player.stream = null
 	_streams.clear()
@@ -130,10 +165,15 @@ func play(sound_name: String, gain_db := 0.0) -> void:
 	var stream := _stream(SOUNDS[sound_name])
 	if stream == null:
 		return
-	var player := _effects[_next_effect]
-	_next_effect = (_next_effect + 1) % _effects.size()
+	var player: AudioStreamPlayer
+	if sound_name in SIGNALS:
+		player = _signals[_next_signal]
+		_next_signal = (_next_signal + 1) % _signals.size()
+	else:
+		player = _effects[_next_effect]
+		_next_effect = (_next_effect + 1) % _effects.size()
 	player.stream = stream
-	player.volume_db = linear_to_db(effects_volume / 255.0) + gain_db
+	player.volume_db = volume_db(effects_volume) + GAINS.get(sound_name, 0.0) + gain_db
 	player.play()
 
 
@@ -185,9 +225,13 @@ func set_tension(tense: bool) -> void:
 	if _lowpass == null:
 		return
 	var target := TENSE_HZ if tense else CALM_HZ
+	# One change at a time: an older one would pull the other way.
+	if _tension:
+		_tension.kill()
 	if is_equal_approx(_lowpass.cutoff_hz, target):
 		return
-	create_tween().tween_property(_lowpass, "cutoff_hz", target, TENSION_SECONDS)
+	_tension = create_tween()
+	_tension.tween_property(_lowpass, "cutoff_hz", target, TENSION_SECONDS)
 
 
 func is_tense() -> bool:
@@ -211,10 +255,33 @@ func _music_bus() -> String:
 	return MUSIC_BUS
 
 
-# Combat reports arrived: tense when one of them is from the last turn.
+# A turn began. Its combat reports, if any, are still on their way (none come
+# after a turn without combat): only the turn before's
+# tell whether peace has come.
+func _on_turn() -> void:
+	if new_turn_enabled:
+		play("new_turn")
+	if not is_tense_turn(_combats(), _turn() - 1):
+		set_tension(false)
+
+
+# Combat reports arrived.
 func _on_combats() -> void:
-	var turn: int = get_node("/root/GlobalFreeOrionNode").get_current_turn()
-	set_tension(FOCombat.list_combats().any(func(c): return c.get("turn", 0) >= turn - 1))
+	set_tension(is_tense_turn(_combats(), _turn()))
+
+
+func _combats() -> Array:
+	return FOCombat.list_combats()
+
+
+func _turn() -> int:
+	return get_node("/root/GlobalFreeOrionNode").get_current_turn()
+
+
+## Whether one of \a combats (FOCombat.list_combats()) was fought as \a turn
+## began.
+static func is_tense_turn(combats: Array, turn: int) -> bool:
+	return combats.any(func(c: Dictionary): return c.get("turn", 0) >= turn - 1)
 
 
 func _stream(file: String) -> AudioStream:
@@ -306,7 +373,10 @@ func _read_options() -> void:
 	options.add_option(OPTION_EFFECTS, "OPTIONS_DB_SOUND_ON", true)
 	options.add_option(OPTION_EFFECTS_VOLUME, "OPTIONS_DB_UI_SOUND_VOLUME", 255)
 	options.add_option(OPTION_MASTER_VOLUME, "OPTIONS_DB_MASTER_VOLUME", 255)
-	for option in [OPTION_MUSIC, OPTION_MUSIC_VOLUME, OPTION_EFFECTS, OPTION_EFFECTS_VOLUME]:
+	options.add_option(OPTION_NEW_TURN, "OPTIONS_NEW_TURN_CHIME_DESC", true)
+	for option in [
+		OPTION_MUSIC, OPTION_MUSIC_VOLUME, OPTION_EFFECTS, OPTION_EFFECTS_VOLUME, OPTION_NEW_TURN
+	]:
 		_take(option, options.get_value(option))
 		options.watch(option)
 	_take(OPTION_MASTER_VOLUME, options.get_value(OPTION_MASTER_VOLUME))
@@ -328,6 +398,8 @@ func _take(option: String, value: Variant) -> void:
 			music_volume = int(value)
 		OPTION_EFFECTS:
 			effects_enabled = bool(value)
+		OPTION_NEW_TURN:
+			new_turn_enabled = bool(value)
 		OPTION_EFFECTS_VOLUME:
 			effects_volume = int(value)
 		OPTION_MASTER_VOLUME:

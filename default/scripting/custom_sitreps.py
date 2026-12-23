@@ -5,6 +5,7 @@ from focs._conditions import (
     ContentFocus,
     Enqueued,
     Fleet,
+    HasSpecies,
     InSystem,
     IsBuilding,
     IsSource,
@@ -145,6 +146,8 @@ effectsgroups = [
         scope=Planet()
         & Planet(type=[GasGiantType])
         & OwnedBy(empire=Source.Owner)
+        # The Sly live on nothing else: their homes are no spare gas giants.
+        & ~HasSpecies(name=["SP_SLY"])
         & ~Contains(IsBuilding(name=["BLD_GAS_GIANT_GEN"]))
         & ContainedBy(
             Contains(

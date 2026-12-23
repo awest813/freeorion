@@ -61,6 +61,7 @@ var _navigator := MapNavigator.new()
 
 ## Newest combat the player has seen in the combat screen.
 var _seen_combat_id := -1
+var _heard_combat_id := -1
 ## Victory or defeat already announced (or already so when the game began).
 var _announced := {}
 
@@ -824,9 +825,10 @@ func update_combat_badge(combats: Array, current_turn: int) -> void:
 	for combat: Dictionary in combats:
 		if combat["turn"] >= current_turn - 1 and combat["id"] > _seen_combat_id:
 			count += 1
-	# New battles sound once, as their badge appears.
-	if count > top_bar.badge("combat"):
+	# New battles sound once, also when there are no more than last turn.
+	if count > 0 and CombatScreen.newest_id(combats) > _heard_combat_id:
 		FOAudio.play("combat")
+	_heard_combat_id = CombatScreen.newest_id(combats)
 	top_bar.set_badge("combat", 0 if active_screen == "combat" else count)
 
 

@@ -59,7 +59,11 @@ func test_options_screen_sound_controls():
 	assert_false(effects[0].button_pressed)
 	assert_false(effects[1].editable, "No volume while sounds are off")
 	assert_eq(effects[1].value, 200.0)
+	assert_true(screen._chime.disabled, "Nor a chime")
 	effects[0].button_pressed = true
+	assert_false(screen._chime.disabled)
+	screen._chime.button_pressed = false
+	assert_false(screen.source.get_value(FOAudio.OPTION_NEW_TURN))
 	assert_true(screen.source.get_value("audio.effects.enabled"))
 	assert_true(effects[1].editable)
 	var listed := screen._list.find_children("*", "Label", true, false).map(func(l): return l.text)
@@ -125,3 +129,43 @@ func test_a_new_focus_has_its_sound():
 	add_child_autofree(panel)
 	panel.focus_requested.emit(12, "FOCUS_RESEARCH")
 	assert_eq(FOAudio.last_sound, "focus_research")
+
+
+func test_every_sound_has_a_file_and_a_level():
+	for sound: String in FOAudio.SOUNDS:
+		assert_not_null(FOAudio._stream(FOAudio.SOUNDS[sound]), sound)
+		assert_true(FOAudio.GAINS.has(sound) or sound == "select", sound + " has its gain")
+	assert_lt(FOAudio.GAINS["new_turn"], FOAudio.GAINS["click"] - 20.0, "The chime doesn't blast")
+
+
+func test_ticks_do_not_cut_off_a_signal():
+	FOAudio.audible = true
+	FOAudio.play("new_turn")
+	var chime: AudioStreamPlayer = FOAudio._signals[
+		(FOAudio._next_signal + FOAudio.SIGNAL_PLAYERS - 1) % FOAudio.SIGNAL_PLAYERS
+	]
+	var stream := chime.stream
+	for i in FOAudio.EFFECT_PLAYERS + 1:
+		FOAudio.play("rollover", FOAudio.ROLLOVER_DB)
+	assert_true(chime.playing, "Still sounding")
+	assert_eq(chime.stream, stream)
+	FOAudio.audible = false
+	for player: AudioStreamPlayer in FOAudio._effects + FOAudio._signals:
+		player.stop()
+
+
+func test_the_music_settles_when_no_battle_follows():
+	var combats := [{"turn": 7}, {"turn": 3}]
+	assert_true(FOAudio.is_tense_turn(combats, 8), "Fought as turn 8 began")
+	assert_false(FOAudio.is_tense_turn(combats, 9))
+	assert_false(FOAudio.is_tense_turn([], 8))
+
+
+func test_the_new_turn_chime_can_be_switched_off():
+	FOAudio._take(FOAudio.OPTION_NEW_TURN, false)
+	var before: int = FOAudio.played_count
+	FOAudio._on_turn()
+	assert_eq(FOAudio.played_count, before)
+	FOAudio._take(FOAudio.OPTION_NEW_TURN, true)
+	FOAudio._on_turn()
+	assert_eq(FOAudio.last_sound, "new_turn")
