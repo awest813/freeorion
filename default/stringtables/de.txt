@@ -6231,7 +6231,7 @@ BLD_BIOTERROR_PROJECTOR
 Bioterror-Verbreitungsbasis
 
 BLD_BIOTERROR_PROJECTOR_DESC
-'''Verleiht der Kolonie den [[FOCUS_BIOTERROR]]-Fokus, welcher auf allen Feindplaneten, die nicht weiter als 4 Sternstraßensprünge entfernt sind, die [[metertype METER_POPULATION]] um 2 pro Runde reduziert, sofern das betroffene Imperium keine [[buildingtype BLD_GENOME_BANK]] hat.
+'''Verleiht der Kolonie den [[FOCUS_BIOTERROR]]-Fokus, welcher auf allen Feindplaneten, die nicht weiter als 4 Sternstraßensprünge entfernt sind, die [[metertype METER_TARGET_POPULATION]] um 4 senkt, sofern das betroffene Imperium keine [[buildingtype BLD_GENOME_BANK]] hat.
 
 Diese verborgene Biowaffenbasis verwüstet alle feindlichen Planeten in Reichweite. Die Öffentlichkeit missbilligt solch ein Vorgehen aber und die Basis kann nur auf Planeten mit einem resonanten Mond errichtet werden. [[BUILDING_AVAILABLE_ON_OUTPOSTS]], sofern ein [[special RESONANT_MOON_SPECIAL]] vorhanden ist.'''
 
@@ -6518,9 +6518,9 @@ BLD_PLANET_CLOAK
 Planetares Tarngerät
 
 BLD_PLANET_CLOAK_DESC
-'''Verleiht dem Planeten einen hohen Bonus auf [[metertype METER_STEALTH]].
+'''Verleiht der Kolonie den [[FOCUS_STEALTH]]-Fokus, welcher die [[metertype METER_STEALTH]] des Planeten um 15 erhöht.
 
-EIne Tarnvorrichtung, die stark genug ist, ganze Welten zu verbergen.'''
+Eine Tarnvorrichtung, die stark genug ist, ganze Welten zu verbergen.'''
 
 BLD_SPATIAL_DISTORT_GEN
 Raumstörungserzeuger

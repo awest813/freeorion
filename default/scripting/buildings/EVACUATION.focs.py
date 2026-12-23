@@ -14,6 +14,7 @@ from focs._conditions import (
     OwnedBy,
     Planet,
     Population,
+    ProducedByEmpire,
     ResourceSupplyConnected,
 )
 from focs._effects import (
@@ -120,7 +121,7 @@ BuildingType(  # pyrefly: ignore[unbound-name]
         EffectsGroup(  # remove evacuation when planet is depopulated or no longer owned by empire that produced this building
             scope=IsSource,
             activation=(
-                ~OwnedBy(empire=Source.Owner)
+                ~ProducedByEmpire(empire=Source.Owner)
                 | ContainedBy(
                     Object(id=Source.PlanetID)
                     & (

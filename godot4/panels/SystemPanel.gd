@@ -740,11 +740,22 @@ func _focus_picker(planet_id: int, focus: Dictionary) -> OptionButton:
 		var icon: Texture2D = FOArt.icon(icons[i]) if i < icons.size() else null
 		if icon:
 			picker.set_item_icon(i, icon)
+		var does := _focus_effect(options[i])
+		picker.set_item_tooltip(i, does)
 		if options[i] == focus.get("current", ""):
 			picker.select(i)
+			if not does.is_empty():
+				picker.tooltip_text += "\n\n" + does
 	picker.add_theme_constant_override("icon_max_width", FOUi.tokens.icon_small)
 	picker.item_selected.connect(func(index: int): focus_requested.emit(planet_id, options[index]))
 	return picker
+
+
+# What a focus does, in a line; "" when the game's texts don't say.
+static func _focus_effect(focus: String) -> String:
+	var key := focus + "_DESC"
+	var text := _tr(key)
+	return "" if text == key else FORichText.plain_text(text)
 
 
 ## Button text for planet \a action ("colonize", "invade", "annex",

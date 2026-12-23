@@ -10520,7 +10520,7 @@ SITREP_SHIP_BATCH_BUILT_LABEL
 Ship Batch Produced
 
 SITREP_BUILDING_BUILT
-On %planet%: a %building% has been produced.
+On %planet%: %building% has been produced.
 
 SITREP_BUILDING_BUILT_LABEL
 Building Produced
@@ -10643,13 +10643,13 @@ SITREP_UNOWNED_PLANET_DESTROYED_AT_SYSTEM_LABEL
 Unowned Planet Destroyed
 
 SITREP_BUILDING_DESTROYED_ON_PLANET_AT_SYSTEM
-On %planet%: a %building% (owned by  %empire%) was demolished in %system%.
+On %planet%: %building% (owned by %empire%) was demolished in %system%.
 
 SITREP_BUILDING_DESTROYED_ON_PLANET_AT_SYSTEM_LABEL
 Empire Building Destroyed
 
 SITREP_UNOWNED_BUILDING_DESTROYED_ON_PLANET_AT_SYSTEM
-On %planet%: a %building% was demolished in %system%.
+On %planet%: %building% was demolished in %system%.
 
 SITREP_UNOWNED_BUILDING_DESTROYED_ON_PLANET_AT_SYSTEM_LABEL
 Unowned Building Destroyed
@@ -11027,7 +11027,7 @@ EFFECT_STARLANE_BORE_LABEL
 Starlane Bore
 
 EFFECT_STARLANE_NEXUS
-At %system%: new starlanes have been opened linking to a nearby systems.
+At %system%: new starlanes have opened linking to nearby systems.
 
 EFFECT_STARLANE_NEXUS_FAILED
 At %system%: a Starlane Nexus failed to open new starlanes.
@@ -13335,11 +13335,14 @@ FOCUS_STEALTH
 Stealth
 
 FOCUS_STEALTH_DESC
-Increases planet stealth
+Increases planet stealth by 15
 
 # Focus types
 FOCUS_BIOTERROR
 Bioterror
+
+FOCUS_BIOTERROR_DESC
+Lowers the target population of enemy planets within 4 starlane jumps by 4, unless their empire has a Genome Bank
 
 # Focus types
 FOCUS_STARGATE_SEND
@@ -13359,9 +13362,15 @@ Open the Stargate to ships being sent from elsewhere
 FOCUS_PLANET_DRIVE
 Planet Drive
 
+FOCUS_PLANET_DRIVE_DESC
+Moves the planet to the adjacent system with a Planetary Beacon, at the cost of half its population
+
 # Focus types
 FOCUS_DISTORTION
 Spatial Distortion
+
+FOCUS_DISTORTION_DESC
+Pushes enemy ships heading for this system back along the starlane they came by
 
 # Focus types
 FOCUS_PROTECTION
@@ -18151,9 +18160,10 @@ BLD_IMPERIAL_PALACE_DESC
 • [[metertype METER_SUPPLY]] line range by [[value BLD_IMPERIAL_PALACE_MAX_SUPPLY_FLAT]]
 • [[metertype METER_TARGET_INFLUENCE]] by [[value BLD_IMPERIAL_PALACE_TARGET_INFLUENCE_FLAT]]
 • [[metertype METER_TARGET_CONSTRUCTION]] by [[value BLD_IMPERIAL_PALACE_TARGET_CONSTRUCTION_FLAT]]
-• [[metertype METER_TARGET_HAPPINESS]] by [[value BLD_IMPERIAL_PALACE_TARGET_HAPPINESS_FLAT]]
 • [[metertype METER_DEFENSE]] by [[value BLD_IMPERIAL_PALACE_MAX_DEFENSE_FLAT]]
 • [[metertype METER_TROOPS]] by [[value BLD_IMPERIAL_PALACE_MAX_TROOPS_FLAT]]
+
+Increases [[metertype METER_TARGET_HAPPINESS]] by [[value BLD_IMPERIAL_PALACE_TARGET_HAPPINESS_FLAT]] on all planets of the empire with the same species as the capital.
 
 Grants 1 economic [[encyclopedia ENC_POLICY_SLOTS]].
 
@@ -18165,14 +18175,15 @@ BLD_REGIONAL_ADMIN
 Imperial Regional Administration
 
 BLD_REGIONAL_ADMIN_DESC
-Acts like an [[buildingtype BLD_IMPERIAL_PALACE]] / imperial capital for purposes of distance-dependent planet stability.
+Acts like an [[buildingtype BLD_IMPERIAL_PALACE]] / imperial capital for purposes of distance-dependent planet stability. Must be built at least 6 starlane jumps away from the palace and from any other [[buildingtype BLD_REGIONAL_ADMIN]] of the empire. [[BUILDING_AVAILABLE_ON_OUTPOSTS]].
 
 BLD_MILITARY_COMMAND
 Military Command
 
 BLD_MILITARY_COMMAND_DESC
 '''• Provides a military [[encyclopedia ENC_POLICY_SLOTS]].
-• Provides an additional military [[encyclopedia ENC_POLICY_SLOTS]] if the empire has destroyed at least 5 ships.'''
+• Provides an additional military [[encyclopedia ENC_POLICY_SLOTS]] if the empire has destroyed at least 5 ships.
+• Increases the maximum [[metertype METER_DEFENSE]] and, by 6, the maximum [[metertype METER_TROOPS]] of the planet it is built on.'''
 
 BLD_SUPER_TEST
 Super-Tester Takeover
@@ -18284,9 +18295,9 @@ BLD_BIOTERROR_PROJECTOR
 Bioterror Projection Base
 
 BLD_BIOTERROR_PROJECTOR_DESC
-'''Gives the planet on which it is built the Bioterror focus, which decreases [[metertype METER_POPULATION]] on enemy planets within 4 starlane jumps at a rate of 2 per turn, provided the enemy empire does not contain a [[buildingtype BLD_GENOME_BANK]].
+'''Gives the planet on which it is built the Bioterror focus, which decreases [[metertype METER_TARGET_POPULATION]] by 4 on planets within 4 starlane jumps owned by empires at war with yours, provided the enemy empire does not contain a [[buildingtype BLD_GENOME_BANK]].
 
-This clandestine biological warfare base wreaks havoc on enemy planets in the vicinity. Such activities are not endorsed by the public however, and this facility can only be built on a planet with a resonant moon. Ineffective if there is a [[buildingtype BLD_GENOME_BANK]] building in the enemy empire. [[BUILDING_AVAILABLE_ON_OUTPOSTS]], provided it has a [[special RESONANT_MOON_SPECIAL]].'''
+This clandestine biological warfare base wreaks havoc on enemy planets in the vicinity. Such activities are not endorsed by the public however, and this facility can only be built on a planet with a resonant moon. Ineffective if there is a [[buildingtype BLD_GENOME_BANK]] building in the enemy empire. [[BUILDING_AVAILABLE_ON_OUTPOSTS]], provided it has a [[special RESONANT_MOON_SPECIAL]], but cannot be used unless the planet is colonised.'''
 
 BLD_LIGHTHOUSE
 Interstellar Lighthouse
@@ -18325,7 +18336,7 @@ BLD_INTERSPECIES_ACADEMY
 Species InterDesign Academy
 
 BLD_INTERSPECIES_ACADEMY_DESC
-'''Increases the imperial stockpile use limit by increasing the stockpile use capacity on this planet by [[value BLD_INTERSPECIES_ACADEMY_MAX_STOCKPILE_FLAT]] when it has [[encyclopedia STOCKPILE_FOCUS_TITLE]], [[metertype METER_TARGET_RESEARCH]] by [[value BLD_INTERSPECIES_ACADEMY_TARGET_RESEARCH_FLAT]] when it has [[encyclopedia RESEARCH_FOCUS_TITLE]], or [[metertype METER_TARGET_INFLUENCE]] by [[value BLD_INTERSPECIES_ACADEMY_TARGET_INFLUENCE_FLAT]] when it has [[encyclopedia INFLUENCE_FOCUS_TITLE]]
+'''Increases the imperial stockpile use limit by increasing the stockpile use capacity on this planet by [[value BLD_INTERSPECIES_ACADEMY_MAX_STOCKPILE_FLAT]] when it has [[encyclopedia STOCKPILE_FOCUS_TITLE]], [[metertype METER_TARGET_RESEARCH]] by [[value BLD_INTERSPECIES_ACADEMY_TARGET_RESEARCH_FLAT]] when it has [[encyclopedia RESEARCH_FOCUS_TITLE]], or [[metertype METER_TARGET_INFLUENCE]] by [[value BLD_INTERSPECIES_ACADEMY_TARGET_INFLUENCE_FLAT]] when it has [[encyclopedia INFLUENCE_FOCUS_TITLE]].
 The research bonus requires a stability of [[value BLD_INTERSPECIES_ACADEMY_MIN_STABILITY_RESEARCH]].
 
 Learning to design devices for use by different species is crucial for developing universally usable tools.
@@ -18344,7 +18355,7 @@ BLD_MEGALITH
 Megalith
 
 BLD_MEGALITH_DESC
-'''This building may only be built in the owner empire's capital, where it further adds to the splendor of the [[buildingtype BLD_IMPERIAL_PALACE]]. All resource meters for the planet on which it is built are able to reach target in a single turn. This planet also receives an increase of 30 to [[metertype METER_TARGET_CONSTRUCTION]]. Populated planets in the owning empire receive an increase of 1 to [[metertype METER_SUPPLY]] line range. Populated planets within two starlane jumps have their [[metertype METER_TROOPS]] increased by 10.
+'''This building may only be built in the owner empire's capital, where it further adds to the splendor of the [[buildingtype BLD_IMPERIAL_PALACE]]. All resource meters for the planet on which it is built are able to reach target in a single turn. This planet also receives an increase of 30 to [[metertype METER_TARGET_CONSTRUCTION]]. Populated planets in the owning empire receive an increase of 1 to [[metertype METER_SUPPLY]] line range. Planets of the empire within two starlane jumps, outposts included, have their [[metertype METER_TROOPS]] increased by 10.
 
 The Megalith is an abnormally massive starscraper, kilometers in diameter, and an inspiration to architects empire-wide.'''
 
@@ -18382,9 +18393,9 @@ BLD_COLLECTIVE_NET
 Collective Thought Network
 
 BLD_COLLECTIVE_NET_DESC
-'''• Increases [[metertype METER_TARGET_INDUSTRY]] on planets with the [[encyclopedia INDUSTRY_FOCUS_TITLE]] by [[value BLD_COLLECTIVE_NET_TARGET_INDUSTRY_PERPOP]] per [[metertype METER_POPULATION]], and [[metertype METER_TARGET_RESEARCH]] on Planets with the [[encyclopedia RESEARCH_FOCUS_TITLE]] by [[value BLD_COLLECTIVE_NET_TARGET_RESEARCH_PERPOP]] per [[metertype METER_POPULATION]]. Starlane travel within 200 uu will disrupt this building's effectiveness and eliminate these bonuses.
+'''• Increases [[metertype METER_TARGET_INDUSTRY]] on planets with the [[encyclopedia INDUSTRY_FOCUS_TITLE]] by [[value BLD_COLLECTIVE_NET_TARGET_INDUSTRY_PERPOP]] per [[metertype METER_POPULATION]], and [[metertype METER_TARGET_RESEARCH]] on planets with the [[encyclopedia RESEARCH_FOCUS_TITLE]] by [[value BLD_COLLECTIVE_NET_TARGET_RESEARCH_PERPOP]] per [[metertype METER_POPULATION]]. Starlane travel within 200 uu will disrupt this building's effectiveness and eliminate these bonuses.
 The effects require a stability of [[value BLD_COLLECTIVE_NET_MIN_STABILITY]].
-[[NO_STACK_SUPPLY_CONNECTION_TEXT]]
+Applies to all planets of the empire. Multiple copies do not stack.
 • Increases the maximum stability reached by [[policy PLC_DREAM_RECURSION]] by [[value PLC_INDOCTRINATION_STRENGTH_PER_COLLECTIVE_NET]].
 
 By transferring the mind into cyberspace, thousands of minds can act as one, solving problems and making breakthroughs that no single mind could.'''
@@ -18417,7 +18428,7 @@ BLD_BLACK_HOLE_COLLAPSER
 Black Hole Collapser
 
 BLD_BLACK_HOLE_COLLAPSER_DESC
-Generates a [[fieldtype FLD_SUBSPACE_RIFT]] with radius 100 uu centred at the building's location.
+Generates a [[fieldtype FLD_SUBSPACE_RIFT]] with radius 100 uu centred at the building's location. Can only be built in a [[STAR_BLACK]] system, and is used up in the process. The rift pulls in nearby systems and destroys everything that comes close to its centre, starting with the system it was built in.
 
 BLD_FIELD_REPELLOR
 Field Repellor
@@ -18597,7 +18608,7 @@ BLD_PLANET_DRIVE
 Planetary Starlane Drive
 
 BLD_PLANET_DRIVE_DESC
-'''Allows a planet to move between star systems. An [[buildingtype BLD_LIGHTHOUSE]] is required within 200 uu of the target system to allow the planet to proceed safely. Otherwise, the planet will have a 50% chance of being destroyed in transit. This is a hazardous journey even if the planet survives however, and only half the [[metertype METER_POPULATION]] of a planet will live even with support from the Interstellar Lighthouse. [[BUILDING_AVAILABLE_ON_OUTPOSTS]], but cannot be used unless the planet is colonised.
+'''Allows a planet to move between star systems. An [[buildingtype BLD_LIGHTHOUSE]] is required within 200 uu of the planet before it moves to allow it to proceed safely. Otherwise, the planet will have a 50% chance of being destroyed in transit. This is a hazardous journey even if the planet survives however, and only half the [[metertype METER_POPULATION]] of a planet will live even with support from the Interstellar Lighthouse. [[BUILDING_AVAILABLE_ON_OUTPOSTS]], but cannot be used unless the planet is colonised.
 
 Either a [[buildingtype BLD_PLANET_BEACON]] or a ship equipped with a [[shippart SP_PLANET_BEACON]] is required on the other end of the starlane. This building will destroy itself immediately, so that the planet can move to a different target system later.
 
@@ -18650,15 +18661,15 @@ BLD_TRANSFORMER
 Transformer
 
 BLD_TRANSFORMER_DESC
-'''An versatile and extremely expensive building capable of having the effects many other buildings, currently activated using the focus settings of the planet on which it is built, provided the owner has unlocked the building which the Transformer is mimicking.
+'''A versatile and extremely expensive building capable of having the effects of several other buildings, currently activated using the focus settings of the planet on which it is built, provided the owner has unlocked the building which the Transformer is mimicking.
 
-This building can be given the effects of a [[buildingtype BLD_BIOTERROR_PROJECTOR]], a [[buildingtype BLD_STARGATE]], a [[buildingtype BLD_PLANET_DRIVE]], or a [[buildingtype BLD_SPATIAL_DISTORT_GEN]], provided the owner has the appropriate technology.'''
+This building can be given the effects of a [[buildingtype BLD_BIOTERROR_PROJECTOR]], a [[buildingtype BLD_STARGATE]], a [[buildingtype BLD_PLANET_DRIVE]], a [[buildingtype BLD_PLANET_CLOAK]], or a [[buildingtype BLD_SPATIAL_DISTORT_GEN]], provided the owner has the appropriate technology.'''
 
 BLD_PLANET_CLOAK
 Planetary Cloaking Device
 
 BLD_PLANET_CLOAK_DESC
-'''Gives the planet it is built on a huge bonus to [[metertype METER_STEALTH]].
+'''Gives the planet on which it is built the Stealth focus, which increases the [[metertype METER_STEALTH]] of the planet by 15. [[BUILDING_AVAILABLE_ON_OUTPOSTS]], but cannot be used unless the planet is colonised.
 
 A powerful cloaking device able to shroud an entire world.'''
 
@@ -18705,7 +18716,7 @@ BLD_XENORESURRECTION_LAB
 Xenoresurrection Lab
 
 BLD_XENORESURRECTION_LAB_DESC
-Restores living samples of extinct species, allowing colonization of [[metertype METER_SUPPLY]] connected planets with the extinct species found in [[special ANCIENT_RUINS_SPECIAL]]. The lab can only be built on planets where the excavations of [[special ANCIENT_RUINS_SPECIAL]] have found well preserved bodies of an extinct species.
+Restores living samples of extinct species, allowing colonization of [[metertype METER_SUPPLY]] connected planets with the extinct species found in [[special ANCIENT_RUINS_SPECIAL]]. The lab can only be built on planets where the excavations of [[special ANCIENT_RUINS_SPECIAL]] have found well preserved bodies of an extinct species, or on a planet with a [[special KRAKEN_IN_THE_ICE_SPECIAL]], where it revives the kraken as a ship of the empire once [[tech SHP_DOMESTIC_MONSTER]] is known.
 
 BLD_TRANSLATOR
 Nearly-Universal Translator

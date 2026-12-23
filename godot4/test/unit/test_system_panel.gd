@@ -173,6 +173,9 @@ func test_focus_picker_for_own_planets():
 	assert_eq(pickers[0].get_item_text(pickers[0].selected), tr("FOCUS_INDUSTRY"))
 	pickers[0].item_selected.emit(1)
 	assert_signal_emitted_with_parameters(panel, "focus_requested", [10, "FOCUS_RESEARCH"])
+	var picker: OptionButton = pickers[0]
+	assert_eq(picker.get_item_tooltip(1), tr("FOCUS_RESEARCH_DESC"), "Each focus says what it does")
+	assert_string_contains(picker.tooltip_text, tr("FOCUS_INDUSTRY_DESC"))
 
 
 func test_action_texts():

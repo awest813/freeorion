@@ -997,3 +997,41 @@ The last six needed situations that seldom arise, set up with temporary effects
 | Feudalism | +10.39 industry beside 12 natives of the same species (3 x the square root of 12). The text now says that several planets in a system share it. |
 | Bureaucracy | -3 influence on the turn a focus is changed. |
 | Racial Purity | Research and influence can't be chosen for other species, but a planet already set to one keeps it. The text now says so (en, fr). |
+
+## What each building does
+
+Every building's script was read against its description. Then several short games
+had most of them built, most through the production queue and some by temporary effects,
+logging each accounting line, map change and report they caused.
+
+| Found | Fix |
+|-------|-----|
+| A Genome Bank didn't protect from bioterror: the check spared only empires with two or more. | One is enough. Seen: the enemy capital's target population goes from 27 back to 31 on the turn its bank appears. |
+| The Starlane Bore and Nexus could be built on any planet in sight, also natives' and enemies'. | Own planets only, outposts included. The Xenoresurrection Lab and Field Repellor check it too. |
+| The Space Elevator left gas giants at +2 supply where every other size gets +3. | +3 for all. |
+| Artificial Factory World ignored the building cost rule for most of its cost. No change at the default rule. | The rule covers the whole cost. |
+| An evacuation went on after the planet was conquered, against the script's own comment. | It ends when the planet changes hands (by script, not played). |
+| The Independence Decree was offered for outposts. | Only for planets with a population. |
+| Nothing said what a planet focus does; three of them had no text at all. | The focus picker's tooltips say it, and the three texts exist. |
+| "On X: a Abandon Outpost has been produced", "linking to a nearby systems". | Reworded without the article. |
+
+Descriptions that differed from the game (en; de, fr and ru for the first two):
+
+| Building | Now says |
+|----------|----------|
+| Bioterror Projector | Target population -4, not 2 population each turn. |
+| Planetary Cloaking Device | Stealth +15 through a focus, so not on outposts; it read "a huge bonus". |
+| Imperial Palace | +5 stability on all planets of the capital's species, not only its own. |
+| Military Command | Also adds defense and troops. |
+| Collective Thought Network | Needs no supply connection. |
+| Megalith | The troops also go to outposts. |
+| Regional Admin | At least 6 jumps from the palace and other centres. |
+| Planetary Starlane Drive | The lighthouse must be near the planet before it moves, not near the target. |
+| Black Hole Collapser | Destroys its own system and pulls in others. |
+| Transformer, Xenoresurrection Lab | Can also cloak a planet; also revives the Kraken in the Ice. |
+
+The others work as described. Read but not played this time: the Regional Admin,
+rebuilding a palace, the Cultural Library, Nest Reserve, Nova Bomb Activator,
+terraforming (played with the policies), the neutronium and shipyard buildings
+(which only unlock hulls and parts), capturing a planet with an evacuation or a
+camp on it, and a planet drive without a lighthouse.

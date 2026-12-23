@@ -47,7 +47,7 @@ BuildingType(  # pyrefly: ignore[unbound-name]
         ),
         EffectsGroup(
             scope=(Object(id=Source.PlanetID) & Planet(type=[GasGiantType])),
-            effects=[SetMaxSupply(value=Value + 3)],
+            effects=[SetMaxSupply(value=Value + 4)],
         ),
     ],
     icon="icons/building/space-elevator.png",

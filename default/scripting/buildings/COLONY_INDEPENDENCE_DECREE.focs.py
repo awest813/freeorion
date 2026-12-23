@@ -18,7 +18,7 @@ BuildingType(  # pyrefly: ignore[unbound-name]
     captureresult=DestroyOnCapture,  # pyrefly: ignore[unbound-name]
     buildcost=20,
     buildtime=1,
-    location=(Planet() & OwnedBy(empire=Source.Owner) & Population() & ~Capital),
+    location=(Planet() & OwnedBy(empire=Source.Owner) & Population(low=0.001) & ~Capital),
     effectsgroups=[
         # TODO: implement SetFocus effect
         # switch independent colony focus to defense so the independent colony can have the highest defense values

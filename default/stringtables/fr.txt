@@ -15259,7 +15259,7 @@ BLD_BIOTERROR_PROJECTOR
 Base Bioterroriste
 
 BLD_BIOTERROR_PROJECTOR_DESC
-'''Donne accès au Focus Bioterrorisme à la planète sur laquelle est construite la Base Bioterroriste. Cela a pour effet de réduire de 2 par tour la [[metertype METER_POPULATION]] des planètes ennemies, seulement si ces dernières sont distantes au plus de 4 Voies spatiales et si l'empire ennemi ne dispose pas d'une [[buildingtype BLD_GENOME_BANK]].
+'''Donne accès au Focus Bioterrorisme à la planète sur laquelle est construite la Base Bioterroriste. Cela a pour effet de réduire de 4 la [[metertype METER_TARGET_POPULATION]] des planètes ennemies, seulement si ces dernières sont distantes au plus de 4 Voies spatiales et si l'empire ennemi ne dispose pas d'une [[buildingtype BLD_GENOME_BANK]].
 
 Cette base clandestine d'armements biologiques provoque des ravages sur les planètes ennemies à proximité, en réduisant progressivement la Population de ces dernières jusqu'à extermination totale. Cependant, de telles activités n'étant pas approuvées par les lois galactiques, cette structure ne peut être construite que sur une planète autour de laquelle orbite une [[special RESONANT_MOON_SPECIAL]], et s'avère sans effets si l'empire ennemi dispose d'une Banque du Génome. [[BUILDING_AVAILABLE_ON_OUTPOSTS]], si une Lune Synchrone orbite également autour de ce dernier.'''
 
@@ -15627,7 +15627,7 @@ BLD_PLANET_CLOAK
 Dispositif de Camouflage Planétaire
 
 BLD_PLANET_CLOAK_DESC
-'''Octroie à la planète sur laquelle le dispositif est construit un bonus conséquent de [[metertype METER_STEALTH]].
+'''Donne accès au Focus [[FOCUS_STEALTH]] à la planète sur laquelle le dispositif est construit, ce qui augmente de 15 sa [[metertype METER_STEALTH]].
 
 Un puissant dispositif de camouflage capable d'envelopper un monde entier.'''
 

@@ -11,7 +11,7 @@ from macros.upkeep import COLONY_UPKEEP_MULTIPLICATOR
 BuildingType(  # pyrefly: ignore[unbound-name]
     name="BLD_ART_FACTORY_PLANET",
     description="BLD_ART_FACTORY_PLANET_DESC",
-    buildcost=200 * Target.HabitableSize + (70 * COLONY_UPKEEP_MULTIPLICATOR * BUILDING_COST_MULTIPLIER),
+    buildcost=(200 * Target.HabitableSize + 70 * COLONY_UPKEEP_MULTIPLICATOR) * BUILDING_COST_MULTIPLIER,
     buildtime=12,
     location=(
         Planet()

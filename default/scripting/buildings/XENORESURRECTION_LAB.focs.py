@@ -1,6 +1,16 @@
 from buildings.buildings_macros import SPECIES_LIKES_OR_DISLIKES_BUILDING_STABILITY_EFFECTS
 from focs._buildings import BuildingType
-from focs._conditions import ContainedBy, Contains, HasSpecial, IsBuilding, IsSource, Object, OwnerHasTech, Planet
+from focs._conditions import (
+    ContainedBy,
+    Contains,
+    HasSpecial,
+    IsBuilding,
+    IsSource,
+    Object,
+    OwnedBy,
+    OwnerHasTech,
+    Planet,
+)
 from focs._effects import CreateShip, EffectsGroup, GenerateSitRepMessage, GiveEmpireTech, RemoveSpecial
 from focs._sources import Source
 from macros.base_prod import BUILDING_COST_MULTIPLIER
@@ -13,6 +23,7 @@ BuildingType(  # pyrefly: ignore[unbound-name]
     buildtime=4,
     location=(
         Planet()
+        & OwnedBy(empire=Source.Owner)
         & ~Contains(IsBuilding(name=["BLD_XENORESURRECTION_LAB"]))
         & (
             HasSpecial(name="EXTINCT_BANFORO_SPECIAL")

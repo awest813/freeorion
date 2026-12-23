@@ -4,7 +4,7 @@ from buildings.buildings_macros import (
     SPECIES_LIKES_OR_DISLIKES_BUILDING_STABILITY_EFFECTS,
 )
 from focs._buildings import BuildingType
-from focs._conditions import Contains, Enqueued, IsBuilding, IsSource, Object, Planet
+from focs._conditions import Contains, Enqueued, IsBuilding, IsSource, Object, OwnedBy, Planet
 from focs._effects import Destroy, EffectsGroup, GenerateSitRepMessage
 from focs._enums import BuildBuilding
 from focs._sources import Source, Target
@@ -18,6 +18,7 @@ BuildingType(  # pyrefly: ignore[unbound-name]
     buildtime=8,
     location=(
         Planet()
+        & OwnedBy(empire=Source.Owner)
         & ~Contains(IsBuilding(name=["BLD_STARLANE_NEXUS", "BLD_STARLANE_BORE"]))
         & ~Enqueued(type=BuildBuilding, name="BLD_STARLANE_BORE")
     ),

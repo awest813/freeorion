@@ -12795,7 +12795,7 @@ PLC_RACIAL_PURITY_DESC
 Планеты, населённые видами, отличными от [[species SP_EXOBOT]] и столичного получают следующие штрафы:
 • Уменьшает [[metertype METER_TARGET_HAPPINESS]] на [[value PLC_RACIAL_PURITY_TARGET_STABILITY_OTHER]]
 • Уменьшает [[metertype METER_TARGET_INFLUENCE]] на [[value PLC_RACIAL_PURITY_TARGET_INFLUENCE_OTHER]]
-• Запрещает [[encyclopedia INFLUENCE_FOCUS_TITLE]] и [[encyclopedia RESEARCH_FOCUS_TITLE]]
+• Не позволяет выбирать [[encyclopedia INFLUENCE_FOCUS_TITLE]] и [[encyclopedia RESEARCH_FOCUS_TITLE]] (уже выбранный фокус сохраняется)
 
 Политика угнетения также позволяет империи принуждать другие виды к работе, увеличивая их [[metertype METER_TARGET_INDUSTRY]] на [[value PLC_RACIAL_PURITY_TARGET_INDUSTRY_OTHER]] за единицу [[metertype METER_POPULATION]].
 
@@ -15351,7 +15351,7 @@ BLD_BIOTERROR_PROJECTOR
 База проектирования биотеррора
 
 BLD_BIOTERROR_PROJECTOR_DESC
-'''На планете где построен, открывается фокус "Биотеррор", уменьшающий [[metertype METER_POPULATION]] на планетах противника в пределах 4 звёздных прыжков со скоростью 2 за ход, но при условии, что вражеская империя не имеет [[buildingtype BLD_GENOME_BANK]].
+'''На планете где построен, открывается фокус "Биотеррор", уменьшающий [[metertype METER_TARGET_POPULATION]] на 4 на планетах противника в пределах 4 звёздных прыжков, но при условии, что вражеская империя не имеет [[buildingtype BLD_GENOME_BANK]].
 
 Эта подпольная биологическая военная база, которая разрушает вражеские планеты в окрестностях. Однако, такие мероприятия не одобряются общественностью и этот объект может быть построен только на планете с резонансной луной (повернутой одной стороной к планете). Неэффективен, если во вражеской империи есть здание [[buildingtype BLD_GENOME_BANK]]]. Это здание также может быть построено на [[encyclopedia OUTPOSTS_TITLE]], если у него есть [[special RESONANT_MOON_SPECIAL]].'''
 
@@ -15725,7 +15725,7 @@ BLD_PLANET_CLOAK
 Планетарное маскирующее устройство
 
 BLD_PLANET_CLOAK_DESC
-'''Дает планете на которой построено огромный бонус к [[metertype METER_STEALTH]].
+'''На планете, где построено, открывается фокус "[[FOCUS_STEALTH]]", увеличивающий [[metertype METER_STEALTH]] планеты на 15.
 
 Мощное маскирующее устройство, способное окутать весь мир.'''
 

@@ -1,5 +1,5 @@
 from focs._buildings import BuildingType
-from focs._conditions import IsBuilding, IsField, Number, OwnedBy
+from focs._conditions import IsBuilding, IsField, Number, OwnedBy, Planet
 from focs._effects import EffectsGroup, MoveTowards
 from focs._sources import Source, Target
 from focs._value_refs import (
@@ -13,7 +13,11 @@ BuildingType(  # pyrefly: ignore[unbound-name]
     description="BLD_FIELD_REPELLOR_DESC",
     buildcost=1000 * BUILDING_COST_MULTIPLIER,
     buildtime=5,
-    location=(Number(high=0, condition=IsBuilding(name=[ThisBuilding]) & OwnedBy(empire=Source.Owner))),
+    location=(
+        Planet()
+        & OwnedBy(empire=Source.Owner)
+        & Number(high=0, condition=IsBuilding(name=[ThisBuilding]) & OwnedBy(empire=Source.Owner))
+    ),
     enqueuelocation=ENQUEUE_BUILD_ONE_PER_PLANET,
     effectsgroups=[
         EffectsGroup(
