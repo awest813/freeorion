@@ -12763,7 +12763,7 @@ Les planètes peuplées par la même espèce que celle de la Capitale profitent 
 Les planètes peuplées par des espèces différentes des [[species SP_EXOBOT]]s ou de celle de la Capitale subissent diverses pénalités:
 • Diminue la [[metertype METER_TARGET_HAPPINESS]] de [[value PLC_RACIAL_PURITY_TARGET_STABILITY_OTHER]].
 • Diminue la [[metertype METER_TARGET_INFLUENCE]] de [[value PLC_RACIAL_PURITY_TARGET_INFLUENCE_OTHER]].
-• Désactive le [[encyclopedia INFLUENCE_FOCUS_TITLE]] et le [[encyclopedia RESEARCH_FOCUS_TITLE]].
+• Ne peuvent plus adopter le [[encyclopedia INFLUENCE_FOCUS_TITLE]] ni le [[encyclopedia RESEARCH_FOCUS_TITLE]]. Les planètes qui l'ont déjà le gardent jusqu'à ce qu'il soit changé.
 
 Cette politique oppressive permet également à l'empire de contraindre les autres espèces à travailler davantage, augmentant leur [[metertype METER_TARGET_INDUSTRY]] de [[value PLC_RACIAL_PURITY_TARGET_INDUSTRY_OTHER]] par [[metertype METER_POPULATION]].
 

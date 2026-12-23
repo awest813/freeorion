@@ -986,7 +986,14 @@ needs them to see something of the adopter now; seen with the capital's
 detection range raised for the test. Charge was seen with its speed limit lowered from
 120 to 70, as no ship in the game reached it.
 
-Read, not seen in play: Allied Repair (needs an ally), Black Markets (an unhappy
-influence planet near a luxury its people like), Feudalism (natives of the
-player's own species), Capital Markets' exports and debt penalty, Bureaucracy's
-cost of changing focus and Racial Purity's block on foci.
+The last six needed situations that seldom arise, set up with temporary effects
+(colonies of two species, a luxury, natives, a debt, damaged ships at a dock):
+
+| Policy | Seen |
+|--------|------|
+| Allied Repair | No repair before adoption; afterwards full repair of the player's ship at the ally's drydock and of the ally's ships at the player's. A battle in the system blocks it, as for own ships. |
+| Black Markets | +2 influence on influence-focused planets at stability 7 that like the luxury. |
+| Capital Markets | +2 stability from the exported luxury; -4 stability at a debt of 80. |
+| Feudalism | +10.39 industry beside 12 natives of the same species (3 x the square root of 12). The text now says that several planets in a system share it. |
+| Bureaucracy | -3 influence on the turn a focus is changed. |
+| Racial Purity | Research and influence can't be chosen for other species, but a planet already set to one keeps it. The text now says so (en, fr). |

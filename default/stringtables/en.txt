@@ -15700,7 +15700,7 @@ Planets with the capital's species have various bonuses applied:
 Planets with species different from [[species SP_EXOBOT]] or the capital's species have various penalties applied:
 • Reduces [[metertype METER_TARGET_HAPPINESS]] ([[value PLC_RACIAL_PURITY_TARGET_STABILITY_OTHER]])
 • Reduces [[metertype METER_TARGET_INFLUENCE]] ([[value PLC_RACIAL_PURITY_TARGET_INFLUENCE_OTHER]])
-• Disables [[encyclopedia INFLUENCE_FOCUS_TITLE]] and [[encyclopedia RESEARCH_FOCUS_TITLE]]
+• Can no longer be set to [[encyclopedia INFLUENCE_FOCUS_TITLE]] or [[encyclopedia RESEARCH_FOCUS_TITLE]]. Planets that already have one of these settings keep it until it is changed.
 
 Oppression also allows the empire to force other species to work harder, increasing their [[metertype METER_TARGET_INDUSTRY]] by [[value PLC_RACIAL_PURITY_TARGET_INDUSTRY_OTHER]] per [[metertype METER_POPULATION]].
 
@@ -15755,7 +15755,7 @@ PLC_FEUDALISM
 Feudalism
 
 PLC_FEUDALISM_DESC
-Increases [[metertype METER_TARGET_INDUSTRY]] of industry-focused planets that are in systems with unowned planets that have the same species, by [[value PLC_FEUDALISM_DESC_INDUSTRY_SCALING]] times the square root of the total population of those unowned planets.
+Increases [[metertype METER_TARGET_INDUSTRY]] of industry-focused planets that are in systems with unowned planets that have the same species, by [[value PLC_FEUDALISM_DESC_INDUSTRY_SCALING]] times the square root of the total population of those unowned planets. Several such industry-focused planets in one system share the bonus equally.
 
 PLC_FEUDALISM_SHORT_DESC
 Neutral Planets Boost Industry
