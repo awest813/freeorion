@@ -1090,5 +1090,26 @@ Left as it is: one Ash, Dim Rift or Void monster turns the weaker cloud specials
 every planet in the galaxy into its own kind, not only those in its system. No text
 says whether that is meant.
 
-Read but not played: bombard parts (Chaos Wave included), fighters, close-range
-weapons and the asteroid and energy hulls other than those in the list above.
+Read but not played: the asteroid and energy hulls other than those in the list above.
+
+## What each weapon does in combat
+
+Three games: one of each weapon against a shielded ship and a carrier; the same
+weapons with average, great and bad pilots before and after the upgrade techs, and
+against an enemy capital; and Chaos Waves in both directions.
+
+As described, with the combat log read shot by shot: mass driver, laser, arc
+disruptor, arc concentrator (round 3 on), flux lance (fighters from round 2, ships
+from round 3), graviton pulse (round 2 only), spinal antimatter, flak and the four
+armed fighter hangars, whose damage ignores shields. Read from the ships' meters:
+plasma and death ray strengths, pilots' effect on each weapon and the upgrades'.
+
+| Found | Fix |
+|-------|-----|
+| An outpost lost to a Chaos Wave gave its owner no report: the script took the planet first and then told "the owner", by then nobody. | Told first. Seen for both outposts lost to a Black Kraken. |
+| A monster's Chaos Wave could lower a colony's population without a report, or report population lost on an outpost. The random target is drawn separately for the report and for the population, and outposts were among the candidates. | Only inhabited planets are drawn, as with the other bombard parts. A colony that shares its system with outposts is therefore hit every turn, no longer now and then. |
+| Fighters and Launch Bays 3 and 4 both promised "laser weaponry" again. | Plasma and death ray (en, fr), as the Russian text had it. |
+| Three slips in the flux lance's and arc concentrator's texts. | Text (en). |
+
+Left as it is: a carrier with nothing but decoys never launches them, as the engine
+lets only armed ships act. No tech unlocks the decoy hangar, so no player can meet it.

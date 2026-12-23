@@ -14458,13 +14458,13 @@ SHP_FIGHTERS_3
 Chasseurs et Rampes de Lancement 3
 
 SHP_FIGHTERS_3_DESC
-Améliore les chasseurs de tous les transporteurs à portée d'[[metertype METER_SUPPLY]] en les dotant d'un armement Laser. Les [[encyclopedia DAMAGE_TITLE]] infligés par les chasseurs d'un [[shippart FT_HANGAR_2]] augmentent de [[value SHP_FIGHTERS_3_FT_HANGAR_2_DAMAGE_BONUS]], augmentent de [[value SHP_FIGHTERS_3_FT_HANGAR_3_DAMAGE_BONUS]] pour un [[shippart FT_HANGAR_3]] et de [[value SHP_FIGHTERS_3_FT_HANGAR_4_DAMAGE_BONUS]] pour un [[shippart FT_HANGAR_4]]. Pour les chasseurs d'un [[shippart FT_HANGAR_1]], la capacité augmente de 1, et la cadence de lancement de la [[shippart FT_BAY_1]] augmente de 1.
+Améliore les chasseurs de tous les transporteurs à portée d'[[metertype METER_SUPPLY]] en les dotant d'un armement Plasma. Les [[encyclopedia DAMAGE_TITLE]] infligés par les chasseurs d'un [[shippart FT_HANGAR_2]] augmentent de [[value SHP_FIGHTERS_3_FT_HANGAR_2_DAMAGE_BONUS]], augmentent de [[value SHP_FIGHTERS_3_FT_HANGAR_3_DAMAGE_BONUS]] pour un [[shippart FT_HANGAR_3]] et de [[value SHP_FIGHTERS_3_FT_HANGAR_4_DAMAGE_BONUS]] pour un [[shippart FT_HANGAR_4]]. Pour les chasseurs d'un [[shippart FT_HANGAR_1]], la capacité augmente de 1, et la cadence de lancement de la [[shippart FT_BAY_1]] augmente de 1.
 
 SHP_FIGHTERS_4
 Chasseurs et Rampes de Lancement 4
 
 SHP_FIGHTERS_4_DESC
-Améliore les chasseurs de tous les transporteurs à portée d'[[metertype METER_SUPPLY]] en les dotant d'un armement Laser. Les [[encyclopedia DAMAGE_TITLE]] infligés par les chasseurs d'un [[shippart FT_HANGAR_2]] augmentent de [[value SHP_FIGHTERS_4_FT_HANGAR_2_DAMAGE_BONUS]], augmentent de [[value SHP_FIGHTERS_4_FT_HANGAR_3_DAMAGE_BONUS]] pour un [[shippart FT_HANGAR_3]] et de [[value SHP_FIGHTERS_4_FT_HANGAR_4_DAMAGE_BONUS]] pour un [[shippart FT_HANGAR_4]]. Pour les chasseurs d'un [[shippart FT_HANGAR_1]], la capacité augmente de 1, et la cadence de lancement de la [[shippart FT_BAY_1]] augmente de 1.
+Améliore les chasseurs de tous les transporteurs à portée d'[[metertype METER_SUPPLY]] en les dotant d'un armement à Rayon Gamma. Les [[encyclopedia DAMAGE_TITLE]] infligés par les chasseurs d'un [[shippart FT_HANGAR_2]] augmentent de [[value SHP_FIGHTERS_4_FT_HANGAR_2_DAMAGE_BONUS]], augmentent de [[value SHP_FIGHTERS_4_FT_HANGAR_3_DAMAGE_BONUS]] pour un [[shippart FT_HANGAR_3]] et de [[value SHP_FIGHTERS_4_FT_HANGAR_4_DAMAGE_BONUS]] pour un [[shippart FT_HANGAR_4]]. Pour les chasseurs d'un [[shippart FT_HANGAR_1]], la capacité augmente de 1, et la cadence de lancement de la [[shippart FT_BAY_1]] augmente de 1.
 
 SHP_WEAPON_1_2
 Canon Mitrailleur 2

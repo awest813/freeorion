@@ -17412,13 +17412,13 @@ SHP_FIGHTERS_3
 Fighters and Launch Bays 3
 
 SHP_FIGHTERS_3_DESC
-Upgrades the fighters of all carriers within [[metertype METER_SUPPLY]] to have laser weaponry. [[encyclopedia DAMAGE_TITLE]] from fighters in a [[shippart FT_HANGAR_2]] is increased by [[value SHP_FIGHTERS_3_FT_HANGAR_2_DAMAGE_BONUS]], [[shippart FT_HANGAR_3]] by [[value SHP_FIGHTERS_3_FT_HANGAR_3_DAMAGE_BONUS]], and [[shippart FT_HANGAR_4]] by [[value SHP_FIGHTERS_3_FT_HANGAR_4_DAMAGE_BONUS]]. For [[shippart FT_HANGAR_1]] fighters the capacity is increased by 1 and the launch rate for the [[shippart FT_BAY_1]] is increased by 1.
+Upgrades the fighters of all carriers within [[metertype METER_SUPPLY]] to have plasma weaponry. [[encyclopedia DAMAGE_TITLE]] from fighters in a [[shippart FT_HANGAR_2]] is increased by [[value SHP_FIGHTERS_3_FT_HANGAR_2_DAMAGE_BONUS]], [[shippart FT_HANGAR_3]] by [[value SHP_FIGHTERS_3_FT_HANGAR_3_DAMAGE_BONUS]], and [[shippart FT_HANGAR_4]] by [[value SHP_FIGHTERS_3_FT_HANGAR_4_DAMAGE_BONUS]]. For [[shippart FT_HANGAR_1]] fighters the capacity is increased by 1 and the launch rate for the [[shippart FT_BAY_1]] is increased by 1.
 
 SHP_FIGHTERS_4
 Fighters and Launch Bays 4
 
 SHP_FIGHTERS_4_DESC
-Upgrades the fighters of all carriers within [[metertype METER_SUPPLY]] to have laser weaponry. [[encyclopedia DAMAGE_TITLE]] from fighters in a [[shippart FT_HANGAR_2]] is increased by [[value SHP_FIGHTERS_4_FT_HANGAR_2_DAMAGE_BONUS]], [[shippart FT_HANGAR_3]] by [[value SHP_FIGHTERS_4_FT_HANGAR_3_DAMAGE_BONUS]], and [[shippart FT_HANGAR_4]] by [[value SHP_FIGHTERS_4_FT_HANGAR_4_DAMAGE_BONUS]]. For [[shippart FT_HANGAR_1]] fighters the capacity is increased by 1 and the launch rate for the [[shippart FT_BAY_1]] is increased by 1.
+Upgrades the fighters of all carriers within [[metertype METER_SUPPLY]] to have death ray weaponry. [[encyclopedia DAMAGE_TITLE]] from fighters in a [[shippart FT_HANGAR_2]] is increased by [[value SHP_FIGHTERS_4_FT_HANGAR_2_DAMAGE_BONUS]], [[shippart FT_HANGAR_3]] by [[value SHP_FIGHTERS_4_FT_HANGAR_3_DAMAGE_BONUS]], and [[shippart FT_HANGAR_4]] by [[value SHP_FIGHTERS_4_FT_HANGAR_4_DAMAGE_BONUS]]. For [[shippart FT_HANGAR_1]] fighters the capacity is increased by 1 and the launch rate for the [[shippart FT_BAY_1]] is increased by 1.
 
 SHP_WEAPON_1_2
 Mass Driver 2
@@ -19136,7 +19136,7 @@ Arc Concentrator
 SR_ARC_CONCENTRATOR_DESC
 '''The Arc Concentrator, a heavy close combat range multi-shot ship weapon similar to [[shippart SR_ARC_DISRUPTOR]] but more effective against shielded targets. Installs in a core slot.
 
-The weapon concentrates molecular disruption flux waves. The concentrated wave can only unleashed at close range. The wave dissolves faster than unconcentrated waves but inflicts much stronger structural damage.
+The weapon concentrates molecular disruption flux waves. The concentrated wave can only be unleashed at close range. The wave dissolves faster than unconcentrated waves but inflicts much stronger structural damage.
 
 Upgrading the arc disruptor weapon technology will increase the shot damage.
 
@@ -19152,7 +19152,7 @@ SR_FLUX_LANCE
 Spatial Flux Lance
 
 SR_FLUX_LANCE_DESC
-'''The Spatial Flux Lance, a internally mounted short-ranged ship weapon. Cheap to produce, but does only small amount of damage.
+'''The Spatial Flux Lance, an internally mounted short-ranged ship weapon. Cheap to produce, but does only a small amount of damage.
 
 The Spatial Flux Lance generator creates a short-lived spatial distortion in proximity to its ship. The distortion is deadly to fighters and a nuisance for armoured ships. Multiple generators interfere with each other, and thus only a single Flux Lance part may be mounted on each ship.
 

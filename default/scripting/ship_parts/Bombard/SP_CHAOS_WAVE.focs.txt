@@ -73,7 +73,7 @@ Part
             ]
             priority = [[POPULATION_DEFAULT_PRIORITY]]
             effects = [
-                SetOwner empire = [[UNOWNED_EMPIRE_ID]]
+                // told first: afterwards there is no owner to tell
                 GenerateSitRepMessage
                     message = "EFFECT_BIOWEAPON_UNOWN"
                     label = "EFFECT_BIOWEAPON_LABEL"
@@ -83,11 +83,13 @@ Part
                         tag = "shippart" data = "SP_CHAOS_WAVE"
                     ]
                     empire = Target.Owner
+                SetOwner empire = [[UNOWNED_EMPIRE_ID]]
             ]
 
         EffectsGroup    // monsters use chaos wave on player planets
             scope = NumberOf number = 1 condition = And [
                 Planet
+                Species
                 InSystem id = Source.SystemID
                 OwnedBy affiliation = AnyEmpire
                 Stealth high = Source.Detection
@@ -151,7 +153,7 @@ Part
             ]
             priority = [[POPULATION_DEFAULT_PRIORITY]]
             effects = [
-                SetOwner empire = [[UNOWNED_EMPIRE_ID]]
+                // told first: afterwards there is no owner to tell
                 GenerateSitRepMessage
                     message = "EFFECT_BIOWEAPON_UNOWN"
                     label = "EFFECT_BIOWEAPON_LABEL"
@@ -161,6 +163,7 @@ Part
                         tag = "shippart" data = "SP_CHAOS_WAVE"
                     ]
                     empire = Target.Owner
+                SetOwner empire = [[UNOWNED_EMPIRE_ID]]
             ]
     ]
     icon = "icons/ship_parts/chaos-wave.png"
