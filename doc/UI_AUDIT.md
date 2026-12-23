@@ -897,3 +897,32 @@ why.
 
 Left as it is: watching after a defeat, the turns run on without a pause, also
 right after loading such a game.
+
+## Every technology
+
+All 206 researchable technologies were researched in four games by script, with
+the rules for cheap and fast research and production on. For each: its name,
+descriptions, tooltip, details and Pedia page, its icon and those of what it
+unlocks, and whether the unlocked part, hull, building and policy were there
+once it was done.
+
+| Found | Fix |
+|-------|-----|
+| With everything researched, the research screen still asked for techs to be added; the points stayed amber as wasted, and ending the turn warned of them. | It says that every technology has been researched, without the warnings. |
+| Reasons why something can't be built read "between 1 and 2147483647 ...". | "between 1 and ∞ ...". |
+| The details of a ship with a flux lance (or another weapon whose damage depends on the target's shields) wrote errors with stack traces to the log. | Computed against an unshielded stand-in, as in combat; the numbers are the same. |
+| The description of Singularity of Transcendence didn't say that it wins the game. | It does. |
+
+Checked and fine: no missing text; 34 of 37 hulls and nearly all parts were
+built; the weapon refits and fighter techs give the content's values; policy
+slots, planet cloaks and detection grow; mines damage and destroy monsters and
+report it; the last technology brings the victory screen on the next turn. 15
+technologies and two buildings have no picture of their own in the content:
+technologies show their category's.
+
+Not seen: the fractal and quantum energy hulls and the solar hull (they need a
+blue star or black hole), neutronium plating in all but one game, robotic
+interface shields (robotic species only), Psychogenic Domination taking over a
+ship, and the effects of Microgravity Industry, Force-Energy Structures,
+Force-Energy Camouflage and Trans-Organic Sentience, which leave no line of
+their own in a meter's breakdown.

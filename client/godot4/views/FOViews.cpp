@@ -1017,6 +1017,15 @@ godot::Dictionary FOUniverse::get_empire_resources() {
         result["stockpile_capacity"] = queue.StockpileCapacity(context.ContextObjects());
         result["stockpile_expected"] = queue.ExpectedNewStockpileAmount();
         result["research_queue_spent"] = empire->GetResearchQueue().TotalRPsSpent();
+        // Nothing left to spend research on: unspent points are no oversight.
+        bool research_complete = true;
+        for (const auto& [name, tech] : GetTechManager()) {
+            if (tech.Researchable() && !empire->TechResearched(name)) {
+                research_complete = false;
+                break;
+            }
+        }
+        result["research_complete"] = research_complete;
     }
     const auto& destroyed = context.ContextUniverse().EmpireKnownDestroyedObjectIDs(empire->EmpireID());
     // Ships, and how many are armed, carry troops or colonists, or fighters
@@ -1315,7 +1324,12 @@ godot::Dictionary FOUniverse::get_ship_detail(int ship_id) {
     // lines of [label, value text].
     godot::Array weapon_lines, fighter_lines;
     if (design) {
-        const ScriptingContext source_context{context, ScriptingContext::Source{}, ship};
+        // Some weapons (e.g. the flux lance) compute their damage from the
+        // target's shields: an unshielded one stands in, as in CombatDamage.cpp.
+        Ship target{ALL_EMPIRES, ship->DesignID(), ship->SpeciesName(), context.ContextUniverse(),
+                    context.species, ALL_EMPIRES, context.current_turn};
+        const ScriptingContext source_context{context, ScriptingContext::Source{}, ship,
+                                              ScriptingContext::Target{}, &target};
         std::map<std::string, int> counted;
         for (const auto& part_name : design->Parts())
             if (!part_name.empty())

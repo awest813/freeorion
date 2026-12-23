@@ -248,3 +248,12 @@ func test_an_issue_ended_anyway_comes_back_after_a_while():
 		"But a few turns on, still standing, it is raised again"
 	)
 	assert_false(acknowledged.has("READINESS_RP_EMPTY"))
+
+
+func test_no_research_warning_once_all_is_researched():
+	var data := DATA.duplicate(true)
+	var keys := func() -> Array: return TurnReadiness.check(data).map(func(i): return i["key"])
+	assert_has(keys.call(), "READINESS_RP_EMPTY")
+	data["resources"]["research_complete"] = true
+	assert_does_not_have(keys.call(), "READINESS_RP_EMPTY")
+	assert_has(keys.call(), "READINESS_PP")

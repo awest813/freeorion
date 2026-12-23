@@ -292,6 +292,12 @@ Effect::TargetSet Condition::Eval(ScriptingContext& parent_context) const {
 ObjectSet Condition::GetDefaultInitialCandidateObjects(const ScriptingContext& parent_context) const
 { return AllObjectsSet<UniverseObject, true>(parent_context.ContextObjects()); }
 
+namespace {
+    /** Stands for the highest number in descriptions of conditions that set no
+      * maximum, as "between 1 and ...", instead of a meaningless 2147483647. */
+    constexpr std::string_view NO_MAXIMUM = "\u221E";
+}
+
 ///////////////////////////////////////////////////////////
 // Number                                                //
 ///////////////////////////////////////////////////////////
@@ -303,7 +309,7 @@ std::string Number::Description(bool negated) const {
     std::string high_str = (m_high ? (m_high->ConstantExpr() ?
                                       std::to_string(m_high->Eval()) :
                                       m_high->Description())
-                                   : std::to_string(INT_MAX));
+                                   : std::string{NO_MAXIMUM});
 
     const std::string& description_str = (!negated)
         ? UserString("DESC_NUMBER")
@@ -4671,13 +4677,14 @@ std::string Enqueued::Description(bool negated) const {
         else
             empire_str = m_empire_id->Description();
     }
-    std::string low_str = "1";
+    // as in Eval(): at least one, unless only a maximum is specified
+    std::string low_str = m_high ? "0" : "1";
     if (m_low) {
         low_str = m_low->ConstantExpr() ?
                     std::to_string(m_low->Eval()) :
                     m_low->Description();
     }
-    std::string high_str = std::to_string(INT_MAX);
+    std::string high_str{NO_MAXIMUM};
     if (m_high) {
         high_str = m_high->ConstantExpr() ?
                     std::to_string(m_high->Eval()) :
@@ -5357,7 +5364,7 @@ std::string DesignHasPart::Description(bool negated) const {
                     std::to_string(m_low->Eval()) :
                     m_low->Description();
     }
-    std::string high_str = std::to_string(INT_MAX);
+    std::string high_str{NO_MAXIMUM};
     if (m_high) {
         high_str = m_high->ConstantExpr() ?
                     std::to_string(m_high->Eval()) :
@@ -5540,7 +5547,7 @@ std::string DesignHasPartClass::Description(bool negated) const {
                     std::to_string(m_low->Eval()) :
                     m_low->Description();
     }
-    std::string high_str = std::to_string(INT_MAX);
+    std::string high_str{NO_MAXIMUM};
     if (m_high) {
         high_str = m_high->ConstantExpr() ?
                     std::to_string(m_high->Eval()) :

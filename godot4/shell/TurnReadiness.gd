@@ -38,6 +38,9 @@ static func check(data: Dictionary) -> Array:
 		["research", "research", "research_queue", "READINESS_RP", "READINESS_RP_EMPTY"],
 	]:
 		var unspent: float = resources.get(entry[0], 0.0) - resources.get(entry[0] + "_spent", 0.0)
+		# With every tech known there is nothing to spend it on.
+		if entry[0] == "research" and resources.get("research_complete", false):
+			continue
 		if unspent > EPSILON:
 			var key: String = entry[4] if data.get(entry[2], 0) == 0 else entry[3]
 			(

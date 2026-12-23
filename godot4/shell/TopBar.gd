@@ -307,7 +307,9 @@ func _fill_chip(chip: Button, entry: Array, data: Dictionary) -> void:
 		"industry", "research":
 			var spent: float = data.get(key + "_spent", 0.0)
 			tooltip = tooltip.replace("%1%", "%.1f" % value).replace("%2%", "%.1f" % spent)
-			if value - spent > WASTE_EPSILON:
+			if key == "research" and data.get("research_complete", false):
+				tooltip += "\n" + tr("RESEARCH_ALL_DONE")
+			elif value - spent > WASTE_EPSILON:
 				color = FOUi.tokens.warning
 				tooltip += "\n" + tr("TOPBAR_WASTED").replace("%1%", "%.1f" % (value - spent))
 				if key == "industry" and data.get("wasted_pp_system", -1) >= 0:

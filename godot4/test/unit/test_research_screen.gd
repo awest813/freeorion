@@ -196,3 +196,17 @@ func test_tree_view_fits_the_window():
 	assert_lte(screen.get_combined_minimum_size().x, 1280.0)
 	# The one-line hint wraps rather than widening its column (it took 760 px).
 	assert_lt(screen._detail_title.get_combined_minimum_size().x, 200.0, "the tree's hint wraps")
+
+
+func test_everything_researched_says_so():
+	fake.queue.clear()
+	for tech: Dictionary in fake.techs:
+		tech["status"] = "complete"
+	screen._filter.current_tab = ResearchScreen.FILTERS.find("researchable")
+	screen.refresh()
+	await wait_process_frames(1)
+	var texts := func(under: Node) -> Array:
+		return under.find_children("*", "Label", true, false).map(func(l): return l.text)
+	assert_has(texts.call(screen._queue_list), tr("RESEARCH_ALL_DONE"))
+	assert_has(texts.call(screen._catalog), tr("RESEARCH_ALL_DONE"))
+	assert_eq(screen._points.tooltip_text, "", "nothing is wasted")

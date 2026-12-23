@@ -286,6 +286,9 @@ func _refresh_queue() -> void:
 	))
 	# Research points no tech takes this turn are lost (GG shows them).
 	var wasted: float = points.get("available", 0.0) - points.get("spent", 0.0)
+	var all_done := all_researched(_techs)
+	if all_done:
+		wasted = 0.0
 	_points.tooltip_text = (
 		tr("RESEARCH_WASTED").replace("%1%", "%.1f" % wasted) if wasted > 0.05 else ""
 	)
@@ -302,10 +305,9 @@ func _refresh_queue() -> void:
 	# The list's and tree's tooltips tell how each queued tech goes.
 	_tree.queue_entries = entries
 	if queue.is_empty():
+		var empty_text := "RESEARCH_ALL_DONE" if all_done else "RESEARCH_EMPTY_QUEUE"
 		_queue_list.add_child(
-			ScreenKit.empty_state(
-				ScreenKit.HEADER_ICONS["RESEARCH_WND_TITLE"], tr("RESEARCH_EMPTY_QUEUE")
-			)
+			ScreenKit.empty_state(ScreenKit.HEADER_ICONS["RESEARCH_WND_TITLE"], tr(empty_text))
 		)
 	for i in queue.size():
 		_queue_list.add_child(_queue_row(queue[i], i, queue.size()))
@@ -341,7 +343,9 @@ func _refresh_catalog() -> void:
 		_catalog.add_child(_catalog_row(tech))
 	_fit_cards()
 	if shown.is_empty():
-		_catalog.add_child(ScreenKit.label(tr("RESEARCH_NOTHING_MATCHES"), "SecondaryLabel"))
+		var done := filter == "researchable" and all_researched(_techs)
+		var key := "RESEARCH_ALL_DONE" if done else "RESEARCH_NOTHING_MATCHES"
+		_catalog.add_child(ScreenKit.label(tr(key), "SecondaryLabel"))
 
 
 ## Whether techs of \a category are shown: the picked category or one of
@@ -651,6 +655,14 @@ func _order(ok: bool, reload_techs := false) -> void:
 		_techs = source.get_techs()
 		_refresh_catalog.call_deferred()
 	_refresh_queue.call_deferred()
+
+
+## Whether every one of \a techs (FOResearch.get_techs()) is researched.
+static func all_researched(techs: Array) -> bool:
+	return (
+		not techs.is_empty()
+		and techs.all(func(t: Dictionary) -> bool: return t.get("status", "") == "complete")
+	)
 
 
 # Tech graphic, or its category's icon for techs without one.

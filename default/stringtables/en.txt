@@ -4032,6 +4032,9 @@ Researched
 RESEARCH_EMPTY_QUEUE
 Nothing queued. Add techs from the list on the right.
 
+RESEARCH_ALL_DONE
+Every technology has been researched.
+
 RESEARCH_NOTHING_MATCHES
 No techs match.
 
@@ -16298,7 +16301,7 @@ LRN_TRANSCEND
 Singularity of Transcendence
 
 LRN_TRANSCEND_DESC
-What is godhood? Is a god concerned with whether it is moral and benevolent or evil and tyrannical? Does a god treat mortals with care and love, hatred and suffering or detached indifference? Does a god even remain aware of the infinitely minuscule affairs of the physical universe, or is true godhood of a form beyond description, of which inability to comprehend by mortals applies equally in the other direction?
+Researching this wins the game. What is godhood? Is a god concerned with whether it is moral and benevolent or evil and tyrannical? Does a god treat mortals with care and love, hatred and suffering or detached indifference? Does a god even remain aware of the infinitely minuscule affairs of the physical universe, or is true godhood of a form beyond description, of which inability to comprehend by mortals applies equally in the other direction?
 
 GRO_PLANET_ECOL
 Planetary Ecology
