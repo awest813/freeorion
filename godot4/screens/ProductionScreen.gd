@@ -241,6 +241,7 @@ func _build() -> void:
 	for filter in FILTERS:
 		_filter.add_tab(tr("PRODUCTION_FILTER_" + filter.to_upper()))
 	_filter.tab_changed.connect(func(_t): _refresh_catalog())
+	ScreenKit.snug_tabs(_filter)
 	catalog_column.add_child(_filter)
 	_search = LineEdit.new()
 	_search.placeholder_text = tr("PRODUCTION_SEARCH")
@@ -638,16 +639,25 @@ func _catalog_row(item: Dictionary) -> Control:
 	var cost := tr("PRODUCTION_ITEM_COST").replace("%1%", "%.0f" % item.get("cost", 0.0)).replace(
 		"%2%", ScreenKit.turns_text(item.get("turns", 0))
 	)
-	text.add_child(ScreenKit.label(cost, "SmallLabel"))
+	# The name has the whole width, with the small buttons beside the cost.
+	var below := HBoxContainer.new()
+	below.add_theme_constant_override("separation", 0)
+	text.add_child(below)
+	var cost_label := ScreenKit.label(cost, "SmallLabel")
+	cost_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cost_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	below.add_child(cost_label)
 	if item.get("build_type") in ["building", "ship"]:
 		var info := ScreenKit.small_button("?", "PEDIA_OPEN")
 		info.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		info.pressed.connect(func(): pedia_requested.emit.callv(pedia_target(item)))
-		row.add_child(info)
+		info.theme_type_variation = "NavButton"  # tighter
+		below.add_child(info)
 	var where := ScreenKit.small_button("⌖", "PRODUCTION_WHERE")
 	where.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	where.pressed.connect(open_locations.bind(item))
-	row.add_child(where)
+	where.theme_type_variation = "NavButton"
+	below.add_child(where)
 	# Items that can't be built here now can still be queued, to wait for it
 	# (as GG allows).
 	var add := Button.new()

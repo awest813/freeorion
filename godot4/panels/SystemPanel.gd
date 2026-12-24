@@ -123,11 +123,11 @@ func show_data(data: Dictionary) -> void:
 	_title.editable = data.get("own", false)
 	_title.tooltip_text = tr("SYSTEM_PANEL_RENAME") if _title.editable else ""
 	var star_type: String = data.get("star_type", "")
-	_subtitle.text = (
-		tr("OBJ_SYSTEM")
-		if star_type.is_empty() or star_type == "INVALID_STAR_TYPE"
-		else "%s · %s" % [tr(star_type), tr("OBJ_SYSTEM")]
-	)
+	_subtitle.text = tr("OBJ_SYSTEM")
+	if not star_type.is_empty() and star_type != "INVALID_STAR_TYPE":
+		# Some languages keep the colours in lower case, for use in sentences.
+		var star := tr(star_type)
+		_subtitle.text = "%s · %s" % [star.left(1).to_upper() + star.substr(1), _subtitle.text]
 	_subtitle.tooltip_text = _subtitle.text
 	for child in _planets.get_children():
 		child.queue_free()

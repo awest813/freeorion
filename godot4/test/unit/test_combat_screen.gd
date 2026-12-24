@@ -110,6 +110,7 @@ func test_shell_badge_counts_last_turn_combats_until_seen():
 	var shell := GameShell.new()
 	shell.follow_game = false
 	add_child_autofree(shell)
+	shell.size = Vector2(1920, 1080)  # screens shown by name
 	await wait_process_frames(1)
 	var button: Button = shell.top_bar._screen_buttons["combat"]
 	shell.update_combat_badge(fake.combats, 24)

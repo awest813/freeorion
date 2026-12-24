@@ -1304,9 +1304,8 @@ from parts. Now they are all there, except a few names that are the same in ever
 - Older translations that described the original client or had wrong rules are corrected: four
   beginner hints (fr, ru, es), system blockade, stability and influence (fr, ru).
 - The translations were not written or reviewed by native speakers. Corrections are welcome.
-- Not translated: the game's content in Spanish (many species, buildings, policies and technologies,
-  about 3000 texts), about 200 texts in French and 130 in Russian that this client does not name
-  directly, and German, where some 930 of this client's texts are missing.
+- Not translated: about 1580 texts of the game's content in Spanish (see the next section), 140 in
+  French and 90 in Russian, and German, where some 930 of this client's texts are missing.
 
 The longer words showed faults in the layout, seen at 1280x800:
 
@@ -1318,3 +1317,22 @@ The longer words showed faults in the layout, seen at 1280x800:
 | "Find a planet" was cut off in Production. | Shorter words. |
 
 The screens with variants, now Objects too, are also compared in French and Spanish.
+
+## Playing in French, Russian and Spanish
+
+Three real games of 20 turns each, visiting the screens at the start and the end, and noting every
+text and tooltip that was in English, cut off or outside the 1280x800 window.
+
+| Found | Fix |
+|-------|-----|
+| In French and Russian, the top bar was wider than the window from the first turn, so Menu and every screen ran off the right edge. | It shows the screens by icon where the window is too narrow, also when the bar had already widened what is around it (test added). |
+| In the Russian ship designer, the parts column ran off the right edge. | Its two filters go below each other where both don't fit (test added). |
+| Production cut most names in the catalogue to a few letters. | The name has a line of its own, in every language. |
+| Production's "Unavailable" tab was hidden behind arrows in all three. | The tabs use the small font where they would not all fit (test added; Research too). |
+| In Spanish, most turn events and the names of policies, technologies, buildings and ship parts were in English. | About 1530 texts translated: events, names, short descriptions, combat log, statistics, specials, reasons for meter values, and the long descriptions seen in these games. |
+| In Spanish, a system without a star was named "Rheims εEspacio profundo". | No words are added to the name, as in English. |
+| The star's colour began in lower case in the Spanish system panel. | It begins with a capital. |
+
+Also translated: 56 more texts in French and 44 in Russian. In the last Spanish game, no English was
+left on the screens visited. What is still in English in Spanish are mostly long descriptions of species,
+technologies, buildings and hulls, encyclopedia articles, and names that stay as they are.

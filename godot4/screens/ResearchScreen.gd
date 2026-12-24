@@ -151,6 +151,7 @@ func _build() -> void:
 	for filter in FILTERS:
 		_filter.add_tab(tr("RESEARCH_FILTER_" + filter.to_upper()))
 	_filter.tab_changed.connect(func(_t): _refresh_catalog())
+	ScreenKit.snug_tabs(_filter)
 	catalog_column.add_child(_filter)
 	var filter_row := HBoxContainer.new()
 	catalog_column.add_child(filter_row)

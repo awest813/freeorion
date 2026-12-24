@@ -64,7 +64,8 @@ func _init() -> void:
 			rebuild()
 	)
 	filters.add_child(_redundant)
-	var row := HBoxContainer.new()
+	# Below each other where both don't fit (longer words).
+	var row := HFlowContainer.new()
 	add_child(row)
 	_classes = MenuButton.new()
 	_classes.text = tr("DESIGNER_PART_CLASSES")

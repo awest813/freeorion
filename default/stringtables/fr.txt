@@ -524,6 +524,9 @@ Cuirassé Dfx BS
 SD_GRAVITATING2_DESC
 Cuirassé de grand standing équipé des toutes dernières technologies de pointe en matière d'armement et de protection. Prix en conséquence. [[BLD_SHIPYARD_BASE_ORBITAL_DRYDOCK_CON_GEOINT_REQUIRED]]
 
+SD_ROBO_TITAN1
+Cuirassé
+
 #SD_ROBO_TITAN1
 #Dreadnaught
 
@@ -607,6 +610,9 @@ Transport d'Infanterie
 
 SD_TROOP_SHIP_DESC
 Transporte 3 régiments d'[[SHIPDESIGN_PLANET_INVASION]]. [[BLD_SHIPYARD_BASE_REQUIRED]]
+
+SD_DRAGON_TOOTH
+Dent de dragon
 
 #SD_DRAGON_TOOTH
 #Dragon Tooth
@@ -3558,6 +3564,9 @@ Spirale à trois bras
 GSETUP_4ARM
 Spirale à quatre bras
 
+GSETUP_PLAYER_ARM
+Spirale, un bras par joueur
+
 # A galaxy shape to select when generating a universe.
 GSETUP_CLUSTER
 Amas
@@ -6409,6 +6418,9 @@ Envahir %1% avec %2%
 ORDER_BOMBARD
 Bombarder %1% avec %2%
 
+ORDER_STOP_BOMBARD
+Cesser de bombarder %1% avec %2%
+
 ORDER_FOCUS_CHANGE
 Changement Focus de %1% pour %2%
 
@@ -6462,6 +6474,18 @@ ADOPTED_POLICIES
 
 NO_POLICIES_ADOPTED
 Aucune Politique connue adoptée
+
+POLICY_ADOPTED_ON_TURN_AND_TOTAL_TURNS
+%1%  depuis %2%  total de tours : %3%
+
+FORMERLY_ADOPTED_POLICIES
+'''Politiques adoptées par le passé : '''
+
+POLICY_WAS_LAST_ADOPTED_ON_TURN_AND_TOTAL_TURNS
+%1%  dernière fois %2%  total de tours : %3%
+
+POLICY_ADOPTED_TURN
+tour : %1%
 
 AVAILABLE_PARTS
 '''Équipements disponibles : '''
@@ -6833,6 +6857,9 @@ Passe %1%'''
 ENC_COMBAT_UNKNOWN_DESTROYED_STR
 %2% a été neutralisé
 
+ENC_COMBAT_MANY_DESTROYED_MISC
+%1% détruits/neutralisés
+
 # %1% name of the empire which owns the attacked unit.
 # %2% name of the attacked fighter.
 ENC_COMBAT_FIGHTER_INCAPACITATED_STR
@@ -6845,6 +6872,9 @@ Un %2% de %1% a été détruit.
 ENC_COMBAT_FIGHTER_INCAPACITATED_REPEATED_STR
 %1%X %3%s de %2% ont été détruits.
 
+ENC_COMBAT_MANY_DESTROYED_FIGHTERS
+%1% chasseurs détruits
+
 # %1% name of the empire which owns the attacked unit.
 # %2% name of the attacked planet.
 ENC_COMBAT_PLANET_INCAPACITATED_STR
@@ -6854,6 +6884,18 @@ La planète %2% a été mise en déroute
 # %2% name of the attacked unit.
 ENC_COMBAT_DESTROYED_STR
 L'astronef %2% a été détruit
+
+ENC_COMBAT_MANY_DESTROYED_SHIPS
+%1% vaisseaux détruits
+
+ENC_COMBAT_MANY_INCAPACITATED_PLANETS
+%1% planètes neutralisées
+
+ENC_COMBAT_EMPIRE_LAUNCHES_FIGHTERS
+%1% lance %2% %3%
+
+ENC_COMBAT_EMPIRE_RECOVERS_FIGHTERS
+%1% récupère %2% %3%
 
 # %1% number of items in list
 # %2% name of empire
@@ -8206,6 +8248,12 @@ Planètes
 FLEETS_SUBMENU
 Flotte / Astronefs
 
+POSITION_SUBMENU
+Position / système
+
+EMPIRE_SUPPLY_SUBMENU
+Empire / ravitaillement
+
 PLANET_ENVIRONMENTS_SUBMENU
 Environnement pour l'espèce
 
@@ -8280,6 +8328,18 @@ Dist. au System Sélec.
 
 DISTANCE_TO_SELECTED_FLEET
 Dist. à la Flotte Sélec.
+
+SHORTEST_PATH_DISTANCE_TO_SELECTED_SYSTEM
+Distance au système choisi
+
+SHORTEST_PATH_DISTANCE_TO_SELECTED_FLEET
+Distance à la flotte choisie
+
+JUMPS_TO_SELECTED_SYSTEM
+Sauts jusqu'au système choisi
+
+JUMPS_TO_SELECTED_FLEET
+Sauts jusqu'à la flotte choisie
 
 PROPAGATED_SUPPLY_RANGE
 Portée Propag. Approvisionnement
@@ -10074,11 +10134,20 @@ Fermer
 TITLE_NEW_GAME
 Nouvelle partie
 
+INTRO_BTN_CONTINUE_HINT
+Reprenez votre dernière partie là où vous l'avez laissée.
+
 TITLE_NEW_GAME_HINT
 Choisissez votre empire et façonnez une galaxie, puis jouez.
 
 TITLE_QUICK_START_HINT
 Commencer aussitôt dans une nouvelle galaxie, avec vos derniers réglages.
+
+INTRO_BTN_MULTI_PLAYER_HINT
+Hébergez une partie ou rejoignez-en une sur le réseau.
+
+GAME_MENU_LOAD_HINT
+Ouvrir une partie sauvegardée.
 
 MAP_BTN_PEDIA_HINT
 Tout sur les espèces, les technologies, les structures, les astronefs et le fonctionnement du jeu.
@@ -12595,6 +12664,12 @@ WORLDTREE_SPECIAL_DESC
 
 Un arbre gigantesque s'est développé à tel point que sa cime surplombe l'atmosphère de la planète. Les scientifiques pensent que cet arbre fut planté par les Soigneurs dans les temps ancestraux.'''
 
+EQUATORIAL_MODONS_SPECIAL
+Modons équatoriaux
+
+POLAR_VORTEX_SPECIAL
+Vortex polaire
+
 ANCIENT_RUINS_DEPLETED_SPECIAL
 Ruines Ancestrales (Exhumées)
 
@@ -12612,6 +12687,9 @@ ANCIENT_RUINS_SPECIAL_DESCRIPTION
 Cet effet requiert une [[metertype METER_HAPPINESS]] de [[value ANCIENT_RUINS_MIN_STABILITY]].
 
 Cette planète abrite les ruines d'une puissante civilisation ancestrale et oubliée... Le premier empire prenant pied sur la planète et maîtrisant la [[tech LRN_XENOARCH]], acquiert gratuitement la maîtrise d'une technologie avancée, ou bien découvre une structure ou un astronef aux puissantes caractéristiques. La découverte de corps parfaitement conservés d'une espèce éteinte est également envisageable.'''
+
+GLYPHS_SPECIAL
+Glyphes à l'échelle planétaire
 
 EXTINCT_BANFORO_SPECIAL
 Restes Banforo
@@ -13756,6 +13834,9 @@ Invisible
 # Visibility levels
 VIS_BASIC_VISIBILITY
 Basique
+
+VIS_TARGETABLE_VISIBILITY
+Ciblable
 
 # Visibility levels
 VIS_PARTIAL_VISIBILITY
@@ -16550,6 +16631,9 @@ SHP_TRANSSPACE_DRIVE_DESC
 
 Même lorsque les dimensions spatiales sont déformées par les effets relativistes, un objet conserve généralement des caractéristiques spatio-temporelles constantes. En créant un dispositif capable de modifier les caractéristiques de l'espace-temps lui-même à l'aide d'effets quasi-relativistes, il deviendrait alors possible de concevoir une nouvelle méthode rapide et furtive de propulsion.'''
 
+SHP_TRANSSPACE_HULL
+Coque Trans-Spatiale
+
 SHP_MIDCOMB_LOG
 Logistique de Combat
 
@@ -17308,6 +17392,9 @@ Perturbateurs Électro-Conducteurs 3
 SHP_WEAPON_ARC_DISRUPTOR_3_DESC
 Améliore l'équipement [[shippart SR_ARC_DISRUPTOR]] de tous les astronefs situés en zone d'[[metertype METER_SUPPLY]] (ou s'ils s'y rendent ultérieurement). Les [[encyclopedia DAMAGE_TITLE]] par tir sont de [[value SHP_WEAPON_ARC_DISRUPTOR_3_UPGRADED_DAMAGE]] une fois l'équipement amélioré.
 
+SHP_WEAPON_ARC_DISRUPTOR_4
+Perturbateurs Électro-Conducteurs 4
+
 SHP_ION_CANNON
 Canon Ionique
 
@@ -17480,6 +17567,24 @@ SPY_STEALTH_4_DESC
 Le coût de [[metertype METER_RESEARCH]] de cette technologie est réduit si l'empire abrite une espèce [[encyclopedia SNEAKY_TITLE]].
 
 Même les astronefs les plus furtifs émettent un rayonnement composé de particules quantiques. En modulant le front d'onde de ces particules, il est possible de le synchroniser avec le rayonnement ambiant, neutralisant ainsi les dispositifs de détection les plus avancés.'''
+
+SHP_GRAVITIC_RESONANCE
+Résonance gravitique
+
+SHP_GRAVITIC_RESONANCE_DESC
+En calculant la résonance des planètes minuscules et petites, permet aux vaisseaux équipés de résonateurs de réduire la furtivité dans le système.
+
+SPY_BIOMIMESIS
+Bio-inspiration
+
+SPY_BIOMIMESIS_DESC
+La diversité biologique est une source d'inspiration pour bien des choses.
+
+BLD_BIO_LAB
+Laboratoire de génie biologique
+
+BLD_BIO_LAB_DESC
+Permet de produire : [[shippart ST_COATING_GG]].
 
 SPY_CUSTOM_ADVISORIES
 Renseignement Impérial
@@ -17755,6 +17860,18 @@ SPY_PLANET_STEALTH_MOD_DESC
 BASIC_PLANET_STEALTH
 Furtivité Universelle Initiale
 
+FLEET_UNSTEALTHINESS_PRESYNC_LABEL
+Effet inattendu
+
+FLEET_UNSTEALTHINESS_INSYSTEM_LABEL
+Manque de furtivité de la flotte (dans un système)
+
+FLEET_UNSTEALTHINESS_ON_STARLANE_LABEL
+Manque de furtivité de la flotte (route stellaire)
+
+FLEET_UNSTEALTHINESS_TITLE
+Manque de furtivité de la flotte (concept de jeu)
+
 FLEET_UNSTEALTHINESS
 Non-Furtivité des Flottes
 
@@ -17783,6 +17900,12 @@ Centre Industriel Suprême
 
 PRO_INDUSTRY_CENTER_III_DESC
 Des expérimentations ingénieuses conjuguées au perfectionnement des infrastructures augmentent le rendement d'une production de qualité. Le bonus pour l'[[metertype METER_INDUSTRY]] sera le triple de celui fourni par un [[buildingtype BLD_INDUSTRY_CENTER]] de base.
+
+BLD_SUBTYPE_COLONY
+Colonie
+
+BLD_SUBTYPE_SHIPYARD
+Chantier spatial
 
 
 ##
@@ -18237,6 +18360,9 @@ BLD_NEST_ERADICATOR
 
 BLD_NEST_ERADICATOR_DESC
 Éradique un [[encyclopedia KRAKEN_NEST_SPECIAL]], un [[encyclopedia SNOWFLAKE_NEST_SPECIAL]], ou un [[encyclopedia JUGGERNAUT_NEST_SPECIAL]] de la planète sur laquelle le dispositif est mis en place. [[BUILDING_AVAILABLE_ON_OUTPOSTS]].
+
+BLD_NEST_RESERVE
+Sanctuaire de mégafaune
 
 BLD_NEUTRONIUM_EXTRACTOR
 Extracteur Neutronium
@@ -18814,6 +18940,18 @@ Améliorer la technologie de cet armement augmentera la valeur des dommages par 
 
 Les [[encyclopedia DAMAGE_TITLE]] de cet armement combinent la valeur des dommages par tir et celle de tout modificateur actif. Les attributs "Pilotes" n'affectent pas les dommages de cet armement. Le Perturbateur Électro-Conducteur inflige des dommages de base de [[value SR_ARC_DISRUPTOR_PART_CAPACITY]] par tir. La technologie améliorée [[tech SHP_WEAPON_ARC_DISRUPTOR_2]] augmente cette valeur de [[value SHP_WEAPON_ARC_DISRUPTOR_2_UPGRADE_DAMAGE]].'''
 
+SR_ARC_CONCENTRATOR
+Concentrateur Électro-Conducteur
+
+SR_ARC_CONCENTRATOR_DESC
+'''Le Concentrateur Électro-Conducteur est une arme lourde à tirs multiples et à courte portée, semblable au [[shippart SR_ARC_DISRUPTOR]] mais plus efficace contre les cibles protégées par un bouclier. S'installe dans une niche centrale.
+
+L'arme concentre des ondes de flux de disruption moléculaire. L'onde concentrée ne peut être libérée qu'à courte distance. Elle se dissipe plus vite que les ondes non concentrées, mais inflige des dégâts structurels bien plus importants.
+
+Améliorer la technologie du perturbateur électro-conducteur augmente les dégâts par tir.
+
+La valeur [[encyclopedia DAMAGE_TITLE]] de l'arme combine les dégâts par tir et les modificateurs actifs. Le talent de pilotage n'influe pas sur les dégâts. L'arme inflige [[value SR_ARC_CONCENTRATOR_PART_CAPACITY]] points de dégâts de base par tir. L'amélioration [[tech SHP_WEAPON_ARC_DISRUPTOR_2]] augmente cette valeur de [[value SHP_WEAPON_ARC_DISRUPTOR_2_UPGRADE_DAMAGE]].'''
+
 SR_SPINAL_ANTIMATTER
 Canon Anti-Matière
 
@@ -19094,6 +19232,20 @@ ST_CLOAK_4_DESC
 
 Augmente de 80 la [[metertype METER_STEALTH]] d'un astronef en modulant la fréquence des émissions électromagnétiques émises par l'astronef, afin que celles-ci soit synchrones avec le rayonnement ambiant. [[NO_STACK_STEALTH_SHIP_PARTS]]'''
 
+ST_COATING_GG
+Nanorevêtement à pression variable
+
+ST_COATING_GG_DESC
+'''Les coques recouvertes de nanovalves peuvent explorer sans danger l'atmosphère à haute pression des géantes gazeuses et s'y cacher. Les nanovalves intégrées à la coque régulent la pression avec une extrême précision, ce qui permet aux vaisseaux de résister à ces environnements extrêmes. Se cacher dans les nuages d'une géante gazeuse ralentit le vaisseau et gêne sa détection. Rechercher [[tech GRO_XENO_HYBRIDS]] permet d'adapter le revêtement aux couches plus profondes des géantes gazeuses.
+
+Permet aux vaisseaux de se cacher dans les systèmes qui ont une géante gazeuse. Un vaisseau réglé sur « [[FLEET_PASSIVE]] » se cache dans l'atmosphère de la géante gazeuse et améliore ainsi sa furtivité de [[value ST_COATING_GG_BONUS]]. Si [[tech GRO_XENO_HYBRIDS]] a été recherché, un vaisseau immobile réglé sur « [[FLEET_PASSIVE]] » se cache plus profondément. Sa furtivité augmente encore de [[value ST_COATING_GG_GRO_XENO_HYBRIDS_BONUS]]. Un vaisseau dans l'atmosphère de la géante gazeuse a une vitesse réduite (-[[value ST_COATING_GG_SPEED_MALUS]]) et presque aucune portée de détection (-[[value ST_COATING_GG_DETECTION_MALUS]]) ; en profondeur, ce malus est doublé.'''
+
+GAS_GIANT_FIELD_STEALTH_DEEP_LABEL
+Plongée profonde dans une géante gazeuse
+
+VALVE_SPEED_REDUCTION
+Vitesse du vaisseau réduite par des nanovalves à pression variable
+
 AR_STD_PLATE
 Blindage Standard
 
@@ -19320,6 +19472,9 @@ Générateur de Krill
 
 SP_KRILL_SPAWNER_DESC
 Génère un [[predefinedshipdesign SM_KRILL_1]] dans les systèmes abritant une Ceinture d'Astéroïdes n'appartenant à aucun empire et dans laquelle ne réside pas déjà un essaim de krill. Lorsque monté sur un astronef non-armé, le [[SP_KRILL_SPAWNER]] améliore la [[metertype METER_STEALTH]] (mais ne s'additionne pas avec les éventuels bonus de Furtivité d'autres équipements d'astronef).
+
+SP_GRAVITIC_RESONATOR
+Résonateur gravitique
 
 SP_SOLAR_CONCENTRATOR
 Concentrateur Solaire
@@ -19976,6 +20131,9 @@ Un monstre spatial exceptionnellement grand et massif.
 
 SH_NEBULOUS_BODY
 Corps Nébuleux
+
+SH_NEBULOUS_BODY_DESC
+Un vaste nuage dérivant entre les étoiles, presque impossible à détecter.
 
 SH_EXP_OUTPOST_HULL
 Coque Pionnier Expérimentateur
@@ -20908,6 +21066,21 @@ GREAT_STOCKPILE_LABEL
 ULTIMATE_STOCKPILE_LABEL
 %2% Parfait en Distribution Stock
 
+HOMEWORLD_STOCKPILE_FOCUS_BONUS_LABEL
+%2% : monde natal avec focalisation sur les réserves
+
+NO_OFFENSIVE_TROOPS_LABEL
+%2% : aucune troupe offensive
+
+BAD_OFFENSIVE_TROOPS_LABEL
+%2% : mauvaises troupes offensives
+
+GOOD_OFFENSIVE_TROOPS_LABEL
+%2% : bonnes troupes offensives
+
+GREAT_OFFENSIVE_TROOPS_LABEL
+%2% : excellentes troupes offensives
+
 # %1% FIXME
 # %2% FIXME
 NO_FUEL_LABEL
@@ -21185,6 +21358,9 @@ Coque <i>%2%</i> +100%% [[encyclopedia FUEL_EFFICIENCY_TITLE]]
 
 GREAT_FUEL_EFFICIENCY_LABEL
 Coque <i>%2%</i> +300%% [[encyclopedia FUEL_EFFICIENCY_TITLE]]
+
+INFINITE_FUEL_LABEL
+Carburant illimité
 
 HULL_DESC_BAD_FUEL_EFFICIENCY
 [[encyclopedia FUEL_EFFICIENCY_TITLE]] : 60%

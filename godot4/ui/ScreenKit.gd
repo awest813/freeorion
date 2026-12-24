@@ -127,6 +127,27 @@ static func small_button(text: String, tooltip_key: String, enabled := true) -> 
 	return button
 
 
+## Have \a tabs use the small font where their names would else not all fit
+## (the rest would hide behind arrows).
+static func snug_tabs(tabs: TabBar) -> void:
+	var fit := func():
+		# The font changes the height, which must not start this again.
+		if not is_instance_valid(tabs) or tabs.get_meta("fitted_width", -1.0) == tabs.size.x:
+			return
+		tabs.set_meta("fitted_width", tabs.size.x)
+		var wide := 0.0
+		var font := tabs.get_theme_font("font")
+		var style := tabs.get_theme_stylebox("tab_unselected")
+		tabs.remove_theme_font_size_override("font_size")
+		var usual := tabs.get_theme_font_size("font_size")
+		for i in tabs.tab_count:
+			wide += font.get_string_size(tabs.get_tab_title(i), 0, -1, usual).x
+			wide += style.get_minimum_size().x + tabs.get_theme_constant("h_separation")
+		if wide > tabs.size.x:
+			tabs.add_theme_font_size_override("font_size", FOUi.tokens.font_size_small)
+	tabs.resized.connect(fit, CONNECT_DEFERRED)
+
+
 ## Vertical list that fills its column.
 static func list() -> VBoxContainer:
 	var result := VBoxContainer.new()

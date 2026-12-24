@@ -405,13 +405,13 @@ func set_active_screen(screen_name: String) -> void:
 		_screen_buttons[key].set_pressed_no_signal(key == screen_name)
 
 
-## Show \a count new items on \a screen_name's button (0 clears it).
 ## The count on \a screen_name's button (0 for none).
 func badge(screen_name: String) -> int:
 	var button: Button = _screen_buttons.get(screen_name)
 	return button.get_meta("badge", 0) if button else 0
 
 
+## Show \a count new items on \a screen_name's button (0 clears it).
 func set_badge(screen_name: String, count: int) -> void:
 	var button: Button = _screen_buttons.get(screen_name)
 	if button == null:
@@ -440,8 +440,13 @@ func _apply_screen_text(button: Button) -> void:
 ## Show the screens by name when everything fits on the top row, else by
 ## their icons (so End turn and Menu never go past the right edge).
 func fit_screen_buttons() -> void:
-	# The room the bar is given (its own size grows to what it holds).
+	# The room the bar is given: its own size, and that of the column it is
+	# in, grow to what it holds, so the narrowest around it counts.
 	var room := get_parent_area_size().x
+	var around := get_parent_control()
+	while around:
+		room = minf(room, around.size.x)
+		around = around.get_parent_control()
 	if _nav_row == null or room <= 0.0:
 		return
 	_compact = false
