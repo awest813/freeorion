@@ -17,7 +17,7 @@ Hull
     location = All
     effectsgroups = [
         EffectsGroup
-            scope = NumberOf number = 1 condition = And [
+            scope = [[ONE_FOR_THE_TURN]]And [
                 Planet
                 Not Planet type = [Asteroids GasGiant]
                 InSystem id = Source.SystemID
@@ -58,3 +58,4 @@ Hull
 
 #include "../ship_hulls.macros"
 #include "/scripting/macros/misc.macros"
+#include "/scripting/macros/random_pick.macros"

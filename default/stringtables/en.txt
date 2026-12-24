@@ -674,7 +674,7 @@ SM_DRONE_FACTORY
 Drone Factory
 
 SM_DRONE_FACTORY_DESC
-A production facility built in some long-forgotten war to defend long-vanished builders, Amazingly, it still functions, slowly producing new Drone Fighters.
+A production facility built in some long-forgotten war to defend long-vanished builders. Amazingly, it still functions, slowly producing new Drone Fighters.
 
 SM_GUARD_0
 Maintenance Ship
@@ -768,7 +768,7 @@ Psionic Snowflake
 SM_PSIONIC_SNOWFLAKE_DESC
 '''A monster with the power to neutralize the minds of organic beings.
 
-Psionic Snowflakes are bioengineered space monsters with dangerous weapons and the ability to take control of ships with [[encyclopedia ORGANIC_SPECIES_TITLE]] crews. A powerful fleet will be needed to fight them. They seek out and attack enemy space ships, forcing crews vulnerable to psychic attack to abandon their empire. They are also able to directly attack the [[metertype METER_POPULATION]] of planets.'''
+Psionic Snowflakes are bioengineered space monsters with dangerous weapons and the ability to take control of ships with [[encyclopedia ORGANIC_SPECIES_TITLE]] crews. A powerful fleet will be needed to fight them. They seek out and attack enemy space ships, forcing crews vulnerable to psychic attack to abandon their empire, up to one starlane jump away. [[encyclopedia TELEPATHIC_TITLE]] crews and empires with [[tech LRN_PSY_DOM]] are mostly protected. They are also able to directly attack the [[metertype METER_POPULATION]] of planets.'''
 
 SM_JUGGERNAUT_1
 Small Juggernaut
@@ -11095,6 +11095,12 @@ The %buildingtype% at %planet% destroyed the %fleet% fleet.
 EFFECT_GATEWAY_VOID_DESTROY_LABEL
 Gateway Void Destroy
 
+EFFECT_PSIONIC_CONTROL
+At %system%: a %predefinedshipdesign% has taken over the minds of the crew of %ship%, who have abandoned the empire.
+
+EFFECT_PSIONIC_CONTROL_LABEL
+Crew Mind-Controlled
+
 EFFECT_DAMP_CLOUD
 At %system%: the crew of %ship% report they are losing fuel to a %predefinedshipdesign%.
 
@@ -20196,7 +20202,7 @@ SH_GUARD_0_BODY
 Maintenance Ship Hull
 
 SH_GUARD_0_BODY_DESC
-Maintenance Ship Hull
+A small hull for automated maintenance ships.
 
 SH_GUARD_1_BODY
 Sentry Hull
@@ -20214,37 +20220,37 @@ SH_KRILL_1_BODY
 Krill Body 1
 
 SH_KRILL_1_BODY_DESC
-Krill Body 1
+A small swarm of tiny space-dwelling creatures.
 
 SH_KRILL_2_BODY
 Krill Body 2
 
 SH_KRILL_2_BODY_DESC
-Krill Body 2
+A medium-sized swarm of tiny space-dwelling creatures.
 
 SH_KRILL_3_BODY
 Krill Body 3
 
 SH_KRILL_3_BODY_DESC
-Krill Body 3
+A large swarm of tiny space-dwelling creatures.
 
 SH_KRILL_4_BODY
 Krill Body 4
 
 SH_KRILL_4_BODY_DESC
-Krill Body 4
+A huge swarm of tiny space-dwelling creatures.
 
 SH_DRONE_BODY
 Drone Hull
 
 SH_DRONE_BODY_DESC
-Drone Hull
+The small hull of an automated drone.
 
 SH_IMMOBILE_FACTORY
 Drone Factory
 
 SH_IMMOBILE_FACTORY_DESC
-Drone Factory
+An automated factory in space, unable to move between systems.
 
 SH_KRAKEN_1_BODY
 Larval Kraken Body
@@ -20280,19 +20286,19 @@ SH_SNOWFLAKE_1_BODY
 Small Snowflake Body
 
 SH_SNOWFLAKE_1_BODY_DESC
-A formidable light-weight space monster.
+A frail space monster.
 
 SH_SNOWFLAKE_2_BODY
 Snowflake Body
 
 SH_SNOWFLAKE_2_BODY_DESC
-A formidable light-weight space monster.
+A light-weight space monster.
 
 SH_SNOWFLAKE_3_BODY
 Large Snowflake Body
 
 SH_SNOWFLAKE_3_BODY_DESC
-A formidable light-weight space monster.
+A medium-weight space monster.
 
 SH_PSIONIC_SNOWFLAKE_BODY
 Psionic Snowflake Body
@@ -20327,11 +20333,14 @@ An unnaturally large space monster.
 SH_NEBULOUS_BODY
 Nebulous Body
 
+SH_NEBULOUS_BODY_DESC
+A vast cloud drifting between the stars, almost impossible to detect.
+
 SH_EXP_OUTPOST_HULL
 Experimentor Outpost Hull
 
 SH_EXP_OUTPOST_HULL_DESC
-A hull used by the Experimentors use to transport experimental equipment to other galaxies.
+A hull the Experimentors use to transport experimental equipment to other galaxies.
 
 SH_COSMIC_DRAGON_BODY
 Cosmic Dragon Body

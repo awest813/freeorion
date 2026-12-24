@@ -8373,6 +8373,12 @@ EFFECT_GATEWAY_VOID_DESTROY
 EFFECT_GATEWAY_VOID_DESTROY_LABEL
 Врата вакуума уничтожены
 
+EFFECT_PSIONIC_CONTROL
+В системе %system%: %predefinedshipdesign% подчиняет себе разум экипажа корабля %ship%. Экипаж покинул империю.
+
+EFFECT_PSIONIC_CONTROL_LABEL
+Экипаж под чужим контролем
+
 EFFECT_DAMP_CLOUD
 В %system%: команда %ship% сообщает, что они теряют топливо на %predefinedshipdesign%.
 

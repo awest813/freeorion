@@ -9,7 +9,6 @@ from focs._conditions import (
     IsBuilding,
     IsSource,
     Number,
-    NumberOf,
     Object,
     OwnedBy,
     Planet,
@@ -37,6 +36,7 @@ from focs._value_refs import (
 )
 from macros.base_prod import BUILDING_COST_MULTIPLIER
 from macros.priorities import CONCENTRATION_CAMP_PRIORITY, END_CLEANUP_PRIORITY, POPULATION_DEFAULT_PRIORITY
+from macros.random_pick import ONE_FOR_THE_TURN
 
 BuildingType(  # pyrefly: ignore[unbound-name]
     name="BLD_EVACUATION",
@@ -63,8 +63,7 @@ BuildingType(  # pyrefly: ignore[unbound-name]
     effectsgroups=[
         *SPECIES_LIKES_OR_DISLIKES_BUILDING_STABILITY_EFFECTS,
         EffectsGroup(
-            scope=NumberOf(
-                number=1,
+            scope=ONE_FOR_THE_TURN(
                 condition=(
                     Planet()
                     & HasSpecies(name=[Source.Planet.Species])

@@ -3544,6 +3544,12 @@ SITREP_FOREIGN_FLEET_ARRIVED_AT_DESTINATION
 SITREP_FOREIGN_FLEET_ARRIVED_AT_DESTINATION_LABEL
 Fremde Flotte ist angekommen
 
+EFFECT_PSIONIC_CONTROL
+Bei %system%: Ein %predefinedshipdesign% hat die Besatzung von %ship% unter seine geistige Kontrolle gebracht. Sie hat das Reich verlassen.
+
+EFFECT_PSIONIC_CONTROL_LABEL
+Besatzung unter fremder Kontrolle
+
 EFFECT_DRYDOCK_SHIP_REPAIR_COMPLETE
 %ship% ist im %building% auf %planet% repariert worden.
 

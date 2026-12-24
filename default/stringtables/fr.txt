@@ -8341,6 +8341,12 @@ La structure %buildingtype% a détruit la flotte %fleet% sur la planète %planet
 EFFECT_GATEWAY_VOID_DESTROY_LABEL
 Destruction par Portail du Vide
 
+EFFECT_PSIONIC_CONTROL
+À %system% : un %predefinedshipdesign% a pris le contrôle mental de l'équipage de %ship%, qui a abandonné l'empire.
+
+EFFECT_PSIONIC_CONTROL_LABEL
+Équipage sous contrôle mental
+
 EFFECT_DAMP_CLOUD
 Dans %system% : l'équipage de %ship% informe d'une perte de carburant causée par un %predefinedshipdesign%.
 

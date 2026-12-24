@@ -87,7 +87,7 @@ Part
             ]
 
         EffectsGroup    // monsters use chaos wave on player planets
-            scope = NumberOf number = 1 condition = And [
+            scope = [[ONE_FOR_THE_TURN]]And [
                 Planet
                 Species
                 InSystem id = Source.SystemID
@@ -114,7 +114,7 @@ Part
             ]
 
         EffectsGroup    // monsters use chaos wave on player planets
-            scope = NumberOf number = 1 condition = And [
+            scope = [[ONE_FOR_THE_TURN]]And [
                 Planet
                 InSystem id = Source.SystemID
                 OwnedBy affiliation = AnyEmpire
@@ -140,7 +140,7 @@ Part
             ]
 
         EffectsGroup    // monsters use chaos wave on player outposts
-            scope = NumberOf number = 1 condition = And [
+            scope = [[ONE_FOR_THE_TURN]]And [
                 Planet
                 InSystem id = Source.SystemID
                 OwnedBy affiliation = AnyEmpire
@@ -171,3 +171,5 @@ Part
 #include "/scripting/macros/upkeep.macros"
 #include "/scripting/macros/priorities.macros"
 #include "/scripting/macros/misc.macros"
+
+#include "/scripting/macros/random_pick.macros"

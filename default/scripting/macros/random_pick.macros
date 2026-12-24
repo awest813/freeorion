@@ -1,0 +1,11 @@
+// One object of the given kind, drawn anew each turn but the same all turn.
+//
+// "NumberOf number = 1" draws at each evaluation, and the server evaluates
+// effects twice a turn: once for all of them, once more for the meters it keeps.
+// An effects group that both changes a meter and reports it would then lower
+// one planet's population and report another's.
+// Write the condition candidates must match right after it.
+ONE_FOR_THE_TURN
+'''MinimumNumberOf number = 1
+                sortkey = ((LocalCandidate.ID % 1009 + 1) * ((CurrentTurn * CurrentTurn * 31 + CurrentTurn * 7 + Source.ID * 13) % 1013 + 1)) % 1021
+                condition = '''

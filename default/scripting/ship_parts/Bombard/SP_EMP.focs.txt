@@ -39,7 +39,7 @@ Part
             ]
 
         EffectsGroup    // monsters use EMP on player planets
-            scope = NumberOf number = 1 condition = And [
+            scope = [[ONE_FOR_THE_TURN]]And [
                 Planet
                 InSystem id = Source.SystemID
                 OwnedBy affiliation = AnyEmpire
@@ -70,3 +70,5 @@ Part
 
 #include "/scripting/macros/upkeep.macros"
 #include "/scripting/macros/priorities.macros"
+
+#include "/scripting/macros/random_pick.macros"

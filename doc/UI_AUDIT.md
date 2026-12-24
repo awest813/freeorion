@@ -1113,3 +1113,25 @@ plasma and death ray strengths, pilots' effect on each weapon and the upgrades'.
 
 Left as it is: a carrier with nothing but decoys never launches them, as the engine
 lets only armed ships act. No tech unlocks the decoy hangar, so no player can meet it.
+
+## What each monster does
+
+Read: every monster hull and design against its text. Played, with sped-up ageing:
+a Dampening Cloud, a Vacuum Dragon, tame Kraken nests, five krill swarms, a Psionic
+Snowflake beside human crews, and an evacuation.
+
+| Found | Fix |
+|-------|-----|
+| The Dampening Cloud drained one ship and reported another; bombard parts used by monsters and the evacuation building could do the same with planets. The server evaluates effects twice a turn, and a random target was drawn each time. | One draw for the whole turn (`macros/random_pick.macros`, `random_pick.py`). On each of seven turns with the cloud the ship reported was the ship emptied. Python scripts can now use `%`. |
+| The experimentors' planet was drawn the same way, so that species and population could land on different planets. | The same draw. Not played. |
+| Merging krill: every swarm in a system removed its own random pair, so three could vanish for one larger swarm, and four or more for none. | The same two for all, and no upper limit. Five small swarms became 3 + 1 medium, 1 + 2 medium, 1 + 1 large. |
+| A Psionic Snowflake took ships without a word to their owner. | A report (en, de, fr, ru), and its text names the reach and what protects against it. |
+| The Objects screen listed fuel as next turn's estimate, so it disagreed with the fleet panel. | What the ship, or the fleet's emptiest ship, has now. |
+| Nebulous Body had no description; the krill, drone, factory and maintenance hulls only repeated their names; all snowflakes were "formidable". | Texts (en). |
+
+Left as it is, being questions of balance: a snowflake's beam gains power with age
+without the weapon damage factor that juggernauts and krakens get, and Kraken nests are
+handed out up to turn 2, where the other two kinds are only handed out before turn 1.
+
+Read but not played: Dyson Forests spreading, the Cosmic Dragon's nova, the
+experimentors' launches.

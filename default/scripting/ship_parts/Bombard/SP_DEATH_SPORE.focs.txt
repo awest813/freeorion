@@ -39,7 +39,7 @@ Part
             ]
 
         EffectsGroup    // monsters use death spores on player planets
-            scope = NumberOf number = 1 condition = And [
+            scope = [[ONE_FOR_THE_TURN]]And [
                 InSystem id = Source.SystemID
                 Planet
                 Species
@@ -71,3 +71,5 @@ Part
 
 #include "/scripting/macros/upkeep.macros"
 #include "/scripting/macros/priorities.macros"
+
+#include "/scripting/macros/random_pick.macros"

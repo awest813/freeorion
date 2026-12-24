@@ -86,6 +86,7 @@ namespace {
             {"__sub__", "__rsub__", ValueRef::OpType::MINUS},
             {"__mul__", "__rmul__", ValueRef::OpType::TIMES},
             {"__truediv__", "__rtruediv__", ValueRef::OpType::DIVIDE},
+            {"__mod__", "__rmod__", ValueRef::OpType::REMAINDER},
             {"__eq__", nullptr, ValueRef::OpType::COMPARE_EQUAL},
             {"__gt__", nullptr, ValueRef::OpType::COMPARE_GREATER_THAN},
             {"__ge__", nullptr, ValueRef::OpType::COMPARE_GREATER_THAN_OR_EQUAL},

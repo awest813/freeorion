@@ -177,12 +177,17 @@ namespace {
                 row["moving"] = fleet->SystemID() == INVALID_OBJECT_ID;
                 row["aggression"] = ToGodot(AggressionName(fleet->Aggression()));
                 float structure = 0.0f, max_structure = 0.0f;
+                // The least any ship has now; Fleet::Fuel gives next turn's estimate.
+                constexpr float max_fuel = Meter::LARGE_VALUE;
+                float fuel = 2 * max_fuel;
                 int colony_ships = 0, idle_colony_ships = 0, tasked_ships = 0;
                 for (const auto* ship : objects.findRaw<Ship>(fleet->ShipIDs())) {
                     if (!ship)
                         continue;
                     structure += MeterNow(*ship, MeterType::METER_STRUCTURE);
                     max_structure += MeterNow(*ship, MeterType::METER_MAX_STRUCTURE);
+                    if (!ship->OrderedScrapped())
+                        fuel = std::min(fuel, MeterNow(*ship, MeterType::METER_FUEL));
                     // Settling, landing, bombarding or being scrapped this turn.
                     const bool tasked = ship->OrderedColonizePlanet() != INVALID_OBJECT_ID ||
                         ship->OrderedInvadePlanet() != INVALID_OBJECT_ID ||
@@ -206,7 +211,7 @@ namespace {
                 row["has_troops"] = fleet->HasTroopShips(universe);
                 row["can_colonize"] = colony_ships > 0;
                 row["speed"] = fleet->Speed(objects);
-                row["fuel"] = fleet->Fuel(objects);
+                row["fuel"] = fuel > max_fuel ? 0.0f : fuel;
                 row["age"] = fleet->AgeInTurns(context.current_turn);
                 rows.push_back(row);
             }
@@ -238,7 +243,7 @@ namespace {
                 row["parts"] = design ? static_cast<int>(design->PartCount()) : 0;
                 row["cost"] = design ? design->ProductionCost(ship->Owner(), INVALID_OBJECT_ID, context) : 0.0f;
                 row["speed"] = MeterValue(*ship, MeterType::METER_SPEED);
-                row["fuel"] = MeterValue(*ship, MeterType::METER_FUEL);
+                row["fuel"] = MeterNow(*ship, MeterType::METER_FUEL);
                 rows.push_back(row);
             }
             return rows;

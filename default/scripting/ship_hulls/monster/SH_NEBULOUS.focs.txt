@@ -1,6 +1,6 @@
 Hull
     name = "SH_NEBULOUS_BODY"
-    description = "SH_NEBULOUS_BODY"
+    description = "SH_NEBULOUS_BODY_DESC"
     speed = 100
     fuel = 1
     NoDefaultFuelEffect

@@ -22,7 +22,7 @@ Hull
             scope = And [
                 System
                 InSystem id = Source.SystemID
-                Number low = 2 high = 3 condition = And [
+                Number low = 2 condition = And [
                     Ship
                     InSystem id = Source.SystemID
                     DesignHasHull name = "SH_KRILL_3_BODY"
@@ -52,7 +52,8 @@ Hull
                     InSystem id = Source.SystemID
                     DesignHasHull name = "SH_KRILL_3_BODY"
                 ]
-                NumberOf number = 2 condition = And [
+                // the same two for every swarm here: each would else remove its own pair
+                MinimumNumberOf number = 2 sortkey = LocalCandidate.ID condition = And [
                     Ship
                     InSystem id = Source.SystemID
                     DesignHasHull name = "SH_KRILL_3_BODY"

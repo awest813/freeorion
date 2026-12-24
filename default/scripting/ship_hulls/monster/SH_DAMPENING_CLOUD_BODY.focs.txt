@@ -20,7 +20,7 @@ Hull
         [[MONSTER_SHIELD_REGENERATION]]
         [[MONSTER_MOVE_PRE]]0.10[[MONSTER_MOVE_POST_NOT_OWNED]]
         EffectsGroup
-            scope = NumberOf number = 1 condition = And [
+            scope = [[ONE_FOR_THE_TURN]]And [
                 Ship
                 InSystem id = Source.SystemID
                 OwnedBy affiliation = AnyEmpire
@@ -46,3 +46,5 @@ Hull
 #include "monster.macros"
 
 #include "../ship_hulls.macros"
+
+#include "/scripting/macros/random_pick.macros"
