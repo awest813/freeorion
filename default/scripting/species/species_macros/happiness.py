@@ -111,7 +111,7 @@ _PLANET_SIZE_STABILITY_MODIFIER = [
     EffectsGroup(
         scope=IsSource,
         activation=Planet() & Planet(size=[Medium]) & (GameRule(type=int, name="RULE_MEDIUM_SIZE_STABILITY") != 0),
-        accountinglabel="SMALL_MEDIUM_STABILITY_LABEL",
+        accountinglabel="MEDIUM_PLANET_STABILITY_LABEL",
         effects=SetTargetHappiness(value=Value + GameRule(type=float, name="RULE_MEDIUM_SIZE_STABILITY")),
     ),
     EffectsGroup(

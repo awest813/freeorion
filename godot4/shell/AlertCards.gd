@@ -20,6 +20,13 @@ const LABELS := [
 	"SITREP_PLANET_CAPTURED_LABEL",
 	"SITREP_PLANET_CAPTURED_NEUTRALS_LABEL",
 ]
+## Of those, the losses: their cards come first, so that small fights don't
+## crowd them out.
+const LOSSES := [
+	"SITREP_PLANET_CAPTURED_LABEL",
+	"SITREP_PLANET_CAPTURED_NEUTRALS_LABEL",
+	"SITREP_PLANET_DEPOPULATED_LABEL",
+]
 const MAX_CARDS := 3
 ## Seconds a card stays before it fades.
 const STAY := 10.0
@@ -43,9 +50,11 @@ func show_turn(sitreps: Array) -> void:
 		shown += 1
 
 
-## The sitreps of \\a sitreps worth a card, in order.
+## The sitreps of \\a sitreps worth a card: losses first, else in order.
 static func important(sitreps: Array) -> Array:
-	return sitreps.filter(func(s): return LABELS.has(s.get("label", "")))
+	var worth := sitreps.filter(func(s): return LABELS.has(s.get("label", "")))
+	var losses := worth.filter(func(s): return LOSSES.has(s["label"]))
+	return losses + worth.filter(func(s): return not LOSSES.has(s["label"]))
 
 
 func _card(sitrep: Dictionary) -> Control:

@@ -8029,6 +8029,9 @@ Astronef échoue à s'établir sur une planète
 SITREP_OUTPOST_ABANDONED_PREPARATION
 L'avant-poste de la planète %planet% se prépare à être abandonné au tour %rawtext%.
 
+SITREP_OUTPOST_ABANDONED_PREPARATION_LABEL
+Abandon d'un avant-poste
+
 SITREP_OUTPOST_ABADONED_PREPARATION_LABEL
 Préparation abandon Avant-Poste
 
@@ -8036,7 +8039,10 @@ SITREP_OUTPOST_ABANDONED_PREVENTED_BY_BATTLE
 L'avant-poste de la planète %planet% ne peut pas être abandonné tant qu'une bataille se déroule dans le système %system%.
 
 SITREP_OUTPOST_ABANDONED
-L'avant-poste de la planète %planet% a été abandonné.  %rawtext%.
+L'avant-poste de la planète %planet% a été abandonné.
+
+SITREP_OUTPOST_ABANDONED_LABEL
+Avant-poste abandonné
 
 SITREP_OUTPOST_ABADONED_LABEL
 Avant-Poste abandonné

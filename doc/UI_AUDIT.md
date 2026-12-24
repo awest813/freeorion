@@ -1176,4 +1176,24 @@ rebels, the other held its garrison and recovered.
 
 Fine as it is: rebels rise afresh each turn, their number from stability and population, and a
 tie holds the planet. Influence debt lowers stability on every planet but the capital, by half
-the square root of the debt. Not played: rebels and an invader on one planet; a capital in revolt.
+the square root of the debt. Not played: rebels and an invader on one planet.
+
+## A capital in revolt, a new palace, regional centres, and reports that never came
+
+Two games: the capital lost to its own rebels, a palace built elsewhere, a Regional Admin on
+far colonies, an outpost abandoned and a Thenian die-off. Then every scripted report's
+placeholders were compared with the values its script passes, in all four languages, and every
+label the scripts name with the texts.
+
+| Found | Fix |
+|-------|-----|
+| "Outpost was abandoned" and the Thenian die-off asked for a value the scripts didn't pass, so the reports were dropped. | Both arrive. |
+| In German no report on a biological attack arrived, for the same reason. | It has the planet, weapon and losses, as in English. Checked by comparison, not played. |
+| Labels without a text: medium planets' stability, offensive troops, stockpile focus, endless fuel, the abandoning reports. | Added or corrected. |
+| Three alert cards fit, in the order of the reports: small fights could crowd out the loss of a planet. | Losses come first. |
+| The Pedia's stability list left out the -10 for colonies cut off from the capital. | Listed. |
+
+Works as described: losing the capital keeps the policies; the palace can then be built on any
+other populated planet, which becomes the capital; a Regional Admin turns the -10 of a
+cut-off colony into +5. Of several queued within its 6 jumps only the first is built, the
+others wait in the queue.

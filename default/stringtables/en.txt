@@ -9311,6 +9311,7 @@ Common stability modifiers:
 
 STABILITY_MODIFIERS
 '''• -/+ 5 Capital Supply Connection - Based on distance in jumps from Capital or Regional Administration Building. Does not affect [[encyclopedia INDEPENDENT]] species and empires that have adopted [[policy PLC_CONFEDERATION]] policy.
+• -10 No Capital Supply Connection - Not supply-connected to the Capital or any Regional Administration Building, or no Capital left. The same exceptions apply.
 • +5 Homeworld Species - species on their own homeworld are more stable
 • +5 Capital Species - Colonies with the same species as the capital are more stable. Does not apply on the Capital itself.
 • +10 Capital - Colony contains [[buildingtype BLD_IMPERIAL_PALACE]].
@@ -10508,7 +10509,7 @@ SITREP_SYSTEM_GOT_INCOMING_WARNING_LABEL
 Incoming Enemies
 
 SITREP_GAS_GIANT_GENERATION_REMINDER
-%planet% could be a good location for a %buildingtype%, but the gas giant is inhabited. If you want to get rid of this type of sitrep [[encyclopedia SITREP_IGNORE_BLOCK_TITLE]].
+%planet% could be a good location for a %buildingtype%, but the gas giant is inhabited. If you want to get rid of this type of sitrep, see [[encyclopedia SITREP_IGNORE_BLOCK_TITLE]].
 
 SITREP_GAS_GIANT_GENERATION_REMINDER_LABEL
 Gas Giant Generator Reminder
@@ -10780,6 +10781,9 @@ Ship Failed to Establish on Planet
 SITREP_OUTPOST_ABANDONED_PREPARATION
 Outpost on %planet% prepares to be abandoned in turn %rawtext%.
 
+SITREP_OUTPOST_ABANDONED_PREPARATION_LABEL
+Abandoning an Outpost
+
 SITREP_OUTPOST_ABADONED_PREPARATION_LABEL
 Outpost Prepare Abandon
 
@@ -10787,7 +10791,10 @@ SITREP_OUTPOST_ABANDONED_PREVENTED_BY_BATTLE
 Outpost on %planet% can't be abandoned as long as there is battle in the system %system%.
 
 SITREP_OUTPOST_ABANDONED
-Outpost on %planet% was abandoned.  %rawtext%.
+Outpost on %planet% was abandoned.
+
+SITREP_OUTPOST_ABANDONED_LABEL
+Outpost Abandoned
 
 SITREP_OUTPOST_ABADONED_LABEL
 Outpost Abandoned
@@ -21288,6 +21295,21 @@ GREAT_STOCKPILE_LABEL
 ULTIMATE_STOCKPILE_LABEL
 %2% Ultimate Stockpile Distribution
 
+HOMEWORLD_STOCKPILE_FOCUS_BONUS_LABEL
+%2% Homeworld with Stockpile Focus
+
+NO_OFFENSIVE_TROOPS_LABEL
+%2% No Offensive Troops
+
+BAD_OFFENSIVE_TROOPS_LABEL
+%2% Bad Offensive Troops
+
+GOOD_OFFENSIVE_TROOPS_LABEL
+%2% Good Offensive Troops
+
+GREAT_OFFENSIVE_TROOPS_LABEL
+%2% Great Offensive Troops
+
 # %1% FIXME
 # %2% FIXME
 NO_FUEL_LABEL
@@ -21565,6 +21587,9 @@ Hull <i>%2%</i> +100%% [[encyclopedia FUEL_EFFICIENCY_TITLE]]
 
 GREAT_FUEL_EFFICIENCY_LABEL
 Hull <i>%2%</i> +300%% [[encyclopedia FUEL_EFFICIENCY_TITLE]]
+
+INFINITE_FUEL_LABEL
+Endless Fuel
 
 HULL_DESC_BAD_FUEL_EFFICIENCY
 [[encyclopedia FUEL_EFFICIENCY_TITLE]]: 60%

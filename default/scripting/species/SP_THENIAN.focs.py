@@ -82,7 +82,7 @@ Species(
                     message="EFFECT_THENIAN_NATURAL_DIEOFF",
                     label="EFFECT_THENIAN_NATURAL_DIEOFF_LABEL",
                     icon="icons/sitrep/colony_starvation.png",
-                    parameters={"tag": "planet", "data": Target.ID},
+                    parameters={"planet": Target.ID},
                     empire=Target.Owner,
                 ),
             ],

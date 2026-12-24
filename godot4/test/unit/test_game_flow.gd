@@ -321,6 +321,13 @@ func test_important_events_become_cards():
 		{"label": "SITREP_OWN_SHIP_DESTROYED_AT_SYSTEM_LABEL", "text": "Lost a ship"},
 	]
 	assert_eq(AlertCards.important(sitreps).size(), 2, "only what matters")
+	var skirmish := {"label": "SITREP_GROUND_BATTLE_REBELS_LABEL"}
+	var lost := {"label": "SITREP_PLANET_CAPTURED_NEUTRALS_LABEL"}
+	assert_eq(
+		AlertCards.important([skirmish, skirmish, lost]),
+		[lost, skirmish, skirmish],
+		"A lost planet isn't crowded out by small fights"
+	)
 	var cards := AlertCards.new()
 	add_child_autofree(cards)
 	cards.show_turn(sitreps)

@@ -8061,6 +8061,9 @@ SITREP_PLANET_ESTABLISH_FAILED_ARMED_NEUTRAL_LABEL
 SITREP_OUTPOST_ABANDONED_PREPARATION
 Форпост на %planet% готовится к покиданию на %rawtext% ходе.
 
+SITREP_OUTPOST_ABANDONED_PREPARATION_LABEL
+Оставление форпоста
+
 SITREP_OUTPOST_ABADONED_PREPARATION_LABEL
 Форпост готовится к покиданию
 
@@ -8068,7 +8071,10 @@ SITREP_OUTPOST_ABANDONED_PREVENTED_BY_BATTLE
 Форпост на %planet% не может быть покинут пока в системе %system% идёт сражение.
 
 SITREP_OUTPOST_ABANDONED
-Форпост на %planet% был оставлен.  %rawtext%.
+Форпост на %planet% был оставлен.
+
+SITREP_OUTPOST_ABANDONED_LABEL
+Форпост оставлен
 
 SITREP_OUTPOST_ABADONED_LABEL
 Форпост оставлен

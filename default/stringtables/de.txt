@@ -3623,7 +3623,7 @@ EFFECT_DERELICT_FUEL_LABEL
 Treibstoff aus Wrack
 
 EFFECT_BIOWEAPON
-%system% hat einiges von seiner Bevölkerung durch einen biologischen Angriff verloren!
+%planet% hat durch einen Angriff mit %shippart% %rawtext% Bevölkerung verloren.
 
 EFFECT_BIOWEAPON_LABEL
 Biowaffen-Angriff
