@@ -1354,6 +1354,24 @@ reference. Two German games of 25 turns then visited every screen at the start a
 | In every language, the names in the policy and production lists touched the top edge of their cards. | The policy text is centred, and the production name has a margin above it. |
 
 In the last game, no English was left on the screens visited, and nothing ran off the window. Long
-names in lists end in an ellipsis. About 1680 texts of the game's content are still in English: mostly
-long descriptions of species, technologies, buildings and hulls, and names that stay as they are. The
+names in lists end in an ellipsis. About 1520 texts of the game's content are still in English: mostly
+long descriptions of species and options, and names that stay as they are. The
 translation was not reviewed by a native speaker.
+
+## Outdated rules in translations
+
+Older translations described rules that have changed since. A script compared every translated text
+with the English: the values and links it inserts, and the plain numbers.
+
+| Found | Fix |
+|-------|-----|
+| German planetary defence technologies promised 5, 15 and 25 defence instead of 30, 90 and 150, and advanced damage control 25% repair instead of 10%. | 134 German texts corrected, among them nine that were partly in English and the names of the target and maximum meters. |
+| Spanish descriptions named rules that are gone (health, farming), and nine list formats lacked a "%", so an entry showed as "%3". | 50 texts corrected. |
+| French and Russian gave old growth numbers for living hulls, and an old rule for the Design Simplicity policy. | 28 French and 39 Russian texts corrected. |
+| Italian and Polish texts gave old numbers or left values out. | 33 and 2 texts corrected. |
+
+164 long German descriptions of technologies, buildings, hulls and parts are new. The values and links
+now match the English in all six languages, apart from an example word in Russian. Plain numbers were
+compared in German, French, Russian and Spanish only, and rules told in words alone were not compared.
+A game of 20 to 25 turns in German, Spanish, French, Russian and Italian showed no broken reference.
+Most of the client is still in English in Italian and Polish. No native speaker has reviewed this.

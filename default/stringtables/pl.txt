@@ -899,14 +899,20 @@ Czym jest "teraz", "przyszłość", "przeszłość"? Paradoks bliźniąt w szcze
 SHP_DEUTERIUM_TANK
 Zbiornik deuterium
 
+METER_FUEL
+Paliwo
+
+FU_BASIC_TANK
+Zbiornik paliwa
+
 SHP_DEUTERIUM_TANK_DESC
-Nieznacznie zwiększa zasięg okrętu powiększając jego zasoby paliwa.
+Niewielkie ulepszenie każdej części [[shippart FU_BASIC_TANK]]. Zwiększa pojemność [[metertype METER_FUEL]] o [[value SHP_DEUTERIUM_TANK_EFFECT_MULT]], a tym samym liczbę skoków bez tankowania.
 
 SHP_ANTIMATTER_TANK
 Zbiornik antymaterii
 
 SHP_ANTIMATTER_TANK_DESC
-Zwiększa zasięg okrętu powiększając jego zasoby paliwa.
+Umiarkowane ulepszenie każdej części [[shippart FU_BASIC_TANK]]. Zwiększa pojemność [[metertype METER_FUEL]] o [[value SHP_ANTIMATTER_TANK_EFFECT_MULT]], a tym samym liczbę skoków bez tankowania.
 
 ##
 ## Technology refinement

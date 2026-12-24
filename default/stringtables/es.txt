@@ -308,31 +308,31 @@ FORMAT_LIST_2_ITEMS
 %1% %2% y %3%.
 
 FORMAT_LIST_3_ITEMS
-%1% %2%, %3 y %4%.
+%1% %2%, %3% y %4%.
 
 FORMAT_LIST_4_ITEMS
-%1% %2%, %3, %4% y %5%.
+%1% %2%, %3%, %4% y %5%.
 
 FORMAT_LIST_5_ITEMS
-%1% %2%, %3, %4%, %5% y %6%.
+%1% %2%, %3%, %4%, %5% y %6%.
 
 FORMAT_LIST_6_ITEMS
-%1% %2%, %3, %4%, %5%, %6% y %7%.
+%1% %2%, %3%, %4%, %5%, %6% y %7%.
 
 FORMAT_LIST_7_ITEMS
-%1% %2%, %3, %4%, %5%, %6%, %7% y %8.
+%1% %2%, %3%, %4%, %5%, %6%, %7% y %8%.
 
 FORMAT_LIST_8_ITEMS
-%1% %2%, %3, %4%, %5%, %6%, %7%, %8 y %9%.
+%1% %2%, %3%, %4%, %5%, %6%, %7%, %8% y %9%.
 
 FORMAT_LIST_9_ITEMS
-%1% %2%, %3, %4%, %5%, %6%, %7%, %8, %9% y %10%.
+%1% %2%, %3%, %4%, %5%, %6%, %7%, %8%, %9% y %10%.
 
 FORMAT_LIST_10_ITEMS
-%1% %2%, %3, %4%, %5%, %6%, %7%, %8, %9%, %10% y %11%.
+%1% %2%, %3%, %4%, %5%, %6%, %7%, %8%, %9%, %10% y %11%.
 
 FORMAT_LIST_MANY_ITEMS
-%1% %2%, %3, %4%, %5%, %6%, %7%, %8, %9%, %10%, %11%...
+%1% %2%, %3%, %4%, %5%, %6%, %7%, %8%, %9%, %10%, %11%...
 
 
 ##
@@ -851,19 +851,19 @@ FLD_ION_STORM
 Tormenta de iones
 
 FLD_ION_STORM_DESC
-Vortex magnético de partículas cargadas que interfieren con los sensores y ocultan cualquier objeto en su interior. Los objetos dentro de la tormenta incrementan en 40 su [[metertype METER_STEALTH]] pero reducen su [[metertype METER_DETECTION]] en 40.
+Vórtice magnético de partículas cargadas relativistas que interfiere con los sensores y oculta cualquier objeto en su interior. Todos los objetos dentro de la tormenta aumentan su [[metertype METER_STEALTH]] en [[value FLD_ION_STORM_STEALTH_BONUS]], pero reducen su [[metertype METER_DETECTION]] en [[value FLD_ION_STORM_DETECTION_MALUS]].
 
 FLD_MOLECULAR_CLOUD
 Nube molecular
 
 FLD_MOLECULAR_CLOUD_DESC
-Nube difusa de moléculas complejas que interfieren con los sistemas de escudos de las naves. Las naves dentro de su área de influencia reducen la fuerza de sus [[metertype METER_SHIELD]] en 15.
+Nube difusa de moléculas complejas que interfiere con los escudos de las naves. Todas las naves reducen sus [[metertype METER_SHIELD]] en [[value FLD_MOLECULAR_CLOUD_SHIELD_MALUS]].
 
 FLD_NEBULA_1
 Nebulosa
 
 FLD_NEBULA_1_DESC
-Nube de hidrógeno que puede coalescer y formar un nuevo sistema estelar.
+Nube de hidrógeno que puede condensarse y formar una estrella nueva, dejando en su sistema este campo: [[fieldtype FLD_ACCRETION_DISC]]. En las naves, [[metertype METER_SPEED]] baja [[value FLD_NEBULA_SPEED_MALUS]], [[metertype METER_DETECTION]] baja [[value FLD_NEBULA_DETECTION_MALUS]] y [[metertype METER_STEALTH]] sube [[value FLD_NEBULA_STEALTH_BONUS]].
 
 #*FLD_NEBULA_2
 #* <not translated 1970-01-01 01:00:00>
@@ -9988,7 +9988,7 @@ SITREP_WEAPON_SHOTS_UPGRADED_LABEL
 Mejora de armas
 
 SITREP_COMBAT_SYSTEM
-Una batalla tuvo lugar en %system%.
+En %system%: hubo %combat%.
 
 SITREP_COMBAT_SYSTEM_LABEL
 Combate en un sistema
@@ -10141,7 +10141,7 @@ SITREP_PLANET_ANNEXED_FROM_OTHER_EMPIRE_LABEL
 Planeta imperial anexionado
 
 SITREP_PLANET_COLONIZED
-%planet% ha sido colonizado.
+%planet% ha sido colonizado con %species%.
 
 SITREP_PLANET_COLONIZED_LABEL
 Planeta colonizado
@@ -10222,7 +10222,7 @@ SITREP_PLANET_GIFTED_LABEL
 Planeta regalado
 
 SITREP_FLEET_ARRIVED_AT_DESTINATION
-%fleet% ha llegado al sistema %system% y espera ordenes.
+En %system%: ha llegado %fleet% (%rawtext% naves).
 
 SITREP_FLEET_ARRIVED_AT_DESTINATION_LABEL
 Llegada de otras flotas
@@ -11953,9 +11953,10 @@ ECCENTRIC_ORBIT_SPECIAL
 Órbita excéntrica
 
 ECCENTRIC_ORBIT_SPECIAL_DESC
-'''Incrementa la [[metertype METER_TARGET_RESEARCH]] en este planeta 3, pero reduce el [[metertype METER_SUPPLY]] en 2.
+'''Aumenta [[metertype METER_TARGET_RESEARCH]] en [[value ECCENTRIC_ORBIT_TARGET_RESEARCH_FLAT]], pero reduce [[metertype METER_SUPPLY]] ([[value ECCENTRIC_ORBIT_MAX_SUPPLY_FLAT]]).
+La bonificación de investigación requiere una estabilidad de [[value ECCENTRIC_ORBIT_MIN_STABILITY]].
 
-La órbita de este planeta es muy excéntrica. Tiene una gran distancia entre su mas cercana y lejana proximidad a su estrella. La insolación total varia significativamente durante el año. Las variadas condiciones impiden el desarrollo de infraestructuras, pero provee de una plataforma beneficiosa para la investigación.'''
+La órbita de este planeta es muy excéntrica: hay una gran diferencia entre el punto más cercano y el más lejano a su estrella. La insolación total varía mucho a lo largo del año. Estas condiciones cambiantes dificultan el suministro que puede ofrecer el planeta, pero lo convierten en una buena plataforma para la investigación.'''
 
 TIDAL_LOCK_SPECIAL
 Rotación acoplada por marea
@@ -13498,11 +13499,11 @@ DESC_TARGET_NOT
 
 # %1% name of the species.
 DESC_HOMEWORLD
-''' que es un mundo natal'''
+''' que es un mundo natal de la especie %1%'''
 
 # %1% name of the species.
 DESC_HOMEWORLD_NOT
-''' que no es un mundo natal'''
+''' que no es un mundo natal de la especie %1%'''
 
 DESC_CAPITAL
 ''' que es el planeta capital de un imperio'''
@@ -13833,11 +13834,11 @@ DESC_EMPIRE_STOCKPILE_VALUE_NOT
 
 # %1% textual description of the empire.
 DESC_VISIBLE_TO_EMPIRE
-''' que es visible al imperio %1%'''
+''' que ahora es visible para el imperio %1% con visibilidad %2% o mejor'''
 
 # %1% textual description of the empire.
 DESC_VISIBLE_TO_EMPIRE_NOT
-''' que no es visible al imperio %1%'''
+''' que ahora no es visible para el imperio %1% con visibilidad %2% o mejor'''
 
 # %1% distance in universe units.
 # %2% textual description of the target object.
@@ -14862,13 +14863,17 @@ LRN_MIND_VOID
 Mente del Vacío
 
 LRN_MIND_VOID_DESC
-No estamos solos en el cosmos... pero, ¿porque la búsqueda tiene que ser tan limitada? Muchas culturas tienen mitos, leyendas o creencias fervientes en una conciencia superior. Tanto si es un Dios amoroso o malévolo, o un observador que no se involucra, esta claro que algo, posiblemente el universo mismo en algún nivel, esta vivo, vigilante y observa.
+'''Otorga 1 social: [[encyclopedia ENC_POLICY_SLOTS]].
+
+No estamos solos en el cosmos... pero, ¿porque la búsqueda tiene que ser tan limitada? Muchas culturas tienen mitos, leyendas o creencias fervientes en una conciencia superior. Tanto si es un Dios amoroso o malévolo, o un observador que no se involucra, esta claro que algo, posiblemente el universo mismo en algún nivel, esta vivo, vigilante y observa.'''
 
 LRN_TIME_MECH
 Mecánicas Temporales
 
 LRN_TIME_MECH_DESC
-¿Qué es el "ahora", el "futuro" y el "pasado"? La doble paradoja de relatividad especial, o el teórico "agujero de gusano" en su lugar, sugiere formas previas de "viajes en el tiempo". La manipulación directa del espacio tiempo y el flujo temporal permite estos efectos para ser aprovechado o magnificado. Incursiones temporales no pueden alterar perceptiblemente el pasado del universo que percibimos. Aun así, pueden comprender años o momentos extensos de duración arbitraria, para usos limitados solo por el suministro de material proveído, y nuestra paciencia...
+'''Otorga 1 militar más: [[encyclopedia ENC_POLICY_SLOTS]].
+
+¿Qué es el "ahora", el "futuro" y el "pasado"? La doble paradoja de relatividad especial, o el teórico "agujero de gusano" en su lugar, sugiere formas previas de "viajes en el tiempo". La manipulación directa del espacio tiempo y el flujo temporal permite estos efectos para ser aprovechado o magnificado. Incursiones temporales no pueden alterar perceptiblemente el pasado del universo que percibimos. Aun así, pueden comprender años o momentos extensos de duración arbitraria, para usos limitados solo por el suministro de material proveído, y nuestra paciencia...'''
 
 LRN_NDIM_SUBSPACE
 Subespacio N-Dimensional
@@ -14930,7 +14935,7 @@ GRO_SYMBIOTIC_BIO
 Biología Simbiótica
 
 GRO_SYMBIOTIC_BIO_DESC
-Desde los primeros animales domesticados o plantas, las sociedades han descubierto los beneficios de una relación simbiotica con otras especies. Mas tarde, bacterias o parasitos naturales son usados para usos médicos. En esas formas primitivas, la especie dominante (idealmente) ejerce el control sobre la relación, con el organismo "cultivado" existiendo solo para servir a su dueño. La verdadera simbiosis ocurre solo si ambos organismos existen y prosperan juntos, ayudando y dependiendo uno del otro para beneficio mútuo. La combinación es mas grande que la suma de las partes solas.
+Aumenta [[metertype METER_TARGET_POPULATION]] de los planetas [[PE_GOOD]], [[PE_ADEQUATE]] y [[PE_POOR]] según su tamaño: ([[SZ_TINY]] +1) ([[SZ_SMALL]] +2) ([[SZ_MEDIUM]] +3) ([[SZ_LARGE]] +4) ([[SZ_HUGE]] +5).
 
 GRO_GENETIC_MED
 Medicina Genética
@@ -14998,7 +15003,9 @@ GRO_TRANSORG_SENT
 Sensibilidad Trans-Organica
 
 GRO_TRANSORG_SENT_DESC
-La sensibilidad tal y como la conocemos siempre ha sido vista como inextricablemente asociada a la vida biologica. Asiendo la verdadera naturaleza y origen de la sensibilidad misma, podría ser posible crear entidades conscientes que no sería posible clasificar como la vida que conocemos.
+'''• [[metertype METER_INFLUENCE]] se acerca [[value GRO_TRANSORG_INFLUENCE_RATE]] por turno más rápido a [[metertype METER_TARGET_INFLUENCE]].
+
+La consciencia está inseparablemente ligada a la vida, pero con una comprensión fundamental de su naturaleza debería ser posible crear entidades conscientes que de ningún modo podrían clasificarse como vida.'''
 
 GRO_ENERGY_META
 Metabolismo de Pura Energía
@@ -15176,7 +15183,9 @@ CON_ARCH_PSYCH
 Arquitectura Psicológica
 
 CON_ARCH_PSYCH_DESC
-La forma de una estructura o espacio inhabitado no es meramente guiado por las limitaciones físicas de los materiales con que son construidos. Los efectos psicológicos sobre habitantes dentro u observadores fuera puede tener una mayor influencia en la consecución del diseño que la fuerza de un muro o la robustez de una fundación.
+'''La forma de una estructura o espacio inhabitado no es meramente guiado por las limitaciones físicas de los materiales con que son construidos. Los efectos psicológicos sobre habitantes dentro u observadores fuera puede tener una mayor influencia en la consecución del diseño que la fuerza de un muro o la robustez de una fundación.
+
+Otorga 1 social más: [[encyclopedia ENC_POLICY_SLOTS]].'''
 
 CON_ORGANIC_STRC
 Estructura Orgánica
@@ -15892,21 +15901,21 @@ SHP_REINFORCED_HULL
 Casco Reforzado
 
 SHP_REINFORCED_HULL_DESC
-'''Los cascos de nave standard están diseñados y construidos con técnicas de microgravedad avanzada gravitacional y materiales altamente resistentes. Aunque, las limitaciones de materia física imponen una severa limitación en la fuerza de cascos. Mejorando el casco con campos de intregridad estructurales, un incremento medible en la fuerza puede ser obtenido.
+'''Aumenta el máximo de [[metertype METER_STRUCTURE]] de todas las naves en [[value SHP_REINFORCED_HULL_BONUS]].
 
-Incrementa la estructura máxima de todas las naves por 5.'''
+Los cascos normales se diseñan y construyen con técnicas avanzadas de microgravedad y materiales muy resistentes. Sin embargo, la materia física pone un límite estricto a su resistencia. Reforzar el casco con campos de integridad estructural la aumenta considerablemente.'''
 
 SHP_BASIC_DAM_CONT
 Control de Daño Básico
 
 SHP_BASIC_DAM_CONT_DESC
-Incrementa gradualmente la salud de naves dañadas. La estructura actual de todas las naves aumenta a un ritmo de 1 por turno.
+Repara poco a poco las naves dañadas. [[metertype METER_STRUCTURE]] de todas las naves aumenta 8 en cada turno en que no combaten.
 
 SHP_ADV_DAM_CONT
 Control Avanzado de Daño
 
 SHP_ADV_DAM_CONT_DESC
-Restaura la salud de naves dañadas entre batallas.
+Repara las naves dañadas un 10% de [[metertype METER_STRUCTURE]] por turno si están paradas y no han combatido en ese turno. Se suma a [[tech SHP_BASIC_DAM_CONT]] y [[tech SHP_FLEET_REPAIR]], y funciona incluso fuera de [[metertype METER_SUPPLY]].
 
 SHP_ROOT_AGGRESSION
 Agresión
@@ -16149,7 +16158,7 @@ SPY_DETECT_1
 Escaner Óptico
 
 SPY_DETECT_1_DESC
-Todas las colonias empiezan el juego con un [[metertype METER_DETECTION]] base de 50 uu, y los imperios con una [[encyclopedia DETECTION_TITLE]] de nivel 10. La pieza [[shippart DT_DETECTOR_1]] permite a las naves alcanzar el mismo [[metertype METER_DETECTION]].
+Todas las colonias empiezan la partida con [[metertype METER_DETECTION]] de [[value SPY_DETECT_1_RANGE]], y el imperio con [[encyclopedia DETECTION_TITLE]] de 10. La pieza [[shippart DT_DETECTOR_1]] permite a las naves alcanzar el mismo nivel de detección.
 
 SPY_DETECT_STELLAR_INTERFERENCE
 Interferencia estelar
@@ -16172,15 +16181,15 @@ SPY_DETECT_3
 Escaner de Neutrones
 
 SPY_DETECT_3_DESC
-'''La radiación electromagnética no tiene restos de masa y es fácilmente manipulable. Flexionando las ondas de la luz alrededor de un objeto, es posible dejar a los radares virtualmente inútiles. Disparando ondas de neutrones en vez de radiación electromagnética, un escaneo activo más efectivo puede ser utilizado.
+'''Desbloquea la pieza [[shippart DT_DETECTOR_3]], aumenta [[metertype METER_DETECTION]] de todos los planetas a [[value SPY_DETECT_3_RANGE]] y aumenta [[encyclopedia DETECTION_TITLE]] del imperio a 50.
 
-Incrementa la detección de todos los planetas por 60.'''
+La radiación electromagnética no tiene masa en reposo y es fácil de manipular. Basta con curvar las ondas de luz alrededor de un objeto para que los radares sean casi inútiles. Disparar ondas de neutrones en lugar de radiación electromagnética permite un escaneo activo más eficaz.'''
 
 SPY_DETECT_4
 Sensores
 
 SPY_DETECT_4_DESC
-Desbloquea la parte de nave Sensores e incrementa la detección de todos los planetas en 80.
+Desbloquea la pieza [[shippart DT_DETECTOR_4]], aumenta [[metertype METER_DETECTION]] de todos los planetas a [[value SPY_DETECT_4_RANGE]] y aumenta [[encyclopedia DETECTION_TITLE]] del imperio a 70.
 
 SPY_DETECT_5
 Omniescáner
@@ -16206,9 +16215,9 @@ SPY_STEALTH_2
 Campo de Absorción
 
 SPY_STEALTH_2_DESC
-'''Amortiguando simples emisiones electromagnéticas se puede hacer completamente invisible a escaneos pasivos. Aunque los escaneos activos, pueden hacer de esos métodos para esconder un objeto casi inútil. Absorbiendo, en vez de reflejar la radiación emitida por dispositivos de escaneo activo, la ocultación de una nave puede ser altamente incrementada.
+'''Da a todos los planetas y puestos de avanzada del imperio la particularidad [[special VOLCANIC_ASH_SLAVE_SPECIAL]], que aumenta [[metertype METER_STEALTH]] de todos los planetas y edificios en 40.
 
-Incrementa la ocultación de todos los planetas, sistemas y edificios por 30. Esta bonificación no es acumulativa con otras tecnologías de ocultación.'''
+El coste de [[metertype METER_RESEARCH]] de esta tecnología se reduce a la mitad si ya se ha completado [[tech SPY_STEALTH_PART_2]] o si el imperio incluye una especie con el rasgo [[encyclopedia SNEAKY_TITLE]].'''
 
 SPY_STEALTH_PART_2
 Absorción de radiación
@@ -16295,7 +16304,7 @@ SHP_DEUTERIUM_TANK
 Tanque de Deuterio
 
 SHP_DEUTERIUM_TANK_DESC
-Pequeño incremento del alcance de la nave, incrementando la capacidad de combustible. Desbloquea la parte de nave del [[FU_RAMSCOOP]].
+Pequeña mejora para cada pieza [[shippart FU_BASIC_TANK]]. Aumenta la capacidad de [[metertype METER_FUEL]] en [[value SHP_DEUTERIUM_TANK_EFFECT_MULT]] y, con ella, el número de saltos sin repostar.
 
 SHP_DEUTERIUM_TANK_EFFECT
 Tecnología <i>Combustible de deuterio</i>
@@ -16304,7 +16313,7 @@ SHP_ANTIMATTER_TANK
 Tanque de Antimateria
 
 SHP_ANTIMATTER_TANK_DESC
-Incremento moderado del alcance de la nave, incrementado su capacidad de combustible.
+Mejora moderada para cada pieza [[shippart FU_BASIC_TANK]]. Aumenta la capacidad de [[metertype METER_FUEL]] en [[value SHP_ANTIMATTER_TANK_EFFECT_MULT]] y, con ella, el número de saltos sin repostar.
 
 SHP_ANTIMATTER_TANK_EFFECT
 Tecnología <i>Combustible de antimateria</i>
@@ -16500,8 +16509,17 @@ Onda del caos
 SPY_PLANET_STEALTH_MOD
 Modificador de Ocultación Planetaria
 
+PLANET_STEALTH_MODIFIERS
+'''• [[BASIC_PLANET_STEALTH]] da [[value PLANET_BASIC_STEALTH]] de [[metertype METER_STEALTH]] a todos los planetas.
+• Las colonias pueden tener una penalización o bonificación adicional de [[metertype METER_STEALTH]] según su especie.
+• Las particularidades de ocultación aumentan [[metertype METER_STEALTH]] del planeta. Proceden sobre todo de investigar las tecnologías de ocultación planetaria.'''
+
 SPY_PLANET_STEALTH_MOD_DESC
-Incrementa la ocultación natural de los planetas en 15, por lo que los sistemas se harán visibles a los imperios antes que sus planetas.
+'''Estos modificadores afectan a [[metertype METER_STEALTH]] de los planetas:
+
+[[PLANET_STEALTH_MODIFIERS]]
+
+La ocultación de otros tipos de objetos se describe en [[metertype METER_STEALTH]].'''
 
 BASIC_PLANET_STEALTH
 Ocultación básica universal
@@ -16580,9 +16598,10 @@ BLD_CULTURE_ARCHIVES
 Archivos Culturales
 
 BLD_CULTURE_ARCHIVES_DESC
-'''Almacena la suma del conocimiento acumulado durante cientos de años de vida en este planeta, ortorgando bonificadores a muchos aspectos de la producción planetaria.
+'''• Aumenta [[metertype METER_TARGET_RESEARCH]] en [[value BLD_CULTURE_ARCHIVES_TARGET_RESEARCH_FLAT]] y [[metertype METER_TARGET_INDUSTRY]] en [[value BLD_CULTURE_ARCHIVES_TARGET_INDUSTRY_PERPOP]] por cada punto de [[metertype METER_POPULATION]]. Esto requiere una estabilidad de [[value BLD_CULTURE_ARCHIVES_MIN_STABILITY]].
+• Otorga uno social: [[encyclopedia ENC_POLICY_SLOTS]].
 
-Incrementa la investigación del objetivo por 5, agricultura objetivo por la población del planeta, industria objetivo por la población del planeta y minería objetivo por la mitad de la población del planeta.'''
+Guarda todo el conocimiento acumulado durante miles de años de vida en este planeta, lo que mejora muchos aspectos de su productividad.'''
 
 BLD_CULTURE_LIBRARY
 Biblioteca cultural
@@ -16604,9 +16623,20 @@ BLD_IMPERIAL_PALACE
 Palacio Imperial
 
 BLD_IMPERIAL_PALACE_DESC
-'''Representa el poder y prestigio imperial y sirve como centro de control para los intereses del imperio.
+'''En el planeta donde está construido, aumenta:
+• el alcance de [[metertype METER_SUPPLY]] en [[value BLD_IMPERIAL_PALACE_MAX_SUPPLY_FLAT]]
+• [[metertype METER_TARGET_INFLUENCE]] en [[value BLD_IMPERIAL_PALACE_TARGET_INFLUENCE_FLAT]]
+• [[metertype METER_TARGET_CONSTRUCTION]] en [[value BLD_IMPERIAL_PALACE_TARGET_CONSTRUCTION_FLAT]]
+• [[metertype METER_DEFENSE]] en [[value BLD_IMPERIAL_PALACE_MAX_DEFENSE_FLAT]]
+• [[metertype METER_TROOPS]] en [[value BLD_IMPERIAL_PALACE_MAX_TROOPS_FLAT]]
 
-El planeta donde el palacio es construido recibe +2 a construcción máxima.'''
+Aumenta [[metertype METER_TARGET_HAPPINESS]] en [[value BLD_IMPERIAL_PALACE_TARGET_HAPPINESS_FLAT]] en todos los planetas del imperio con la misma especie que la capital.
+
+Otorga 1 económico: [[encyclopedia ENC_POLICY_SLOTS]].
+
+Establece la capital del imperio.
+
+Representa el poder y el prestigio imperiales y sirve como centro de control de las posesiones del imperio.'''
 
 BLD_REGIONAL_ADMIN
 Administración regional imperial
@@ -16729,15 +16759,19 @@ BLD_BIOTERROR_PROJECTOR
 Base de Proyección Bioterror
 
 BLD_BIOTERROR_PROJECTOR_DESC
-'''Esta base de guerra biológica clandestina contamina planetas enemigos en la vecindad. Reduce gradualmente la salud de planetas enemigos a cuatro saltos de vía estelar hasta que la población desaparezca. Estas actividades no se dan a conocer en público y solo puede ser construido en un planeta con una luna resonante. Inefectivo si el imperio enemigo tiene el edificio Banco de Genomas. Este edificio puede ser construido también en un puesto de avanzada, siempre que tenga una luna resonante.
+'''Da al planeta donde está construido el foco Bioterror, que reduce [[metertype METER_TARGET_POPULATION]] en 4 en los planetas a un máximo de 4 saltos que pertenecen a imperios en guerra con el tuyo, siempre que el imperio enemigo no tenga [[buildingtype BLD_GENOME_BANK]].
 
-Proporciona al planeta en el que se construye el foco BioTerror, que decrementa la salud en planetas enemigos a cuatro saltos de vía estelar a dos por turno, siempre que el imperio enemigo no contenga un Banco de Genomas.'''
+Esta base clandestina de guerra biológica causa estragos en los planetas enemigos cercanos. La población no aprueba estas actividades, así que solo se puede construir en un planeta con una luna resonante. No tiene efecto si en el imperio enemigo hay [[buildingtype BLD_GENOME_BANK]]. [[BUILDING_AVAILABLE_ON_OUTPOSTS]], siempre que tenga [[special RESONANT_MOON_SPECIAL]], pero no se puede usar si el planeta no está colonizado.'''
 
 BLD_LIGHTHOUSE
 Faro Interestelar
 
 BLD_LIGHTHOUSE_DESC
-Decrementa la ocultación de todos los objetos en el mismo sistema por 45. Este edificio puede ser construido en puestos de avanzada.
+'''Reduce [[metertype METER_STEALTH]] de todas las naves del mismo sistema en [[value BLD_LIGHTHOUSE_IMMEDIATE_STEALTH_MALUS]]. Además, reduce [[metertype METER_STEALTH]] de todos los objetos en el número de turnos que lleva funcionando, hasta [[value BLD_LIGHTHOUSE_CATALOG_STEALTH_MALUS]]. También aumenta [[metertype METER_SPEED]] de las naves no enemigas que empiezan el turno a menos de [[value BLD_LIGHTHOUSE_SPEEDUP_DISTANCE]] uu en [[value BLD_LIGHTHOUSE_SPEEDUP]] durante ese turno. [[BUILDING_AVAILABLE_ON_OUTPOSTS]] y puede facilitar el uso de [[buildingtype BLD_PLANET_DRIVE]].
+
+Este complejo emite un patrón complicado de pulsos electromagnéticos y haces de partículas que revela dónde hay objetos en el sistema. Al cabo de un tiempo, todos los objetos habituales quedan registrados en un catálogo, y lo inusual se identifica mejor.
+
+El propio complejo entra de inmediato en el catálogo y es muy visible: su [[metertype METER_STEALTH]] baja [[value BLD_LIGHTHOUSE_SELF_STEALTH_MALUS]].'''
 
 BLD_LIGHTHOUSE_CATALOG_STEALTH_LABEL
 Catálogo de sistemas del faro
@@ -16784,9 +16818,9 @@ BLD_MEGALITH
 Megalito
 
 BLD_MEGALITH_DESC
-'''Una maravilla de la Arquitectura de la era del Éxodo, el Megalito es un rasca estrellas irregularmente masivo, de kilómetros de diámetro. El Megalito es una inspiración para arquitectos de todo el sector y es a menudo la joya de la corona del poderoso imperio de un verdadero magnate.
+'''Este edificio solo se puede construir en la capital del imperio, donde realza aún más el esplendor de [[buildingtype BLD_IMPERIAL_PALACE]]. Todos los indicadores de recursos del planeta alcanzan su objetivo en un solo turno. El planeta recibe además 30 más de [[metertype METER_TARGET_CONSTRUCTION]]. Los planetas poblados del imperio aumentan en 1 su alcance de [[metertype METER_SUPPLY]]. Los planetas del imperio a dos saltos o menos, incluidos los puestos de avanzada, aumentan sus [[metertype METER_TROOPS]] en 10.
 
-Este edificio establece la capital de dueño del imperio, por encima de cualquier Palacio Imperial. El planeta en el que se construye recibe una bonificación de +2 a su alcance de suministro de recursos y tiene todos los medidores de recurso objetivo en un solo turno. Más aún, todas las colonias del imperio reciben una bonificación de +1 al alcance de suministro de recursos.'''
+El Megalito es un rascaestrellas descomunal, de kilómetros de diámetro, y una inspiración para los arquitectos de todo el imperio.'''
 
 BLD_SPACE_ELEVATOR
 Ascensor Espacial
@@ -16800,9 +16834,9 @@ BLD_GENOME_BANK
 Banco de Genomas
 
 BLD_GENOME_BANK_DESC
-'''La mayor base de datos jamás concebida. El banco de genomas incluye mapas de genomas de cada organismo conocido por el imperio. Esta base de datos tiene un valor incalculable en el tratamiento de enfermedades y en el establecimiento de colonias agrícolas.
+'''Da al imperio inmunidad frente a [[buildingtype BLD_BIOTERROR_PROJECTOR]].
 
-Incrementa la agricultura objetivo en planetas enfocados en agricultura por una mitad de la población del planeta e incrementa la salud de todos los planetas por 3. Este edificio también proporciona al imperio inmunidad contra el bioterrorismo.'''
+La mayor base de datos jamás concebida. El Banco de Genomas incluye mapas de los genomas de todos los organismos conocidos por el imperio. Tiene un valor incalculable en el tratamiento de enfermedades.'''
 
 BLD_GAIA_TRANS
 Transformación de Gaia
@@ -16892,9 +16926,9 @@ BLD_CLONING_CENTER
 Centro de Clonación
 
 BLD_CLONING_CENTER_DESC
-'''La Clonación Industrial permite producir poblaciones de forma industrial, incrementando significativamente la salud del planeta. Aunque debido a consideraciones políticas, estas actividades deben ser mantenidas en secreto para aquellos que tengan problemas éticos. Como resultado, este edificio debe ser ocultado a la población en el lado oscuro de una luna resonante. Este edificio puede ser construido en un puesto de avanzada con una luna resonante.
+'''Aumenta [[metertype METER_TARGET_POPULATION]] de todos los planetas según su tamaño: ([[SZ_TINY]] +1) ([[SZ_SMALL]] +2) ([[SZ_MEDIUM]] +3) ([[SZ_LARGE]] +4) ([[SZ_HUGE]] +5).
 
-Incrementa la salud objetivo de todos los planetas por 30.'''
+[[tech GRO_INDUSTRY_CLONE]] permite producir poblaciones a medida de forma industrial, lo que aumenta la población de manera notable.'''
 
 BLD_TERRAFORM_BEST
 Terraformación popular
@@ -16995,9 +17029,11 @@ BLD_CONC_CAMP
 Campos de Concentración
 
 BLD_CONC_CAMP_DESC
-'''Quitandose de encima especies no deseadas en un planeta permite la introducción de especies más adaptadas. Creando una red de campos de concentración alrededor del planeta diseñados para que los ciudadanos trabajen hasta la muerte, el objetivo puede ser alcanzado rápida y efectivamente. Este edificio puede ser construido en un puesto de avanzada.
+'''Reduce [[metertype METER_POPULATION]] del planeta ([[value BLD_CONC_CAMP_POPULATION_FLAT]] por turno), aumenta [[metertype METER_TARGET_INDUSTRY]] en [[value BLD_CONC_CAMP_TARGET_INDUSTRY_PERPOP]] por cada punto de [[metertype METER_POPULATION]] del planeta, y pone [[metertype METER_INDUSTRY]] al máximo y [[metertype METER_TARGET_HAPPINESS]] a 0.
 
-Decrementa la población del planeta a un ritmo de 3 por turno e incrementa la industria objetivo 5 veces la población del planeta.'''
+Si se elimina, deja durante varios turnos más [[buildingtype BLD_CONC_CAMP_REMNANT]].
+
+Librar a un planeta de una especie indeseada permite introducir otra más adecuada. Con una red de campos de concentración por todo el planeta, diseñados para que los ciudadanos trabajen hasta la muerte, este objetivo se alcanza de forma rápida y eficaz.'''
 
 BLD_CONC_CAMP_REMNANT
 Restos de campo de concentración
@@ -17019,17 +17055,19 @@ BLD_PLANET_DRIVE
 Motor Planetario de Línea Estelar
 
 BLD_PLANET_DRIVE_DESC
-'''Permite a un planeta moverse entre sistemas estelares. Un faro interestelar es necesario entre 200 uus de distancia del sistema objetivo para permitir al planeta proceder de forma segura. De otra forma, el planeta tiene un 50% de posibilidades de ser destruido en transito. Es una jornada hazarosa incluso si el planeta sobrevive y solo la mitad de la población vivirá incluso con el soporte de faros interestelares. Este edificio puede ser construido en un puesto de avanzada, pero no en un cinturón de asteroides.
+'''Permite a un planeta moverse entre sistemas estelares. Para que viaje seguro, antes de moverse debe haber [[buildingtype BLD_LIGHTHOUSE]] a 200 uu o menos del planeta. Si no, hay un 50% de probabilidad de que sea destruido por el camino. Aun así, el viaje es peligroso: solo sobrevive la mitad de [[metertype METER_POPULATION]], incluso con la ayuda del faro. [[BUILDING_AVAILABLE_ON_OUTPOSTS]], pero no se puede usar si el planeta no está colonizado.
 
-Debido a la falta de apuntador UI, un segundo edificio es actualmente necesario en el otro lado de la vía estelar. Este edificio se autodestruirá inmediatemente, para que el planeta pueda moverse a una sistema estelar objetivo diferente mas adelante.
+En el otro extremo de la vía estelar hace falta [[buildingtype BLD_PLANET_BEACON]] o una nave con [[shippart SP_PLANET_BEACON]]. Este edificio se destruye de inmediato, para que el planeta pueda ir más adelante a otro sistema.
 
-Para usar este edificio, establece el planeta en foco Motor Planetario y construye una Sonda Planetaria en el sistema adyacente. El planeta será movido a ese sistema.'''
+Para usarlo, construye [[buildingtype BLD_PLANET_BEACON]] en el sistema de destino adyacente o lleva allí una nave con [[shippart SP_PLANET_BEACON]], y pon el planeta en el foco Motor Planetario. El planeta se moverá a ese sistema. La baliza debe llevar un turno en el sistema: el motor no funciona en el turno en que se termina el edificio o llega la nave. También [[buildingtype BLD_TRANSFORMER]] puede imitar los efectos de este edificio.
+
+[[buildingtype BLD_PLANET_BEACON]] solo se puede construir en sistemas con menos de 7 planetas (contando gigantes gaseosos y asteroides). Si se intenta usar [[BLD_PLANET_DRIVE]] para llevar un planeta a un sistema lleno, se queda a salvo en su sistema de origen si hay [[buildingtype BLD_LIGHTHOUSE]] a 200 uu o menos. Si no, hay un 50% de probabilidad de que sea destruido en el intento.'''
 
 BLD_PLANET_BEACON
 Sonda Planetaria
 
 BLD_PLANET_BEACON_DESC
-Designa el objetivo para el motor de vía estelar planetario. Este edificio puede ser construido en un puesto de avanzada.
+Señala el destino de [[buildingtype BLD_PLANET_DRIVE]]. Solo se puede construir en sistemas con menos de 7 planetas (contando gigantes gaseosos y asteroides). [[BUILDING_AVAILABLE_ON_OUTPOSTS]].
 
 BLD_ART_PLANET
 Planeta Artificial
@@ -17085,7 +17123,7 @@ BLD_SPATIAL_DISTORT_GEN
 Generador de Distorsión Espacial
 
 BLD_SPATIAL_DISTORT_GEN_DESC
-Manipulando las propiedades dimensionales de una vía estelar, sería posible plegarla selectivamente para que una nave en camino con una velocidad suficientemente baja pueda volver por donde vino, gastando su tiempo y combustible.
+Manipula las propiedades dimensionales de las vías estelares adyacentes. Las naves enemigas que van hacia el sistema de este edificio retroceden 40 uu por donde vinieron después de moverse, mientras no hayan terminado su viaje y llegado al sistema. Se activa con el foco Distorsión Espacial.
 
 BLD_STARGATE
 Puerta Estelar
@@ -17129,7 +17167,7 @@ BLD_COLONY_BASE
 Colonia Base
 
 BLD_COLONY_BASE_DESC
-Crea una nave Colonia Base que puede ser usada para colonizar otro planeta en el mismo sistema. Solo puede ser construida en un colonia con una población de [[value MIN_COLONY_SIZE]] o mas.
+Crea una nave [[predefinedshipdesign SD_COLONY_BASE]] que puede colonizar otro planeta del mismo sistema. [[MIN_POPULATION_REQUIRED]].
 
 BLD_EXPERIMENTOR_OUTPOST
 Puesto avanzado de los Experimentadores
@@ -17953,7 +17991,7 @@ SP_DISTORTION_MODULATOR
 Modulador de Distorsión
 
 SP_DISTORTION_MODULATOR_DESC
-Distingue irregularidades geométricas naturales de naves enemigas manipulando distorsiones espacio-tiempo causadas por todas las naves en la vecindad. Todas las naves entre 0 uus tienen una ocultación máxima reducida por 20.
+Distingue las irregularidades geométricas naturales de las naves enemigas manipulando las distorsiones del espacio-tiempo que causan todos los objetos cercanos. Todos los objetos en el mismo lugar reducen su máximo de [[metertype METER_STEALTH]] en 20. El efecto no se acumula.
 
 SP_CLOUD
 Generador de nubes
@@ -18768,7 +18806,7 @@ BLD_SHIPYARD_BASE_ORBITAL_DRYDOCK_CON_GEOINT_REQUIRED
 Solo se puede construir en un planeta con un [[buildingtype BLD_SHIPYARD_BASE]], un [[buildingtype BLD_SHIPYARD_ORBITAL_DRYDOCK]] y una [[buildingtype BLD_SHIPYARD_CON_GEOINT]].
 
 LIVING_HULL_AUTO_REGEN
-Los cascos vivos regeneran [[metertype METER_STRUCTURE]] y [[metertype METER_FUEL]] entre combates.
+Un casco vivo regenera [[value SHP_LIVING_HULL_REPAIR]] de [[metertype METER_STRUCTURE]] entre combates y [[value SHP_LIVING_HULL_FUEL_REGEN]] de [[metertype METER_FUEL]] mientras está parado.
 
 BLD_SHIPYARD_BASE_ORG_ORB_INC_REQUIRED
 Solo se puede construir en un planeta con un [[buildingtype BLD_SHIPYARD_BASE]] y una [[buildingtype BLD_SHIPYARD_ORG_ORB_INC]].
@@ -18777,7 +18815,7 @@ BLD_SHIPYARD_BASE_ORG_ORB_INC_ORG_XENO_FAC_REQUIRED
 Solo se puede construir en un planeta con un [[buildingtype BLD_SHIPYARD_BASE]], una [[buildingtype BLD_SHIPYARD_ORG_ORB_INC]] y una [[buildingtype BLD_SHIPYARD_ORG_XENO_FAC]].
 
 MIN_POPULATION_REQUIRED
-Solo se puede construir en un planeta con una [[metertype METER_POPULATION]] de al menos 3
+Solo se puede construir en un lugar con una [[metertype METER_POPULATION]] de al menos [[value MIN_COLONY_SIZE]]
 
 BLD_SHIPYARD_BASE_ORG_ORB_INC_ORG_CELL_GRO_CHAMB_REQUIRED
 Solo se puede construir en un planeta con un [[buildingtype BLD_SHIPYARD_BASE]], una [[buildingtype BLD_SHIPYARD_ORG_ORB_INC]] y una [[buildingtype BLD_SHIPYARD_ORG_CELL_GRO_CHAMB]].

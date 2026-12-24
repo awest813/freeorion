@@ -1220,7 +1220,7 @@ RULE_EXPERIMENTORS_SPAWN_BASE_TURN
 Ход появления Экспериментаторов
 
 RULE_EXPERIMENTORS_SPAWN_BASE_TURN_DESC
-Ход, с которого могут появиться Экспериментаторы. Зависит от размера галактики и воинственности компьютера.
+Ход, с которого Экспериментаторы посылают монстров, если против вас играют ИИ уровня [[GSETUP_MANIACAL]] в галактике со средней плотностью планет и не более чем 200 системами. Менее агрессивные ИИ и большее число систем отодвигают его (против ИИ уровня [[GSETUP_CAUTIOUS]] и ниже — более чем на 1000 ходов); низкая плотность планет отодвигает его на десятую часть, высокая — приближает на десятую часть.
 
 RULE_NESTS_ALWAYS_SPAWN_WILD
 Гнёзда всегда дают диких монстров
@@ -6891,12 +6891,12 @@ ENC_COMBAT_MANY_DESTROYED_FIGHTERS
 # %1% name of the empire which owns the attacked unit.
 # %2% name of the attacked planet.
 ENC_COMBAT_PLANET_INCAPACITATED_STR
-Планета %2% выведена из строя
+Планета %2% (%1%) выведена из строя
 
 # %1% name of the empire which owns the attacked unit.
 # %2% name of the attacked unit.
 ENC_COMBAT_DESTROYED_STR
-Корабль %2% уничтожен
+Корабль %2% (%1%) уничтожен
 
 ENC_COMBAT_MANY_DESTROYED_SHIPS
 Уничтожено кораблей: %1%
@@ -7442,7 +7442,7 @@ METER_FUEL_VALUE_LABEL
 METER_FUEL_VALUE_DESC
 '''Топливо позволяет кораблям путешествовать по звёздным путям за пределами [[metertype METER_SUPPLY]] своей империи. Единица топлива расходуется на прохождение корабля по каждому галактическому пути вне линий снабжения, а прохождение через область [[metertype METER_SUPPLY]] полностью восполняет его запасы топлива. Топливо затрачивается при входе в звёздный путь, но вход из системы связанной сетью снабжения не расходует топлива.
 
-Если корабль остается неподвижным в пределах дружественной сети [[metertype METER_SUPPLY]], топливо пополняется на 0,1 ед. каждый ход. На это может влиять тип копуса корабля, например, живой корпус, части корабля такие как [[shippart FU_RAMSCOOP]] или пилотирующий вид, такой как [[species SP_LAENFA]] и [[species SP_SLY]].
+Если корабль остается неподвижным за пределами дружественной сети [[metertype METER_SUPPLY]], топливо пополняется на 0,1 ед. каждый ход. На это может влиять тип корпуса корабля, например, живой корпус, части корабля такие как [[shippart FU_RAMSCOOP]] или пилотирующий вид, такой как [[species SP_LAENFA]] и [[species SP_SLY]].
 
 Запас топлива в <encyclopedia ENC_SHIP_DESIGN>проекте корабля</encyclopedia> в основном определяется его корпусом и дополнительных эффектов, зависящих от [[encyclopedia FUEL_EFFICIENCY_TITLE]] [[encyclopedia ENC_SHIP_HULL]]. Топливная экономичность влияет на эффективный запас топлива в [[encyclopedia ENC_SHIP_PART]] и умножает другие топливные параметры.
 
@@ -7810,7 +7810,7 @@ XENOPHOBIC_SPECIES_TEXT
 У видов-ксенофобов, имеющих [[encyclopedia SELF_SUSTAINING_SPECIES_TITLE]], близкое присутствие других разумных видов нарушает их внутреннее равновесие, приводя к уменьшению их [[metertype METER_TARGET_POPULATION]]. Значение зависит от [[HABITABLE_SIZE]] колонии ксенофобов, влияние нескольких планет складывается и зависит от расстояния до них, подобно снижению устойчивости (на [[value XENOPHOBIC_TARGET_POPULATION_PERJUMP]] за прыжок):
 • 4 прыжка: −0,2  × [[HABITABLE_SIZE]]
 • 3 прыжка: −0,4  × [[HABITABLE_SIZE]]
-• 2 прыжка: −0,7  × [[HABITABLE_SIZE]]
+• 2 прыжка: −0,6  × [[HABITABLE_SIZE]]
 • 1 прыжок: −0,8  × [[HABITABLE_SIZE]]
 • Внутри системы: −1,0  × [[HABITABLE_SIZE]]
 Величина понижения никогда не превышает премию для [[encyclopedia SELF_SUSTAINING_SPECIES_TITLE]].
@@ -12352,12 +12352,11 @@ SP_ABADDONI_DESC
 '''Описание:
 
 Абаддони имеют форму куриного яйца, высоту 0,8 метра и тёмно-красный с чёрными пятнами окрас. Их основная отличительная черта — это большой рот, начинающийся из одной точки на голове и открывающийся на треть спины.
-На конце каждой из коротких, похожих на крабовые ног находится выпуклый мешочек, позволяющий Абаддони перемещаться по потолку. Поскольку Абаддони живут под землёй, у них отсутствуют глаза, и в основном они полагаются на обоняние, в меньшей степени — на слух и осязание.
+На конце каждой из шести коротких, похожих на крабовые ног находится выпуклый мешочек, позволяющий Абаддони перемещаться по потолку. Поскольку Абаддони живут под землёй, у них отсутствуют глаза, и в основном они полагаются на обоняние, в меньшей степени — на слух и осязание.
 
 Социальный строй:
 Весь вид Абаддони живет под диктатурой, возглавляемой искусственным интеллектом под названием Мать. Этот интеллект был создан Абаддони в качестве помощника своему правительству, но постепенно взял верх надо всем. Теперь каждому новорождённому Абаддони вживляют в мозг беспроводной передатчик, чтобы Мать всегда могла читать его мысли и ограничивать действия, когда ей нужно. Теперь между Абаддони нет никакой социальной структуры — все они, по сути своей, рабы.
-<img src="species/abaddoni.png"></img>
-'''
+<img src="species/abaddoni.png"></img>'''
 
 SP_ACIREMA
 Ацирема
@@ -12467,7 +12466,7 @@ SP_FURTHEST_GAMEPLAY_DESC
 
 SP_FURTHEST_DESC
 '''Описание:
-Фёрвесты — пушистые, полутраметровые создания. Радиально симметричные, они имеют три длинные ноги и три длинные, растяжимые шеи. На каждой из последних имеется сложный глаз, а также рот, используемый для приёма пищи и манипулирования объектами. Это позволяет Фёрвесту следить за происходящим вокруг почти во всех направлениях одновременно. Фактический мозг Фёрвеста находится в центре его тела.
+Фёрвесты — пушистые, полутораметровые создания. Радиально симметричные, они имеют три длинные ноги и три длинные, растяжимые шеи. На каждой из последних имеется сложный глаз, а также рот, используемый для приёма пищи и манипулирования объектами. Это позволяет Фёрвесту следить за происходящим вокруг почти во всех направлениях одновременно. Фактический мозг Фёрвеста находится в центре его тела.
 
 Имя:
 Фёрвесты убеждены, что степень разумности существа определяется расстоянием, на которое оно может отдалиться от опасности. Таким образом, имя "Фёрвест" (Furthest — англ. "самый дальний") означает, что их вид — самый передовой из всех.
@@ -12476,8 +12475,7 @@ SP_FURTHEST_DESC
 Фёрвесты заявляют, что раньше их домашний мир просто кишел смертельно-опасными существами. Но Фёрвесты выжили, проявив осторожность на высшем уровне. На самом деле, оставаться настороже и скрываться — самая глубинная суть их психологии и культуры. В настоящий момент родина Фёрвестов не содержит таких хищных существ, которых те не смогли бы раздавить ногами.
 
 Препятствие для распространения:
-В большинстве своём Фёрвесты считают космические путешествия слишком опасными для нормальной жизни. Но некоторые индивидуумы, посчитавшие родной мир слишком опасным, могут и рассматривать возможность переезда в другой мир.
-'''
+В большинстве своём Фёрвесты считают космические путешествия слишком опасными для нормальной жизни. Но некоторые индивидуумы, посчитавшие родной мир слишком опасным, могут и рассматривать возможность переезда в другой мир.'''
 
 SP_BANFORO
 Банфоро
@@ -12939,13 +12937,13 @@ DIM_RIFT_MASTER_SPECIAL
 Кроты измерений
 
 DIM_RIFT_MASTER_SPECIAL_DESC
-Вокруг ядра этой планеты обитают монстры, которые делают проходы между измерениями внутри и на поверхности планеты. Впоследствии эти твари окрепнут и утащат эту планету в бездну.
+Вокруг ядра этой планеты обитают монстры, которые делают проходы между измерениями внутри и на поверхности планеты, из-за чего [[metertype METER_TARGET_POPULATION]] снижается на 4. Впоследствии эти твари окрепнут и утащат эту планету в бездну.
 
 DIM_RIFT_SLAVE_SPECIAL
 Пространственный разрыв
 
 DIM_RIFT_SLAVE_SPECIAL_DESC
-Эта планета частично находится в разрыве между измерениями, что повышает ее [[metertype METER_STEALTH]] на 60. Это может быть природным явлением, результатом деятельности космического существа, или же вызвано технологией наподобие [[tech SPY_STEALTH_3]].
+Эта планета частично находится в разрыве между измерениями, что повышает ее [[metertype METER_STEALTH]] на 60. Если причина — космическое существо, [[metertype METER_TARGET_POPULATION]] снижается на 4. Это может быть природным явлением, результатом деятельности космического существа, или же вызвано технологией наподобие [[tech SPY_STEALTH_3]].
 
 VOID_MASTER_SPECIAL
 Пустотные монстры
@@ -13361,7 +13359,7 @@ FOCUS_STEALTH
 Скрытность
 
 FOCUS_STEALTH_DESC
-Увеличивает скрытность планеты
+Увеличивает скрытность планеты на 15
 
 # Focus types
 FOCUS_BIOTERROR
@@ -14719,7 +14717,7 @@ DESC_DESIGN_HAS_PART_NOT
 # matching a part class.
 # %3% textual description of the ship part class.
 DESC_DESIGN_HAS_PART_CLASS
-''' содержит части класса %1%'''
+''' содержит от %1% до %2% частей класса %3%'''
 
 # %1% textual description of the lower limit for the number of ship parts
 # matching a part class.
@@ -14727,7 +14725,7 @@ DESC_DESIGN_HAS_PART_CLASS
 # matching a part class.
 # %3% textual description of the ship part class.
 DESC_DESIGN_HAS_PART_CLASS_NOT
-''' не содержит части класса %1%'''
+''' не содержит от %1% до %2% частей класса %3%'''
 
 # %1% name of the ship design.
 DESC_PREDEFINED_SHIP_DESIGN
@@ -15420,7 +15418,17 @@ PLC_DESIGN_SIMPLICITY
 Простота проектов
 
 PLC_DESIGN_SIMPLICITY_DESC
-Уменьшает стоимость строительства кораблей с 6 или менее модулями на 20%.
+'''Уменьшает стоимость строительства кораблей до [[value PLC_DESIGN_SIMPLICITY_MAX_REDUCTION_PERCENT]]% в зависимости от сложности проекта. Для кораблей-колонизаторов и кораблей-аванпостов эффект слабее.
+
+Итоговая стоимость составляет:
+• [[value PLC_DESIGN_SIMPLICITY_COMPLEXITY_FACTOR_AAA]] от обычной стоимости, если в проекте не более двух разных классов модулей.
+• [[value PLC_DESIGN_SIMPLICITY_COMPLEXITY_FACTOR_AA]] от обычной стоимости, если разных классов модулей три.
+• [[value PLC_DESIGN_SIMPLICITY_COMPLEXITY_FACTOR_A]] от обычной стоимости, если разных классов модулей четыре.
+• [[value PLC_DESIGN_SIMPLICITY_COMPLEXITY_FACTOR]] от обычной стоимости (то есть полная цена), если разных классов модулей пять или больше.
+
+Сложность проекта — это число разных классов модулей на корабле. Например, проект с [[shippart AR_ZORTRIUM_PLATE]], [[shippart SR_WEAPON_1_1]] и [[shippart SR_WEAPON_0_1]] содержит классы [[PC_DIRECT_WEAPON]] и [[PC_ARMOUR]], то есть его сложность равна 2.
+
+Учтите, что класс модулей [[encyclopedia PC_COLONY]] сложнее остальных: он считается за [[value DESIGN_SIMPLICITY_SOURCE_COMPLEXITY_PC_COLONY]].'''
 
 PLC_DESIGN_SIMPLICITY_SHORT_DESC
 Уменьшает стоимость простых проектов
@@ -15483,7 +15491,7 @@ PLC_TERRAFORMING
 Терраформирование
 
 PLC_TERRAFORMING_DESC
-'''• Уменьшается минимальный срок терраформирования планет. Терраформирование открывается [[tech GRO_TERRAFORM]].
+'''• Стоимость терраформирования планет уменьшается на 40%, а минимальный срок — вдвое. Терраформирование открывается [[tech GRO_TERRAFORM]].
 • Повышается [[metertype METER_TARGET_HAPPINESS]] терраформированных планет на [[value PLC_TERRAFORMING_TARGET_HAPPINESS_ORIGINAL_FLAT]] на каждый шаг терраформирования от изначального состояния.
 • Повышается [[metertype METER_TARGET_INFLUENCE]] на планетах с [[encyclopedia INFLUENCE_FOCUS_TITLE]] на [[value PLC_TERRAFORMING_TARGET_INFLUENCE_ORIGINAL_FLAT]] на каждый шаг терраформирования от изначального состояния.
 • Повышается [[metertype METER_TARGET_RESEARCH]] на планетах с [[encyclopedia RESEARCH_FOCUS_TITLE]] на [[value PLC_TERRAFORMING_TARGET_RESEARCH_SCALING]] на каждый шаг терраформирования от изначального состояния.
@@ -15880,8 +15888,8 @@ PLC_NECESSITY
 PLC_NECESSITY_DESC
 '''Нужда — мать изобретательства или голь на выдумки хитра.
 
-На планетах с установкой на исследования и [[metertype METER_HAPPINESS]] меньше чем [[value PLC_NECESSITY_MAX_STABILITY]]:
-• Увеличивает [[metertype METER_TARGET_RESEARCH]] на [[value PLC_NECESSITY_TARGET_RESEARCH_FACTOR]] умноженное на 1,5 в степени недостатка [[metertype METER_HAPPINESS]] до [[value PLC_NECESSITY_MAX_STABILITY]], умноженного на [[metertype METER_POPULATION]].
+На планетах с установкой на исследования и [[metertype METER_HAPPINESS]] меньше чем [[value PLC_NECESSITY_MAX_STABILITY]], но не ниже 0:
+• Увеличивает [[metertype METER_TARGET_RESEARCH]] на [[value PLC_NECESSITY_TARGET_RESEARCH_FACTOR]] умноженное на недостаток [[metertype METER_HAPPINESS]] до [[value PLC_NECESSITY_MAX_STABILITY]] в степени 1,5 и на [[metertype METER_POPULATION]].
 • Увеличивает прирост [[metertype METER_RESEARCH]] на [[value PLC_NECESSITY_RESEARCH_GROWTH_BOOST]] за ход.'''
 
 PLC_NECESSITY_SHORT_DESC
@@ -17209,13 +17217,13 @@ DEF_GARRISON_3
 Планетарная сеть укреплений
 
 DEF_GARRISON_3_DESC
-Увеличивает максимальные [[metertype METER_TROOPS]] на всех планетах на 16 (не модифицируется по видовым признакам) и дополнительно восстанавливает два войска за ход, суммируется с [[DEF_GARRISON_2]]
+Увеличивает максимальные [[metertype METER_TROOPS]] на всех планетах на [[value GARRISON_3_MAX_TROOPS_FLAT]] (не модифицируется по видовым признакам) и дополнительно восстанавливает войска на [[value GARRISON_3_TROOPREGEN_FLAT]] за ход, суммируется с [[DEF_GARRISON_2]]
 
 DEF_GARRISON_4
 Планетарные гвардейские бригады
 
 DEF_GARRISON_4_DESC
-Увеличивает максимальные [[metertype METER_TROOPS]] на всех планетах на 0.4 за единицу населения (модифицируется по видовым признакам) и дополнительно восстанавливает три войска за ход, суммируется с [[DEF_GARRISON_2]] и [[DEF_GARRISON_3]]
+Увеличивает максимальные [[metertype METER_TROOPS]] на всех планетах на [[value GARRISON_4_MAX_TROOPS_PERPOP]] за единицу [[metertype METER_POPULATION]] (модифицируется по видовым признакам) и дополнительно восстанавливает войска на [[value GARRISON_4_TROOPREGEN_FLAT]] за ход, суммируется с [[DEF_GARRISON_2]] и [[DEF_GARRISON_3]]
 
 DEF_PLANET_CLOAK
 Планетарные устройства маскировки
@@ -17399,19 +17407,19 @@ SHP_WEAPON_ARC_DISRUPTOR_1
 Дуговые разрушители
 
 SHP_WEAPON_ARC_DISRUPTOR_1_DESC
-Открывает [[shippart SR_ARC_DISRUPTOR]], автоматическое вооружение, наносящее небольшой урон сразу множеству целей. На начальном уровне выстрел наносит урон [[value SR_ARC_DISRUPTOR_PART_CAPACITY]].
+Открывает [[shippart SR_ARC_DISRUPTOR]] и [[shippart SR_ARC_CONCENTRATOR]]. Первый — автоматическое вооружение, наносящее небольшой урон сразу множеству целей: [[value SR_ARC_DISRUPTOR_PART_CAPACITY]] за выстрел. Второй — более тяжёлый и ограниченный вариант с уроном [[value SR_ARC_CONCENTRATOR_PART_CAPACITY]] за выстрел, более действенный против щитов.
 
 SHP_WEAPON_ARC_DISRUPTOR_2
 Дуговой разрушитель 2
 
 SHP_WEAPON_ARC_DISRUPTOR_2_DESC
-Улучшает [[shippart SR_ARC_DISRUPTOR]] на всех кораблях в пределах [[metertype METER_SUPPLY]] (или при следующем заходе в него). Улучшенное оружие наносит урон  [[value SHP_WEAPON_ARC_DISRUPTOR_2_UPGRADED_DAMAGE]] за выстрел.
+Улучшает [[shippart SR_ARC_DISRUPTOR]] и [[shippart SR_ARC_CONCENTRATOR]] на всех кораблях в пределах [[metertype METER_SUPPLY]] (или при следующем заходе в него). Урон за выстрел увеличивается на [[value SHP_WEAPON_ARC_DISRUPTOR_2_UPGRADE_DAMAGE]] и достигает [[value SHP_WEAPON_ARC_DISRUPTOR_2_UPGRADED_DAMAGE]] и [[value SHP_WEAPON_ARC_DISRUPTOR_2_SR_CONCENTRATOR_UPGRADED_DAMAGE]].
 
 SHP_WEAPON_ARC_DISRUPTOR_3
 Дуговой разрушитель 3
 
 SHP_WEAPON_ARC_DISRUPTOR_3_DESC
-Улучшает [[shippart SR_ARC_DISRUPTOR]] на всех кораблях в пределах [[metertype METER_SUPPLY]] (или при следующем заходе в него). Улучшенное оружие наносит урон [[value SHP_WEAPON_ARC_DISRUPTOR_3_UPGRADED_DAMAGE]] за выстрел.
+Улучшает [[shippart SR_ARC_DISRUPTOR]] и [[shippart SR_ARC_CONCENTRATOR]] на всех кораблях в пределах [[metertype METER_SUPPLY]] (или при следующем заходе в него). Урон за выстрел увеличивается на [[value SHP_WEAPON_ARC_DISRUPTOR_3_UPGRADE_DAMAGE]] и достигает [[value SHP_WEAPON_ARC_DISRUPTOR_3_UPGRADED_DAMAGE]] и [[value SHP_WEAPON_ARC_DISRUPTOR_3_SR_CONCENTRATOR_UPGRADED_DAMAGE]].
 
 SHP_WEAPON_ARC_DISRUPTOR_4
 Дуговой разрушитель 4
@@ -17641,7 +17649,7 @@ N-мерная матрица двигателя
 SHP_N_DIMENSIONAL_ENGINE_MATRIX_DESC
 '''[[COLONY_BUILDING_TIME_DECREASE]]
 
-Исследование N-мерного подпространства привело к созданию более эффективной двигательной матрицы. Увеличивает [[metertype METER_SPEED]] на 20. Может быть добавлено несколько штук в корпус'''
+Исследование N-мерного подпространства привело к созданию более эффективной двигательной матрицы.'''
 
 SHP_SINGULARITY_ENGINE_CORE
 Сингулярное ядро двигателя
@@ -17649,7 +17657,7 @@ SHP_SINGULARITY_ENGINE_CORE
 SHP_SINGULARITY_ENGINE_CORE_DESC
 '''[[COLONY_BUILDING_TIME_DECREASE]]
 
-Младший родственник [[buildingtype BLD_HYPER_DAM]] разработанный для кораблей. Сингулярное ядро двигателя значительно повышает мощность. Увеличивает [[metertype METER_SPEED]] на 30. Может быть добавлено несколько штук в корпус'''
+Младший родственник [[buildingtype BLD_HYPER_DAM]] разработанный для кораблей. Сингулярное ядро двигателя значительно повышает мощность.'''
 
 SHP_DEUTERIUM_TANK
 Дейтериевое топливо
@@ -18051,14 +18059,15 @@ BLD_REGIONAL_ADMIN
 Имперское краевое управление
 
 BLD_REGIONAL_ADMIN_DESC
-Действует подобно [[buildingtype BLD_IMPERIAL_PALACE]] / столице империи для целей устойчивости удалённых планет.
+Действует подобно [[buildingtype BLD_IMPERIAL_PALACE]] / столице империи для устойчивости планет, зависящей от расстояния. Должно находиться не менее чем в 6 прыжках от дворца и от любого другого [[buildingtype BLD_REGIONAL_ADMIN]] империи. [[BUILDING_AVAILABLE_ON_OUTPOSTS]].
 
 BLD_MILITARY_COMMAND
 Военное управление
 
 BLD_MILITARY_COMMAND_DESC
 '''• Разрешает военные [[encyclopedia ENC_POLICY_SLOTS]].
-• Открывает дополнительный военный [[encyclopedia ENC_POLICY_SLOTS]] если империя уничтожила не менее 5 кораблей.'''
+• Открывает дополнительный военный [[encyclopedia ENC_POLICY_SLOTS]] если империя уничтожила не менее 5 кораблей.
+• Повышает максимальную [[metertype METER_DEFENSE]] и, на 6, максимальные [[metertype METER_TROOPS]] планеты, на которой построено.'''
 
 BLD_SUPER_TEST
 Превращение в Супер-тестеров
@@ -18316,7 +18325,7 @@ BLD_HYPER_DAM
 Гиперпространственная перемычка
 
 BLD_HYPER_DAM_DESC
-'''Для планет не связанных с [[buildingtype BLD_BLACK_HOLE_POW_GEN]], увеличивается [[metertype METER_TARGET_INDUSTRY]] на планетах связанных линиями [[metertype METER_SUPPLY]], с [[encyclopedia INDUSTRY_FOCUS_TITLE]] на  [[value BLD_HYPER_DAM_TARGET_INDUSTRY_PERPOP]]  на единицу  [[metertype METER_POPULATION]], но [[metertype METER_TARGET_POPULATION]]  на таких планетах уменьшается в зависимости от размера планеты: ([[SZ_TINY]] −1) ([[SZ_SMALL]] −2) ([[SZ_MEDIUM]] −3) ([[SZ_LARGE]] −4) ([[SZ_HUGE]] −5).
+'''Для планет не связанных с [[buildingtype BLD_BLACK_HOLE_POW_GEN]], увеличивается [[metertype METER_TARGET_INDUSTRY]] на планетах связанных линиями [[metertype METER_SUPPLY]], с [[encyclopedia INDUSTRY_FOCUS_TITLE]] на  [[value BLD_HYPER_DAM_TARGET_INDUSTRY_PERPOP]]  на единицу  [[metertype METER_POPULATION]], но [[metertype METER_TARGET_POPULATION]]  на таких планетах уменьшается ([[value BLD_HYPER_DAM_TARGET_POPULATION_PERSIZE]] за размер планеты): ([[SZ_TINY]] −1) ([[SZ_SMALL]] −2) ([[SZ_MEDIUM]] −3) ([[SZ_LARGE]] −4) ([[SZ_HUGE]] −5).
 Для эффекта необходима устойчивость [[value BLD_HYPER_DAM_MIN_STABILITY]].
 [[NO_STACK_SUPPLY_CONNECTION_TEXT]]
 
@@ -19661,7 +19670,7 @@ SH_SELF_GRAVITATING
 Самогравитирующий корпус
 
 SH_SELF_GRAVITATING_DESC
-'''Этот корпус огромен и мощен, в нем 5 внешних мест, 2 внутренних и одно центральное. Один из немногих корпусов, способных устанавливать передовой функционал. Корпус достаточно крепкий и имеет высокую [[metertype METER_STRUCTURE]].
+'''Этот корпус огромен и мощен, в нем 5 внешних мест, 2 внутренних и одно центральное. Один из немногих корпусов, способных устанавливать передовой функционал. Корпус достаточно крепкий и имеет высокую [[metertype METER_STRUCTURE]]. Восстанавливает [[metertype METER_STRUCTURE]] в размере [[value SHP_ROBOTIC_REPAIR]] за ход, пока корабль не участвует в сражениях.
 
 [[metertype METER_STEALTH]] низкая, [[metertype METER_DETECTION]] среднее и [[metertype METER_SPEED]] средняя.
 
@@ -19681,7 +19690,7 @@ SH_TITANIC
 Титанический корпус
 
 SH_TITANIC_DESC
-'''Этот необычайно большой корпус требует настоящего инженерного подвига даже для своего перемещения. В нем 16 внешних мест, 3 внутренних места и 1 центральное. Его максимальная [[metertype METER_STRUCTURE]] очень велика. Такой огромный размер почти невозможно скрыть, даже с передовыми технологиями малозаметности.
+'''Этот необычайно большой корпус требует настоящего инженерного подвига даже для своего перемещения. В нем 15 внешних мест, 3 внутренних места и 1 центральное. Его максимальная [[metertype METER_STRUCTURE]] очень велика. Восстанавливает [[metertype METER_STRUCTURE]] в размере [[value SHP_ROBOTIC_REPAIR]] за ход, пока корабль не участвует в сражениях. Такой огромный размер почти невозможно скрыть, даже с передовыми технологиями малозаметности.
 
 [[metertype METER_STEALTH]] очень низкая, [[metertype METER_DETECTION]] среднее и [[metertype METER_SPEED]] средняя.
 
@@ -19691,11 +19700,11 @@ SH_TRANSSPATIAL
 Транс-пространственный корпус
 
 SH_TRANSSPATIAL_DESC
-'''Этот экспериментальный корпус создавался в первую очередь для проверки новых технологий. В нем 1 внешнее место и 1 центральное. Его максимальная [[metertype METER_STRUCTURE]] крайне мала. Он был разработан наряду с [[shippart FU_TRANSPATIAL_DRIVE]] и, если их совместить, получится очень эффективный проникающий разведчик.
+'''Этот экспериментальный корпус создавался в первую очередь для проверки новых технологий. В нем 1 внешнее место и 1 центральное. Его максимальная [[metertype METER_STRUCTURE]] крайне мала. Восстанавливает [[metertype METER_STRUCTURE]] в размере [[value SHP_ROBOTIC_REPAIR]] за ход, пока корабль не участвует в сражениях. Он был разработан наряду с [[shippart FU_TRANSPATIAL_DRIVE]] и, если их совместить, получится очень эффективный проникающий разведчик.
 
-[[metertype METER_STEALTH]] высокая, [[metertype METER_DETECTION]] среднее и [[metertype METER_SPEED]] средняя.
+[[metertype METER_STEALTH]] высокая, [[metertype METER_DETECTION]] высокое и [[metertype METER_SPEED]] средняя.
 
-Может быть построен только в месте с [[buildingtype BLD_SHIPYARD_BASE]], [[buildingtype BLD_SHIPYARD_ORBITAL_DRYDOCK]] и [[buildingtype BLD_SHIPYARD_CON_ADV_ENGINE]].'''
+Может быть построен только в месте с [[buildingtype BLD_SHIPYARD_BASE]] и [[buildingtype BLD_SHIPYARD_ORBITAL_DRYDOCK]].'''
 
 SH_LOGISTICS_FACILITATOR
 Координатор снабжения
@@ -19802,7 +19811,7 @@ SH_ORGANIC
 
 SH_ORGANIC_DESC
 '''Живой корпус с одним внешним местом и одним внутренним.
-Органический рост: создаётся с [[metertype METER_STRUCTURE]] равной 24, но наращивает ещё 24 Прочности в течение 25 ходов.
+Органический рост: создаётся с [[metertype METER_STRUCTURE]] равной [[value SH_ORGANIC_STRUCTURE]], но наращивает ещё [[value SH_ORGANIC_GROWTH_STRUCTURE]] Прочности в течение [[value SH_ORGANIC_GROWTH_TURNS]] ходов.
 
 [[metertype METER_STEALTH]] средняя, [[metertype METER_DETECTION]] среднее и [[metertype METER_SPEED]] высокая. 
 
@@ -19829,7 +19838,7 @@ SH_ENDOMORPHIC
 
 SH_ENDOMORPHIC_DESC
 '''Полуживой корпус с 4 внешними и 2 внутренними местами.
-Органический рост: создается с [[metertype METER_STRUCTURE]] равной 40 и наращивает 120 Прочности в течение 30 ходов.
+Органический рост: создается с [[metertype METER_STRUCTURE]] равной [[value SH_ENDOMORPHIC_STRUCTURE]] и наращивает [[value SH_ENDOMORPHIC_GROWTH_STRUCTURE]] Прочности в течение [[value SH_ENDOMORPHIC_GROWTH_TURNS]] ходов.
 
 [[metertype METER_STEALTH]] средняя, [[metertype METER_DETECTION]] хорошее и [[metertype METER_SPEED]] высокая.
 
@@ -19844,7 +19853,7 @@ SH_SYMBIOTIC
 
 SH_SYMBIOTIC_DESC
 '''Живой корпус с 2 внешними и 2 внутренними местами. Находится в симбиозе со своим экипажем, увеличивая свои [[metertype METER_STEALTH]] и скорость.
-Органический рост: создается с [[metertype METER_STRUCTURE]] равной 80 и наращивает ещё 80 Прочности в течение 50 ходов.
+Органический рост: создается с [[metertype METER_STRUCTURE]] равной [[value SH_SYMBIOTIC_STRUCTURE]] и наращивает ещё [[value SH_SYMBIOTIC_GROWTH_STRUCTURE]] Прочности в течение [[value SH_SYMBIOTIC_GROWTH_TURNS]] ходов.
 
 [[metertype METER_STEALTH]] высокая, [[metertype METER_DETECTION]] хорошее и [[metertype METER_SPEED]] высокая.
 
@@ -19859,11 +19868,13 @@ SH_PROTOPLASMIC
 
 SH_PROTOPLASMIC_DESC
 '''Живой корпус с 3 внутренними и 2 внешними местами.
-Органический рост: создаётся с [[metertype METER_STRUCTURE]] равной 40, и наращивает ещё 200 Прочности в течение 50 ходов.
+Органический рост: создаётся с [[metertype METER_STRUCTURE]] равной [[value SH_PROTOPLASMIC_STRUCTURE]], и наращивает ещё [[value SH_PROTOPLASMIC_GROWTH_STRUCTURE]] Прочности в течение [[value SH_PROTOPLASMIC_GROWTH_TURNS]] ходов.
 
 [[metertype METER_STEALTH]] высокая, [[metertype METER_DETECTION]] высокое и [[metertype METER_SPEED]] высокая.
 
 Малое количество внешних мест делает этот корпус неподходящим для фронтовых сражений, но внутренние места, дальность обнаружения и скрытность дают ему потенциал разведчика или рейдера.
+
+[[LIVING_HULL_AUTO_REGEN]]
 
 [[BLD_SHIPYARD_BASE_ORG_ORB_INC_ORG_CELL_GRO_CHAMB_REQUIRED]]'''
 
@@ -19874,7 +19885,7 @@ SH_ENDOSYMBIOTIC_DESC
 '''Этот живой одноклеточный корпус находится в симбиозе со своим экипажем, подвешивая их в цитоплазме и используя в качестве органелл.
 В нём имеются 4 внешних и 3 внутренних места.
 
-Базовый корпус рождается с [[metertype METER_STRUCTURE]] равной 40 и наращивает ещё 120 Прочности в течение 30 ходов.
+Базовый корпус рождается с [[metertype METER_STRUCTURE]] равной [[value SH_ENDOSYMBIOTIC_STRUCTURE]] и наращивает ещё [[value SH_ENDOSYMBIOTIC_GROWTH_STRUCTURE]] Прочности в течение [[value SH_ENDOSYMBIOTIC_GROWTH_TURNS]] ходов.
 
 [[metertype METER_STEALTH]] высокая, [[metertype METER_DETECTION]] высокий и [[metertype METER_SPEED]] высокая.
 
@@ -19882,8 +19893,7 @@ SH_ENDOSYMBIOTIC_DESC
 
 Потенциально мощный военный корабль, коммерческий рейдер или вооруженный разведчик.
 
-[[BLD_SHIPYARD_BASE_ORG_ORB_INC_ORG_XENO_FAC_ORG_CELL_GRO_CHAMB_REQUIRED]]
-'''
+[[BLD_SHIPYARD_BASE_ORG_ORB_INC_ORG_XENO_FAC_ORG_CELL_GRO_CHAMB_REQUIRED]]'''
 
 SH_RAVENOUS
 Ненасытный корпус
@@ -19891,7 +19901,7 @@ SH_RAVENOUS
 SH_RAVENOUS_DESC
 '''Этот неживой органический корпус или корпус-'зомби' создан из крови и частей своих собратьев. Имеет 5 внешних и 2 внутренних места.
 
-Органический рост: создается с [[metertype METER_STRUCTURE]] равной 40 и наращивает ещё 160 Прочности в течение 40 ходов.
+Органический рост: создается с [[metertype METER_STRUCTURE]] равной [[value SH_RAVENOUS_STRUCTURE]] и наращивает ещё [[value SH_RAVENOUS_GROWTH_STRUCTURE]] Прочности в течение [[value SH_RAVENOUS_GROWTH_TURNS]] ходов.
 
 [[metertype METER_STEALTH]] средняя, [[metertype METER_DETECTION]] превосходное и [[metertype METER_SPEED]] высокая.
 
@@ -19899,15 +19909,14 @@ SH_RAVENOUS_DESC
 
 Этот корпус не имеет ускоренного восстановления [[metertype METER_STRUCTURE]] или [[metertype METER_FUEL]].
 
-[[BLD_SHIPYARD_BASE_ORG_ORB_INC_ORG_XENO_FAC_REQUIRED]]
-'''
+[[BLD_SHIPYARD_BASE_ORG_ORB_INC_ORG_XENO_FAC_REQUIRED]]'''
 
 SH_BIOADAPTIVE
 Био-адаптивный корпус
 
 SH_BIOADAPTIVE_DESC
 '''Живой корпус в согласии с телом и разумом, мастер исцеления и выносливости. Имеет 3 внешних и 3 внутренних места.
-Органический рост: создается с [[metertype METER_STRUCTURE]] равной 120 и наращивает дополнительно 200 Прочности в течение 50 ходов.
+Органический рост: создается с [[metertype METER_STRUCTURE]] равной [[value SH_BIOADAPTIVE_STRUCTURE]] и наращивает дополнительно [[value SH_BIOADAPTIVE_GROWTH_STRUCTURE]] Прочности в течение [[value SH_BIOADAPTIVE_GROWTH_TURNS]] ходов.
 
 [[metertype METER_STEALTH]] очень высокая, [[metertype METER_DETECTION]] превосходное и [[metertype METER_SPEED]] высокая.
 
@@ -19915,15 +19924,14 @@ SH_BIOADAPTIVE_DESC
 
 Этот живой корпус быстро восстанавливает [[metertype METER_STRUCTURE]], увеличивая прочность каждый ход, даже во время участия в сражении. Это означает что если у корпуса осталось не менее половины прочности, на следующем ходу он полностью восстановится. Также восстанавливает [[value SHP_LIVING_HULL_FUEL_REGEN]] [[metertype METER_FUEL]] за ход.
 
-[[BLD_SHIPYARD_BASE_ORG_ORB_INC_ORG_CELL_GRO_CHAMB_REQUIRED]]
-'''
+[[BLD_SHIPYARD_BASE_ORG_ORB_INC_ORG_CELL_GRO_CHAMB_REQUIRED]]'''
 
 SH_SENTIENT
 Разумный корпус
 
 SH_SENTIENT_DESC
 '''Этот органический флагман, обладающий самосознанием мощными аналитическими способностями и огромным объемом памяти, что позволяет ему управлять дружественными кораблями и предоставлять им полезную информацию и искусные тактические наказы в бою, увеличивая [[metertype METER_STEALTH]] и [[metertype METER_DETECTION]] всем сопровождающим дружественным кораблям. В нем 6 внешних, 3 внутренних и 1 центральное место.
-Органический рост: создается с [[metertype METER_STRUCTURE]] равной 96, наращивает дополнительно 360 Прочности в течение 45 ходов.
+Органический рост: создается с [[metertype METER_STRUCTURE]] равной [[value SH_SENTIENT_STRUCTURE]], наращивает дополнительно [[value SH_SENTIENT_GROWTH_STRUCTURE]] Прочности в течение [[value SH_SENTIENT_GROWTH_TURNS]] ходов.
 
 [[metertype METER_STEALTH]] очень хорошая, [[metertype METER_DETECTION]] превосходное и [[metertype METER_SPEED]] высокая.
 
@@ -20632,7 +20640,7 @@ PHOTOTROP_DESC
 # 0.1 natural ramscoop-refuelling + 0.1 additional gaseous refueling = 0.2 q.e.d.
 GASEOUS_DESC
 '''+	Живут на газовых гигантах
-+	Дозаправка на газовых гигантах 0,1 за ход'''
++	Дозаправка на газовых гигантах 0,2 за ход'''
 
 ABADDONI_STARTING_UNLOCKS_DESC
 +	Начинают с известной технологией [[tech GRO_SUBTER_HAB]]
@@ -20701,7 +20709,7 @@ BAD_SHIP_SHIELD_DESC
 −	Плохие корабельные [[metertype METER_SHIELD]]: Слабые
 
 GOOD_SHIP_SHIELD_DESC
-+	Хорошие корабельные [[metertype METER_SHIELD]]: +1
++	Хорошие корабельные [[metertype METER_SHIELD]]: более сильные щиты
 
 GREAT_SHIP_SHIELD_DESC
 ++	Отличные [[metertype METER_SHIELD]]: Прочные
@@ -20929,7 +20937,7 @@ INSTABILITY_REBELLION
 # %1% name of planet
 # %2% name of species on planet
 PARTISANS_REBELLION
-%2% на %1% образовали отряды недовольных из-за недостатка влияния
+%2% партизаны из-за долга влияния
 
 # %1% name of planet
 # %2% name of species on planet

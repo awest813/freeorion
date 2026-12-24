@@ -1226,7 +1226,7 @@ RULE_EXPERIMENTORS_SPAWN_BASE_TURN
 Tour apparition des Expérimentateurs
 
 RULE_EXPERIMENTORS_SPAWN_BASE_TURN_DESC
-Tour minimum avant l'apparition des Expérimentateurs. Dépend de la taille de la galaxie et du Niveau d'Agressivité de l'IA.
+Tour à partir duquel les Expérimentateurs envoient des monstres, contre des IA de niveau [[GSETUP_MANIACAL]] dans une galaxie de densité planétaire moyenne comptant jusqu'à 200 systèmes. Des IA moins agressives et des systèmes plus nombreux le retardent (de plus de 1000 tours contre des IA de niveau [[GSETUP_CAUTIOUS]] ou inférieur) ; une faible densité planétaire le retarde d'un dixième, une forte densité l'avance d'un dixième.
 
 RULE_NESTS_ALWAYS_SPAWN_WILD
 Monstres sauvages éclosent toujours des nids
@@ -6878,12 +6878,12 @@ ENC_COMBAT_MANY_DESTROYED_FIGHTERS
 # %1% name of the empire which owns the attacked unit.
 # %2% name of the attacked planet.
 ENC_COMBAT_PLANET_INCAPACITATED_STR
-La planète %2% a été mise en déroute
+La planète %2% (%1%) a été mise en déroute
 
 # %1% name of the empire which owns the attacked unit.
 # %2% name of the attacked unit.
 ENC_COMBAT_DESTROYED_STR
-L'astronef %2% a été détruit
+L'astronef %2% (%1%) a été détruit
 
 ENC_COMBAT_MANY_DESTROYED_SHIPS
 %1% vaisseaux détruits
@@ -7521,13 +7521,15 @@ METER_STEALTH_VALUE_LABEL
 Furtivité
 
 METER_STEALTH_VALUE_DESC
-'''L'indicateur 'Furtivité' représente la capacité d'un objet à déjouer toutes sortes de capteurs radars. Seuls les empires dotés d'une [[encyclopedia DETECTION_TITLE]] supérieure ou égale à la valeur de Furtivité peuvent voir cet objet.
+'''L'indicateur 'Furtivité' représente la capacité d'un objet à déjouer toutes sortes de capteurs. Seuls les empires dotés d'une [[encyclopedia DETECTION_TITLE]] supérieure ou égale à la valeur de Furtivité peuvent voir cet objet.
 
-Si un empire possède plus de [[value FLEET_UNSTEALTHY_SHIPS_THRESHOLD]] astronefs dans un système, cet empire subira une pénalité de Furtivité de [[value FLEET_UNSTEALTH_SHIPS_SCALING]] multiplié par la racine carrée du nombre d'astronefs en excès.
+Les astronefs, les structures, les particularités, les systèmes et les planètes ont un indicateur 'Furtivité'.
 
-Les astronefs, les structures, les objets à particularité, les systèmes et planètes, ont un indicateur 'Furtivité'.
+Modificateurs de la Furtivité des planètes :
+[[PLANET_STEALTH_MODIFIERS]]
 
-[[DETECTION_STAR_MODIFIERS]]'''
+Modificateurs de la Furtivité des astronefs :
+[[SHIP_STEALTH_MODIFIERS]]'''
 
 METER_DETECTION_VALUE_LABEL
 Champ de Détection
@@ -7541,12 +7543,27 @@ Certaines caractéristiques permettent la vision de zones situées en dehors du 
 
 [[DETECTION_STAR_MODIFIERS]]'''
 
+PLANET_STEALTH_MODIFIERS
+'''• La [[BASIC_PLANET_STEALTH]] octroie une [[metertype METER_STEALTH]] de [[value PLANET_BASIC_STEALTH]] à toutes les planètes.
+• Les colonies peuvent avoir un malus ou un bonus supplémentaire de [[metertype METER_STEALTH]] selon l'espèce qui les peuple.
+• Les particularités de furtivité augmentent la [[metertype METER_STEALTH]] de la planète. Elles proviennent surtout de la recherche des technologies de furtivité planétaire.'''
+
+SHIP_STEALTH_MODIFIERS
+'''• Les grandes flottes sont plus faciles à détecter. Les astronefs d'un empire subissent un malus de [[metertype METER_STEALTH]] selon le nombre d'astronefs présents dans le même système ou sur la même Voie spatiale. Voir [[encyclopedia FLEET_UNSTEALTHINESS_TITLE]].
+• Les équipements de furtivité ajoutent un bonus à la [[metertype METER_STEALTH]] de l'astronef.
+• Les astronefs se trouvant dans un système n'abritant [[STAR_NONE]] subissent une pénalité de [[value SPY_DECEPTION_EMPTY_SPACE_PENALTY]] en [[metertype METER_STEALTH]] : [[SPY_DECEPTION_EMPTY_SPACE_PENALTY]].
+• Les astronefs se trouvant dans un système abritant une Étoile [[STAR_RED]] subissent une pénalité de [[value SPY_DECEPTION_DIM_STAR_PENALTY]] en [[metertype METER_STEALTH]] : [[SPY_DECEPTION_DIM_STAR_PENALTY]].
+• Les astronefs se trouvant dans un système abritant une Étoile [[STAR_NEUTRON]] reçoivent un bonus de [[value SPY_DECEPTION_NEUTRON_INTERFERENCE]] en [[metertype METER_STEALTH]] : [[SPY_DECEPTION_SUBSTELLAR_INTERFERENCE]].
+• Les astronefs se trouvant dans un système abritant un [[STAR_BLACK]] reçoivent un bonus de [[value SPY_DECEPTION_BLACK_INTERFERENCE]] en [[metertype METER_STEALTH]] : [[SPY_DECEPTION_SUBSTELLAR_INTERFERENCE]].
+• Les astronefs se trouvant dans un champ tel que [[fieldtype FLD_ION_STORM]] ou [[fieldtype FLD_NEBULA_1]] ont une [[metertype METER_STEALTH]] accrue.
+• Certaines structures et politiques réduisent aussi la [[metertype METER_STEALTH]].'''
+
 DETECTION_STAR_MODIFIERS
 '''Le [[metertype METER_DETECTION]] et la [[metertype METER_STEALTH]] d'un astronef sont modifiés par le type d'étoile du système:
-• Pas d'étoile : +10 Champ de Détection. -10 Furtivité.
-• Étoile à Neutrons : -15 Champ de Détection. +5 Furtivité.
-• Trou Noir : +5 Champ de Détection. +10 Furtivité.
-• Étoile Rouge : -5 Furtivité.
+• Pas d'étoile : +10 Champ de Détection. [[value SPY_DECEPTION_EMPTY_SPACE_PENALTY]] Furtivité.
+• Étoile à Neutrons : -15 Champ de Détection. [[value SPY_DECEPTION_NEUTRON_INTERFERENCE]] Furtivité.
+• Trou Noir : +5 Champ de Détection. [[value SPY_DECEPTION_BLACK_INTERFERENCE]] Furtivité.
+• Étoile Rouge : [[value SPY_DECEPTION_DIM_STAR_PENALTY]] Furtivité.
 • Étoile Orange : Aucune modification.
 • Étoile Jaune : -5 Champ de Détection.
 • Étoile Blanche : -10 Champ de Détection.
@@ -12922,13 +12939,13 @@ DIM_RIFT_MASTER_SPECIAL
 Fouisseurs Dimensionnels
 
 DIM_RIFT_MASTER_SPECIAL_DESC
-Cette planète abrite des monstres fouisseurs évoluant autour de son cœur, ce qui engendre l'apparition de failles dimensionnelles à l'intérieur et autour de la planète. Ces Fouisseurs, lors de leur dernier stade de mutation, commenceront à entraîner la planète dans le Vide.
+Cette planète abrite des monstres fouisseurs évoluant autour de son cœur, ce qui engendre l'apparition de failles dimensionnelles à l'intérieur et autour de la planète et réduit de 4 sa [[metertype METER_TARGET_POPULATION]]. Ces Fouisseurs, lors de leur dernier stade de mutation, commenceront à entraîner la planète dans le Vide.
 
 DIM_RIFT_SLAVE_SPECIAL
 Faille Dimensionnelle
 
 DIM_RIFT_SLAVE_SPECIAL_DESC
-Cette planète est partiellement dissimulée dans une faille dimensionnelle, ce qui accroît de 60 sa [[metertype METER_STEALTH]]. Ce phénomène peut être soit naturel, soit le résultat de l'activité d'une créature de l'espace, soit le fruit d'une technologie telle que le [[tech SPY_STEALTH_3]].
+Cette planète est partiellement dissimulée dans une faille dimensionnelle, ce qui accroît de 60 sa [[metertype METER_STEALTH]]. Si une créature de l'espace en est la cause, la [[metertype METER_TARGET_POPULATION]] est réduite de 4. Ce phénomène peut être soit naturel, soit le résultat de l'activité d'une créature de l'espace, soit le fruit d'une technologie telle que le [[tech SPY_STEALTH_3]].
 
 VOID_MASTER_SPECIAL
 Monstres du Vide
@@ -13344,7 +13361,7 @@ FOCUS_STEALTH
 Furtivité
 
 FOCUS_STEALTH_DESC
-Augmente la furtivité planétaire
+Augmente la furtivité planétaire de 15
 
 # Focus types
 FOCUS_BIOTERROR
@@ -15403,7 +15420,17 @@ PLC_DESIGN_SIMPLICITY
 Simplicité de Conception
 
 PLC_DESIGN_SIMPLICITY_DESC
-Diminue de 20% le coût de production des modèles d'astronef avec 6 équipements ou moins.
+'''Diminue jusqu'à [[value PLC_DESIGN_SIMPLICITY_MAX_REDUCTION_PERCENT]]% le coût de production des astronefs selon la complexité de leur modèle. L'effet est moindre pour les astronefs d'avant-poste et de colonisation.
+
+Le coût final est de :
+• [[value PLC_DESIGN_SIMPLICITY_COMPLEXITY_FACTOR_AAA]] fois le coût normal avec deux classes d'équipement différentes ou moins.
+• [[value PLC_DESIGN_SIMPLICITY_COMPLEXITY_FACTOR_AA]] fois le coût normal avec trois classes d'équipement différentes.
+• [[value PLC_DESIGN_SIMPLICITY_COMPLEXITY_FACTOR_A]] fois le coût normal avec quatre classes d'équipement différentes.
+• [[value PLC_DESIGN_SIMPLICITY_COMPLEXITY_FACTOR]] fois le coût normal (soit le plein tarif) avec cinq classes d'équipement différentes ou plus.
+
+La complexité d'un modèle est la somme des classes d'équipement différentes qu'il contient. Par exemple, un modèle avec [[shippart AR_ZORTRIUM_PLATE]], [[shippart SR_WEAPON_1_1]] et [[shippart SR_WEAPON_0_1]] contient les classes [[PC_DIRECT_WEAPON]] et [[PC_ARMOUR]], soit une complexité de 2.
+
+À noter que la classe d'équipement [[encyclopedia PC_COLONY]] est plus complexe : elle compte pour [[value DESIGN_SIMPLICITY_SOURCE_COMPLEXITY_PC_COLONY]] classes.'''
 
 PLC_DESIGN_SIMPLICITY_SHORT_DESC
 Diminue le coût des Modèles d'astronef simples
@@ -15466,7 +15493,7 @@ PLC_TERRAFORMING
 Terraformation
 
 PLC_TERRAFORMING_DESC
-'''• Diminue le temps minimum pour mener à bien les projets de Terraformation sur une planète. Ces projets sont débloqués par la technologie [[tech GRO_TERRAFORM]].
+'''• Diminue de 40% le coût des projets de Terraformation sur les planètes et réduit de moitié leur temps minimum. Ces projets sont débloqués par la technologie [[tech GRO_TERRAFORM]].
 • Améliore la [[metertype METER_TARGET_HAPPINESS]] sur les planètes terraformées de [[value PLC_TERRAFORMING_TARGET_HAPPINESS_ORIGINAL_FLAT]] par palier les séparant de leur type planétaire d'origine après terraformation.
 • Améliore la [[metertype METER_TARGET_INFLUENCE]] sur les planètes en [[encyclopedia INFLUENCE_FOCUS_TITLE]] de [[value PLC_TERRAFORMING_TARGET_INFLUENCE_ORIGINAL_FLAT]] par palier les séparant de leur type planétaire d'origine après terraformation.
 • Améliore la [[metertype METER_TARGET_RESEARCH]] sur les planètes en [[encyclopedia RESEARCH_FOCUS_TITLE]] de [[value PLC_TERRAFORMING_TARGET_RESEARCH_SCALING]] par palier les séparant de leur type planétaire d'origine après terraformation.
@@ -15863,8 +15890,8 @@ Nécessité
 PLC_NECESSITY_DESC
 '''Nécessité est mère d'invention.
 
-Sur les planètes en Focus Recherche dont la [[metertype METER_HAPPINESS]] est inférieure à [[value PLC_NECESSITY_MAX_STABILITY]]:
-• Augmente la [[metertype METER_TARGET_RESEARCH]] de [[value PLC_NECESSITY_TARGET_RESEARCH_FACTOR]] multiplié par exposant 1.5 de combien la [[metertype METER_HAPPINESS]] est inférieure à [[value PLC_NECESSITY_MAX_STABILITY]] multiplié par la [[metertype METER_POPULATION]].
+Sur les planètes en Focus Recherche dont la [[metertype METER_HAPPINESS]] est inférieure à [[value PLC_NECESSITY_MAX_STABILITY]], sans être négative :
+• Augmente la [[metertype METER_TARGET_RESEARCH]] de [[value PLC_NECESSITY_TARGET_RESEARCH_FACTOR]] multiplié par l'écart (à la puissance 1.5) entre la [[metertype METER_HAPPINESS]] et [[value PLC_NECESSITY_MAX_STABILITY]], multiplié par la [[metertype METER_POPULATION]].
 • Augmente la progression de la [[metertype METER_RESEARCH]] de [[value PLC_NECESSITY_RESEARCH_GROWTH_BOOST]] par tour.'''
 
 PLC_NECESSITY_SHORT_DESC
@@ -17378,19 +17405,19 @@ SHP_WEAPON_ARC_DISRUPTOR_1
 Perturbateurs Électro-Conducteurs
 
 SHP_WEAPON_ARC_DISRUPTOR_1_DESC
-Débloque l'équipement [[shippart SR_ARC_DISRUPTOR]], un système automatique d'armement infligeant de faibles dommages à de multiples cibles simultanément. Les [[encyclopedia DAMAGE_TITLE]] de l'équipement de base sont de [[value SR_ARC_DISRUPTOR_PART_CAPACITY]] par tir.
+Débloque les équipements [[shippart SR_ARC_DISRUPTOR]] et [[shippart SR_ARC_CONCENTRATOR]]. Le premier est un système d'armement automatique infligeant de faibles dommages à de multiples cibles, soit [[value SR_ARC_DISRUPTOR_PART_CAPACITY]] par tir. Le second est une variante plus lourde et plus limitée, infligeant [[value SR_ARC_CONCENTRATOR_PART_CAPACITY]] par tir et conçue pour être plus efficace contre les boucliers.
 
 SHP_WEAPON_ARC_DISRUPTOR_2
 Perturbateurs Électro-Conducteurs 2
 
 SHP_WEAPON_ARC_DISRUPTOR_2_DESC
-Améliore l'équipement [[shippart SR_ARC_DISRUPTOR]] de tous les astronefs situés en zone d'[[metertype METER_SUPPLY]] (ou s'ils s'y rendent ultérieurement). Les [[encyclopedia DAMAGE_TITLE]] par tir sont de [[value SHP_WEAPON_ARC_DISRUPTOR_2_UPGRADED_DAMAGE]] une fois l'équipement amélioré.
+Améliore les équipements [[shippart SR_ARC_DISRUPTOR]] et [[shippart SR_ARC_CONCENTRATOR]] de tous les astronefs situés en zone d'[[metertype METER_SUPPLY]] (ou s'ils s'y rendent ultérieurement). L'équipement amélioré inflige [[value SHP_WEAPON_ARC_DISRUPTOR_2_UPGRADE_DAMAGE]] dommages de plus par tir, soit [[value SHP_WEAPON_ARC_DISRUPTOR_2_UPGRADED_DAMAGE]] et [[value SHP_WEAPON_ARC_DISRUPTOR_2_SR_CONCENTRATOR_UPGRADED_DAMAGE]].
 
 SHP_WEAPON_ARC_DISRUPTOR_3
 Perturbateurs Électro-Conducteurs 3
 
 SHP_WEAPON_ARC_DISRUPTOR_3_DESC
-Améliore l'équipement [[shippart SR_ARC_DISRUPTOR]] de tous les astronefs situés en zone d'[[metertype METER_SUPPLY]] (ou s'ils s'y rendent ultérieurement). Les [[encyclopedia DAMAGE_TITLE]] par tir sont de [[value SHP_WEAPON_ARC_DISRUPTOR_3_UPGRADED_DAMAGE]] une fois l'équipement amélioré.
+Améliore les équipements [[shippart SR_ARC_DISRUPTOR]] et [[shippart SR_ARC_CONCENTRATOR]] de tous les astronefs situés en zone d'[[metertype METER_SUPPLY]] (ou s'ils s'y rendent ultérieurement). L'équipement amélioré inflige [[value SHP_WEAPON_ARC_DISRUPTOR_3_UPGRADE_DAMAGE]] dommages de plus par tir, soit [[value SHP_WEAPON_ARC_DISRUPTOR_3_UPGRADED_DAMAGE]] et [[value SHP_WEAPON_ARC_DISRUPTOR_3_SR_CONCENTRATOR_UPGRADED_DAMAGE]].
 
 SHP_WEAPON_ARC_DISRUPTOR_4
 Perturbateurs Électro-Conducteurs 4
@@ -17841,21 +17868,11 @@ SPY_PLANET_STEALTH_MOD
 Modificateurs de Furtivité
 
 SPY_PLANET_STEALTH_MOD_DESC
-'''Ces effets affectent la Furtivité:
+'''Ces effets modifient la [[metertype METER_STEALTH]] des planètes :
 
-• La [[BASIC_PLANET_STEALTH]] octroie une [[metertype METER_STEALTH]] de [[value PLANET_BASIC_STEALTH]] à toutes les planètes.
+[[PLANET_STEALTH_MODIFIERS]]
 
-• Les colonies peuvent avoir un malus ou un bonus supplémentaire de [[metertype METER_STEALTH]] selon l'espèce peuplant la colonie.
-
-• En raison de la [[FLEET_UNSTEALTHINESS]], lorsque plus de [[value FLEET_UNSTEALTHY_SHIPS_THRESHOLD]] astronefs d'un même empire se trouvent dans un système, leur [[metertype METER_STEALTH]] est réduite de [[value FLEET_UNSTEALTH_SHIPS_SCALING]] multiplié par la racine carrée de [[value FLEET_UNSTEALTHY_SHIPS_THRESHOLD]] moins le nombre d'astronefs appartenant à l'empire dans le système.
-
-• Les astronefs se trouvant dans un système n'abritant [[STAR_NONE]] subissent une pénalité de [[value SPY_DECEPTION_EMPTY_SPACE_PENALTY]] en [[metertype METER_STEALTH]] en raison de leur [[SPY_DECEPTION_EMPTY_SPACE_PENALTY]].
-
-• Les astronefs se trouvant dans un système abritant une Étoile [[STAR_RED]] subissent une pénalité de [[value SPY_DECEPTION_DIM_STAR_PENALTY]] en [[metertype METER_STEALTH]] en raison de leur [[SPY_DECEPTION_DIM_STAR_PENALTY]].
-
-• Les astronefs se trouvant dans un système abritant une Étoile [[STAR_NEUTRON]] reçoivent un bonus de [[value SPY_DECEPTION_NEUTRON_INTERFERENCE]] en [[metertype METER_STEALTH]] en raison du [[SPY_DECEPTION_SUBSTELLAR_INTERFERENCE]].
-
-• Les astronefs se trouvant dans un système abritant un [[STAR_BLACK]] reçoivent un bonus de [[value SPY_DECEPTION_BLACK_INTERFERENCE]] en [[metertype METER_STEALTH]] en raison du [[SPY_DECEPTION_SUBSTELLAR_INTERFERENCE]].'''
+La Furtivité des autres types d'objets est décrite sous [[metertype METER_STEALTH]].'''
 
 BASIC_PLANET_STEALTH
 Furtivité Universelle Initiale
@@ -17871,9 +17888,6 @@ Manque de furtivité de la flotte (route stellaire)
 
 FLEET_UNSTEALTHINESS_TITLE
 Manque de furtivité de la flotte (concept de jeu)
-
-FLEET_UNSTEALTHINESS
-Non-Furtivité des Flottes
 
 FLEET_UNSTEALTHY_SHIPS_THRESHOLD
 Nombre d'astronefs dans un même système et appartenant au même empire, au-dessus duquel les astronefs subissent une pénalité de Furtivité.
@@ -17989,14 +18003,15 @@ BLD_REGIONAL_ADMIN
 Administration Régionale Impériale
 
 BLD_REGIONAL_ADMIN_DESC
-Agit comme un [[buildingtype BLD_IMPERIAL_PALACE]] / Capitale impériale pour les planètes dont la Stabilité est tributaire de leur éloignement important.
+Agit comme un [[buildingtype BLD_IMPERIAL_PALACE]] / une capitale impériale pour la Stabilité des planètes, qui dépend de la distance. Doit être construit à au moins 6 Voies spatiales du palais et de tout autre [[buildingtype BLD_REGIONAL_ADMIN]] de l'empire. [[BUILDING_AVAILABLE_ON_OUTPOSTS]].
 
 BLD_MILITARY_COMMAND
 Commandement Militaire
 
 BLD_MILITARY_COMMAND_DESC
 '''• Octroie un [[encyclopedia ENC_POLICY_SLOTS]] militaire.
-• Octroie un [[encyclopedia ENC_POLICY_SLOTS]] militaire supplémentaire si l'empire a détruit au moins 5 astronefs.'''
+• Octroie un [[encyclopedia ENC_POLICY_SLOTS]] militaire supplémentaire si l'empire a détruit au moins 5 astronefs.
+• Augmente la [[metertype METER_DEFENSE]] max et, de 6, l'[[metertype METER_TROOPS]] max de la planète où il est construit.'''
 
 BLD_SUPER_TEST
 Invasion Super-Testeurs
@@ -19596,7 +19611,7 @@ SH_SELF_GRAVITATING
 Coque Auto-Gravitationnelle
 
 SH_SELF_GRAVITATING_DESC
-'''Cette coque immense, à la fois en taille et en puissance, est dotée de cinq niches externes, de deux niches internes, et d'une niche centrale - faisant de celle-ci l'une des rares capable d'accueillir les équipements d'astronef les plus avancés. Sa [[metertype METER_STRUCTURE]] max élevée en fait également une coque des plus robustes.
+'''Cette coque immense, à la fois en taille et en puissance, est dotée de cinq niches externes, de deux niches internes, et d'une niche centrale - faisant de celle-ci l'une des rares capable d'accueillir les équipements d'astronef les plus avancés. Sa [[metertype METER_STRUCTURE]] max élevée en fait également une coque des plus robustes. Elle répare aussi [[value SHP_ROBOTIC_REPAIR]] points de [[metertype METER_STRUCTURE]] par tour, tant que l'astronef n'engage aucun combat.
 
 Sa [[metertype METER_STEALTH]] est cependant faible, son [[metertype METER_DETECTION]] standard, tandis que sa [[metertype METER_SPEED]] est moyenne.
 
@@ -19616,7 +19631,7 @@ SH_TITANIC
 Coque Titanesque
 
 SH_TITANIC_DESC
-'''Cette coque extraordinairement grande est un véritable exploit d'ingénierie. Elle dispose de quinze niches externes, de trois niches internes et d'une niche centrale, et sa [[metertype METER_STRUCTURE]] max est extrêmement élevée. Son immense taille la rend quasiment impossible à dissimuler, même à l'aide des technologies de Furtivité les plus avancées.
+'''Cette coque extraordinairement grande est un véritable exploit d'ingénierie. Elle dispose de quinze niches externes, de trois niches internes et d'une niche centrale, et sa [[metertype METER_STRUCTURE]] max est très élevée. Elle répare aussi [[value SHP_ROBOTIC_REPAIR]] points de [[metertype METER_STRUCTURE]] par tour, tant que l'astronef n'engage aucun combat. Son immense taille la rend quasiment impossible à dissimuler, même à l'aide des technologies de Furtivité les plus avancées.
 
 Sa [[metertype METER_STEALTH]] est donc très faible, son [[metertype METER_DETECTION]] standard, tandis que sa [[metertype METER_SPEED]] est moyenne.
 
@@ -19626,11 +19641,11 @@ SH_TRANSSPATIAL
 Coque Trans-Spatiale
 
 SH_TRANSSPATIAL_DESC
-'''Cette coque expérimentale est conçue principalement pour tester des nouvelles technologies. Elle dispose d'une niche externe et d'une niche centrale, et sa [[metertype METER_STRUCTURE]] max est extrêmement faible. Pensée pour la [[shippart FU_TRANSPATIAL_DRIVE]], doter cette coque de cet équipement d'astronef peut en faire un éclaireur très efficace.
+'''Cette coque expérimentale est conçue principalement pour tester des nouvelles technologies. Elle dispose d'une niche externe et d'une niche centrale, et sa [[metertype METER_STRUCTURE]] max est extrêmement faible. Elle répare aussi [[value SHP_ROBOTIC_REPAIR]] points de [[metertype METER_STRUCTURE]] par tour, tant que l'astronef n'engage aucun combat. Pensée pour la [[shippart FU_TRANSPATIAL_DRIVE]], doter cette coque de cet équipement d'astronef peut en faire un éclaireur très efficace.
 
-Sa [[metertype METER_STEALTH]] est élevée, son [[metertype METER_DETECTION]] standard, tandis que sa [[metertype METER_SPEED]] est moyenne.
+Sa [[metertype METER_STEALTH]] est élevée, son [[metertype METER_DETECTION]] élevé, tandis que sa [[metertype METER_SPEED]] est moyenne.
 
-Ne peut être construit qu'en un lieu disposant d'un [[buildingtype BLD_SHIPYARD_BASE]], d'une [[buildingtype BLD_SHIPYARD_ORBITAL_DRYDOCK]], et d'un [[buildingtype BLD_SHIPYARD_CON_ADV_ENGINE]].'''
+Ne peut être construit qu'en un lieu disposant d'un [[buildingtype BLD_SHIPYARD_BASE]] et d'une [[buildingtype BLD_SHIPYARD_ORBITAL_DRYDOCK]].'''
 
 SH_LOGISTICS_FACILITATOR
 Coque Logistique
@@ -19737,7 +19752,7 @@ Coque Organique
 
 SH_ORGANIC_DESC
 '''Une coque vivante disposant d'une niche externe et d'une niche interne.
-Croissance Organique: débute avec une [[metertype METER_STRUCTURE]] égale à 24, mais bénéficie d'un bonus additionnel de 24 après 25 tours.
+Croissance Organique: débute avec une [[metertype METER_STRUCTURE]] égale à [[value SH_ORGANIC_STRUCTURE]], mais bénéficie d'un bonus additionnel de [[value SH_ORGANIC_GROWTH_STRUCTURE]] réparti sur [[value SH_ORGANIC_GROWTH_TURNS]] tours.
 
 Sa [[metertype METER_STEALTH]] est standard, son [[metertype METER_DETECTION]] est standard et sa [[metertype METER_SPEED]] élevée.
 
@@ -19764,7 +19779,7 @@ Coque Endomorphe
 
 SH_ENDOMORPHIC_DESC
 '''Une coque à moitié vivante disposant de quatre niches externes et de deux niches internes.
-Croissance Organique: débute avec une [[metertype METER_STRUCTURE]] égale à 40, mais bénéficie d'un bonus additionnel de 120 après 30 tours.
+Croissance Organique: débute avec une [[metertype METER_STRUCTURE]] égale à [[value SH_ENDOMORPHIC_STRUCTURE]], mais bénéficie d'un bonus additionnel de [[value SH_ENDOMORPHIC_GROWTH_STRUCTURE]] réparti sur [[value SH_ENDOMORPHIC_GROWTH_TURNS]] tours.
 
 Sa [[metertype METER_STEALTH]] est standard, son [[metertype METER_DETECTION]] est élevé de même que sa [[metertype METER_SPEED]].
 
@@ -19779,7 +19794,7 @@ Coque Symbiotique
 
 SH_SYMBIOTIC_DESC
 '''Une coque vivante disposant de deux niches externes et de deux niches internes. Développe une relation symbiotique avec son équipage, augmentant ainsi sa [[metertype METER_STEALTH]] et sa [[metertype METER_SPEED]].
-Croissance Organique: débute avec une [[metertype METER_STRUCTURE]] égale à 80, mais bénéficie d'un bonus additionnel de 80 après 50 tours.
+Croissance Organique: débute avec une [[metertype METER_STRUCTURE]] égale à [[value SH_SYMBIOTIC_STRUCTURE]], mais bénéficie d'un bonus additionnel de [[value SH_SYMBIOTIC_GROWTH_STRUCTURE]] réparti sur [[value SH_SYMBIOTIC_GROWTH_TURNS]] tours.
 
 Sa [[metertype METER_STEALTH]] est élevée de même que son [[metertype METER_DETECTION]] et sa [[metertype METER_SPEED]].
 
@@ -19794,11 +19809,13 @@ Coque Protoplasmique
 
 SH_PROTOPLASMIC_DESC
 '''Une coque vivante disposant de deux niches externes et de trois niches internes.
-Croissance Organique: débute avec une [[metertype METER_STRUCTURE]] égale à 40, mais bénéficie d'un bonus additionnel de 200 après 50 tours.
+Croissance Organique: débute avec une [[metertype METER_STRUCTURE]] égale à [[value SH_PROTOPLASMIC_STRUCTURE]], mais bénéficie d'un bonus additionnel de [[value SH_PROTOPLASMIC_GROWTH_STRUCTURE]] réparti sur [[value SH_PROTOPLASMIC_GROWTH_TURNS]] tours.
 
 Sa [[metertype METER_STEALTH]] est élevée, son [[metertype METER_DETECTION]] est élevée de même que sa [[metertype METER_SPEED]].
 
 Le nombre réduit de niches externes rend cette coque inadaptée au combat en première ligne, mais ses niches internes, son Champ de Détection et sa Furtivité lui confèrent un bon potentiel pour la reconnaissance ou le piratage commercial.
+
+[[LIVING_HULL_AUTO_REGEN]]
 
 [[BLD_SHIPYARD_BASE_ORG_ORB_INC_ORG_CELL_GRO_CHAMB_REQUIRED]]'''
 
@@ -19809,7 +19826,7 @@ SH_ENDOSYMBIOTIC_DESC
 '''Une coque vivante monocellulaire ayant développé une relation symbiotique avec les membres de son équipage, hébergeant ces derniers dans son cytoplasme et les utilisant comme organites.
 Grâce à cette parfaite organisation, cette coque dispose de quatre niches externes et de trois niches internes.
 
-Croissance Organique: débute avec une [[metertype METER_STRUCTURE]] égale à 40, mais bénéficie d'un bonus additionnel de 120 après 30 tours.
+Croissance Organique: débute avec une [[metertype METER_STRUCTURE]] égale à [[value SH_ENDOSYMBIOTIC_STRUCTURE]], mais bénéficie d'un bonus additionnel de [[value SH_ENDOSYMBIOTIC_GROWTH_STRUCTURE]] réparti sur [[value SH_ENDOSYMBIOTIC_GROWTH_TURNS]] tours.
 
 Sa [[metertype METER_STEALTH]] est élevée de même que son [[metertype METER_DETECTION]] et sa [[metertype METER_SPEED]].
 
@@ -19817,8 +19834,7 @@ Sa [[metertype METER_STEALTH]] est élevée de même que son [[metertype METER_D
 
 Bon potentiel comme puissant astronef de guerre ou de piratage commercial, ou bien comme astronef de reconnaissance armé.
 
-[[BLD_SHIPYARD_BASE_ORG_ORB_INC_ORG_XENO_FAC_ORG_CELL_GRO_CHAMB_REQUIRED]]
-'''
+[[BLD_SHIPYARD_BASE_ORG_ORB_INC_ORG_XENO_FAC_ORG_CELL_GRO_CHAMB_REQUIRED]]'''
 
 SH_RAVENOUS
 Coque Vorace
@@ -19826,7 +19842,7 @@ Coque Vorace
 SH_RAVENOUS_DESC
 '''Une coque organique 'zombie' donc non-vivante, conçue à partir de la chair et du sang de ses semblables disparus, disposant de cinq niches externes et de deux niches internes.
 
-Croissance Organique: débute avec une [[metertype METER_STRUCTURE]] égale à 40, mais bénéficie d'un bonus additionnel de 160 après 40 tours.
+Croissance Organique: débute avec une [[metertype METER_STRUCTURE]] égale à [[value SH_RAVENOUS_STRUCTURE]], mais bénéficie d'un bonus additionnel de [[value SH_RAVENOUS_GROWTH_STRUCTURE]] réparti sur [[value SH_RAVENOUS_GROWTH_TURNS]] tours.
 
 Sa [[metertype METER_STEALTH]] est standard, son [[metertype METER_DETECTION]] est très élevé et sa [[metertype METER_SPEED]] élevée.
 
@@ -19834,15 +19850,14 @@ Bon potentiel comme astronef de guerre puissant et rapide.
 
 Étant donné que son système physiologique est inactif, cette coque ne régénère ni sa [[metertype METER_STRUCTURE]] ni son [[metertype METER_FUEL]] entre chaque combat.
 
-[[BLD_SHIPYARD_BASE_ORG_ORB_INC_ORG_XENO_FAC_REQUIRED]]
-'''
+[[BLD_SHIPYARD_BASE_ORG_ORB_INC_ORG_XENO_FAC_REQUIRED]]'''
 
 SH_BIOADAPTIVE
 Coque Bio-Adaptative
 
 SH_BIOADAPTIVE_DESC
 '''Une coque vivante dont l'esprit et le corps ne font qu'un, pour une maîtrise totale de la régénération et de l'endurance. Elle dispose de trois niches externes et de trois niches internes.
-Croissance Organique: débute avec une [[metertype METER_STRUCTURE]] égale à 120, mais bénéficie d'un bonus additionnel de 200 après 50 tours.
+Croissance Organique: débute avec une [[metertype METER_STRUCTURE]] égale à [[value SH_BIOADAPTIVE_STRUCTURE]], mais bénéficie d'un bonus additionnel de [[value SH_BIOADAPTIVE_GROWTH_STRUCTURE]] réparti sur [[value SH_BIOADAPTIVE_GROWTH_TURNS]] tours.
 
 Sa [[metertype METER_STEALTH]] est très élevée de même que son [[metertype METER_DETECTION]], tandis que sa [[metertype METER_SPEED]] est élevée.
 
@@ -19850,15 +19865,14 @@ Bon potentiel comme astronef rapide et puissant pour le piratage commercial, l'a
 
 Cette coque vivante régénère rapidement sa [[metertype METER_STRUCTURE]], regagnant sa valeur actuelle de Résistance à chaque tour (même lorsqu'elle est engagée dans un combat). Cela signifie que si l'astronef dispose encore au moins de la moitié de sa Résistance, il sera complètement réparé au tour suivant. D'autre part, cette coque régénère son [[metertype METER_FUEL]] de [[value SHP_LIVING_HULL_FUEL_REGEN]] par tour.
 
-[[BLD_SHIPYARD_BASE_ORG_ORB_INC_ORG_CELL_GRO_CHAMB_REQUIRED]]
-'''
+[[BLD_SHIPYARD_BASE_ORG_ORB_INC_ORG_CELL_GRO_CHAMB_REQUIRED]]'''
 
 SH_SENTIENT
 Coque Sensitive
 
 SH_SENTIENT_DESC
 '''Cet astronef amiral vivant et doué de conscience, dispose de capacités analytiques et mémorielles exceptionnelles lui permettant d'intéragir avec les astronefs alliés, en leur fournissant des informations utiles et d'habiles orientations tactiques en situation de combat, procurant ainsi un bonus de [[metertype METER_STEALTH]] et de [[metertype METER_DETECTION]] à tous les astronefs alliés se trouvant à proximité. Cette coque dispose de six niches externes, de trois niches internes, et d'une niche centrale.
-Croissance Organique: débute avec une [[metertype METER_STRUCTURE]] égale à 96, mais bénéficie d'un bonus additionnel de 360 après 45 tours.
+Croissance Organique: débute avec une [[metertype METER_STRUCTURE]] égale à [[value SH_SENTIENT_STRUCTURE]], mais bénéficie d'un bonus additionnel de [[value SH_SENTIENT_GROWTH_STRUCTURE]] réparti sur [[value SH_SENTIENT_GROWTH_TURNS]] tours.
 
 Sa [[metertype METER_STEALTH]] est très élevée de même que son [[metertype METER_DETECTION]], tandis que sa [[metertype METER_SPEED]] est élevée.
 

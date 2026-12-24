@@ -331,6 +331,17 @@ Vorratsübertragung
 PROJECT_BT_STOCKPILE_SHORT_DESC
 Überträgt PP in den imperialen Vorrat
 
+PROJECT_BT_STOCKPILE_DESC
+'''Produktionspunkte (PP), die dem Übertragungsprojekt zugeteilt werden, kommen in den Vorrat: [[encyclopedia STOCKPILE_TITLE]]. Du kannst festlegen, wie viel und wie oft übertragen wird.
+
+Dem Projekt werden nur PP zugeteilt, die in derselben Versorgungsgruppe erzeugt werden, keine aus dem imperialen Vorrat.
+
+Überschüssige PP (die nichts in der Warteschlange braucht) kommen überall auch ohne Übertragungsprojekt in den Vorrat. PP für eine Übertragung gehen dagegen selbst dann in den Vorrat, wenn weiter unten in der Warteschlange noch etwas darauf wartet.
+
+Ein Beispiel: Ein Imperium möchte in einer zweiten Versorgungsgruppe, die zu wenig PP erzeugt, PP aus dem Vorrat nehmen. Dazu muss die erste Versorgungsgruppe den Vorrat füllen. Sie hat 100 PP Industrie, die Entnahmegrenze liegt bei 10 PP, und im Vorrat sollen immer 10 PP bereitliegen. In der Warteschlange stehen für die erste Gruppe Projekte, die 120 PP pro Runde brauchen, also alle vorhandenen PP.
+Damit die zweite Gruppe PP erhält, setzt das Imperium eine zehnfache Übertragung auf einem Planeten der ersten Gruppe an den Anfang der Warteschlange.
+Weil sie über den anderen Projekten der ersten Gruppe steht, wird sie voll bezahlt und erhöht den Vorrat in der nächsten Runde um 10 PP. Damit das jede Runde geschieht, wird die Zahl der Wiederholungen auf 99 gesetzt.'''
+
 #FORMAT_LIST_MANY_ITEMS
 #%1% %2%, %3%, %4%, %5%, %6%, %7%, %8%, %9%, %10%, %11% ...
 
@@ -837,19 +848,19 @@ FLD_ION_STORM
 Ionensturm
 
 FLD_ION_STORM_DESC
-Magnetischer Wirbel von relativistisch geladene Teilchen welcher die Sensoren einschränken kann und Schiffe und Planete beschädigt.
+Ein magnetischer Wirbel relativistischer geladener Teilchen, der Sensoren stört und alles in sich verbirgt. Bei allen Objekten im Sturm steigt [[metertype METER_STEALTH]] um [[value FLD_ION_STORM_STEALTH_BONUS]], und [[metertype METER_DETECTION]] sinkt um [[value FLD_ION_STORM_DETECTION_MALUS]].
 
 FLD_MOLECULAR_CLOUD
 Molekularwolke
 
 FLD_MOLECULAR_CLOUD_DESC
-Unförmige Wolke aus komplexen Molekülen, welche die Schilde des Schiffe stört.
+Eine formlose Wolke aus komplexen Molekülen, die Schiffsschilde stört. Bei allen Schiffen sinkt [[metertype METER_SHIELD]] um [[value FLD_MOLECULAR_CLOUD_SHIELD_MALUS]].
 
 FLD_NEBULA_1
 Nebel
 
 FLD_NEBULA_1_DESC
-Wolken aus Wasserstoff, die in sich zusammenfallen können um einen neuen Stern zu bilden.
+Eine Wolke aus Wasserstoff, die sich zu einem neuen Stern verdichten kann; in seinem System bleibt dann dieses Feld zurück: [[fieldtype FLD_ACCRETION_DISC]]. Bei Schiffen sinkt [[metertype METER_SPEED]] um [[value FLD_NEBULA_SPEED_MALUS]] und [[metertype METER_DETECTION]] um [[value FLD_NEBULA_DETECTION_MALUS]], [[metertype METER_STEALTH]] steigt um [[value FLD_NEBULA_STEALTH_BONUS]].
 
 FLD_NEBULA_2
 [[FLD_NEBULA_1]]
@@ -5190,7 +5201,7 @@ DETECTION_TEXT
 Jedes Imperium hat einen Wert für die Aufklärungsstärke.'''
 
 ENVIRONMENT_TITLE
-Environment
+Umwelt
 
 ORGANIC_SPECIES_TITLE
 Organischer Stoffwechsel
@@ -5205,7 +5216,7 @@ LITHIC_SPECIES_TEXT
 Lithische Spezies sind Silizium- oder Mineral-basierend. Die maximale Bevölkerung dieser Spezies kann anwachsen, wenn die verbundene Heimatwelt auf den Fokus [[encyclopedia GROWTH_FOCUS_TITLE]] gesetzt ist oder wenn ein lithischer Wachstums-Bonus auf einem kolonisierten Planeten vorhanden ist und dessen Fokus auf Wachstum gesetzt ist.
 
 ROBOTIC_SPECIES_TITLE
-Roboter Stoffwechsel
+Robotischer Stoffwechsel
 
 ROBOTIC_SPECIES_TEXT
 Roboterspezies sind intelligente Maschinen. Die maximale Bevölkerung dieser Spezies kann anwachsen, wenn die verbundene Heimatwelt auf den Fokus [[encyclopedia GROWTH_FOCUS_TITLE]] gesetzt ist oder wenn ein Roboterwachstums-Bonus auf einem kolonisierten Planeten vorhanden ist und dessen Fokus auf Wachstum gesetzt ist. Roboterwachstums-Boni sind markiert mit einem kleinen roten "R" in der Ecke.
@@ -5229,9 +5240,26 @@ XENOPHOBIC_SPECIES_TITLE
 Fremdenfeindlich
 
 XENOPHOBIC_SPECIES_TEXT
-'''Xenophobic species will automatically divert some of their industrial efforts into harassing other species that are nearby. The affected nearby species will suffer an industrial penalty due to this harassment. A Xenophobic species of Self-Sustaining metabolism will also find the presence of alien species nearby to be disruptive to its natural balances (whether due to some direct effect or simply due to wasted energies being applied to harrassing the alien species, has not been determined) resulting in a reduced maximum population.
+'''Fremdenfeindliche Spezies stören sich an anderen intelligenten Spezies in der Nähe und wenden einen Teil ihrer Kraft auf, um sie zu schikanieren. Bei beiden sinkt [[metertype METER_TARGET_HAPPINESS]], je nach Entfernung zwischen ihren Planeten. Bei [[value XENOPHOBIC_MAX_JUMPS]] Sprüngen beträgt der Abzug [[value XENOPHOBIC_TARGET_STABILITY_PERJUMP]] und wächst mit jedem Sprung weniger um denselben Betrag. Die Abzüge aller störenden Planeten in der Nähe zählen zusammen:
+• 4 Sprünge: -0,5 Stabilität
+• 3 Sprünge: -1,0 Stabilität
+• 2 Sprünge: -1,5 Stabilität
+• 1 Sprung: -2,0 Stabilität
+• Im selben System: -2,5 Stabilität
 
-Xenophobic species start with [[tech CON_CONC_CAMP]].'''
+Hat eine fremdenfeindliche Spezies auch das Merkmal [[encyclopedia SELF_SUSTAINING_SPECIES_TITLE]], stören bewusste fremde Spezies in der Nähe zudem ihr natürliches Gleichgewicht und verringern ihren Bonus auf [[metertype METER_TARGET_POPULATION]]. Der Abzug hängt von der Größe der fremdenfeindlichen Kolonie ab ([[HABITABLE_SIZE]]) und gilt für jeden störenden Planeten in der Nähe. Wie bei der Stabilität kommt es auf die Entfernung an ([[value XENOPHOBIC_TARGET_POPULATION_PERJUMP]] pro Sprung):
+• 4 Sprünge: -0,2 * [[HABITABLE_SIZE]]
+• 3 Sprünge: -0,4 * [[HABITABLE_SIZE]]
+• 2 Sprünge: -0,6 * [[HABITABLE_SIZE]]
+• 1 Sprung: -0,8 * [[HABITABLE_SIZE]]
+• Im selben System: -1,0 * [[HABITABLE_SIZE]]
+Der Abzug ist nie größer als der Bevölkerungsbonus für [[encyclopedia SELF_SUSTAINING_SPECIES_TITLE]].
+
+Spezies ohne volles Bewusstsein wie [[species SP_EXOBOT]] oder [[species SP_ANCIENT_GUARDIANS]] ([[LOW_BRAINPOWER]]) stören nicht genug, um Stabilität oder Bevölkerung zu senken.
+
+Fremdenfeindliche Spezies beginnen mit [[tech CON_CONC_CAMP]].
+
+Fremdenfeindliche Spezies:'''
 
 ARTISTIC_SPECIES_TITLE
 Künstlerisches Merkmal
@@ -5504,6 +5532,9 @@ Voriges System
 
 ARRIVAL_STARLANE
 Angekommen aus System
+
+HABITABLE_SIZE
+Bewohnbare Größe
 
 PLANET_TYPE
 Planetentyp
@@ -8058,7 +8089,7 @@ EFFECT_MINES_LABEL
 Systemminen
 
 EFFECT_MINES_SHIP_DESTROYED
-The %empire% ship %ship% has been destroyed by mines in the %system% system!
+Bei %system%: Minen haben das Schiff %ship% von %empire% zerstört.
 
 EFFECT_MINES_SHIP_DESTROYED_LABEL
 Systemminem zerstörten Schiff
@@ -8077,6 +8108,18 @@ Bei %system%: Die Erkundung hat Forschung erbracht.
 
 CUSTOM_SITREP_INTRODUCTION
 Willkommen zum ersten Lagebericht. Nach der Weisung %tech% tragen alle fleißigen Diener des Imperiums wichtige Nachrichten zusammen und senden sie nach %system%. Dort entstehen daraus Lageberichte wie dieser, mit Hinweisen auf wichtige Ereignisse und weiteren Erinnerungen, die die Führung des Imperiums ausgewählt hat.
+
+CUSTOM_1
+Eigenes_1
+
+CUSTOM_2
+Eigenes_2
+
+CUSTOM_3
+Eigenes_3
+
+CUSTOM_4
+Eigenes_4
 
 # This message value must contain no spaces. Use underlines instead.
 #CUSTOM_1
@@ -8584,7 +8627,8 @@ ANCIENT_RUINS_DEPLETED_SPECIAL
 Uralte Ruinen (Ausgegraben)
 
 ANCIENT_RUINS_DEPLETED_SPECIAL_DESC
-'''Erhöht [[metertype METER_TARGET_RESEARCH]] um den Wert der [[metertype METER_POPULATION]], solange der Fokus des Planeten auf Forschung steht.
+'''Erhöht [[metertype METER_TARGET_RESEARCH]] dieses Planeten um [[value ANCIENT_RUINS_TARGET_RESEARCH_PERPOP]] pro [[metertype METER_POPULATION]], wenn er Forschungsfokus hat.
+Die Wirkung setzt eine Stabilität von [[value ANCIENT_RUINS_MIN_STABILITY]] voraus.
 
 Diesen Planeten zieren die Ruinen einer vergessenen, hochentwickelten Kultur. Die wertvollsten Funde wurden bereits gesichert.'''
 
@@ -8592,9 +8636,10 @@ ANCIENT_RUINS_SPECIAL
 Uralte Ruinen
 
 ANCIENT_RUINS_SPECIAL_DESCRIPTION
-'''Erhöht [[metertype METER_TARGET_RESEARCH]] um den Wert der [[metertype METER_POPULATION]], solange der Fokus des Planeten auf Forschung steht.
+'''Erhöht [[metertype METER_TARGET_RESEARCH]] dieses Planeten um [[value ANCIENT_RUINS_TARGET_RESEARCH_PERPOP]] pro [[metertype METER_POPULATION]], wenn er Forschungsfokus hat.
+Die Wirkung setzt eine Stabilität von [[value ANCIENT_RUINS_MIN_STABILITY]] voraus.
 
-Diesen Planeten zieren die Ruinen einer vergessenen, hochentwickelten Kultur. Das erste Imperium mit erforschter [[tech LRN_XENOARCH]], das diesen Planeten besitzt, erhält eine forschrittliche Technologie oder entdeckt ein mächtiges Gebäude oder Schiff. Zudem finden sich möglicherweise gut erhaltene Überreste einer ausgestorbenen Spezies.'''
+Diesen Planeten zieren die Ruinen einer vergessenen, hochentwickelten Kultur. Das erste Imperium mit [[tech LRN_XENOARCH]], das ihn besitzt, erhält kostenlos eine fortschrittliche Technologie oder entdeckt ein mächtiges Gebäude oder Schiff. Die Aussichten sind auch gut, gut erhaltene Überreste einer ausgestorbenen Spezies zu finden.'''
 
 GLYPHS_SPECIAL
 Planetenweite Glyphen
@@ -8650,7 +8695,7 @@ FORTRESS_SPECIAL
 Festung
 
 FORTRESS_SPECIAL_DESC
-'''Erhöht [[metertype METER_SHIELD]] um 100, [[metertype METER_DEFENSE]] um 30, [[metertype METER_TROOPS]] um 30 und [[metertype METER_DETECTION]] um 30. Mit jedem Zug erholen sich [[METER_SHIELD]] um 5 und [[METER_DEFENSE]] um 1. Minen reduzieren die [[metertype METER_STRUCTURE]] feindlicher Schiffe im System um zusätzliche 3 Punkte pro Zug. In jedem Zug besteht eine Wahrscheinlichkeit von 5%, dass eine [[SM_GUARD_1]] erzeugt wird, die das System beschützt, sofern noch keine vorhanden ist.
+'''Erhöht [[metertype METER_SHIELD]] um [[value FORTRESS_SPECIAL_SHIELD_BONUS]], [[metertype METER_DEFENSE]] um [[value FORTRESS_SPECIAL_DEFENSE_BONUS]], [[metertype METER_TROOPS]] um [[value FORTRESS_SPECIAL_TROOPS_BONUS]] und [[metertype METER_DETECTION]] um [[value FORTRESS_SPECIAL_DETECTION_BONUS]]. Pro Runde erholen sich die Schilde um 40 und die Verteidigung um [[value FORTRESS_SPECIAL_DEFENSE_REGEN]]. Minen senken [[metertype METER_STRUCTURE]] feindlicher Schiffe im System um [[value FORTRESS_SPECIAL_SYSTEM_MINES]] pro Runde. Jede Runde erscheint mit einer Wahrscheinlichkeit von 5% ein Wachposten, der das System schützt, sofern noch keiner da ist.
 
 Dieser Planet wurde von den Vorläufern auf alle Angriffe vorbereitet. Er ist vollgepackt mit planetaren Schilden, Waffen und Überwachungssensoren, mit denen er jeder Belagerung standhalten kann. Alle Anlagen sind noch immer voll funktionstüchtig und überraschend nutzerfreundlich.'''
 
@@ -8658,7 +8703,8 @@ ECCENTRIC_ORBIT_SPECIAL
 Exzentrischer Orbit
 
 ECCENTRIC_ORBIT_SPECIAL_DESC
-'''Erhöht [[metertype METER_TARGET_RESEARCH]] um 3, aber reduziert [[metertype METER_SUPPLY]] um 2.
+'''Erhöht [[metertype METER_TARGET_RESEARCH]] um [[value ECCENTRIC_ORBIT_TARGET_RESEARCH_FLAT]], senkt aber [[metertype METER_SUPPLY]] ([[value ECCENTRIC_ORBIT_MAX_SUPPLY_FLAT]]).
+Der Bonus auf die Forschung setzt eine Stabilität von [[value ECCENTRIC_ORBIT_MIN_STABILITY]] voraus.
 
 Die Umlaufbahn dieses Planeten ist sehr exzentrisch. Sein Abstand zu seinem Stern, und damit die Stärke der Bestrahlung, variiert über das Jahr hinweg deutlich. Die wechselhaften Verhältnisse erschweren jegliche [[METER_SUPPLY]] durch den Planeten, sind für Forschungsprojekte allerdings hilfreich.'''
 
@@ -8666,12 +8712,7 @@ TIDAL_LOCK_SPECIAL
 Gebundene Rotation
 
 TIDAL_LOCK_SPECIAL_DESC
-'''Erhöht [[metertype METER_TARGET_INDUSTRY]] um 0,2 pro [[metertype METER_POPULATION]], solange der Fokus des Planeten auf [[metertype METER_INDUSTRY]] steht. Reduziert [[metertype METER_TARGET_POPULATION]] (unabhängig vom Fokus) je nach Planetengröße:
-• [[SZ_TINY]] (-1)
-• [[SZ_SMALL]] (-2)
-• [[SZ_MEDIUM]] (-3)
-• [[SZ_LARGE]] (-4)
-• [[SZ_HUGE]] (-5)
+'''Erhöht [[metertype METER_TARGET_INDUSTRY]] dieses Planeten um [[value TIDAL_LOCK_TARGET_INDUSTRY_PERPOP]] pro [[metertype METER_POPULATION]], wenn er [[encyclopedia INDUSTRY_FOCUS_TITLE]] hat. Senkt unabhängig vom Fokus [[metertype METER_TARGET_POPULATION]] um [[value TIDAL_LOCK_TARGET_POPULATION_PERSIZE]] pro Größe ([[SZ_TINY]] -1, [[SZ_SMALL]] -2, [[SZ_MEDIUM]] -3, [[SZ_LARGE]] -4, [[SZ_HUGE]] -5).
 
 Dieser Planet steht mit seinem Stern in gebundener Rotation. Auf einer Seite ist dauerhaft Tag, auf der anderen herrscht ewige Nacht. Dies schränkt das Bevölkerungswachstum ein, aber die stabilen Bedingungen sind der örtlichen Industrie sehr zuträglich.'''
 
@@ -8679,12 +8720,8 @@ TEMPORAL_ANOMALY_SPECIAL
 Temporale Anomalie
 
 TEMPORAL_ANOMALY_SPECIAL_DESC
-'''Erhöht [[metertype METER_TARGET_RESEARCH]] um 5 pro [[metertype METER_POPULATION]], solange der Fokus des Planeten auf [[metertype METER_RESEARCH]] steht. Reduziert [[metertype METER_TARGET_POPULATION]] (unabhängig vom Fokus) je nach Planetengröße:
-• [[SZ_TINY]] (-5)
-• [[SZ_SMALL]] (-10)
-• [[SZ_MEDIUM]] (-15)
-• [[SZ_LARGE]] (-20)
-• [[SZ_HUGE]] (-25)
+'''Erhöht [[metertype METER_TARGET_RESEARCH]] dieses Planeten um [[value TEMPORAL_ANOMALY_TARGET_RESEARCH_PERPOP]] pro [[metertype METER_POPULATION]], wenn er [[encyclopedia RESEARCH_FOCUS_TITLE]] hat. Senkt unabhängig vom Fokus [[metertype METER_TARGET_POPULATION]] um [[value TEMPORAL_ANOMALY_TARGET_POPULATION_PERSIZE]] pro Größe ([[SZ_TINY]] -5, [[SZ_SMALL]] -10, [[SZ_MEDIUM]] -15, [[SZ_LARGE]] -20, [[SZ_HUGE]] -25).
+Der Bonus auf die Forschung setzt eine Stabilität von [[value TEMPORAL_ANOMALY_MIN_STABILITY]] voraus.
 
 Der Fluss der Zeit ist auf diesem Planeten gestört. Die scheinbar willkürlichen Änderungen der temporalen Geschwindigkeit sind für Lebensformen so verwirrend, dass ein soziales oder produktives Leben nahezu unmöglich ist. Nur durch gute Vorbereitung und extreme Anpassungsfähigkeit lässt sich hier eine Kolonie errichten.
 Dafür ermöglicht diese Anomalie aber auch das Durchführen von Experimenten, die auf normalen Planeten schlichtweg nicht machbar wären.'''
@@ -8699,7 +8736,8 @@ COMPUTRONIUM_ACCOUNTING_LABEL
 %1% Besonderheit <i>Computronium-Mond</i>
 
 COMPUTRONIUM_SPECIAL_DESC
-'''Solange dieser Planet auf [[metertype METER_RESEARCH]] fokussiert ist, erhalten alle Planeten im Imperium, die auf [[METER_RESEARCH]] fokussiert sind, 0,1 [[metertype METER_TARGET_RESEARCH]] pro [[metertype METER_POPULATION]].
+'''Hat ein Planet mit Computroniummond [[encyclopedia RESEARCH_FOCUS_TITLE]], erhalten alle Planeten des Imperiums mit Forschungsfokus [[value COMPUTRONIUM_TARGET_RESEARCH_PERPOP]] [[metertype METER_TARGET_RESEARCH]] pro [[metertype METER_POPULATION]].
+Die Wirkung setzt eine Stabilität von [[value COMPUTRONIUM_MIN_STABILITY]] voraus.
 
 Der Mond dieses Planeten ist in Wirklichkeit ein von einer verschwundenen Zivilisation erbauter, gigantischer Supercomputer, der komplexe Berechnungen und Simulationen schneller durchführt, als man sie eingeben kann.'''
 
@@ -8710,7 +8748,8 @@ PHILOSOPHER_SPECIAL
 Philosophenplanet
 
 PHILOSOPHER_SPECIAL_DESC
-'''Reduziert [[metertype METER_TARGET_CONSTRUCTION]] um 20. Solange dieser Planet unbewohnt ist, erhöht er [[metertype METER_TARGET_RESEARCH]] um 5 auf allen bewohnten Planeten im selben System. 
+'''Solange der Philosophenplanet unbewohnt ist, steigt auf allen bewohnten Planeten im selben System [[metertype METER_TARGET_RESEARCH]] um [[value PHILOSOPHER_TARGET_RESEARCH_FLAT]]. Auf dem Philosophenplaneten selbst sinkt [[metertype METER_TARGET_CONSTRUCTION]] ([[value PHILOSOPHER_TARGET_CONSTRUCTION_FLAT]]).
+Der Bonus auf die Forschung setzt eine Stabilität von [[value PHILOSOPHER_MIN_STABILITY]] voraus.
 
 Der letzte Verbliebene einer planetengroßen Nomadenspezies hat sich im Orbit dieses Systems zur Ruhe gesetzt. Nach tausenden von Lebensjahren hat er den Willen und die Fähigkeit zum Reisen verloren und verbringt seine Zeit nun damit, über die Mysterien des Universums zu sinnieren. Exzentrisch und leicht dement, wie er nun ist, spricht er nur mit jenen, deren Form und Größe seiner Art entsprechen, weshalb Wissenschaftler nur über die Planeten, auf denen sie leben, mit ihm kommunizieren können. Verständlicherweise würde es den [[PHILOSOPHER_SPECIAL]] sehr verstören, kolonisiert zu werden, und Konstruktionen auf seiner Oberfläche wären so schwierig, wie es bei einem lebenden Wesen zu erwarten wäre.'''
 
@@ -8807,13 +8846,13 @@ DIM_RIFT_MASTER_SPECIAL
 Dimensionswühler
 
 DIM_RIFT_MASTER_SPECIAL_DESC
-Monster wühlen im Kern dieses Planeten herum, was Dimensionsrisse im Inneren und in der Umgebung des Planeten verursacht. Diese Kreaturen sind bald erwachsen und werden dann versuchen, den Planeten in die Leere zu zerren.
+Monster wühlen im Kern dieses Planeten und verursachen in ihm und um ihn herum Dimensionsrisse. Dadurch sinkt [[metertype METER_TARGET_POPULATION]] um 4. Später werden diese Kreaturen erwachsen und beginnen, den Planeten in die Leere zu zerren.
 
 DIM_RIFT_SLAVE_SPECIAL
 Dimensionsriss
 
 DIM_RIFT_SLAVE_SPECIAL_DESC
-Die Oberfläche dieses Planeten ist zum Teil durch einen dimensionalen Riss verdeckt, was [[metertype METER_STEALTH]] um 60 erhöht. Dies könnte natürliche Ursachen haben, aber auch mit Weltraummonstern oder [[tech SPY_STEALTH_3]]-Technologie zusammenhängen.
+Ein Dimensionsriss verdeckt einen Teil dieses Planeten, was [[metertype METER_STEALTH]] um 60 erhöht. Ist ein Weltraummonster die Ursache, sinkt [[metertype METER_TARGET_POPULATION]] um 4. Der Riss kann natürlich entstanden sein, von einem Weltraummonster stammen oder von Technologien wie [[tech SPY_STEALTH_3]].
 
 VOID_MASTER_SPECIAL
 Leeremonster
@@ -9252,59 +9291,59 @@ Ungultige messungstyp
 
 # Meter types
 METER_TARGET_POPULATION
-Ziel Bevölkerung
+Zielbevölkerung
 
 # Meter types
 METER_TARGET_INDUSTRY
-Ziel Industrie
+Zielindustrie
 
 # Meter types
 METER_TARGET_RESEARCH
-Ziel Forschung
+Zielforschung
 
 METER_TARGET_INFLUENCE
-Ziel Einfluss
+Zieleinfluss
 
 # Meter types
 METER_TARGET_CONSTRUCTION
-Ziel Infrastruktur
+Zielinfrastruktur
 
 # Meter types
 METER_TARGET_HAPPINESS
-Ziel Zufriedenheit
+Zielstabilität
 
 METER_MAX_CAPACITY
-Max Kapazität
+Max. Kapazität
 
 METER_MAX_SECONDARY_STAT
-Max Zweitwert
+Max. Zweitwert
 
 # Meter types
 METER_MAX_FUEL
-Max Treibstoff
+Max. Treibstoff
 
 # Meter types
 METER_MAX_SHIELD
-Max Schild
+Max. Schilde
 
 # Meter types
 METER_MAX_STRUCTURE
-Max Struktur
+Max. Struktur
 
 # Meter types
 METER_MAX_DEFENSE
-Max Verteidigung
+Max. Verteidigung
 
 # Meter types
 METER_MAX_TROOPS
-Max Truppen
+Max. Truppen
 
 # Meter types
 METER_MAX_SUPPLY
-Max Versorgung
+Max. Versorgung
 
 METER_MAX_STOCKPILE
-Max Vorratsverteilung
+Max. Vorratsverteilung
 
 # Meter types
 METER_POPULATION
@@ -9347,7 +9386,7 @@ Verteidigung
 
 # Meter types
 METER_TROOPS
-Truppe
+Truppen
 
 # Meter types
 METER_REBEL_TROOPS
@@ -10047,12 +10086,12 @@ DESC_PLANET_SIZE_NOT
 # %1% textual description of the environments for the species.
 # %2% name of the species.
 DESC_PLANET_ENVIRONMENT
-''' der ein %1% Planet ist'''
+''' der für die Spezies %2% die Eignung %1% hat'''
 
 # %1% textual description of the environments for the species.
 # %2% name of the species.
 DESC_PLANET_ENVIRONMENT_NOT
-''' der kein %1% Planet ist'''
+''' der für die Spezies %2% nicht die Eignung %1% hat'''
 
 # %1% textual description of the star type.
 DESC_STAR_TYPE
@@ -10124,11 +10163,11 @@ DESC_EMPIRE_STOCKPILE_VALUE_NOT
 
 # %1% textual description of the empire.
 DESC_VISIBLE_TO_EMPIRE
-''' die sichtbar für das %1% Imperium sind'''
+''' die für das Imperium %1% zurzeit mindestens mit der Sichtbarkeit %2% zu sehen sind'''
 
 # %1% textual description of the empire.
 DESC_VISIBLE_TO_EMPIRE_NOT
-''' die nicht sichtbar für das %1% Imperium sind'''
+''' die für das Imperium %1% zurzeit nicht mindestens mit der Sichtbarkeit %2% zu sehen sind'''
 
 # %1% distance in universe units.
 # %2% textual description of the target object.
@@ -10953,6 +10992,9 @@ Technologien der Schiffswaffen.
 SR_WEAPON_TECHS
 Kurzstreckenwaffen
 
+SR_WEAPON_TECHS_DESC
+Technologien für Schiffswaffen mit kurzer Reichweite.
+
 FIGHTER_TECHS
 Jäger
 
@@ -10992,9 +11034,7 @@ LRN_ALGO_ELEGANCE
 Algorithmische Eleganz
 
 LRN_ALGO_ELEGANCE_DESC
-'''Erhöht die [[metertype METER_RESEARCH]] auf allen Planeten mit Forschungsfokus um 0,05 pro Einwohner.
-
-Die steigende Komplexität der Probleme in der Datenanalyse überfordert herkömmliche Algorithmen. Von dieser Entwicklungsstufe an werden andere algorithmische Ansätze und Funktionen notwendig; die Eleganz der Lösung muss ästhetisch und metaphorisch optimiert werden.'''
+Die steigende Komplexität der Probleme in der Datenanalyse überfordert herkömmliche Algorithmen. Von dieser Entwicklungsstufe an werden andere algorithmische Ansätze und Funktionen notwendig; die Eleganz der Lösung muss ästhetisch und metaphorisch optimiert werden.
 
 LRN_TRANSLING_THT
 Translinguistisches Denken
@@ -11016,11 +11056,12 @@ LRN_NASCENT_AI
 Einsetzendes künstliches Bewusstsein
 
 LRN_NASCENT_AI_DESC
-'''Erhöht die [[metertype METER_RESEARCH]] auf allen Planeten um 1.
+'''Erhöht [[metertype METER_TARGET_RESEARCH]] aller Planeten um [[value LRN_NASCENT_AI_TARGET_RESEARCH_FLAT]].
+Die Wirkung setzt eine Stabilität von [[value LRN_NASCENT_AI_MIN_STABILITY]] voraus.
 
-Während herkömmliche Computer nahezu unfassbare Intelligenz und Rechenfähigkeiten besitzen, fehlen ihnen entscheidende Qualitäten wie Selbsterkenntnis, Bewußtsein oder Gefühl. Auch wenn diese Züge schwer erfassbar bleiben, so können doch angemesse Nachbildungen hergestellt werden. Diese Erkenntnisse eröffnen ungeahnte Möglichkeiten in den kognitiven Wissenschaften und schaffen neue Metaparadigmen.
+Herkömmliche Computer haben eine nahezu unfassbare Intelligenz und Rechenleistung, doch ihnen fehlen Selbsterkenntnis, Bewusstsein und Empfindung. Diese Züge bleiben schwer zu fassen, lassen sich aber angemessen nachbilden. Das eröffnet neue Wege in den Kognitionswissenschaften und schafft neue Metaparadigmen.
 
-Nacent AIs can input all data discovered by active researchers into a single automatic data processing network, data can be analyzed and new data obtained by an entirely automated research facility. Each planet can contain such structures regardless of the population's occupations, giving a bonus to research on all worlds.'''
+Eine erwachende KI kann alle Erkenntnisse der Forscher in ein einziges automatisches Netz einspeisen; eine völlig automatische Forschungsanlage wertet sie aus und gewinnt neue. Jeder Planet kann solche Anlagen haben, gleich womit sich seine Bevölkerung beschäftigt. Das nützt der Forschung auf allen Welten.'''
 
 LRN_XENOARCH
 Xenoarchäologie
@@ -11033,7 +11074,7 @@ LRN_XENOARCH_DESC
 
 Die gegenwärtigen Imperien, Rassen und Einzelsternzivilisationen sind nicht die ersten oder einzigen Wesen, die in dieser Galaxie gelebt haben. Überbleibsel, Ruinen und Gerüchte über die Alten finden sich auf verlassenen Planeten, leblosen Asteroiden oder treiben im leeren Weltraum. Der Fund und die Entzifferung solcher Hinweise bietet die Möglichkeit, alte Geheimnisse neu zu entdecken, von ihnen zu lernen oder auch vor altem Wissen gewarnt zu werden.
 
-It is often exceedingly difficult and dangerous to decipher the clues left by ancient civilizations in the form of highly advanced technology. Mistreatment of the technology or accidental activation can cause the technology itself and/or the archaeologists extracting the technology to be lost. By containing the technology safely within a force field and probing its depths via non-local field manipulation, it is possible to safely recover and unlock the mysteries of ancient technology.'''
+Oft ist es äußerst schwierig und gefährlich, die Hinterlassenschaften alter Zivilisationen zu entschlüsseln, wenn es sich um hochentwickelte Technik handelt. Falscher Umgang oder versehentliches Einschalten kann die Technik selbst und auch die Archäologen vernichten. Schließt man sie sicher in ein Kraftfeld ein und untersucht sie aus der Ferne mit Feldern, lassen sich ihre Geheimnisse gefahrlos lüften.'''
 
 LRN_GRAVITONICS
 Gravitonik
@@ -11051,7 +11092,7 @@ LRN_FORCE_FIELD
 Kraftfeldharmonik
 
 LRN_FORCE_FIELD_DESC
-'''Increases max [[metertype METER_SHIELD]] on all planets by 10 and unlocks basic ship shielding technology. [[metertype METER_SHIELD]] are generally much more expensive than armor, due to the technology needed to produce shielding fields, but shields provide a far stronger defense than armor. However, there can only be one active shield generator on a ship, so shield parts do not stack.
+'''Erhöht den Höchstwert für [[metertype METER_SHIELD]] aller Planeten um [[value LRN_FORCE_FIELD_MAX_SHIELD_FLAT]] und schaltet die ersten Schiffsschilde frei. [[metertype METER_SHIELD]] ist wegen der nötigen Technik meist viel teurer als Panzerung, schützt aber weit besser als [[encyclopedia ARMOR_TITLE]]. Auf einem Schiff kann jedoch nur ein Schildgenerator arbeiten; mehrere Schildteile wirken nicht zusammen.
 
 Wie in der Fourieranalyse des Schalls können Elektromagnetismus, starke und schwache Kraft als harmonische Quantenwellen - Überlagerungen von kraftvermittelnden Partikeln ausgedrückt werden. Durch ausgewählte Verstärkung dieser Harmonik können Kräfte willkürlich kontrolliert werden, um abzuschirmen, anzugreifen, einzudämmen oder zu unterstützen.'''
 
@@ -11059,13 +11100,17 @@ LRN_MIND_VOID
 Der Geist der Leere
 
 LRN_MIND_VOID_DESC
-Wir sind nicht allein im Kosmos... Aber könnte es noch mehr als das geben? Viele Kulturen besitzen Mythen, Legenden oder eine inbrünstige Überzeugung von der Existenz eines höheren Bewußtseins. Ob als liebender oder zorniger Gott, oder ein entfernter Beobachter, es besteht kein Zweifel, dass etwas, vielleicht das Universum selbst, auf irgend eine Art und Weise lebt, wacht, beobachtet.
+'''Gibt für Soziales 1: [[encyclopedia ENC_POLICY_SLOTS]].
+
+Wir sind nicht allein im Kosmos... Aber könnte es noch mehr als das geben? Viele Kulturen besitzen Mythen, Legenden oder eine inbrünstige Überzeugung von der Existenz eines höheren Bewußtseins. Ob als liebender oder zorniger Gott, oder ein entfernter Beobachter, es besteht kein Zweifel, dass etwas, vielleicht das Universum selbst, auf irgend eine Art und Weise lebt, wacht, beobachtet.'''
 
 LRN_TIME_MECH
 Zeitmechanik
 
 LRN_TIME_MECH_DESC
-Was sind das "Jetzt", die "Zukunft" und die "Vergangenheit"? Das Zwillingsparadoxon der speziellen Relativitätstheorie oder das theoretische "Wurmloch" an seiner Stelle kann man als Frühform der "Zeitreise" verstehen. Die direkte Manipulation der Raumzeit und des Zeitflusses erlauben es, diese Effekte nutzbar zu machen und zu verstärken. Eingriffe in die Zeit können die Vergangenheit des von uns wahrgenommenen Universums zwar nicht wahrnehmlich verändern, sie können jedoch Zeitalter komprimieren oder Augenblicke zu willkürlichen Längen ausdehnen; die Nutzung der Zeit ist also nur durch beschränktes Material und die eigene Geduld limitiert...
+'''Gibt für das Militär 1 weiteren: [[encyclopedia ENC_POLICY_SLOTS]].
+
+Was sind das "Jetzt", die "Zukunft" und die "Vergangenheit"? Das Zwillingsparadoxon der speziellen Relativitätstheorie oder das theoretische "Wurmloch" an seiner Stelle kann man als Frühform der "Zeitreise" verstehen. Die direkte Manipulation der Raumzeit und des Zeitflusses erlauben es, diese Effekte nutzbar zu machen und zu verstärken. Eingriffe in die Zeit können die Vergangenheit des von uns wahrgenommenen Universums zwar nicht wahrnehmlich verändern, sie können jedoch Zeitalter komprimieren oder Augenblicke zu willkürlichen Längen ausdehnen; die Nutzung der Zeit ist also nur durch beschränktes Material und die eigene Geduld limitiert...'''
 
 LRN_NDIM_SUBSPACE
 N-Dimensionaler Subraum
@@ -11077,7 +11122,7 @@ LRN_UNIF_CONC
 Vereintes Bewusstsein
 
 LRN_UNIF_CONC_DESC
-'''By transferring the mind into cyberspace, thousands of minds can act as one, their actions perfectly unified and directed towards the good of the whole.
+'''Überträgt man den Geist in den Cyberspace, können Tausende wie einer handeln, vollkommen geeint und zum Wohl des Ganzen.
 
 Telepathische Verständigung zwischen Individuen oder Gedanken-Maschine Schnittstellen erlauben nur einfachsten, trivialsten und oberflächlichsten Austausch von Ideen. Wirklich vereinte Gedanken arbeiten als ein einziges Bewußtsein mit den gesamten Fähigkeiten und Wissen seiner Einzelteile, wie ein neues, einzigartiges Wesen. Diese Verschmelzung bietet ein gewaltiges Potential, doch auch ein nicht unwesentliches Risiko, insofern dass sich eine Einheit nicht wieder lösen kann. Alternativ kann es auch sein, dass ein Geist die anderen dominiert, kontrolliert oder zerstört anstatt eine gleiche, harmonische Vereinigung zu formen.'''
 
@@ -11085,14 +11130,18 @@ LRN_QUANT_NET
 Quanten Netzwerk
 
 LRN_QUANT_NET_DESC
-'''Increases target [[metertype METER_RESEARCH]] on all planets with the Research focus by 0,1 per Population.
+'''Erhöht [[metertype METER_TARGET_RESEARCH]] aller Planeten mit [[encyclopedia RESEARCH_FOCUS_TITLE]] um [[value LRN_QUANT_NET_TARGET_RESEARCH_PERPOP]] pro [[metertype METER_POPULATION]].
+Die Wirkung setzt eine Stabilität von [[value LRN_QUANT_NET_MIN_STABILITY]] voraus.
 
-A massive, empire-wide data network able to transfer information instantaneously between any two places, rather than via the lengthy and indirect path of Sternstraßen. This advancement greatly facilitates research throughout the empire.
+Ein gewaltiges Datennetz im ganzen Imperium überträgt Nachrichten augenblicklich zwischen beliebigen Orten statt auf dem langen Umweg über die Sternstraßen. Das erleichtert die Forschung überall im Imperium sehr.
 
-Every particle is inextricably connected on the quantum level to every particle with which it has previously interacted. Older mechanistic ideas about cause and effect do not apply on this level, and particles can "communicate" instantaneously across vast distances. When a thorough understanding of this phenomena is acquired, selective small-scale action-at-a-distance between any two points can be achieved instantaneously and outdated relativistic speed limits no longer apply to the transfer of information.'''
+Jedes Teilchen ist auf der Quantenebene untrennbar mit jedem Teilchen verbunden, mit dem es je in Wechselwirkung stand. Die älteren, mechanischen Vorstellungen von Ursache und Wirkung gelten hier nicht, und Teilchen können über riesige Entfernungen augenblicklich „miteinander reden“. Wer das gründlich versteht, kann gezielt kleine Fernwirkungen zwischen zwei beliebigen Punkten auslösen, und die veraltete relativistische Geschwindigkeitsgrenze gilt für Nachrichten nicht mehr.'''
 
 LRN_COLLAPSER
 Schwarzes-Loch-Kollabierer
+
+LRN_COLLAPSER_DESC
+Der Höhepunkt der Raumverzerrung und der Beeinflussung ganzer Sterne: Die Singularität eines Sterns der Art [[STAR_BLACK]] wird umgestülpt und zerreißt die Raumzeit in interstellarem Maßstab. Dieser Riss ist jedoch instabil. Er fällt rasch in sich zusammen, reißt alle Flotten, Planeten und ganze Systeme in Reichweite mit und vernichtet, was in seine Mitte stürzt.
 
 LRN_TRANSCEND
 Transzendenz
@@ -11103,6 +11152,11 @@ Was ist ein Gott? Befasst sich ein Gott damit, ob er sich moralisch und wohlwoll
 GRO_PLANET_ECOL
 Planetare Ökologie
 
+GRO_PLANET_ECOL_DESC
+'''Erhöht [[metertype METER_TARGET_POPULATION]] von Planeten der Eignung [[PE_GOOD]] und [[PE_ADEQUATE]] um 1. Dieser Bonus gilt nicht zusätzlich zu [[tech GRO_SYMBIOTIC_BIO]].
+
+Landwirtschaft und Medizin verbessern die Überlebenschancen enorm und lassen Bevölkerung und Nahrungserzeugung stark wachsen. Irgendwann stößt das Wachstum aber an die Grenzen dessen, was ein Planet und das Netz des Lebens auf ihm tragen können. Wer die natürliche Ökologie und ihre Reaktion auf Belastungen versteht, kann das System verändern und verbessern und noch Generationen später davon zehren.'''
+
 GRO_GENETIC_ENG
 Gentechnik
 
@@ -11111,6 +11165,9 @@ Die genetische Palette ist so vielfältig wie die Lebensformen, von denen sie si
 
 CON_REMOTE_COL
 Fernbesiedlung
+
+CON_REMOTE_COL_DESC
+Neue Kolonien jenseits der Versorgungsreichweite bestehender Welten zu gründen, ist ein schwieriges Unterfangen. Dafür braucht es Siedlungsschiffe, die neben den ersten Siedlern auch die ganze Ausrüstung für eine Kolonie tragen, die sich selbst versorgt.
 
 GRO_SYMBIOTIC_BIO
 Symbiotische Biologie
@@ -11127,22 +11184,52 @@ Traditionelle Gentherapie verändert den genetischen Kode und bringt ihn dann in
 GRO_LIFECYCLE_MAN
 Lebenszyklus Manipulation
 
+GRO_LIFECYCLE_MAN_DESC
+'''Diese Technologie erhöht außerdem [[metertype METER_POPULATION]] neuer Kolonien, die durch Koloniegebäude entstehen, auf 3.
+
+Chemische Eingriffe und Kälteschlaf können Lebensvorgänge anhalten, ohne sie endgültig zu beenden. In diesem Zustand sind Lebewesen unbegrenzt haltbar, verbrauchen nichts und benötigen kaum Lagerraum statt Wohnraum. So lassen sich Siedler viel besser befördern, und frisch gegründete Kolonien wie auch Siedlungsschiffe fassen deutlich mehr von ihnen.
+
+Die meisten komplexen Lebewesen durchlaufen im Leben mehrere Stadien, ob deutlich durch Metamorphosen getrennt oder verwischt durch langsames Altern. Oft sind einige davon nützlicher und erwünschter als andere. Durch feine Steuerung hormoneller oder geistiger Vorgänge lässt sich jedes Stadium stark beschleunigen oder verlangsamen. So reifen voll entwickelte Individuen in einem Bruchteil der natürlichen Zeit heran und bleiben unbegrenzt leistungsfähig, also praktisch unsterblich.'''
+
 GRO_ADV_ECOMAN
 Fortgeschrittene Ökomanipulation
 
+GRO_ADV_ECOMAN_DESC
+Selbst in einer künstlichen Umwelt können Wetter und ökologische Kreisläufe außer Kontrolle geraten und großen Schaden anrichten. Stabilisierende Einflüsse machen solche Ereignisse seltener und erlauben Eingriffe in die Umwelt in großem Maßstab.
+
 GRO_XENO_GENETICS
 Xenogenetik
+
+GRO_XENO_GENETICS_DESC
+'''Erhöht [[metertype METER_TARGET_POPULATION]] von Planeten je nach Eignung und Größe:
+
+• Eignung [[PE_ADEQUATE]] oder [[PE_POOR]]: ([[SZ_TINY]] +2) ([[SZ_SMALL]] +4) ([[SZ_MEDIUM]] +6) ([[SZ_LARGE]] +8) ([[SZ_HUGE]] +10)
+• Eignung [[PE_HOSTILE]]: ([[SZ_TINY]] +1) ([[SZ_SMALL]] +2) ([[SZ_MEDIUM]] +3) ([[SZ_LARGE]] +4) ([[SZ_HUGE]] +5)
+
+Das Studium anderer Lebensformen zeigt oft die Schwächen der eigenen Spezies auf. Wer dieses Wissen nutzt, um das eigene Erbgut zu verbessern, kann viele nützliche Anpassungen entwickeln, die sonst unmöglich wären.
+
+Die frühe Genetik ist auf die Proben natürlicher Lebewesen beschränkt, die ihr zur Verfügung stehen, und auf die Mechanismen, mit denen Erbgut gespeichert, verändert und ausgeprägt wird. Der Blick auf die entsprechenden Systeme ganz anderer Ökosysteme führt zu großen Einsichten und regt neue Entwicklungen in der vertrauten Genetik an.'''
 
 GRO_NANOTECH_MED
 Nanomedizin
 
 GRO_NANOTECH_MED_DESC
-'''Pathogens, particularly prokaryotes, are vulnerable to disruption of their genetic material from within - that is, if it is possible to permeate the cell membrane or the protein coating, in the case of viral infections. By designing nanorobots capable of identifying and penetrating such pathogens, it would be possible to destroy them by completely deconstructing their genetic material.
+'''Krankheitserreger, besonders Prokaryoten, sind verwundbar, wenn man ihr Erbgut von innen her stört, sofern man die Zellmembran oder bei Viren die Eiweißhülle durchdringen kann. Nanoroboter, die solche Erreger erkennen und in sie eindringen, könnten sie vernichten, indem sie ihr Erbgut vollständig zerlegen.
 
 Während genetische Modifikationen die Effekte unerwünschter oder schädlicher Mutationen rückgängig machen können, sind für die Behandlung größerer physikalischer Traumen und nicht-genetischer angeborener Defekte wirkliche physikalische Maßnahmen notwendig. Für diese Aufgaben kann Nanotechnologie eingesetzt werden, was zwei Vorteile mit sich bringt: die Korrektur kann ohne invasive Chirurgie mit den damit verbundenen Sekundärschäden und Risiken durchgeführt werden; außerdem wird die Vorbereitungszeit vor der Behandlung signifikant reduziert, da die benötigten Werkzeuge immer an Ort und Stelle und einsatzbereit sind.'''
 
 GRO_XENO_HYBRIDS
 Xenohybridisierung
+
+GRO_XENO_HYBRIDS_DESC
+'''Erhöht [[metertype METER_TARGET_POPULATION]] von Planeten je nach Eignung und Größe:
+
+• Eignung [[PE_POOR]]: ([[SZ_TINY]] +1) ([[SZ_SMALL]] +2) ([[SZ_MEDIUM]] +3) ([[SZ_LARGE]] +4) ([[SZ_HUGE]] +5)
+• Eignung [[PE_HOSTILE]]: ([[SZ_TINY]] +2) ([[SZ_SMALL]] +4) ([[SZ_MEDIUM]] +6) ([[SZ_LARGE]] +8) ([[SZ_HUGE]] +10)
+
+Oft ist die heimische Fauna viel besser an einen Planeten angepasst als Siedler, die dort leben wollen; das reicht vom Wetter bis zur Größe des Planeten. Durch Kreuzung mit fremden Arten entsteht eine angepasste Form der Siedlerspezies mit den Vorzügen der heimischen Fauna, die mehr vom Planeten bewohnen kann.
+
+So gut man ein biologisches System auch versteht und verbessert, seine Natur setzt ihm Grenzen. Innerhalb der Biologie eines einzigen Planeten lassen sich Bau und Körperfunktionen nur begrenzt verändern. Wer aber andere Biologien versteht, kann verschiedene Systeme zu einer neuen Mischform verschmelzen, die mehr kann als jeder ihrer Teile.'''
 
 GRO_NANO_CYBERNET
 Nanokybernetik
@@ -11153,18 +11240,30 @@ Der nächste Schritt nach der Anwendung von Nanotechnologie zur Heilung von Defe
 GRO_TRANSORG_SENT
 Transorganisches Bewusstsein
 
+GRO_TRANSORG_SENT_DESC
+'''• [[metertype METER_INFLUENCE]] nähert sich um [[value GRO_TRANSORG_INFLUENCE_RATE]] pro Runde schneller an: [[metertype METER_TARGET_INFLUENCE]].
+
+Bewusstsein ist untrennbar mit Leben verbunden. Wer aber sein Wesen von Grund auf versteht, sollte bewusste Geschöpfe schaffen können, die sich unmöglich als Leben einordnen lassen.'''
+
 GRO_ENERGY_META
 Transmetabolismus
 
 GRO_ENERGY_META_DESC
-'''Erhöht den Treibstofftank auf allen Schiffen um 2, die maximale [[metertype METER_DEFENSE]] auf allen Planeten um 5, den maximalen [[metertype METER_SHIELD]] auf allen Planeten um 5, die maximale [[metertype METER_INDUSTRY]] auf allen Planeten mit Industriefokus um 0,1 pro Bevölkerung, sowie die maximale [[metertype METER_RESEARCH]] auf allen Planeten mit Forschungsfokus um 0,2 pro Bevölkerung.
+'''Erhöht den Höchstwert für [[metertype METER_FUEL]] aller Schiffe um 1 (vor der Umrechnung durch [[encyclopedia FUEL_EFFICIENCY_TITLE]]), auf allen Planeten den Höchstwert für [[metertype METER_DEFENSE]] um [[value GRO_ENERGY_META_MAX_DEFENSE_FLAT]] und den für [[metertype METER_SHIELD]] um [[value GRO_ENERGY_META_MAX_SHIELD_FLAT]]. Auf Planeten mit [[encyclopedia INDUSTRY_FOCUS_TITLE]] steigt [[metertype METER_TARGET_INDUSTRY]] um [[value GRO_ENERGY_META_TARGET_INDUSTRY_PERPOP]] pro [[metertype METER_POPULATION]], auf Planeten mit [[encyclopedia RESEARCH_FOCUS_TITLE]] steigt [[metertype METER_TARGET_RESEARCH]] um [[value GRO_ENERGY_META_TARGET_RESEARCH_PERPOP]] pro [[metertype METER_POPULATION]].
+Die Boni auf Industrie und Forschung setzen eine Stabilität von [[value GRO_ENERGY_META_MIN_STABILITY]] voraus.
 
-While transforming an entire population into beings of pure energy would be impractical, certain tasks are better suited to individuals able to manifest themselves non-corporeally. Ship's crews for example, would no longer have to waste space with crew quarters or rations storage. Beings with greater energy channeling abilities would be able to enhance planetary shields and defense, and resource production would be generally enhanced.
+Eine ganze Bevölkerung in Wesen aus reiner Energie zu verwandeln, wäre unpraktisch. Manche Aufgaben liegen aber jenen besser, die ohne Körper auftreten können. Schiffe bräuchten zum Beispiel keinen Platz mehr für Quartiere und Vorräte. Wer Energie besser lenken kann, stärkt Schilde und Verteidigung der Planeten, und auch die Produktion steigt.
 
 Die letzte Stufe der physischen Entwicklung ist, das Physische ein für allemal zu überschreiten. Ohne Körper können Individuen und die Gesellschaft sich völlig frei bewegen, entwickeln und leben, ohne unnötige Behinderung durch physische Einschränkungen des Körpers und ineffiziente Stoffwechselprozesse, die Energie für die Aufrechterhaltung der Homöostase verschwenden.'''
 
 PRO_TRANS_DESIGN
 Transzendentes Design
+
+PRO_TRANS_DESIGN_DESC
+'''Die kreativsten und fähigsten Köpfe der verschiedenen Spezies im Imperium überwinden die Grenzen der eigenen Art und entwerfen gemeinsam Güter, die alle verwenden können.
+Das Gebäude [[buildingtype BLD_INTERSPECIES_ACADEMY]] auf verschiedenen Planeten sorgt dafür, dass sich diese Praxis im Imperium verbreitet.
+
+Der imperiale Vorratsdienst nutzt die Ergebnisse, um Güter für alle Bürger bereitzustellen.'''
 
 IMPERIAL_STOCKPILE_SHORT_DESC
 Erlaubt den imperialen Produktionsvorrat
@@ -11172,22 +11271,60 @@ Erlaubt den imperialen Produktionsvorrat
 PRO_PREDICTIVE_STOCKPILING
 Vorausschauende Bevorratung
 
+PRO_PREDICTIVE_STOCKPILING_DESC
+'''Wer weiß, wo bestimmte Güter gebraucht werden, kann sie rechtzeitig einlagern.
+Der imperiale Vorratsdienst hat eine Flotte, die Rohstoffe dorthin bringt, wo wichtige Projekte zu erwarten sind.
+Das ist schwierig, denn der Dienst muss vorhersagen, wann und wo Bedarf entsteht, welche Stoffe und Güter gebraucht werden und wer sie verwenden wird.
+
+Nicht genutzte Produktionspunkte (PP) kommen von selbst in den Vorrat: [[encyclopedia STOCKPILE_TITLE]].
+Ein Eintrag der Produktionsliste nimmt von selbst PP aus dem imperialen Vorrat, wenn du das nicht ausgeschaltet hast.
+
+Dies ist die grundlegende Technologie für den imperialen Vorrat. Sie erhöht [[metertype METER_STOCKPILE]] von Planeten mit dem Fokus Vorratsverteilung um 1.'''
+
 PRO_GENERIC_SUPPLIES
 Allgemeine Vorräte
+
+PRO_GENERIC_SUPPLIES_DESC
+'''Durch abgestimmte Lieferketten, Stoffe und Entwürfe entstehen allgemeine Vorräte, die sich leicht zerlegen und für die meisten Industrieerzeugnisse verwenden lassen.
+
+Sie können lange vor dem Bedarf hergestellt werden. Die Pakete enthalten meist Geräte, die erst die Anlagen aufbauen, in denen aus den Vorräten neue Erzeugnisse entstehen.
+Auf dieser Stufe lassen sich daraus sogar Erzeugnisse neuer Technologien bauen, die es bei der Herstellung der Vorräte noch gar nicht gab.
+
+Der imperiale Vorratsdienst muss so nicht mehr genau wissen, welche Güter gebraucht werden. Es genügt, Ort und Menge vorherzusagen.
+
+Dies ist eine Verbesserung für den Vorrat: [[encyclopedia STOCKPILE_TITLE]]. [[metertype METER_STOCKPILE]] steigt um 2, um weitere 0,01 pro [[metertype METER_POPULATION]] und um weitere 3 für jeden Planeten mit dem Fokus Vorratsverteilung.
+Das gilt zusätzlich zu [[tech PRO_PREDICTIVE_STOCKPILING]].'''
 
 PRO_INTERSTELLAR_ENTANGLEMENT_FACTORY
 Interstellare Verschränkungsfabrik
 
+PRO_INTERSTELLAR_ENTANGLEMENT_FACTORY_DESC
+'''Durch Quantenverschränkung der Leitstände lassen sich Maschinen in Fabriken anderer Sternsysteme bedienen.
+Weil Arbeitskräfte und Produktionsmittel nicht mehr am selben Ort sein müssen, wird genau zur rechten Zeit produziert, und der imperiale Vorratsdienst arbeitet wirksamer.
+
+Dies ist eine Verbesserung für den Vorrat: [[encyclopedia STOCKPILE_TITLE]]. [[metertype METER_STOCKPILE]] steigt um 6 und um weitere 0,02 pro [[metertype METER_POPULATION]].
+Das gilt zusätzlich zu [[tech PRO_PREDICTIVE_STOCKPILING]], [[tech PRO_GENERIC_SUPPLIES]] und [[tech PRO_VOID_PREDICTION]].
+
+Schaltet außerdem das Gebäude [[buildingtype BLD_STOCKPILING_CENTER]] frei, das [[metertype METER_STOCKPILE]] um weitere 0,1 pro [[metertype METER_INDUSTRY]] erhöht.'''
+
 PRO_VOID_PREDICTION
 Vorhersage der Leere
+
+PRO_VOID_PREDICTION_DESC
+'''Klassische Vorhersagen beruhen immer auf statistischem Wissen über die Vergangenheit. Das Studium der chaotischen Weisheit der Leere sagt dagegen auch Erstmaliges und Ausgefallenes verlässlich voraus.
+Für den imperialen Vorratsdienst ist das das beste Werkzeug, um die richtigen Güter zu liefern, noch bevor sie gebraucht werden.
+
+Dies ist eine Verbesserung für den Vorrat: [[encyclopedia STOCKPILE_TITLE]]. [[metertype METER_STOCKPILE]] steigt um 0,2 pro [[metertype METER_POPULATION]].
+Das gilt zusätzlich zu [[tech PRO_PREDICTIVE_STOCKPILING]], [[tech PRO_GENERIC_SUPPLIES]] und [[tech PRO_INTERSTELLAR_ENTANGLEMENT_FACTORY]].'''
 
 PRO_MICROGRAV_MAN
 Mikrogravitation
 
 PRO_MICROGRAV_MAN_DESC
-'''Increases [[metertype METER_INDUSTRY]] by +5 on all Industry-focused colonies in system with an asteroid belt outposts or colonies. Additional claimed asteroid belts do not provide additional benefit.
+'''Erhöht [[metertype METER_TARGET_INDUSTRY]] um [[value PRO_MICROGRAV_MAN_TARGET_INDUSTRY_FLAT]] auf allen Kolonien mit Industriefokus in Systemen, in denen das Imperium Außenposten oder Kolonien auf Asteroidengürteln hat. Weitere Asteroidengürtel bringen nichts zusätzlich.
+Die Wirkung setzt eine Stabilität von [[value PRO_MICROGRAV_MAN_MIN_STABILITY]] voraus.
 
-Mineral resource extraction from sub-planetoid-sized bodies involves challenges and provides opportunities quite distinct from those of full-fledged planets. Lacking sufficient mass to self-liquify and differentiate, asteroids can provide much easier access to some heavier elements, and lack of a gravity can make extraction for use in space much more efficient. Conversely, the limited size of each source asteroid requires fully portable self-sufficient extraction facilities. As well, the challenges of any microgravity environment must be overcome, requiring redesign of many traditional methods.
+Bergbau auf Körpern, die kleiner als Planetoiden sind, stellt andere Aufgaben und bietet andere Möglichkeiten als auf richtigen Planeten. Asteroiden haben zu wenig Masse, um zu schmelzen und sich zu schichten. Schwere Elemente sind darin oft leichter zugänglich, und ohne Schwerkraft lassen sie sich viel besser für den Weltraum abbauen. Weil jeder Asteroid klein ist, müssen die Anlagen aber tragbar sein und sich selbst versorgen, und viele herkömmliche Verfahren sind für die Mikrogravitation neu zu entwerfen.
 
 Die geringe Gravitation im niedrigen Orbit eines Planeten bietet großes Potential für einen neuartigen Aufbau von Fabriken, Ausrüstung und Techniken, die auf der Oberfläche des Planeten unmöglich wären. Feststoffe können mit minimalem Aufwand in Position gehalten werden. Flüssigkeiten und Gase treiben frei und werden nur durch die Oberflächenspannung verformt, sofern keine anderweitige Manipulation stattfindet. Die Fabrikmaschinerie kann optimal in drei Dimensionen arrangiert werden. Diese Bedingungen gewähren bei sinnvollem Einsatz einen deutlichen Anstieg der Produktion und dessen Effizienz.'''
 
@@ -11195,11 +11332,12 @@ PRO_ROBOTIC_PROD
 Automatisierung
 
 PRO_ROBOTIC_PROD_DESC
-'''Increases target [[metertype METER_INDUSTRY]] on all planets with the Industry focus by 0,05 per Population.
+'''Erhöht [[metertype METER_TARGET_INDUSTRY]] aller Planeten mit [[encyclopedia INDUSTRY_FOCUS_TITLE]] um [[value PRO_ROBOTIC_PROD_TARGET_INDUSTRY_PERPOP]] pro [[metertype METER_POPULATION]].
+Die Wirkung setzt eine Stabilität von [[value PRO_ROBOTIC_PROD_MIN_STABILITY]] voraus.
 
-Exobots vereinen auf einzigartige Weise Formschönheit und Funktionalität. Es handelt sich dabei um Roboter, die nahezu jegliche Montagearbeit erledigen können, von Elektrotechnik hin zu weitreichenden Bauarbeiten. Sie lassen sich leicht in Massen herstellen und können hervorragend in Siedlungen eingesetzt werden, die nicht die Infrastruktur und Arbeitskräfte für spezialisierte Fabriken besitzen. Jede Siedlung erhält einen Standardsatz Exobots, welche die frühe Entwicklung der Siedlung maßgeblich beschleunigen.
+Roboter für nahezu jede Arbeit, von der Elektronik bis zum Großbau, steigern die Leistung der Welten, die vor allem von der Industrie leben.
 
-Obwohl das erste grundsätzliche Design von Produkten und der Aufbau von Fabriken noch aktiv überwacht werden muss, werden durch den Abzug von Arbeitern aus der Produktion viele Engpässe beseitigt. Roboter arbeiten durchgehend und haben keine ständig steigenden Lohnansprüche. Sie sind besser für gefährliche Arbeitsbedingungen geeignet und brauchen keinen zusätzlichen Wohnraum außerhalb der Fabrik. Die ihnen zugewiesenen Aufgaben führen Roboter fehlerlos aus, zumindest aber so gut, wie sie instruiert wurden.'''
+Der Entwurf und der Aufbau der Anlagen müssen zwar noch überwacht werden, doch ohne Arbeiter in der Produktion entfallen viele Engpässe. Roboter arbeiten ohne Pause, halten gefährliche Bedingungen in der Fabrik viel besser aus und brauchen keinen zusätzlichen Wohnraum. Ihre Aufgaben erledigen sie fehlerlos, zumindest aber so gut, wie man sie angewiesen hat.'''
 
 PRO_EXOBOTS
 Exobots
@@ -11214,9 +11352,10 @@ PRO_FUSION_GEN
 Kernfusion
 
 PRO_FUSION_GEN_DESC
-'''Increases target [[metertype METER_INDUSTRY]] on planets with the Industry focus by 0,05 per Population.
+'''Erhöht [[metertype METER_TARGET_INDUSTRY]] von Planeten mit [[encyclopedia INDUSTRY_FOCUS_TITLE]] um [[value PRO_FUSION_GEN_TARGET_INDUSTRY_PERPOP]] pro [[metertype METER_POPULATION]].
+Die Wirkung setzt eine Stabilität von [[value PRO_FUSION_GEN_MIN_STABILITY]] voraus.
 
-Fusion plants, while expensive to produce and maintain, easily pay for themselves on industrialized worlds with ever increasing power demands. Reliance on old fission based nuclear plants will gradually become a thing of the past.
+Fusionskraftwerke sind teuer in Bau und Unterhalt, machen sich auf Industriewelten mit ihrem ständig wachsenden Energiebedarf aber leicht bezahlt. Die alten Kernspaltungskraftwerke gehören bald der Vergangenheit an.
 
 Explosive beziehungsweise unkontrollierte thermonukleare Reaktionen sind recht einfach auszulösen, von kleinen taktischen Sprengköpfen hin zu unvorstellbaren stellaren Höllenfeuern. Kontrollierbare, stabile und in der Praxis einsetzbare Energieerzeugung ist um einiges schwieriger zu erreichen. Die Kontrolle des Fusionsprozesses bleibt nichtdestotrotz erstrebenswert, da er nahezu unbegrenzt Energie erzeugt und eventuell keine Abfallprodukte anfallen.'''
 
@@ -11230,7 +11369,7 @@ PRO_ORBITAL_GEN
 Orbitale Stromerzeugung
 
 PRO_ORBITAL_GEN_DESC
-'''Once troublesome gravity well problems are overcome, gas giants offer a unique opportunity to harvest usable energy quickly and efficiently. Methods which take advantage of the high density atmosphere and belt-zone circulation allow a significant amount of energy to be easily accrued and transported for use in nearby planets.
+'''Sind die lästigen Probleme mit der starken Schwerkraft erst überwunden, lässt sich aus Gasriesen schnell und wirksam nutzbare Energie gewinnen. Verfahren, die die dichte Atmosphäre und die Strömungen ihrer Wolkenbänder nutzen, liefern leicht große Mengen Energie für nahe Planeten.
 
 Der niedrige Orbit von Himmelskörpern ermöglicht in der Energieerzeugung im Vergleich zur Oberfläche eines Planeten zahlreiche Vorteile, wie zum Beispiel direkte Bestrahlung durch die Sonne ohne Abschwächung durch die Atmosphäre, sowie die Möglichkeit deutlich größerer Gebäude zur Energiekollektion, die bei Mikrogravitation errichtet werden können. Die erzeugte Energie kann im Orbit eingesetzt werden oder zur Versorgung der Industrie auf die Oberfläche des Planeten hinabgesendet werden. Im Orbit stehen außerdem neue Methoden der Energieumwandlung zur Verfügung, unter anderem planetare Magnetfeldkopplung, Orbitbewegungsaustausch und Reibungshitze mit der planetaren Atmosphäre, die für spezielle Anwendungen einen unschätzbaren Nutzen besitzen.'''
 
@@ -11238,17 +11377,30 @@ PRO_ADAPTIVE_AUTOMATION
 KI - Automatisierung
 
 PRO_ADAPTIVE_AUTOMATION_DESC
-'''Increases target [[metertype METER_INDUSTRY]] on all planets by 2.
+'''Erhöht [[metertype METER_TARGET_INDUSTRY]] aller Planeten um [[value PRO_ADAPTIVE_AUTO_TARGET_INDUSTRY_FLAT]].
+Die Wirkung setzt eine Stabilität von [[value PRO_ADAPTIVE_AUTO_MIN_STABILITY]] voraus.
 
-By producing automated factories that operate without direct supervision, it is possible to increase industrial output in an entirely automated facility. These factories can be built and maintained on any planet, regardless of focus, providing a bonus to industry on all worlds.
+Automatische Fabriken, die ohne unmittelbare Aufsicht arbeiten, steigern die Industrieproduktion. Sie lassen sich auf jedem Planeten bauen und betreiben, gleich welchen Fokus er hat, und nützen so der Industrie auf allen Welten.
 
 Mit zunehmender Automatisierung in der Produktion wird die Maschinerie fähig, sich ohne äußeren Einfluss selbst zu replizieren und in Stand zu halten; sie benötigt nur entsprechende Rohstoffe und eine Vorgabe, welches Produkt hergestellt werden soll. Unter der Kontrolle einer künstlichen Intelligenz kann das gesamte System lernen, planen, reagieren und sich autonom anpassen, und das ohne die lästige Ineffizienz, die durch die Unterbringung und Anstellung von Arbeitern entsteht.'''
 
 PRO_SENTIENT_AUTOMATION
 Empfindungsfähige Automatisierung
 
+PRO_SENTIENT_AUTOMATION_DESC
+'''Erhöht [[metertype METER_TARGET_INDUSTRY]] aller Planeten mit [[encyclopedia INDUSTRY_FOCUS_TITLE]] um [[value PRO_SENTIENT_AUTO_TARGET_INDUSTRY_FLAT]].
+
+Gibt für die Wirtschaft einen weiteren: [[encyclopedia ENC_POLICY_SLOTS]].
+
+Die automatischen Fabriken entwickeln sich weiter: Die künstlichen Geister, die sie steuern, können nun selbst herausfinden und entscheiden, wie sie die Ziele ihrer Besitzer am besten erreichen, noch bevor diese daran denken. Das steigert die Leistung der selbstständigen Anlagen auf allen Welten, die sich der Industrie widmen, ganz erheblich.'''
+
 PRO_NDIM_ASSMB
 N-Dimensionale Montage
+
+PRO_NDIM_ASSMB_DESC
+'''Einst die größte Furcht der N-dimensionalen Physik, jetzt ihr edelstes Ziel: absichtlich einen Riss zwischen unserem Universum und dem nächsten zu öffnen, aber in einer dimensionalen Blase, sicher getrennt von der bekannten Raumzeit. Gelingt das, ist es vergleichsweise einfach, den gewaltigen Energiestrom anzuzapfen, der durch den Riss fließt.
+
+Die Geometrie des Raums war beim Zusammenbau von Gegenständen schon immer ein großes Hindernis. In nur drei Dimensionen können Dinge nicht am selben Ort sein, und ein Raum kann nicht zugleich offen und geschlossen sein. Jenseits dieser Grenze lassen sich Teile in Taschendimensionen aus dem Weg falten, und durchgehende Leitungen führen „neben der Achse“ um andere Massen herum. Ähnlich entstehen auch Gegenstände mit weniger Dimensionen in Anordnungen, die ohne höherdimensionale Wege unmöglich wären.'''
 
 PRO_SINGULAR_GEN
 Singularitätskonstruktion
@@ -11264,9 +11416,9 @@ Nullpunktenergie
 PRO_ZERO_GEN_DESC
 '''Jede Methode der Energieerzeugung, die eine materielle Treibstoffzufuhr verwendet, wird durch das relativistische Masse-Energie Verhältnis begrenzt: selbst bei perfekter Effizienz kann nicht mehr Energie erzeugt werden, als Masse verbraucht wird. Indem man die dem Vakuum innewohnende Energie, d. h. die Nullpunktenergie, anzapft, wird eine wirklich unerschöpfliche Quelle verfügbar. Das Ausmaß der Energiegewinnung ist theoretisch unbegrenzt; einzige Einschränkung sind die verfügbaren Mittel zur Nutzung dieser Quelle.
 
-At appropriate scales and under specific conditions, matter-energy becomes a unified phenomenon. Applied at larger scales, complete control over the structure of matter and the dynamics of energy becomes possible, as does the interchange between the two. Transmutation and replication, at limited scales, become possible.  However, despite the enormous rest mass energy equivalence of matter, converting directly to energy for bulk power generation is generally less effective than comparatively simple fusion generation.
+In passendem Maßstab und unter bestimmten Bedingungen werden Materie und Energie zu einer Einheit. In größerem Maßstab lassen sich dann der Aufbau der Materie und das Verhalten der Energie völlig beherrschen und beide ineinander umwandeln. Begrenzt werden Umwandlung von Stoffen und Vervielfältigung möglich. Obwohl in ruhender Masse ungeheuer viel Energie steckt, ist die vergleichsweise einfache Kernfusion zur Stromerzeugung im Großen aber meist wirksamer als die unmittelbare Umwandlung.
 
-Previous production techniques were essentially ways to avoid or remove particularly vexing problems with manipulation of matter. None of these techniques fundamentally changed the basic method however, which was to assemble larger objects out of supplied materials, be they prefabricated subsections, or raw minerals. By converting pure energy directly into the desired material object, the need for supplied materials such as minerals or food can become greatly reduced in times of necessity.'''
+Frühere Produktionsverfahren umgingen oder beseitigten im Grunde nur besonders lästige Probleme im Umgang mit Materie. Am Prinzip änderte keines etwas: Größeres wurde aus geliefertem Material zusammengesetzt, seien es fertige Bauteile oder rohe Mineralien. Verwandelt man reine Energie unmittelbar in den gewünschten Gegenstand, werden in der Not viel weniger Lieferungen wie Mineralien oder Nahrung gebraucht.'''
 
 PRO_NEUTRONIUM_EXTRACTION
 Neutronium Extraktion
@@ -11277,11 +11429,16 @@ Der Kern eines Neutronensterns besteht aus degenerierter Neutronen Materie, die 
 CON_OUTPOST
 Außenposten
 
+CON_OUTPOST_DESC
+Die Technologie, um Stützpunkte auf Planeten und Asteroidengürteln zu errichten: [[encyclopedia OUTPOSTS_TITLE]].
+
 CON_ARCH_PSYCH
 Psychologische Architektur
 
 CON_ARCH_PSYCH_DESC
-Die Form eines Gebäudes oder Wohnraums sollte sich nicht nur an den physikalischen Einschränkungen der Baumaterialien orientieren; der psychologische Effekt auf einen Bewohner innen oder einen Betracher außen ist das, was einen Entwurf erfolgreich macht, und nicht die Stärke einer Mauer oder die Festigkeit eines Fundaments.
+'''Die Form eines Gebäudes oder Wohnraums sollte sich nicht nur an den physikalischen Einschränkungen der Baumaterialien orientieren; der psychologische Effekt auf einen Bewohner innen oder einen Betracher außen ist das, was einen Entwurf erfolgreich macht, und nicht die Stärke einer Mauer oder die Festigkeit eines Fundaments.
+
+Gibt für Soziales 1 weiteren: [[encyclopedia ENC_POLICY_SLOTS]].'''
 
 CON_ORGANIC_STRC
 Organische Gebäude
@@ -11289,7 +11446,7 @@ Organische Gebäude
 CON_ORGANIC_STRC_DESC
 '''Gebäude aus unbelebten Materialien sind funktional und gelegentlich auch elegant, und Gebäude aus organischen, aber toten Materialien sind oft simpel und günstig. Wirklich lebendige Gebäude dagegen können ohne weitere Arbeit in ihre schlussendliche Form aufgezogen werden und sich außerdem im Falle einer Beschädigung zu einem gewissen Grad selbst wieder in Stand setzen. Sie können außerdem die Bedingungen in ihren inneren Räumen regulieren oder sich während ihres Heranwachsens und auch danach an veränderliche Umweltbedingungen nach Bedarf anpassen.
 
-A shutter functions as both a solid wall and open window, according to the desire of its user. A room may be refurnished to serve an entirely new purpose, within the limits of the space available. This concept may also be extended to the actual form and structure of an entire building or city, whether mechanical or organic. Eliminating the need for demolition and rebuilding permits much greater infrastructure flexibility and efficiency. Single or isolated structures may also serve many purposes simultaneously, that would previously have required much larger and elaborate fixed designs.'''
+Ein Fensterladen ist je nach Wunsch eine feste Wand oder ein offenes Fenster. Ein Raum lässt sich im Rahmen seines Platzes für einen völlig neuen Zweck einrichten. Diese Idee gilt auch für Form und Aufbau ganzer Gebäude oder Städte, ob mechanisch oder organisch. Ohne Abriss und Neubau wird die Infrastruktur viel wandelbarer und wirksamer. Einzelne Bauwerke können auch mehreren Zwecken zugleich dienen, die früher viel größere und aufwendigere feste Bauten erfordert hätten.'''
 
 CON_ARCH_MONOFILS
 Monofilament Architektur
@@ -11307,9 +11464,9 @@ CON_FRC_ENRG_STRC
 Kraft-Energie-Strukturen
 
 CON_FRC_ENRG_STRC_DESC
-'''Increases the growth of resource meters below target value to 3 per turn, and the decay of resource meters above target value to 5 per turn.
+'''[[metertype METER_INDUSTRY]], [[metertype METER_RESEARCH]], [[metertype METER_CONSTRUCTION]] und [[metertype METER_STOCKPILE]] nähern sich um [[value FORCE_ENERGY_RATE_INCREASE]] pro Runde schneller ihrem Ziel- oder Höchstwert, nach oben wie nach unten.
 
-The flexibility and versatility of force-energy structures permits a colonies buildings to be more easily re-tooled to suit new purposes, increasing the rate at which focus changes can take effect.
+Weil Bauwerke aus Kraftfeldern so wandelbar sind, lassen sich die Gebäude einer Kolonie leichter für neue Zwecke umrüsten. Ein Fokuswechsel wirkt dadurch schneller.
 
 Wenn Kräfte und Energie so manipuliert werden können, dass sie dieselbe Funktionalität wie feste Oberflächen besitzen, gibt es keinen entscheidenden Grund dafür, physikalische Materialien zur Konstruktion von Gebäuden einzusetzen. Gebäude aus purer Energie haben zahlreiche Vorteile, wie z. B. einfacher Umbau, Widerstandsfähigkeit, Transportabilität und neuartige Designmöglichkeiten.'''
 
@@ -11317,9 +11474,9 @@ CON_CONTGRAV_ARCH
 Schwerkraft Architektur
 
 CON_CONTGRAV_ARCH_DESC
-'''Erhöht die Reichweite der [[metertype METER_SUPPLY]] auf allen Kolonien und Außenposten um 1.
+'''Erhöht die Reichweite für [[metertype METER_SUPPLY]] von Kolonien mit [[encyclopedia LOGISTICS_FOCUS_TITLE]] um 1.
 
-By installing a massive null gravity generator at a planet's core, it becomes possible to turn a planet's gravity on or off like a light switch, but in a narrow well. The planet's industry then gains all the benefits of low-G and zero-G, but without the drawbacks. Reverse gravity wells can also be created, making space launches cost practically nothing.
+Mit einem riesigen Generator für Schwerelosigkeit im Kern eines Planeten lässt sich seine Schwerkraft in einem schmalen Schacht wie mit einem Lichtschalter ein- und ausschalten. Die Industrie erhält so alle Vorteile geringer oder fehlender Schwerkraft ohne deren Nachteile. Auch umgekehrte Schwerkraft ist möglich, sodass Starts in den Weltraum fast nichts mehr kosten.
 
 Durch die perfekte Kontrolle der Orientierung und Stärke der Gravitationskraft, die auf und innerhalb eines Gebäudes wirken, können Bauten so gestaltet werden, dass sie gleichzeitig die Freiheiten der Schwerelosigkeit und den Nutzen eines definierten Oben und Unten besitzen. Das Gebäude selbst und seine Räume können jede Form im Raum einnehmen, sich über große Längen erstrecken, um sich selbst winden und willkürliche Verbindungen herstellen. Die Räume können einen nützlichen direktionalen Drift enthalten, der sich etwas oder auch völlig von den direkt angrenzender Bereichen unterscheiden kann. Eine solche Vielseitigkeit bietet ganz neue Möglichkeiten für soziale, produktive oder anderweitige Zwecke.'''
 
@@ -11333,7 +11490,9 @@ CON_TRANS_ARCH
 Transzendente Architektur
 
 CON_TRANS_ARCH_DESC
-'''Mastering advanced orbital construction techniques, scientists create methods to enable construction of the awe inspiring Megalith.
+'''Gibt für Soziales 1 weiteren: [[encyclopedia ENC_POLICY_SLOTS]].
+
+Mit fortschrittlicher Bautechnik im Orbit entwickeln Wissenschaftler Verfahren für den Bau dieses ehrfurchtgebietenden Gebäudes: [[buildingtype BLD_MEGALITH]].
 
 Der Inbegriff von Design vereint optimale Funktionalität mit Formschönheit. Ein transzendiertes Gebäude erweitert und inspiriert die Gedanken seiner Bewohner oder Betrachter - durch seine Form, Platzierung, Substanz und Integration, ob durch überwältige Größe, perfekte Hervorhebung einer Idee, Sichtweise oder das Fehlen einer solchen, oder durch bloße Einfachheit und Zweckdienlichkeit.'''
 
@@ -11346,6 +11505,15 @@ Erhöht die Bevölkerungskapazität auf allen bewohnbaren Planeten, abhängig vo
 CON_NDIM_STRC
 N-Dimensionale Gebäude
 
+CON_NDIM_STRC_DESC
+'''Erhöht [[metertype METER_TARGET_POPULATION]] aller bewohnbaren Planeten je nach Größe: ([[SZ_TINY]] +2) ([[SZ_SMALL]] +4) ([[SZ_MEDIUM]] +6) ([[SZ_LARGE]] +8) ([[SZ_HUGE]] +10).
+
+Erhöht außerdem [[metertype METER_TARGET_CONSTRUCTION]] bewohnter Planeten um 10.
+
+Wie viele Bewohner ein Planet fasst, hängt vor allem von der Umwelt und vom Platz ab. Verteilt man die grundlegende Infrastruktur auf mehrere Dimensionen, spielt der Platz fast keine Rolle mehr, und in idealer Umwelt kann die höchste Bevölkerung stark steigen.
+
+Von allen seltsamen Leistungen der angewandten Physik beeinflusst die Fähigkeit, den Raum auf sich selbst zu falten, das Bauen am unmittelbarsten. Die Möglichkeiten sind endlos, und das wörtlich: Flure führen zu ihrem Anfang zurück oder werden so verdreht, dass ihre Decke zum Boden wird. Auch von Zersiedelung kann keine Rede mehr sein, wenn beliebig viele Leute in einem beliebig kleinen Raum Platz finden, sicher untergebracht in einer benachbarten Ebene des Seins.'''
+
 SHP_GAL_EXPLO
 Galaktische Erkundung
 
@@ -11355,44 +11523,97 @@ Die Entdeckung von Interstellaren Reisen mittels Sternstraßen leitet eine neue 
 SHP_INTSTEL_LOG
 Interstellare Logistik
 
+SHP_INTSTEL_LOG_DESC
+'''Schaltet [[encyclopedia LOGISTICS_FOCUS_TITLE]] frei, der [[metertype METER_SUPPLY]] von Planeten um 3 erhöht.
+
+[[COLONY_BUILDING_TIME_DECREASE]]
+
+Schiffe gut zu versorgen, Flotten zu bewegen und sogar einzelne Schiffe im Kampf zu lenken, setzt ein gründliches Verständnis von Navigation, Aufklärung und Nachrichtengewinnung voraus.'''
+
 SHP_MIL_ROBO_CONT
 Militärische Robotersteuerung
+
+SHP_MIL_ROBO_CONT_DESC
+'''Sind noch keine schnelleren Schiffsrümpfe erforscht, verkürzt diese Technologie die Bauzeit von Koloniegebäuden, die weit von der passenden Spezies im Imperium entfernt sind.
+
+Robotersteuerung bewährt sich im Bergbau und in der Industrie. Der nächste Schritt sind militärische Roboter, die ein Raumschiff selbstständig führen. Weil sperrige Lebenserhaltung entfällt, werden Entwürfe vielseitiger. Solche Rümpfe können auch gefährliche Reparaturen ausführen, ohne Rücksicht auf die Sicherheit und die Grenzen lebender Techniker.'''
 
 SHP_SMALL_ROBO
 Kleiner Robotikrumpf
 
+SHP_SMALL_ROBO_DESC
+Fortschritte der Nanotechnik lassen Schiffsteile schrumpfen und machen einen kleineren und doch geräumigen Roboterrumpf möglich.
+
 SHP_SPACE_FLUX_BASICS
 Beeinflussung des Raumflusses
+
+SHP_SPACE_FLUX_BASICS_DESC
+Mit dieser Technologie lässt sich der Raum selbst beeinflussen, indem seine kleinsten Einheiten gedehnt oder zusammengezogen werden. Schon auf dieser einfachen Stufe entsteht daraus eine schlichte Waffe, die den Raum auf dem Weg feindlicher Schiffe verändert. Weitere Forschung macht die Wirkung auch zu einem sparsamen Antrieb.
 
 SHP_SPACE_FLUX_DRIVE
 Raumflussantrieb
 
+SHP_SPACE_FLUX_DRIVE_DESC
+Normalerweise bleiben im Weltraum nur Antriebe mit Treibmasse oder mit Feldern. In recht kleinem Maßstab kann man sich aber auch fast wie im Wasser bewegen: indem man das umgebende Medium nach hinten drückt. Dazu muss der Raum selbst beeinflusst werden. Seine kleinsten Einheiten fallen zusammen und drängen die Materie, die sie enthielten, in benachbarte Einheiten. Dieser Antrieb ist sehr sparsam, in größerem Maßstab aber gefährlich und wegen der dimensionalen Wirkungen leicht zu entdecken. Weitere Forschung zur Tarnung kann diese Störung verringern.
+
 SHP_SPACE_FLUX_BUBBLE
 Raumflussblase
+
+SHP_SPACE_FLUX_BUBBLE_DESC
+'''Sind noch keine schnelleren Schiffsrümpfe erforscht, verkürzt diese Technologie die Bauzeit von Koloniegebäuden, die weit von der passenden Spezies im Imperium entfernt sind.
+
+Normalerweise bleiben im Weltraum nur Antriebe mit Treibmasse oder mit Feldern. In recht kleinem Maßstab kann man sich aber auch fast wie im Wasser bewegen: indem man das umgebende Medium nach hinten drückt. Dazu muss der Raum selbst beeinflusst werden. Seine kleinsten Einheiten fallen zusammen und drängen die Materie, die sie enthielten, in benachbarte Einheiten. Dieser Antrieb ist sehr sparsam, in größerem Maßstab aber gefährlich und wegen der dimensionalen Wirkungen leicht zu entdecken. Weitere Forschung zur Tarnung kann diese Störung verringern. Die einfachste Bauart ist der Blasenantrieb, der einen kugelförmigen Rumpf umgibt. Aufwendigere Lösungen erlauben [[tech SHP_SPACE_FLUX_DRIVE]] und [[tech SHP_SPACE_FLUX_COMPOSITION]].'''
 
 SHP_SPACE_FLUX_COMPOSITION
 Raumfluss-Verbund
 
+SHP_SPACE_FLUX_COMPOSITION_DESC
+Biegt und dehnt man Raumflussblasen und verbindet sie mit Raumflussantrieben, entstehen spezialisierte Rümpfe für bestimmte Zwecke.
+
 SHP_CONTGRAV_MAINT
 Kontragravitative Wartung
+
+SHP_CONTGRAV_MAINT_DESC
+Ab einer bestimmten Masse muss man die Belastung wichtiger tragender Stellen eines Schiffs durch die Schwerkraft beachten. Sie halten ihr sonst nicht stand und brechen, und das Schiff wird zerstört. Nur fast ständige Wartung dieser Stellen verhindert den völligen Zusammenbruch.
 
 SHP_NANOROBO_MAINT
 Nanorobotische Wartung
 
+SHP_NANOROBO_MAINT_DESC
+Nanoroboter eignen sich nicht nur für die Produktion, sondern auch für die Wartung. Ein Rumpf mit zentral gesteuerten Naniten kann Schäden rasch beheben, sogar im Kampf. Solche Maschinen könnten organische Wesen aber kaum von einem schadhaften Rumpfteil unterscheiden. Darum eignet sich die Idee nur für automatische Rümpfe.
+
 SHP_MASSPROP_SPEC
 Spezialisierung Massenantrieb
+
+SHP_MASSPROP_SPEC_DESC
+Herkömmliche Antriebe eignen sich gut für recht kleine Massen. Nähert sich die Masse eines Schiffs aber der eines kleinen Mondes, sind sie sehr schwerfällig und verschlingen Unmengen Energie. Ein neuer Ansatz, der die Größe des Schiffs von Anfang an einbezieht, macht auch solche Riesen brauchbar beweglich.
 
 SHP_TRANSSPACE_DRIVE
 Transspatialer Antrieb
 
+SHP_TRANSSPACE_DRIVE_DESC
+'''[[COLONY_BUILDING_TIME_DECREASE]]
+
+Selbst wenn relativistische Wirkungen die Dimensionen des Raums verzerren, bleiben die raumzeitlichen Eigenschaften eines Gegenstands meist gleich. Ein Gerät, das die Raumzeit selbst durch quasi-relativistische Wirkungen verändert, ergäbe einen schnellen und unauffälligen Antrieb.'''
+
 SHP_TRANSSPACE_HULL
 Transspatialer Rumpf
+
+SHP_TRANSSPACE_HULL_DESC
+'''[[shiphull SH_TRANSSPATIAL]] ist ein Nebenprodukt der Entwicklung von [[tech SHP_TRANSSPACE_DRIVE]].
+Wer mit gekrümmter Raumzeit und anderer neuester Technik experimentiert, braucht ein billiges, entbehrliches Schiff, an dem sich Prototypen erproben lassen.'''
 
 SHP_MIDCOMB_LOG
 Logistik im Gefecht
 
+SHP_MIDCOMB_LOG_DESC
+Sind interstellare Flotten erst alltäglich, ist es recht einfach, Personal und Material auszutauschen, solange keine Feinde in der Nähe sind. Im Kampf aber, wo ein solcher Austausch große Vorteile bringen könnte, ist er schwer abzustimmen, weil sich die Lage jederzeit ändern kann. Eine einzige bewegliche Leitstelle macht es möglich, den Nachschub mitten im Kampf zu regeln.
+
 SHP_ASTEROID_HULLS
 Asteroidenrümpfe
+
+SHP_ASTEROID_HULLS_DESC
+Statt einen Rumpf von Grund auf zu bauen, ist es viel einfacher, einen vorhandenen Himmelskörper dafür herzurichten. Solche Schiffe sind sehr billig und können sich außerdem zwischen anderen Asteroiden vor feindlichen Schiffen verbergen.
 
 SHP_HEAVY_AST_HULL
 Schwere Asteroidenrümpfe
@@ -11403,50 +11624,100 @@ Erlaubt den Bau größerer Asteroidenrümpfe
 SHP_ASTEROID_REFORM
 Umformung von Asteroiden
 
+SHP_ASTEROID_REFORM_DESC
+Durch fortschrittliche Verarbeitung von Asteroiden entsteht eine Steinpanzerung, die so billig ist wie Bleipanzerung, aber haltbarer.
+
 SHP_MONOMOLEC_LATTICE
 Monomolekulares Gitter
+
+SHP_MONOMOLEC_LATTICE_DESC
+Asteroidenrümpfe lassen sich verstärken und panzern, doch der Stoff, aus dem die meisten Asteroiden bestehen, bleibt schwächer als moderne Legierungen. Ordnet man aber die Moleküle des Gesteins selbst zu einem Kristallgitter, wird es um ein Vielfaches fester, und es entstehen Asteroidenrümpfe von bisher unmöglicher Stärke.
 
 SHP_MULTICELL_CAST
 Mehrzelliger Guss
 
+SHP_MULTICELL_CAST_DESC
+Selbst leblos ist organisches Material viel vielseitiger als gewöhnliches. Ein nicht lebendes, mehrzelliges Schiff hätte einige Vorteile organischer Stoffe ohne die üblichen Unannehmlichkeiten organischen Lebens.
+
 SHP_FRC_ENRG_COMP
 Kraft-Energie Kompression
+
+SHP_FRC_ENRG_COMP_DESC
+Um Energie zu nutzen, muss sie normalerweise als Materie vorliegen, damit sie sich speichern und bei Bedarf freisetzen lässt. Reine Energie, gespeichert im Gewebe der Raumzeit selbst, wäre vielseitiger als jeder Stoff, lässt sich ohne fortschrittliche Kraftfelder aber nicht festhalten.
 
 SHP_ENRG_FRIGATE
 Militärische Energieverdichtung
 
+SHP_ENRG_FRIGATE_DESC
+Mit fortschrittlichen Kraftfeldern lassen sich Energie und Materie zu Kriegsschiffen verbinden. Für größere Stückzahlen braucht es aber ungeheure Mengen Energie.
+
 SHP_QUANT_ENRG_MAG
 Quantenenergie-Verstärkung
+
+SHP_QUANT_ENRG_MAG_DESC
+'''[[COLONY_BUILDING_TIME_DECREASE]]
+
+Wegen der Quantenunschärfe kann ein Teilchen willkürlich etwas Energie gewinnen, und neue Teilchen können kurz entstehen. Wer solche Schwankungen der Quantenenergie erkennt und verstärkt, kann die Leistung eines Energierumpfs enorm steigern.'''
 
 SHP_ENRG_BOUND_MAN
 Beeinflussung von Energiegrenzen
 
+SHP_ENRG_BOUND_MAN_DESC
+Ob gebaut, gewachsen oder aus Vorhandenem umgeformt: Schiffe aus Materie brauchen einen sinnvollen, aufeinander abgestimmten Aufbau, um überhaupt etwas zu taugen. Reine Energie kennt solche Grenzen nicht. Ein Rumpf aus reiner Energie kann jede beliebige Form annehmen, so unpraktisch sie aus Materie auch wäre.
+
 SHP_SOLAR_CONT
 Solarer Einschluss
+
+SHP_SOLAR_CONT_DESC
+Ein Rumpf aus reiner Energie ist viel wandelbarer als ein fester, kann aber die in Materie gespeicherte Energie nicht nutzen. Könnte man dagegen einen Rumpf aus überhitzten Gasen zusammenhalten, in denen ständig eine sich selbst erhaltende Kernfusion abläuft, entfielen die Grenzen reiner Energie ebenso wie die fester Materie.
 
 SHP_KRILL_SPAWN
 Krillbrüter
 
+SHP_KRILL_SPAWN_DESC
+Schaltet das Schiffsteil [[shippart SP_KRILL_SPAWNER]] frei, durch das in Systemen mit Asteroidengürteln wilder Weltraumkrill erscheint.
+
 SHP_DOMESTIC_MONSTER
 Gezähmte Megafauna
+
+SHP_DOMESTIC_MONSTER_DESC
+Auch die riesigen, fremdartigen Weltraummonster, die auf den Sternstraßen ziehen, lassen sich mit den bewährten Künsten der Zähmung abrichten. Kolonien oder Außenposten an Monsternestern können gezähmte Monster aufziehen.
 
 SHP_ENDOCRINE_SYSTEMS
 Hormonsysteme der Megafauna
 
+SHP_ENDOCRINE_SYSTEMS_DESC
+Das Studium der Hormonsysteme raumfahrender Lebewesen erlaubt es, die inneren Strukturen organischer Schiffe zu erweitern.
+
 SHP_MONOCELL_EXP
 Einzellige Ausdehnung
+
+SHP_MONOCELL_EXP_DESC
+Mehrzellige Lebewesen leben meist länger als einzellige, weil ihre Zellen spezialisiert und aufeinander angewiesen sind. Mit der richtigen Technik lassen sich diese Vorzüge aber auch auf einen riesigen Einzeller übertragen, der dadurch im Kampf brauchbar wird.
 
 SHP_CONT_SYMB
 Künstliche Symbiose
 
+SHP_CONT_SYMB_DESC
+Jeder Schiffsrumpf lebt mit seinen Erbauern in Symbiose: Sie bringen ihn hervor und erhalten ihn, und er erfüllt seine Aufgaben. Das ist aber nur eine Symbiose des Verhaltens. Durch sorgfältige Planung kann ein organisches Schiff mit seiner Mannschaft auch biologisch in Symbiose leben, wobei jeder dem anderen das Lebensnotwendige gibt.
+
 SHP_CONT_BIOADAPT
 Gesteuerte gefräßige Bioanpassung
+
+SHP_CONT_BIOADAPT_DESC
+Ohne genaue Kenntnis seiner Verhaltensmuster lässt sich kaum verlässlich vorhersagen, was ein Lebewesen tun wird. Setzt man es während seiner Entwicklung hartem Wettbewerb aus, lassen sich diese Muster beeinflussen, stärken und im Krieg wirksam nutzen.
 
 SHP_BIOADAPTIVE_SPEC
 Bioneurale Spezialisierung
 
+SHP_BIOADAPTIVE_SPEC_DESC
+Entwickelt eine Spezies geistige Fähigkeiten, unterliegen jene, deren Geist nicht ganz auf ihren Körper abgestimmt ist, denen, bei denen er es ist. Darum passt der Geist aller natürlich entstandenen Lebensformen fast ideal zu ihrem Körper. Bei künstlichen Lebensformen ist das nicht sicher, und oft bleibt ihr Potenzial wegen feiner Unverträglichkeiten zwischen Geist und Körper ungenutzt. Passt man die Nervenmuster an die Körperform an, verschwinden sie.
+
 SPY_ROOT_DECEPTION
 Täuschung
+
+SPY_ROOT_DECEPTION_DESC
+Die Kunst der Täuschung liegt nicht jeder Spezies, doch es kann äußerst nützlich sein, die Wahrheit verbergen zu können.
 
 SPY_DECEPTION_EMPTY_SPACE_PENALTY
 Auffällig im leeren Raum
@@ -11572,17 +11843,39 @@ Auf einem Planeten gibt es immer die festgelegte Referenzrichtung "hoch"; bei Mi
 CON_CONC_CAMP
 Arbeitslager
 
+CON_CONC_CAMP_DESC
+Wer sich zu Tode arbeiten soll, leistet meist Widerstand und findet Mitgefühl und Hilfe bei Außenstehenden. Gebäude, die mit Bedacht so entworfen sind, dass sie draußen das Gerechtigkeitsgefühl ersticken und drinnen Wertlosigkeit und Unterwerfung vermitteln, machen Konzentrationslager möglich, ohne dass ein Aufstand zu befürchten ist.
+
 CON_FRC_ENRG_CAMO
 Kraft-Energie-Tarnung
+
+CON_FRC_ENRG_CAMO_DESC
+'''Erhöht [[metertype METER_STEALTH]] aller Gebäude um 20.
+
+Gewöhnliche Bauwerke sind meist undurchsichtig und starr, weil sie aus undurchsichtigen und starren Stoffen bestehen. Ein Kraftfeld muss beides nicht dauerhaft sein und lässt sich nach Belieben ein- und ausschalten oder umfärben. Während starke Aufklärungsgeräte die meisten Gebäude schon von Weitem sehen, ist ein Bauwerk aus Kraftfeldern oder eines, das von tarnenden Kraftfeldern umgeben ist, aus großer Entfernung praktisch unsichtbar.'''
 
 CON_PLANET_DRIVE
 Planetarer Sternenantrieb
 
+CON_PLANET_DRIVE_DESC
+Planeten in den äußersten Systemen eines Imperiums sind oft durch feindliche Flotten gefährdet, obwohl sie äußerst wertvolle Rohstoffe und Besonderheiten bergen können. Gibt man einem ganzen Planeten die Mittel, eine Sternstraße zu öffnen und zu befahren, lässt er sich in der Not an einen sichereren Ort bringen.
+
 CON_STARGATE
 Sternentor
 
+CON_STARGATE_DESC
+Besonders in großen Imperien müssten Schiffe oft schneller an einen Verteidigungsort, als es möglich ist. Eine Krümmung zwischen zwei oder mehr Punkten der Raumzeit bringt Schiffe bei Bedarf sogar quer durch ein ganzes Imperium und erlaubt neue Strategien für Angriff und Verteidigung.
+
 CON_ART_PLANET
 Künstlicher Planet
+
+CON_ART_PLANET_DESC
+'''Gasriesen und Asteroidengürtel bieten einzigartige Möglichkeiten, nicht nur als Quelle wertvoller und manchmal äußerst seltener Rohstoffe, sondern selbst als Rohstoff für künstliche Planeten. Diese wären neue Produktionsstätten in bisher leeren oder ganz belegten Systemen. Beim Bau lassen sich außerdem wichtige Eigenschaften ändern oder hinzufügen, etwa Größe und Umwelt oder bestimmte Besonderheiten.
+
+Für sich allein erlaubt die Technologie nur das einfache Gebäude [[buildingtype BLD_ART_PLANET]]. Hat das Imperium auch [[tech GRO_GAIA_TRANS]], kann es [[buildingtype BLD_ART_PARADISE_PLANET]] bauen, mit [[tech PRO_EXOBOTS]] auch [[buildingtype BLD_ART_FACTORY_PLANET]].'''
+
+CON_PALACE_EXCLUDE_DESC
+Sorgt dafür, dass ein Imperium immer nur einen imperialen Palast hat. Reiße einen alten Palast ab, bevor ein neuer gebaut wird.
 
 GRO_SUBTER_HAB
 Unterirdische Wohnanlagen
@@ -11614,6 +11907,14 @@ Ermöglicht Terraforming
 GRO_REMOTE_TERRAFORM
 Fern-Terraforming
 
+GRO_REMOTE_TERRAFORM_DESC
+'''Übliches Terraforming behandelt den Planeten als Bauwerk und verändert seine Umwelt physikalisch und chemisch. Dafür muss der größte Teil des Planeten zugänglich sein, was den Nutzen meist einschränkt. Behandelt man den Planeten dagegen als Lebewesen und verändert seine Körperfunktionen indirekt, sind Verfahren mit weniger Arbeit, aber mehr Zeitaufwand möglich. So lassen sich auch Außenposten auf armseligen und feindlichen Welten umformen.
+
+[[ALL_BLD_TERRAFORM_DESC]]'''
+
+ALL_BLD_TERRAFORM_DESC
+Es gibt zwei Arten von Terraforming. [[buildingtype BLD_TERRAFORM_BEST]] wird von den Bewohnern eines Planeten gebaut und formt ihn unmittelbar in die bestmögliche Umwelt um: [[encyclopedia ENVIRONMENT_TITLE]]. Eine Reihe von Projekten mit je einer bestimmten, nahe verwandten Umwelt als Ziel ([[encyclopedia ENVIRONMENT_TITLE]]) lässt mehr Wahl und ist auch auf Außenposten möglich ([[encyclopedia OUTPOSTS_TITLE]]). Insgesamt ist die unmittelbare Umformung billiger und schneller als eine Reihe von Schritten.
+
 GRO_BIOTERROR
 Bioterroranlage
 
@@ -11626,11 +11927,17 @@ Erlaubt Terraforming aus der Ferne
 GRO_GAIA_TRANS
 Gaia-Umwandlung
 
+GRO_GAIA_TRANS_DESC
+Theoretisch lässt sich die Ökologie eines Planeten vollständig vorhersagen, wenn man das ganze Geflecht seiner biologischen Abhängigkeiten, bewusst oder nicht, in fraktalen Algorithmen abbildet. In der Praxis gelingt das nur mit einem riesigen Netz um den ganzen Planeten, dessen Programm allein die Biosphäre regelt. Dieser Rechner würde zum Gehirn einer neuen Art von Leben: eines einzigen planetaren Organismus, in dessen Gewebe intelligente Bürger leben, dem größeren Willen unterworfen.
+
 GRO_GAIA_TRANS_SHORT_DESC
 Erlaubt die Gaia-Umwandlung
 
 GRO_MEGA_ECO
 Ökologie der Megafauna
+
+GRO_MEGA_ECO_DESC
+Untersuchungen der Lebenszyklen raumfahrender Lebewesen zeigen gemeinsame Muster bei ganz verschiedenen Arten. Dieses Wissen könnte helfen, sie besser unter Kontrolle zu halten, indem man Stoffwechsel und Fortpflanzung stört.
 
 GRO_MEGA_ECO_SHORT_DESC
 Kontrolle über Monsternester
@@ -11638,25 +11945,50 @@ Kontrolle über Monsternester
 LRN_OBSERVATORY_I
 Observatorium
 
+LRN_OBSERVATORY_I_DESC
+Das Studium der Sterne, ihres Wesens und ihrer inneren und äußeren Eigenschaften verrät viel über stellare Erscheinungen und Planeten. Mit fraktalen Algorithmen lässt sich außerdem die Verteilung der Sternstraßen in der Galaxie entschlüsseln. So sind alle Sterne zu finden und zu beobachten, die auch nur indirekt mit dem bekannten Netz verbunden sind.
+
 LRN_SOLAR_MAN
 Beeinflussung von Sonnen
+
+LRN_SOLAR_MAN_DESC
+Verschiedene Arten von Sternen haben nicht nur eigene Eigenschaften und Vorzüge, sondern bringen meist auch bestimmte Planetenarten hervor. Oft bietet ein Stern den gewünschten Bonus, hat aber keine brauchbaren Planeten oder liegt ungünstig. Beeinflusst man die energiereichen Reaktionen in seinem Kern, lassen sich die natürlichen Vorgänge umkehren oder beschleunigen, und er wird bei Bedarf zu einem ganz anderen Stern.
 
 LRN_DISTRIB_THOUGHT
 Hirnrechennetzwerk
 
 LRN_DISTRIB_THOUGHT_DESC
-'''Increases target [[metertype METER_RESEARCH]] on all planets with any focus by 0,1 per Population.
+'''Erhöht [[metertype METER_TARGET_RESEARCH]] aller Planeten mit [[encyclopedia RESEARCH_FOCUS_TITLE]] je nach Entfernung zum am weitesten entfernten anderen Planeten desselben Imperiums, der ebenfalls [[encyclopedia RESEARCH_FOCUS_TITLE]] hat. Es gilt der kleinere Wert:
+• [[value DISTRIB_THOUGH_RESEARCH_SCALING]] x Quadratwurzel der Entfernung in uu zum am weitesten entfernten eigenen Planeten mit Forschungsfokus
+• [[metertype METER_CONSTRUCTION]] des Planeten x [[value DISTRIB_THOUGH_INFRA_LIMIT_SCALING]]
+Die Wirkung setzt eine Stabilität von [[value LRN_DISTRIB_THOUGHT_MIN_STABILITY]] voraus.
+
+Gibt für das Militär einen weiteren: [[encyclopedia ENC_POLICY_SLOTS]].
 
 Der Durchschnittsbürger verschwendet wortwörtlich sein Hirn, das eine der besten Rechenmaschinen des Universums darstellt. Indem sie sich durch einen simplen cybernetischen Transceiver in die untätigen Gehirne einer hinreichend großen Population einschalten, erhalten die Forschungszentren einer Welt Zugang zu günstiger, reichhaltiger Rechenleistung.'''
 
 LRN_STELLAR_TOMOGRAPHY
 Stellartomographie
 
+LRN_STELLAR_TOMOGRAPHY_DESC
+'''Erhöht [[metertype METER_TARGET_RESEARCH]] von Planeten mit [[encyclopedia RESEARCH_FOCUS_TITLE]] je nach Art des Sterns und Zahl der Planeten mit [[encyclopedia RESEARCH_FOCUS_TITLE]] im System:
+• [[STAR_BLACK]] (+[[value LRN_STELLAR_TOMO_BLACK_TARGET_RESEARCH_PERPLANET]] x Zahl der Planeten)
+• [[STAR_NEUTRON]] (+[[value LRN_STELLAR_TOMO_NEUTRON_TARGET_RESEARCH_PERPLANET]] x Zahl der Planeten)
+• [[STAR_BLUE]], [[STAR_WHITE]], [[STAR_YELLOW]], [[STAR_ORANGE]] oder [[STAR_RED]] (+[[value LRN_STELLAR_TOMO_NORMAL_STAR_TARGET_RESEARCH_PERPLANET]] x Zahl der Planeten)
+
+Ein Netz spezialisierter Satelliten kann durch Tomografie die Vorgänge tief in einem Stern abbilden. Solche Bedingungen wären sonst nur teuer zu erzeugen und eignen sich für viele Forschungsvorhaben. Seltenere Sterne nützen mehr.'''
+
 LRN_SPATIAL_DISTORT_GEN
 Weltraumverzerrung
 
+LRN_SPATIAL_DISTORT_GEN_DESC
+Wer die dimensionalen Eigenschaften einer Sternstraße beeinflusst, kann sie gezielt krümmen. Langsame Schiffe im Anflug kehren dann vielleicht in das System zurück, aus dem sie kommen, und schnellere werden erheblich aufgehalten.
+
 LRN_GATEWAY_VOID
 Tor zur Leere
+
+LRN_GATEWAY_VOID_DESC
+In einer nur vierdimensionalen Raumzeit ist die Macht des Geistes der Leere kaum zu spüren. Ein dauerhaftes Tor zu einer ungeheuren Zahl von Dimensionen setzt an einem begrenzten Ort eine gefährliche Kraft frei, die keine Unterschiede macht.
 
 LRN_ENCLAVE_VOID
 Enklave der Leere
@@ -11667,14 +11999,27 @@ Das Studium des Geistes der Leere könnte beschleunigt werden, indem man die Bev
 LRN_ART_BLACK_HOLE
 Künstliches schwarzes Loch
 
+LRN_ART_BLACK_HOLE_DESC
+Lässt man einen Stern der Farbe [[STAR_RED]] behutsam zusammenfallen, entsteht daraus ein Stern der Art [[STAR_BLACK]]. Das ist teuer und gefährlich, kann aber [[metertype METER_RESEARCH]] und [[metertype METER_INDUSTRY]] sehr nützen.
+
 LRN_PSY_DOM
 Psychogene Beherrschung
+
+LRN_PSY_DOM_DESC
+'''Übernimmt mit einer Wahrscheinlichkeit von 10% feindliche Schiffe mit nicht telepathischer Mannschaft, die im selben System sind wie ein Planet mit dem Fokus Beherrschung, außer wenn das feindliche Imperium ebenfalls [[tech LRN_PSY_DOM]] kennt. Der Fokus Beherrschung ist nur auf Planeten mit telepathischen Spezies möglich.
+
+Senkt die Wahrscheinlichkeit, dass Monster der Art [[predefinedshipdesign SM_PSIONIC_SNOWFLAKE]] Schiffe übernehmen.
+
+Es ist schwer, ein bewusstes Wesen gegen seinen Willen ganz der geistigen Kontrolle eines anderen zu unterwerfen. Verschiebt man aber die Zeit, lässt sich die geistige Kraft, die eine Bevölkerung über Stunden aufbringt, in wenigen Sekunden auf einen Einzelnen richten. Dem Drang, sich dem vereinten Geist anzuschließen, ist dann kaum zu widerstehen. Bei Megafauna scheint das nicht zu wirken; offenbar sind die Gehirne der Weltraummonster einfach zu andersartig.'''
 
 MIND_CONTROL_SHORT_DESC
 Erlaubt Gedankenkontrolle
 
 PRO_SOL_ORB_GEN
 Solare Orbitalgeneratoren
+
+PRO_SOL_ORB_GEN_DESC
+Übliche Solaranlagen nutzen nur die abgestrahlte Sonnenenergie. Generatoren in einer niedrigen Umlaufbahn um den Stern selbst können dagegen die Energie gewaltiger stellarer Erscheinungen unmittelbar anzapfen. Das bringt [[metertype METER_INDUSTRY]] einen beträchtlichen, weit reichenden Vorteil.
 
 PRO_INDUSTRY_CENTER_I
 Industriezentren
@@ -11690,6 +12035,9 @@ Industriefaktor
 SPY_LIGHTHOUSE
 Interstellarer Leuchtturm
 
+SPY_LIGHTHOUSE_DESC
+Ein kompliziertes Muster aus elektromagnetischen Impulsen und Teilchenströmen verrät, wo sich in einem System Objekte befinden. So werden selbst sehr gut getarnte Objekte beleuchtet und sind schon mit mittelmäßigen Aufklärungsgeräten zu entdecken.
+
 DEF_DEFENSE
 Planetare Verteidigung
 
@@ -11697,7 +12045,7 @@ DEF_DEFENSE_NET_1
 Planetares Abwehrnetz 1
 
 DEF_DEFENSE_NET_1_DESC
-'''Erhöht die maximale [[metertype METER_DEFENSE]] auf allen Planeten um 5.
+'''Erhöht den Höchstwert für [[metertype METER_DEFENSE]] aller Planeten um 30.
 
 Mit der galaktischen Erkundung steigt die Möglichkeit, neue Rassen zu treffen - und auch neue Feinde. Indem mehrere bewaffnete Kampfstationen in einer Umlaufbahn um den Planeten platziert werden, ist es möglich den Planeten auch ohne Schiffe zu verteidigen.'''
 
@@ -11705,132 +12053,143 @@ DEF_DEFENSE_NET_2
 Planetares Abwehrnetz 2
 
 DEF_DEFENSE_NET_2_DESC
-Erhöht die maximale [[metertype METER_DEFENSE]] auf allen Planeten um 15, zusätzlich zu [[tech DEF_DEFENSE_NET_1]].
+Erhöht den Höchstwert für [[metertype METER_DEFENSE]] aller Planeten um 90, zusätzlich zu [[tech DEF_DEFENSE_NET_1]].
 
 DEF_DEFENSE_NET_3
 Planetares Abwehrnetz 3
 
 DEF_DEFENSE_NET_3_DESC
-Erhöht die maximale [[metertype METER_DEFENSE]] auf allen Planeten um 25, zusätzlich zu allen vorhergehenden Abwehrnetzen.
+Erhöht den Höchstwert für [[metertype METER_DEFENSE]] aller Planeten um 150, zusätzlich zu den vorausgesetzten Abwehrnetzen.
 
 DEF_DEFENSE_NET_REGEN_1
 Abwehrnetz Regeneration 1
 
 DEF_DEFENSE_NET_REGEN_1_DESC
-'''Regeneriert jede Runde 10% des maximalen Wertes der planetaren [[metertype METER_DEFENSE]].
+'''Erhöht [[metertype METER_DEFENSE]] von Planeten jede Runde um 10% des Höchstwerts, bis dieser erreicht ist.
 
-Die Erforschung regenerierender Abwehrnetze ermöglicht es einem Planeten, seine Verteidungseinrichtungen am Ende jeder Runde zu reparieren. Normalerweise können sich Abwehrnetze erst regenerieren, wenn in der Runde zuvor kein planetares Bombardement stattgefunden hat.'''
+So arbeitet die Verteidigung eines Planeten in den Runden weiter, nachdem sie aus dem Orbit zerstört wurde. Sonst würde sie sich erst erholen, wenn eine Runde ohne Beschuss vergangen ist.'''
 
 DEF_DEFENSE_NET_REGEN_2
 Abwehrnetz Regeneration 2
 
 DEF_DEFENSE_NET_REGEN_2_DESC
-Regeneriert die planetare [[metertype METER_DEFENSE]] jede Runde zusätzlich um 25% des Wertes der planetaren [[metertype METER_CONSTRUCTION]].
+Erhöht [[metertype METER_DEFENSE]] von Planeten jede Runde um den größeren Wert von (i) dem 1,5-Fachen von [[metertype METER_CONSTRUCTION]] des Planeten oder (ii) dem 0,1-Fachen des Höchstwerts für [[metertype METER_DEFENSE]], bis dieser erreicht ist. Das gilt zusätzlich zu [[tech DEF_DEFENSE_NET_REGEN_1]].
 
 DEF_PLAN_BARRIER_SHLD_1
 Planetarer Schutzschild 1
 
 DEF_PLAN_BARRIER_SHLD_1_DESC
-Erhöht den maximalen [[metertype METER_SHIELD]] der Planeten um weitere 30, zusätzlich zur [[tech LRN_FORCE_FIELD]] und regeneriert den Schild jede Runde um 1 plus 25% des Wertes der planetaren [[metertype METER_CONSTRUCTION]].
+Erhöht den Höchstwert für [[metertype METER_SHIELD]] von Planeten um [[value DEF_PLAN_BARRIER_SHLD_1_MAX_SHIELD_FLAT]], zusätzlich zu [[tech LRN_FORCE_FIELD]]. Pro Runde erholen sich die Schilde um 8 plus den größeren Wert von (i) dem 2-Fachen von [[metertype METER_CONSTRUCTION]] des Planeten oder (ii) 8 (solange die Schilde nicht schon auf null sind).
 
 DEF_PLAN_BARRIER_SHLD_2
 Planetarer Schutzschild 2
 
 DEF_PLAN_BARRIER_SHLD_2_DESC
-Erhöht den maximalen [[metertype METER_SHIELD]] der Planeten um weitere 60. Die Schildregeneration pro Runde erhöht sich auf 1 plus 100% des Wertes der planetaren [[metertype METER_CONSTRUCTION]].
+Erhöht den Höchstwert für [[metertype METER_SHIELD]] von Planeten um [[value DEF_PLAN_BARRIER_SHLD_2_MAX_SHIELD_FLAT]], zusätzlich zu anderen Schildboni. Pro Runde erholen sich die Schilde um 8 plus den größeren Wert von (i) dem 8-Fachen von [[metertype METER_CONSTRUCTION]] des Planeten oder (ii) 32 (solange die Schilde nicht schon unter 24 sind).
 
 DEF_PLAN_BARRIER_SHLD_3
 Planetarer Schutzschild 3
 
 DEF_PLAN_BARRIER_SHLD_3_DESC
-Erhöht den maximalen [[metertype METER_SHIELD]] der Planeten um weitere 90. Die Schildregeneration pro Runde erhöht sich auf 1 plus 200% des Wertes der planetaren [[metertype METER_CONSTRUCTION]].
+Erhöht den Höchstwert für [[metertype METER_SHIELD]] von Planeten um [[value DEF_PLAN_BARRIER_SHLD_3_MAX_SHIELD_FLAT]], zusätzlich zu anderen Schildboni. Pro Runde erholen sich die Schilde um 8 plus den größeren Wert von (i) dem 16-Fachen von [[metertype METER_CONSTRUCTION]] des Planeten oder (ii) 72 (solange die Schilde nicht schon unter 40 sind).
 
 DEF_PLAN_BARRIER_SHLD_4
 Planetarer Schutzschild 4
 
 DEF_PLAN_BARRIER_SHLD_4_DESC
-Erhöht den maximalen [[metertype METER_SHIELD]] der Planeten um weitere 150. Die Schildregeneration pro Runde erhöht sich auf 1 plus 250% des Wertes der planetaren [[metertype METER_CONSTRUCTION]].
+Erhöht den Höchstwert für [[metertype METER_SHIELD]] von Planeten um [[value DEF_PLAN_BARRIER_SHLD_4_MAX_SHIELD_FLAT]], zusätzlich zu anderen Schildboni. Pro Runde erholen sich die Schilde um 8 plus den größeren Wert von (i) dem 20-Fachen von [[metertype METER_CONSTRUCTION]] des Planeten oder (ii) 144 (solange die Schilde nicht schon unter 72 sind).
 
 DEF_PLAN_BARRIER_SHLD_5
 Planetarer Schutzschild 5
 
 DEF_PLAN_BARRIER_SHLD_5_DESC
-Erhöht den maximalen [[metertype METER_SHIELD]] der Planeten um weitere 150. Die Schildregeneration pro Runde erhöht sich auf 1 plus 500% des Wertes der planetaren [[metertype METER_CONSTRUCTION]].
+Erhöht den Höchstwert für [[metertype METER_SHIELD]] von Planeten um [[value DEF_PLAN_BARRIER_SHLD_5_MAX_SHIELD_FLAT]], zusätzlich zu anderen Schildboni. Pro Runde erholen sich die Schilde um 8 plus den größeren Wert von (i) dem 40-Fachen von [[metertype METER_CONSTRUCTION]] des Planeten oder (ii) 256 (solange die Schilde nicht schon unter 112 sind).
 
 DEF_SYST_DEF_MINE_1
 Systemweites Minennetz 1
 
 DEF_SYST_DEF_MINE_1_DESC
-'''Reduziert die Panzerung aller feindlichen Schiffe um 2 pro Runde, wenn sie sich in Systemen mit von Ihnen bewohnten Kolonien aufhalten.
+'''Senkt [[metertype METER_STRUCTURE]] aller Schiffe feindlicher Imperien um [[value DEF_SYST_DEF_MINE_1_DAMAGE]] pro Runde, solange sie in einem System sind, in dem das Imperium mit dieser Technologie einen Planeten besitzt.
 
-Wenn keine befreundeten Schiffe in einem Planetensystem vorhanden sind, ist es ein leichtes für feindliche Schiffe, die Planeten des Systems von jeglichem Warenverkehr abzuschneiden - ohne sich in die Reichweite der planetaren Verteidigungseinrichtungen zu begeben. Ein Netzwerk aus im System verteilten Abwehrminen kann dabei helfen, diese Taktik zunichte zu machen. Feindliche Schiffe werden jede Runde, in der sie in einem mit Abwehrminen geschützten System verweilen, beschädigt.
+Sind keine befreundeten Schiffe in einem System, können feindliche es ungestört blockieren und jeden Warenverkehr unterbinden, ohne sich in die Reichweite der planetaren Verteidigung zu begeben. Ein Netz aus Minen schreckt davon ab, weil es feindliche Schiffe in jeder Runde beschädigt, die sie im System verbringen.
 
-Abwehrminen regenerieren sich vollständig jede Runde, können sich also niemals erschöpfen.'''
+Minen erneuern sich jede Runde und verbrauchen sich nicht.'''
 
 DEF_SYST_DEF_MINE_2
 Systemweites Minennetz 2
 
 DEF_SYST_DEF_MINE_2_DESC
-Reduziert die Panzerung von feindlichen Schiffen um weitere 4 pro Runde, zusätzlich zu [[tech DEF_SYST_DEF_MINE_1]].
+Verbesserung für [[tech DEF_SYST_DEF_MINE_1]]. Die Minen senken [[metertype METER_STRUCTURE]] feindlicher Schiffe nun um insgesamt [[value DEF_SYST_DEF_MINE_2_DAMAGE]] pro Runde.
 
 DEF_SYST_DEF_MINE_3
 Systemweites Minennetz 3
 
 DEF_SYST_DEF_MINE_3_DESC
-Reduziert die Panzerung von feindlichen Schiffen um weitere 8 pro Runde, zusätzlich zu allen vorhergehenden Technologien.
+Verbesserung für [[tech DEF_SYST_DEF_MINE_2]]. Die Minen senken [[metertype METER_STRUCTURE]] feindlicher Schiffe nun um insgesamt [[value DEF_SYST_DEF_MINE_3_DAMAGE]] pro Runde.
 
 DEF_ROOT_DEFENSE
 Selbstverteidigung
 
 DEF_ROOT_DEFENSE_DESC
-'''Erhöht das Maximum der [[metertype METER_TROOPS]] auf allen Planeten um 2.
+'''Erhöht auf jedem eigenen Planeten den Höchstwert für [[metertype METER_SHIELD]] um 8. In Runden ohne Angriff auf den Planeten steigt [[metertype METER_SHIELD]] um 8. Bei Spezies mit einfachen Verteidigungstruppen steigt der Höchstwert für [[metertype METER_TROOPS]] um [[value BASIC_DEFENSE_TROOPS_MAX_TROOPS_PERPOP]] pro [[metertype METER_POPULATION]].
 
-Das Konzept der 'Grundlegenden Verteidigung' ist die Basis vieler Möglichkeiten zu technologischem Fortschritt.'''
+Die Idee der Selbstverteidigung steht am Anfang vieler technischer Fortschritte.'''
 
 DEF_GARRISON_1
 Planetare Bunkeranlagen
 
 DEF_GARRISON_1_DESC
-Erhöht das Maximum der [[metertype METER_TROOPS]] auf allen Planeten um 5.
+Erhöht den Höchstwert für [[metertype METER_TROOPS]] aller Planeten um [[value GARRISON_1_MAX_TROOPS_FLAT]], unabhängig von Merkmalen der Spezies.
 
 DEF_GARRISON_2
 Ausbildung Verteidigungsmilizen
 
 DEF_GARRISON_2_DESC
-Erhöht das Maximum der [[metertype METER_TROOPS]] auf allen Planeten um 10.
+Erhöht den Höchstwert für [[metertype METER_TROOPS]] aller Planeten um [[value GARRISON_2_MAXTROOPS_PERPOP]] pro [[metertype METER_POPULATION]] (je nach Verteidigungsmerkmal der Spezies). Truppen erholen sich um weitere [[value GARRISON_2_TROOPREGEN_FLAT]] pro Runde.
 
 DEF_GARRISON_3
 Planetares Befestigungsnetzwerk
 
 DEF_GARRISON_3_DESC
-Erhöht das Maximum der [[metertype METER_TROOPS]] auf allen Planeten um 15.
+Erhöht den Höchstwert für [[metertype METER_TROOPS]] aller Planeten um [[value GARRISON_3_MAX_TROOPS_FLAT]] (unabhängig von Merkmalen der Spezies). Truppen erholen sich um weitere [[value GARRISON_3_TROOPREGEN_FLAT]] pro Runde, zusätzlich zu [[DEF_GARRISON_2]].
 
 DEF_GARRISON_4
 Planetare Schutzbrigaden
 
 DEF_GARRISON_4_DESC
-Erhöht das Maximum der [[metertype METER_TROOPS]] auf allen Planeten um 20.
+Erhöht den Höchstwert für [[metertype METER_TROOPS]] aller Planeten um [[value GARRISON_4_MAX_TROOPS_PERPOP]] pro [[metertype METER_POPULATION]] (je nach Verteidigungsmerkmal der Spezies). Truppen erholen sich um weitere [[value GARRISON_4_TROOPREGEN_FLAT]] pro Runde, zusätzlich zu [[DEF_GARRISON_3]] und [[DEF_GARRISON_2]].
 
 DEF_PLANET_CLOAK
 Planetares Tarngerät
+
+DEF_PLANET_CLOAK_DESC
+Verschiebt man Teile eines Planeten in die Raumzeit hinein und wieder heraus, lässt sich [[metertype METER_STEALTH]] enorm erhöhen.
 
 SHP_FLEET_REPAIR
 Reparatur der Flotte im Feld
 
 SHP_FLEET_REPAIR_DESC
-Allows ships within [[metertype METER_SUPPLY]] line range to repair damage at a rate of 1 per turn. Does not function immediately after battles.
+Repariert beschädigte Schiffe um 10% von [[metertype METER_STRUCTURE]] pro Runde, wenn sie im Gebiet für [[metertype METER_SUPPLY]] sind, stillstehen und in dieser Runde nicht gekämpft haben. Das gilt zusätzlich zu [[tech SHP_BASIC_DAM_CONT]].
 
 SHP_REINFORCED_HULL
 Verstärkter Rumpf
 
+SHP_REINFORCED_HULL_DESC
+'''Erhöht den Höchstwert für [[metertype METER_STRUCTURE]] aller Schiffe um [[value SHP_REINFORCED_HULL_BONUS]].
+
+Gewöhnliche Schiffsrümpfe entstehen mit fortschrittlicher Mikrogravitationsarchitektur und sehr widerstandsfähigen Stoffen. Materie setzt ihrer Stärke aber enge Grenzen. Felder, die den Rumpf zusammenhalten, machen ihn erheblich stärker.'''
+
 SHP_BASIC_DAM_CONT
 Einfache Schadenskontrolle
+
+SHP_BASIC_DAM_CONT_DESC
+Repariert beschädigte Schiffe nach und nach. [[metertype METER_STRUCTURE]] aller Schiffe steigt um 8 in jeder Runde, in der sie nicht kämpfen.
 
 SHP_ADV_DAM_CONT
 Fortschrittliche Schadenskontrolle
 
 SHP_ADV_DAM_CONT_DESC
-Repairs damaged ships by 25% of structure per turn-- not during battles.
+Repariert beschädigte Schiffe um 10% von [[metertype METER_STRUCTURE]] pro Runde, wenn sie stillstehen und in dieser Runde nicht gekämpft haben. Das gilt zusätzlich zu [[tech SHP_BASIC_DAM_CONT]] und [[tech SHP_FLEET_REPAIR]] und auch außerhalb des Gebiets für [[metertype METER_SUPPLY]].
 
 SHP_ROOT_AGGRESSION
 Aggression
@@ -11847,32 +12206,53 @@ Erlaubt die Entwicklung von Waffen zur Bombardierung von Planeten.
 SHP_FIGHTERS_1
 Jäger und Startrampen
 
+SHP_FIGHTERS_1_DESC
+'''Erlaubt den Bau von Schiffen mit Hangars und Startrampen für Jäger. Ein Schiff kann nur eine Art von Hangar haben, davon aber so viele, wie Steckplätze frei sind. Jeder [[encyclopedia PC_FIGHTER_HANGAR]] fasst höchstens eine bestimmte Zahl Jäger, die alle gleich stark sind (Fähigkeiten der Spezies und weitere Forschung können das ändern).
+
+Eine [[encyclopedia PC_FIGHTER_BAY]] startet in jeder Kampfrunde mehrere Jäger. In den folgenden Kampfrunden sind sie gültige Ziele und können selbst Schiffe und andere Jäger angreifen, aber ein einziger Treffer zerstört einen Jäger. Anders als beim [[encyclopedia DAMAGE_TITLE]] gewöhnlicher Waffen hilft Kriegsschiffen [[metertype METER_SHIELD]] nicht gegen Jäger, weil diese innerhalb der Schilde schießen.
+
+Pilotenfähigkeiten wirken bei [[FT_HANGAR_2]], [[FT_HANGAR_3]] und [[FT_HANGAR_4]] gleich: Schlechte Piloten ändern den Schaden pro Jäger um [[value BAD_PILOT_FIGHTER_DAMAGE_BONUS]], gute erhöhen ihn um [[value GOOD_PILOT_FIGHTER_DAMAGE_BONUS]], großartige um [[value GREAT_PILOT_FIGHTER_DAMAGE_BONUS]] und überragende um [[value ULTIMATE_PILOT_FIGHTER_DAMAGE_BONUS]] pro Schuss.
+Auf Jäger aus [[FT_HANGAR_1]] wirken sie nicht.
+
+Am Ende des Kampfs nehmen Träger die überlebenden Jäger wieder auf. Ist ein Träger gleich nach der Bewegung im Gebiet für [[metertype METER_SUPPLY]], füllt er seine Hangars ganz auf.'''
+
 SHP_FIGHTERS_2
 Jäger und Startrampen 2
+
+SHP_FIGHTERS_2_DESC
+Rüstet die Jäger aller Träger im Gebiet für [[metertype METER_SUPPLY]] mit Laserwaffen aus. [[encyclopedia DAMAGE_TITLE]] der Jäger aus [[shippart FT_HANGAR_2]] steigt um [[value SHP_FIGHTERS_2_FT_HANGAR_2_DAMAGE_BONUS]], aus [[shippart FT_HANGAR_3]] um [[value SHP_FIGHTERS_2_FT_HANGAR_3_DAMAGE_BONUS]] und aus [[shippart FT_HANGAR_4]] um [[value SHP_FIGHTERS_2_FT_HANGAR_4_DAMAGE_BONUS]]. Bei [[shippart FT_HANGAR_1]] fasst jeder Hangar 1 Jäger mehr, und pro [[shippart FT_BAY_1]] startet 1 mehr.
 
 SHP_FIGHTERS_3
 Jäger und Startrampen 3
 
+SHP_FIGHTERS_3_DESC
+Rüstet die Jäger aller Träger im Gebiet für [[metertype METER_SUPPLY]] mit Plasmawaffen aus. [[encyclopedia DAMAGE_TITLE]] der Jäger aus [[shippart FT_HANGAR_2]] steigt um [[value SHP_FIGHTERS_3_FT_HANGAR_2_DAMAGE_BONUS]], aus [[shippart FT_HANGAR_3]] um [[value SHP_FIGHTERS_3_FT_HANGAR_3_DAMAGE_BONUS]] und aus [[shippart FT_HANGAR_4]] um [[value SHP_FIGHTERS_3_FT_HANGAR_4_DAMAGE_BONUS]]. Bei [[shippart FT_HANGAR_1]] fasst jeder Hangar 1 Jäger mehr, und pro [[shippart FT_BAY_1]] startet 1 mehr.
+
 SHP_FIGHTERS_4
 Jäger und Startrampen 4
+
+SHP_FIGHTERS_4_DESC
+Rüstet die Jäger aller Träger im Gebiet für [[metertype METER_SUPPLY]] mit Todesstrahlen aus. [[encyclopedia DAMAGE_TITLE]] der Jäger aus [[shippart FT_HANGAR_2]] steigt um [[value SHP_FIGHTERS_4_FT_HANGAR_2_DAMAGE_BONUS]], aus [[shippart FT_HANGAR_3]] um [[value SHP_FIGHTERS_4_FT_HANGAR_3_DAMAGE_BONUS]] und aus [[shippart FT_HANGAR_4]] um [[value SHP_FIGHTERS_4_FT_HANGAR_4_DAMAGE_BONUS]]. Bei [[shippart FT_HANGAR_1]] fasst jeder Hangar 1 Jäger mehr, und pro [[shippart FT_BAY_1]] startet 1 mehr.
 
 SHP_WEAPON_1_2
 Massenkatapult 2
 
 SHP_WEAPON_1_2_DESC
-Verbessert Massenkatapulte um eine Stufe, was die Feuerkraft um 1 erhöht.
+Verbessert [[shippart SR_WEAPON_1_1]] auf allen Schiffen im Gebiet für [[metertype METER_SUPPLY]] (oder sobald sie es erreichen). Der Schaden pro Schuss beträgt dann [[value SHP_WEAPON_1_2_UPGRADED_DAMAGE]].
 
 SHP_WEAPON_1_3
 Massenkatapult 3
 
 SHP_WEAPON_1_3_DESC
-Verbessert Massenkatapulte um zwei Stufen, was die Feuerkraft um 2 erhöht.
+'''Verbessert [[shippart SR_WEAPON_1_1]] auf allen Schiffen im Gebiet für [[metertype METER_SUPPLY]] (oder sobald sie es erreichen). Der Schaden pro Schuss beträgt dann [[value SHP_WEAPON_1_3_UPGRADED_DAMAGE]].
+
+Verbessert auch [[shippart SR_WEAPON_0_1]] auf allen Schiffen im Gebiet für [[metertype METER_SUPPLY]] (oder sobald sie es erreichen). Das Teil gibt pro Kampfrunde [[value SHP_WEAPON_1_3_UPGRADE_SHOTS]] Schüsse mehr ab.'''
 
 SHP_WEAPON_1_4
 Massenkatapult 4
 
 SHP_WEAPON_1_4_DESC
-Verbessert Massenkatapulte um drei Stufen, was die Feuerkraft um 3 erhöht.
+Verbessert [[shippart SR_WEAPON_1_1]] auf allen Schiffen im Gebiet für [[metertype METER_SUPPLY]] (oder sobald sie es erreichen). Der Schaden pro Schuss beträgt dann [[value SHP_WEAPON_1_4_UPGRADED_DAMAGE]].
 
 SHP_WEAPON_2_1
 Laserwaffen
@@ -11887,7 +12267,7 @@ Laser 2
 #Laser 2
 
 SHP_WEAPON_2_2_DESC
-Verbessert Laserwaffen um eine Stufe, was die Feuerkraft um 2 erhöht.
+Verbessert [[shippart SR_WEAPON_2_1]] auf allen Schiffen im Gebiet für [[metertype METER_SUPPLY]] (oder sobald sie es erreichen). Der Schaden pro Schuss beträgt dann [[value SHP_WEAPON_2_2_UPGRADED_DAMAGE]].
 
 SHP_WEAPON_2_3
 Laser 3
@@ -11896,7 +12276,9 @@ Laser 3
 #Laser 3
 
 SHP_WEAPON_2_3_DESC
-Verbessert Laserwaffen um zwei Stufen, was die Feuerkraft um 4 erhöht.
+'''Verbessert [[shippart SR_WEAPON_2_1]] auf allen Schiffen im Gebiet für [[metertype METER_SUPPLY]] (oder sobald sie es erreichen). Der Schaden pro Schuss beträgt dann [[value SHP_WEAPON_2_3_UPGRADED_DAMAGE]].
+
+Verbessert auch [[shippart SR_WEAPON_0_1]] auf allen Schiffen im Gebiet für [[metertype METER_SUPPLY]] (oder sobald sie es erreichen). Das Teil gibt pro Kampfrunde [[value SHP_WEAPON_2_3_UPGRADE_SHOTS]] Schüsse mehr ab.'''
 
 SHP_WEAPON_2_4
 Laser 4
@@ -11905,7 +12287,7 @@ Laser 4
 #Laser 4
 
 SHP_WEAPON_2_4_DESC
-Verbessert Laserwaffen um drei Stufen, was die Feuerkraft um 6 erhöht.
+Verbessert [[shippart SR_WEAPON_2_1]] auf allen Schiffen im Gebiet für [[metertype METER_SUPPLY]] (oder sobald sie es erreichen). Der Schaden pro Schuss beträgt dann [[value SHP_WEAPON_2_4_UPGRADED_DAMAGE]].
 
 SHP_WEAPON_3_1
 Plasmakanonen
@@ -11917,19 +12299,21 @@ SHP_WEAPON_3_2
 Plasmakanone 2
 
 SHP_WEAPON_3_2_DESC
-Verbessert die Plasmakanone um eine Stufe, was die Feuerkraft um 3 erhöht.
+Verbessert [[shippart SR_WEAPON_3_1]] auf allen Schiffen im Gebiet für [[metertype METER_SUPPLY]] (oder sobald sie es erreichen). Der Schaden pro Schuss beträgt dann [[value SHP_WEAPON_3_2_UPGRADED_DAMAGE]].
 
 SHP_WEAPON_3_3
 Plasmakanone 3
 
 SHP_WEAPON_3_3_DESC
-Verbessert die Plasmakanone um zwei Stufen, was die Feuerkraft um 6 erhöht.
+'''Verbessert [[shippart SR_WEAPON_3_1]] auf allen Schiffen im Gebiet für [[metertype METER_SUPPLY]] (oder sobald sie es erreichen). Der Schaden pro Schuss beträgt dann [[value SHP_WEAPON_3_3_UPGRADED_DAMAGE]].
+
+Verbessert auch [[shippart SR_WEAPON_0_1]] auf allen Schiffen im Gebiet für [[metertype METER_SUPPLY]] (oder sobald sie es erreichen). Das Teil gibt pro Kampfrunde [[value SHP_WEAPON_3_3_UPGRADE_SHOTS]] Schüsse mehr ab.'''
 
 SHP_WEAPON_3_4
 Plasmakanone 4
 
 SHP_WEAPON_3_4_DESC
-Verbessert die Plasmakanone um drei Stufen, was die Feuerkraft um 9 erhöht.
+Verbessert [[shippart SR_WEAPON_3_1]] auf allen Schiffen im Gebiet für [[metertype METER_SUPPLY]] (oder sobald sie es erreichen). Der Schaden pro Schuss beträgt dann [[value SHP_WEAPON_3_4_UPGRADED_DAMAGE]].
 
 SHP_WEAPON_4_1
 Todesstrahlen
@@ -11941,31 +12325,45 @@ SHP_WEAPON_4_2
 Todesstrahl 2
 
 SHP_WEAPON_4_2_DESC
-Verbessert den Todesstrahl um eine Stufe, was die Feuerkraft um 5 erhöht.
+Verbessert [[shippart SR_WEAPON_4_1]] auf allen Schiffen im Gebiet für [[metertype METER_SUPPLY]] (oder sobald sie es erreichen). Der Schaden pro Schuss beträgt dann [[value SHP_WEAPON_4_2_UPGRADED_DAMAGE]].
 
 SHP_WEAPON_4_3
 Todesstrahl 3
 
 SHP_WEAPON_4_3_DESC
-Verbessert den Todesstrahl um zwei Stufen, was die Feuerkraft um 10 erhöht.
+'''Verbessert [[shippart SR_WEAPON_4_1]] auf allen Schiffen im Gebiet für [[metertype METER_SUPPLY]] (oder sobald sie es erreichen). Der Schaden pro Schuss beträgt dann [[value SHP_WEAPON_4_3_UPGRADED_DAMAGE]].
+
+Verbessert auch [[shippart SR_WEAPON_0_1]] auf allen Schiffen im Gebiet für [[metertype METER_SUPPLY]] (oder sobald sie es erreichen). Das Teil gibt pro Kampfrunde [[value SHP_WEAPON_4_3_UPGRADE_SHOTS]] Schüsse mehr ab.'''
 
 SHP_WEAPON_4_4
 Todesstrahl 4
 
 SHP_WEAPON_4_4_DESC
-Verbessert den Todesstrahl um drei Stufen, was die Feuerkraft um 15 erhöht. Die ultimative Verbesserung der ultimativen Waffe.
+Verbessert [[shippart SR_WEAPON_4_1]] auf allen Schiffen im Gebiet für [[metertype METER_SUPPLY]] (oder sobald sie es erreichen). Der Schaden pro Schuss beträgt dann [[value SHP_WEAPON_4_4_UPGRADED_DAMAGE]].
 
 SHP_WEAPON_ARC_DISRUPTOR_1
 Lichtbogenstörer
 
+SHP_WEAPON_ARC_DISRUPTOR_1_DESC
+Schaltet [[shippart SR_ARC_DISRUPTOR]] und [[shippart SR_ARC_CONCENTRATOR]] frei. Der erste ist eine automatische Waffe, die mehreren Zielen geringen Schaden zufügt: [[value SR_ARC_DISRUPTOR_PART_CAPACITY]] pro Schuss. Der zweite ist eine schwerere Bauart mit mehr Einschränkungen und [[value SR_ARC_CONCENTRATOR_PART_CAPACITY]] Schaden pro Schuss, die gegen Schilde wirksamer ist.
+
 SHP_WEAPON_ARC_DISRUPTOR_2
 Lichtbogenstörer 2
+
+SHP_WEAPON_ARC_DISRUPTOR_2_DESC
+Verbessert [[shippart SR_ARC_DISRUPTOR]] und [[shippart SR_ARC_CONCENTRATOR]] auf allen Schiffen im Gebiet für [[metertype METER_SUPPLY]] (oder sobald sie es erreichen). Der Schaden pro Schuss steigt um [[value SHP_WEAPON_ARC_DISRUPTOR_2_UPGRADE_DAMAGE]] auf [[value SHP_WEAPON_ARC_DISRUPTOR_2_UPGRADED_DAMAGE]] und [[value SHP_WEAPON_ARC_DISRUPTOR_2_SR_CONCENTRATOR_UPGRADED_DAMAGE]].
 
 SHP_WEAPON_ARC_DISRUPTOR_3
 Lichtbogenstörer 3
 
+SHP_WEAPON_ARC_DISRUPTOR_3_DESC
+Verbessert [[shippart SR_ARC_DISRUPTOR]] und [[shippart SR_ARC_CONCENTRATOR]] auf allen Schiffen im Gebiet für [[metertype METER_SUPPLY]] (oder sobald sie es erreichen). Der Schaden pro Schuss steigt um [[value SHP_WEAPON_ARC_DISRUPTOR_3_UPGRADE_DAMAGE]] auf [[value SHP_WEAPON_ARC_DISRUPTOR_3_UPGRADED_DAMAGE]] und [[value SHP_WEAPON_ARC_DISRUPTOR_3_SR_CONCENTRATOR_UPGRADED_DAMAGE]].
+
 SHP_WEAPON_ARC_DISRUPTOR_4
 Lichtbogenstörer 4
+
+SHP_WEAPON_ARC_DISRUPTOR_4_DESC
+Verbessert [[shippart SR_ARC_DISRUPTOR]] und [[shippart SR_ARC_CONCENTRATOR]] auf allen Schiffen im Gebiet für [[metertype METER_SUPPLY]] (oder sobald sie es erreichen). Die Zahl der Schüsse steigt um [[value SHP_WEAPON_ARC_DISRUPTOR_4_UPGRADE_SHOTS]].
 
 SHP_ION_CANNON
 Ionenkanone
@@ -11976,8 +12374,14 @@ Schaltet das Schiffsteil Ionenkanone frei.
 SHP_WEAPON_1
 Massenkatapult
 
+SHP_WEAPON_1_DESC
+Mit dem Raumfahrtzeitalter treten Energie- und Teilchenwaffen meist an die Stelle von Geschossen. Je besser man Materie aber beherrscht, desto eher lassen sich schwere Geschosse mit relativistischer Geschwindigkeit abfeuern, tödlicher als die meisten Energiewaffen.
+
 SHP_WEAPON_4
 Todesstrahl
+
+SHP_WEAPON_4_DESC
+Ein verheerender Strahl aus äußerst schweren, energiereichen Teilchen, der tödliche Risse in die Raumzeit reißt und mit ungeheurer Energie einschlägt.
 
 SHP_PULSE_LASER
 Impulslaser
@@ -12021,11 +12425,26 @@ Nuklearrakete
 SHP_NUCLEAR_MISSILE_DESC
 Schaltet das Schiffsteil Nuklearrakete frei.
 
+SHP_NEUTRONIUM_PLATE_NUC_MIS_DESC
+Schaltet das Schiffsteil Atomrakete mit Neutroniumpanzer frei.
+
+SHP_SPECTRAL_MISSILE_DESC
+Schaltet das Schiffsteil Spektralrakete frei.
+
+SHP_NEUTRONIUM_PLATE_SPEC_MIS_DESC
+Schaltet das Schiffsteil Spektralrakete mit Neutroniumpanzer frei.
+
 SHP_MULTISPEC_SHIELD
 Multispektrale Schilde
 
+SHP_MULTISPEC_SHIELD_DESC
+Schirmt ein Schiff so gut ab, dass es in das Herz eines Sterns fliegen kann. In Systemen, deren Stern nicht von der Art [[STAR_BLACK]] oder [[STAR_NEUTRON]] ist, erhalten Schiffe einen mächtigen Bonus auf [[metertype METER_STEALTH]].
+
 SPY_DETECT_1
 Optischer Scanner
+
+SPY_DETECT_1_DESC
+Alle Kolonien beginnen das Spiel mit [[metertype METER_DETECTION]] [[value SPY_DETECT_1_RANGE]], und das Imperium hat [[encyclopedia DETECTION_TITLE]] 10. Mit dem Schiffsteil [[shippart DT_DETECTOR_1]] sehen Schiffe ebenso gut.
 
 SPY_DETECT_STELLAR_INTERFERENCE
 Störung durch Sterne
@@ -12039,38 +12458,88 @@ Dunkler Himmel ohne Hintergrund
 SPY_DETECT_2
 Aktives Radar
 
+SPY_DETECT_2_DESC
+'''Schaltet das Schiffsteil [[shippart DT_DETECTOR_2]] und das Gebäude [[buildingtype BLD_SCANNING_FACILITY]] frei, erhöht [[metertype METER_DETECTION]] aller Planeten auf [[value SPY_DETECT_2_RANGE]] und [[encyclopedia DETECTION_TITLE]] des Imperiums auf 30.
+
+Sich nur auf eintreffende elektromagnetische Strahlung zu verlassen, ist grob und unpraktisch, denn sie lässt sich verdecken oder dämpfen. Wer selbst Strahlung aussendet und die zurückkehrende auffängt, kann Ort und Geschwindigkeit vieler Objekte bestimmen.'''
+
 SPY_DETECT_3
 Neutronenscanner
+
+SPY_DETECT_3_DESC
+'''Schaltet das Schiffsteil [[shippart DT_DETECTOR_3]] frei, erhöht [[metertype METER_DETECTION]] aller Planeten auf [[value SPY_DETECT_3_RANGE]] und [[encyclopedia DETECTION_TITLE]] des Imperiums auf 50.
+
+Elektromagnetische Strahlung hat keine Ruhemasse und ist leicht zu beeinflussen. Schon wer Lichtwellen um ein Objekt herumlenkt, macht Radar fast nutzlos. Neutronenwellen statt elektromagnetischer Strahlung erlauben eine wirksamere aktive Aufklärung.'''
 
 SPY_DETECT_4
 Sensoren
 
+SPY_DETECT_4_DESC
+Schaltet das Schiffsteil [[shippart DT_DETECTOR_4]] frei, erhöht [[metertype METER_DETECTION]] aller Planeten auf [[value SPY_DETECT_4_RANGE]] und [[encyclopedia DETECTION_TITLE]] des Imperiums auf 70.
+
 SPY_DETECT_5
 Omniscanner
+
+SPY_DETECT_5_DESC
+Das Höchste an Aufklärung. Erhöht [[metertype METER_DETECTION]] aller Planeten auf [[value SPY_DETECT_5_RANGE]] und [[encyclopedia DETECTION_TITLE]] des Imperiums auf 200.
 
 SPY_STEALTH_1
 Planetarische Bedeckung
 
+SPY_STEALTH_1_DESC
+'''Gibt allen Planeten und Außenposten des Imperiums die Besonderheit [[special CLOUD_COVER_SLAVE_SPECIAL]], die [[metertype METER_STEALTH]] aller Planeten und Gebäude um 20 erhöht.
+
+Diese Technologie kostet nur halb so viel [[metertype METER_RESEARCH]], wenn [[tech SPY_STEALTH_PART_1]] schon erforscht ist oder das Imperium eine Spezies mit dem Merkmal [[encyclopedia SNEAKY_TITLE]] hat.'''
+
 SPY_STEALTH_PART_1
 Elektromagnetische Dämpfung
+
+SPY_STEALTH_PART_1_DESC
+Dämpft man die elektromagnetische Abstrahlung, wird ein Objekt für passive Aufklärung völlig unsichtbar.
 
 SPY_STEALTH_2
 Planetare Aschewolken
 
+SPY_STEALTH_2_DESC
+'''Gibt allen Planeten und Außenposten des Imperiums die Besonderheit [[special VOLCANIC_ASH_SLAVE_SPECIAL]], die [[metertype METER_STEALTH]] aller Planeten und Gebäude um 40 erhöht.
+
+Diese Technologie kostet nur halb so viel [[metertype METER_RESEARCH]], wenn [[tech SPY_STEALTH_PART_2]] schon erforscht ist oder das Imperium eine Spezies mit dem Merkmal [[encyclopedia SNEAKY_TITLE]] hat.'''
+
 SPY_STEALTH_PART_2
 Strahlungsabsorption
+
+SPY_STEALTH_PART_2_DESC
+Schon gedämpfte elektromagnetische Abstrahlung macht ein Objekt für passive Aufklärung völlig unsichtbar. Gegen aktive Aufklärung hilft das jedoch kaum. Schluckt ein Schiff deren Strahlung, statt sie zurückzuwerfen, steigt [[metertype METER_STEALTH]] erheblich.
 
 SPY_STEALTH_3
 Planetare Dimensionstarnung
 
+SPY_STEALTH_3_DESC
+'''Gibt allen Planeten und Außenposten des Imperiums die Besonderheit [[special DIM_RIFT_SLAVE_SPECIAL]], die [[metertype METER_STEALTH]] aller Planeten und Gebäude um 60 erhöht.
+
+Diese Technologie kostet nur halb so viel [[metertype METER_RESEARCH]], wenn [[tech SPY_STEALTH_PART_3]] schon erforscht ist oder das Imperium eine Spezies mit dem Merkmal [[encyclopedia SNEAKY_TITLE]] hat.'''
+
 SPY_STEALTH_PART_3
 Dimensionstarnung
+
+SPY_STEALTH_PART_3_DESC
+Mit fortschrittlicher Technik lassen sich Schiffe teilweise in Dimensionsrissen verbergen.
 
 SPY_STEALTH_4
 Planetare Phasentarnung
 
+SPY_STEALTH_4_DESC
+'''Schaltet das Schiffsteil [[shippart ST_CLOAK_4]] frei und gibt allen Planeten und Außenposten des Imperiums die Besonderheit [[special VOID_SLAVE_SPECIAL]], die [[metertype METER_STEALTH]] aller Planeten und Gebäude um 80 erhöht.
+
+Diese Technologie kostet nur halb so viel [[metertype METER_RESEARCH]], wenn das Imperium eine Spezies mit dem Merkmal [[encyclopedia SNEAKY_TITLE]] hat.
+
+Selbst das am sorgfältigsten verborgene Schiff strahlt Teilchen ab, die Kräfte übertragen. Moduliert man deren Wellen, lassen sie sich mit der Hintergrundstrahlung in Einklang bringen, was selbst hochentwickelte Aufklärung behindert.'''
+
 SHP_GRAVITIC_RESONANCE
 Gravitationsresonanz
+
+SHP_GRAVITIC_RESONANCE_DESC
+Aus der berechneten Resonanz winziger und kleiner Planeten können Schiffe mit Resonatoren einen Teil der Tarnung im System aufheben.
 
 SPY_BIOMIMESIS
 Vorbild Natur
@@ -12087,20 +12556,47 @@ Erlaubt die Produktion von [[shippart ST_COATING_GG]].
 SPY_CUSTOM_ADVISORIES
 Imperialer Nachrichtendienst
 
+SPY_CUSTOM_ADVISORIES_DESC
+'''Der imperiale Nachrichtendienst sammelt und ordnet Nachrichten aus vielen Quellen, von Spionen und einfachen Informanten bis zu amtlichen Meldungen. Das Wichtigste erscheint jede Runde als Ereignis im Lagebericht.
+
+Viele Ereignisse entstehen von selbst. Weitere lassen sich in der Datei default/scripting/custom_sitreps.py festlegen.
+(Hinweis: In einem Mehrspielerspiel bestimmen die Dateien des Servers, welche Ereignisse die Imperien erhalten.)
+Mehr über die Skriptsprache von FreeOrion, auch für solche Ereignisse, steht in unserem Wiki: http://www.freeorion.org/index.php/Free_Orion_Content_Script_(FOCS)
+Für eigene Ereignisse gibt es vier vorbereitete Bezeichnungen, damit sie zuerst aufgeführt werden:
+"[[CUSTOM_1]]"
+"[[CUSTOM_2]]"
+"[[CUSTOM_3]]"
+"[[CUSTOM_4]]"'''
+
 SHP_IMPROVED_ENGINE_COUPLINGS
 Verbesserte Antriebskupplungen
+
+SHP_IMPROVED_ENGINE_COUPLINGS_DESC
+'''[[COLONY_BUILDING_TIME_DECREASE]]
+
+Bessere Teile ergeben bessere Triebwerke.'''
 
 SHP_N_DIMENSIONAL_ENGINE_MATRIX
 N-dimensionale Antriebsmatrix
 
+SHP_N_DIMENSIONAL_ENGINE_MATRIX_DESC
+'''[[COLONY_BUILDING_TIME_DECREASE]]
+
+Die Erforschung des N-dimensionalen Subraums führte zu einer leistungsfähigeren Triebwerksmatrix.'''
+
 SHP_SINGULARITY_ENGINE_CORE
 Singularitätsantriebskern
+
+SHP_SINGULARITY_ENGINE_CORE_DESC
+'''[[COLONY_BUILDING_TIME_DECREASE]]
+
+Der kleinere Verwandte des Gebäudes [[buildingtype BLD_HYPER_DAM]] passt in Schiffe und steigert ihre Energieerzeugung gewaltig.'''
 
 SHP_DEUTERIUM_TANK
 Deuteriumtank
 
 SHP_DEUTERIUM_TANK_DESC
-Erhöht die Kapazität der Treibstofftanks etwas und schaltet das Schiffsteil [[shippart FU_RAMSCOOP]] frei.
+Kleine Verbesserung für jedes Schiffsteil [[shippart FU_BASIC_TANK]]. Erhöht die Kapazität für [[metertype METER_FUEL]] um [[value SHP_DEUTERIUM_TANK_EFFECT_MULT]] und damit die Zahl der Sprünge ohne Auftanken.
 
 SHP_DEUTERIUM_TANK_EFFECT
 Deuterium Treibstoff
@@ -12109,7 +12605,7 @@ SHP_ANTIMATTER_TANK
 Antimaterietank
 
 SHP_ANTIMATTER_TANK_DESC
-Erhöht die Kapazität der Treibstofftanks ordentlich.
+Mittlere Verbesserung für jedes Schiffsteil [[shippart FU_BASIC_TANK]]. Erhöht die Kapazität für [[metertype METER_FUEL]] um [[value SHP_ANTIMATTER_TANK_EFFECT_MULT]] und damit die Zahl der Sprünge ohne Auftanken.
 
 SHP_ZERO_POINT
 Nullpunkt-Treibstoffgenerator
@@ -12126,89 +12622,195 @@ Ein gigantisches Massenkatapult, welches sich durch die Längsachse des Schiffes
 SHP_ROOT_ARMOR
 Panzerplatten
 
+SHP_ROOT_ARMOR_DESC
+Besondere Legierungen, mit denen Schiffsrümpfe [[encyclopedia ARMOR_TITLE]] erhalten, verbessern [[metertype METER_STRUCTURE]] erheblich, vor allem im Kampf.
+
 SHP_ZORTRIUM_PLATE
 Zortrium Panzerplatten
+
+SHP_ZORTRIUM_PLATE_DESC
+Verfeinerte Verfahren für [[encyclopedia ARMOR_TITLE]] erlauben bessere und haltbarere Stoffe und damit stärkere Panzerplatten.
 
 SHP_DIAMOND_PLATE
 Diamant Panzerplatten
 
+SHP_DIAMOND_PLATE_DESC
+Fortschrittliche Verfahren schneiden [[encyclopedia ARMOR_TITLE]] aus einem einzigen riesigen künstlichen Diamanten. Das ergibt sehr haltbare Panzerplatten.
+
 SHP_XENTRONIUM_PLATE
 Xentronium Panzerplatten
+
+SHP_XENTRONIUM_PLATE_DESC
+Xentronium ist einer der haltbarsten bekannten Stoffe, aber auch sehr schwer zu verarbeiten. Wer [[encyclopedia ARMOR_TITLE]] daraus herzustellen weiß, erhält äußerst haltbare Panzerplatten.
 
 SHP_DEFLECTOR_SHIELD
 Deflektorschild
 
+SHP_DEFLECTOR_SHIELD_DESC
+'''Fortschrittliche Schiffstechnologie für [[metertype METER_SHIELD]].
+
+Verfeinerte Schildtechnik erlaubt den Bau wirksamerer Schildgeneratoren.'''
+
 SHP_PLASMA_SHIELD
 Plasmaschild
+
+SHP_PLASMA_SHIELD_DESC
+'''Sehr fortschrittliche Schiffstechnologie für [[metertype METER_SHIELD]].
+
+Verbindet man den sicheren Einschluss von Plasma mit fortschrittlichen Kraftfeldern, entsteht eine Art Plasmablase um das Raumschiff. Sie kann große Mengen an Energie, Teilchen und Geschossen aufnehmen.'''
 
 SHP_BLACKSHIELD
 Schwarzschild
 
+SHP_BLACKSHIELD_DESC
+'''Die fortschrittlichste Schiffstechnologie für [[metertype METER_SHIELD]].
+
+Schwarze Schilde heißen so, weil das geschützte Objekt aussieht, als umgäbe es eine fast undurchdringliche schwarze Kugel. Im Grunde ist ein solcher Schild eine Art Dimensionsriss um das Raumschiff, der fast alles verschluckt, was auf ihn trifft. Ihn zu durchdringen, erfordert ungeheure Mengen an Energie.'''
+
 SPY_DIST_MOD
 Verzerrungsmodulator
+
+SPY_DIST_MOD_DESC
+Alle Objekte mit Masse krümmen durch ihre Schwerkraft die Raumzeit. Andere Kräfte wie die elektromagnetische haben ähnliche geometrische Wirkungen. Verstärkt man diese an einem Ort wahllos, heben sich die Verzerrungen der Raumzeit durch Schiffe deutlich vom Hintergrund elektromagnetischer und Gravitationsstrahlung ab.
 
 SHP_ANTIMAT_TORP
 Antimaterietorpedo
 
+SHP_ANTIMAT_TORP_DESC
+Eine schnelle Rakete mit großer Reichweite, angetrieben durch [[tech SHP_SPACE_FLUX_DRIVE]] und mit einem starken Antimaterie-Sprengkopf.
+
 SHP_PLASMA_TORP
 Plasmatorpedo
+
+SHP_PLASMA_TORP_DESC
+Eine schnelle Rakete mit großer Reichweite und hervorragendem Wert für [[metertype METER_STEALTH]], angetrieben durch [[tech SHP_TRANSSPACE_DRIVE]] und mit einem verheerend starken Plasma-Sprengkopf.
 
 SHP_CAMO_AST_HULL
 Getarnter Asteroidenrumpf
 
+SHP_CAMO_AST_HULL_DESC
+Dieser Rumpf sieht genau wie ein echter Asteroid aus. Er erhält einen enormen Bonus auf [[metertype METER_STEALTH]], auf der Galaxiekarte in Systemen mit Asteroidengürtel und im Kampf, wenn er sich in einem Asteroidengürtel verbirgt.
+
 SHP_MINIAST_SWARM
 Miniasteroidenschwarm
+
+SHP_MINIAST_SWARM_DESC
+Dieser Rumpf besteht aus einem kleinen Asteroiden, von dem ein großer Teil abgebrochen wurde. Daraus entstanden viele winzige Asteroiden, die der Hauptrumpf steuert.
 
 SHP_SCAT_AST_HULL
 Verstreuter Asteroidenrumpf
 
+SHP_SCAT_AST_HULL_DESC
+Dieses Flaggschiff besteht aus mehreren großen Asteroiden. Einige bilden zusammen den Hauptrumpf, andere wurden in viele winzige Asteroiden zerbrochen, die er steuert. Sie schützen nicht nur ihn, sondern auch jedes befreundete Schiff in der Nähe: Eigene und verbündete Schiffe erhalten einen Bonus auf [[metertype METER_SHIELD]].
+
 SHP_ORG_HULL
 Organischer Rumpf
+
+SHP_ORG_HULL_DESC
+'''Sind noch keine schnelleren Schiffsrümpfe erforscht, verkürzt diese Technologie die Bauzeit von Koloniegebäuden, die weit von der passenden Spezies im Imperium entfernt sind.
+
+Dies ist die einfachste Art eines organischen Rumpfs: ein lebender Rumpf, gewachsen aus der kleinsten Einheit des Lebens.'''
 
 SHP_ENDOSYMB_HULL
 Endosymbiotischer Rumpf
 
+SHP_ENDOSYMB_HULL_DESC
+Dieser einzellige Rumpf lebt in Symbiose mit seiner Mannschaft, die in seinem Zytoplasma schwebt und ihm als Organellen dient.
+
 SHP_SENT_HULL
 Empfindungsfähiger Rumpf
+
+SHP_SENT_HULL_DESC
+'''Dieses Flaggschiff mit eigenem Bewusstsein kann hervorragend analysieren und hat ein gewaltiges Gedächtnis. So lenkt es im Kampf befreundete Schiffe und versorgt sie mit nützlichen Nachrichten und feinen taktischen Hinweisen.
+
+Imperien mit mindestens einem Schiff mit diesem Rumpf erhalten für das Militär außerdem einen weiteren: [[encyclopedia ENC_POLICY_SLOTS]].'''
 
 SHP_BIOINTERCEPTOR
 Bioabfangjäger
 
+SHP_BIOINTERCEPTOR_DESC
+Lebende Abfangjäger, die Raketen und feindliche Jäger zerstören. Viel wirksamer als gewöhnliche Abfangjäger. [[BLD_SHIPYARD_ORG_XENO_FAC_ORG_CELL_GRO_CHAMB_REQUIRED_ANY_SYSTEM]]
+
 SHP_BIOBOMBER
 Biobomber
+
+SHP_BIOBOMBER_DESC
+Lebende Bomber für Angriffe auf Schiffe und Planeten. Viel wirksamer als gewöhnliche Bomber. [[BLD_BIONEURAL_REQUIRED_ANY_SYSTEM]]
 
 SHP_NOVA_BOMB
 Novabombe
 
+SHP_NOVA_BOMB_DESC
+Die mächtigste Waffe, die je ersonnen wurde. Sie kann ein ganzes Sternsystem zerstören.
+
 SHP_DEATH_SPORE
 Todessporen
+
+SHP_DEATH_SPORE_DESC
+Schaltet das Schiffsteil [[shippart SP_DEATH_SPORE]] frei, [[SHIP_WEAPON_GRADUALLY_REDUCE]] [[ENEMY_PLANET_ORGANIC_POP]].
 
 SHP_BIOTERM
 Bioterminatoren
 
+SHP_BIOTERM_DESC
+Schaltet das Schiffsteil [[shippart SP_BIOTERM]] frei, [[SHIP_WEAPON_QUICKLY_REDUCE]] [[ENEMY_PLANET_ORGANIC_POP]].
+
 SHP_EMP
 EMP-Generator
+
+SHP_EMP_DESC
+Schaltet das Schiffsteil [[shippart SP_EMP]] frei, [[SHIP_WEAPON_GRADUALLY_REDUCE]] [[ENEMY_PLANET_ROBOTIC_POP]].
 
 SHP_EMO
 EMO-Generator
 
+SHP_EMO_DESC
+Schaltet das Schiffsteil [[shippart SP_EMO]] frei, [[SHIP_WEAPON_QUICKLY_REDUCE]] [[ENEMY_PLANET_ROBOTIC_POP]].
+
 SHP_SONIC
 Schallschockwelle
+
+SHP_SONIC_DESC
+Schaltet das Schiffsteil [[shippart SP_SONIC]] frei, [[SHIP_WEAPON_GRADUALLY_REDUCE]] [[ENEMY_PLANET_LITHIC_POP]].
 
 SHP_GRV
 Gravitonenimpuls
 
+SHP_GRV_DESC
+Schaltet das Schiffsteil [[shippart SP_GRV]] frei, [[SHIP_WEAPON_QUICKLY_REDUCE]] [[ENEMY_PLANET_LITHIC_POP]].
+
 SHP_DARK_RAY
 Dunkler Strahl
+
+SHP_DARK_RAY_DESC
+Schaltet das Schiffsteil [[shippart SP_DARK_RAY]] frei, [[SHIP_WEAPON_GRADUALLY_REDUCE]] [[ENEMY_PLANET_PHOTOTROPHIC_POP]].
 
 SHP_VOID_SHADOW
 Schatten der Leere
 
+SHP_VOID_SHADOW_DESC
+Schaltet das Schiffsteil [[shippart SP_VOID_SHADOW]] frei, [[SHIP_WEAPON_QUICKLY_REDUCE]] [[ENEMY_PLANET_PHOTOTROPHIC_POP]].
+
 SHP_CHAOS_WAVE
 Chaoswelle
 
+SHP_CHAOS_WAVE_DESC
+Schaltet das Schiffsteil [[shippart SP_CHAOS_WAVE]] frei, [[SHIP_WEAPON_QUICKLY_REDUCE]] [[ENEMY_PLANET_ANY_POP]].
+
 SPY_PLANET_STEALTH_MOD
 Tarnungsfaktoren
+
+SPY_PLANET_STEALTH_MOD_DESC
+'''Diese Einflüsse ändern [[metertype METER_STEALTH]] von Planeten:
+
+[[PLANET_STEALTH_MODIFIERS]]
+
+Die Tarnung anderer Objekte steht unter [[metertype METER_STEALTH]].'''
+
+PLANET_STEALTH_MODIFIERS
+'''• [[BASIC_PLANET_STEALTH]] gibt allen Planeten [[value PLANET_BASIC_STEALTH]] [[metertype METER_STEALTH]].
+• Je nach Spezies kann [[metertype METER_STEALTH]] einer Kolonie höher oder niedriger sein.
+• Besonderheiten zur Tarnung erhöhen [[metertype METER_STEALTH]] des Planeten. Sie entstehen vor allem durch die Erforschung von Technologien zur planetaren Tarnung.'''
 
 BASIC_PLANET_STEALTH
 Allgemeine Grundtarnung
@@ -12246,7 +12848,7 @@ PRO_INDUSTRY_CENTER_III
 Hochentwickeltes Industriezentrum
 
 PRO_INDUSTRY_CENTER_III_DESC
-Neue Erfahrungen und die Weiterentwicklung der Produktionsanlagen ermöglichen eine zusätzliche Verbesserung der industriellen Produktion. The bonus to [[metertype METER_INDUSTRY]] will be triple that provided by basic Industrial Centers.
+Neue Erfahrungen und verbesserte Anlagen steigern die Industrieproduktion weiter. Der Bonus auf [[metertype METER_INDUSTRY]] beträgt das Dreifache des einfachen Gebäudes [[buildingtype BLD_INDUSTRY_CENTER]].
 
 BLD_SUBTYPE_COLONY
 Kolonie
@@ -12268,8 +12870,14 @@ Entfernt die [[metertype METER_POPULATION]] dieses Planeten über mehrere Runden
 BLD_COLONY_INDEPENDENCE_DECREE
 Erlass zur Unabhängigkeit eines Planeten
 
+BLD_COLONY_INDEPENDENCE_DECREE_DESC
+Entlässt die Kolonie auf diesem Planeten in die Freiheit. Sie behält ihre Werte für [[metertype METER_TARGET_POPULATION]], [[metertype METER_MAX_SHIELD]], [[metertype METER_MAX_DEFENSE]] und [[metertype METER_MAX_TROOPS]]. Das Gebäude wird dabei verbraucht.
+
 BLD_ABANDON_OUTPOST
 Außenposten aufgeben
+
+BLD_ABANDON_OUTPOST_DESC
+Gibt den Außenposten auf diesem Planeten auf. Das Gebäude braucht zwei Runden, um den Abbau vorzubereiten. Danach dauert es noch eine Runde ohne Kämpfe, bis der Außenposten ganz aufgegeben ist. Das Gebäude wird dabei verbraucht, und der Planet gehört danach niemandem.
 
 BLD_OBSERVATORY
 Observatorium
@@ -12283,7 +12891,8 @@ BLD_CULTURE_ARCHIVES
 Kulturelle Archive
 
 BLD_CULTURE_ARCHIVES_DESC
-'''Erhöht [[metertype METER_TARGET_RESEARCH]] um 5 und [[metertype METER_TARGET_INDUSTRY]] um die Hälfte der [[metertype METER_POPULATION]] des Planeten.
+'''• Erhöht [[metertype METER_TARGET_RESEARCH]] um [[value BLD_CULTURE_ARCHIVES_TARGET_RESEARCH_FLAT]] und [[metertype METER_TARGET_INDUSTRY]] um [[value BLD_CULTURE_ARCHIVES_TARGET_INDUSTRY_PERPOP]] pro [[metertype METER_POPULATION]]. Das setzt eine Stabilität von [[value BLD_CULTURE_ARCHIVES_MIN_STABILITY]] voraus.
+• Gibt für Soziales einen: [[encyclopedia ENC_POLICY_SLOTS]].
 
 Speichert das über tausende von Jahren angesammelte Wissen dieses Planeten. Verbessert Produktivität in vielerlei Hinsicht.'''
 
@@ -12291,7 +12900,7 @@ BLD_CULTURE_LIBRARY
 Kulturelle Bibliothek
 
 BLD_CULTURE_LIBRARY_DESC
-'''Erhöht [[metertype METER_TARGET_RESEARCH]] um 5.
+'''Erhöht [[metertype METER_TARGET_RESEARCH]] um [[value BLD_CULTURE_LIBRARY_TARGET_RESEARCH_FLAT]]. Das setzt eine Stabilität von [[value BLD_CULTURE_LIBRARY_MIN_STABILITY]] voraus.
 
 Speichert das über tausende von Jahren angesammelte Wissen dieses Planeten.  Sollte die [[metertype METER_POPULATION]] der Eingeborenen dieses Planeten auf null fallen, wird dieses Gebäude zerstört.'''
 
@@ -12299,20 +12908,34 @@ BLD_AUTO_HISTORY_ANALYSER
 Automatischer Geschichtsauswerter
 
 BLD_AUTO_HISTORY_ANALYSER_DESC
-'''Kann nur auf Planeten gebaut werden, welche [[buildingtype BLD_CULTURE_ARCHIVES]] besitzen. Erhöht [[metertype METER_TARGET_RESEARCH]] um 5.
+'''Kann nur auf Planeten mit [[buildingtype BLD_CULTURE_ARCHIVES]] gebaut werden. Erhöht [[metertype METER_TARGET_RESEARCH]] um [[value BLD_AUTO_HISTORY_ANALYSER_TARGET_RESEARCH_FLAT]].
 
-Ein automatisiertes Forschungszentrum, welches mit enormer Rechenleistung die digitalen Archive durchforstet, um Muster, fachübergreifende Parallelen sowie verlorene oder unvollstandige Einblicke zu finden.'''
+Ein automatisches Forschungszentrum, das die digitalen Archive mit enormer Rechenleistung nach Mustern, fachübergreifenden Parallelen und verlorenen oder unvollständigen Erkenntnissen durchsucht.'''
 
 BLD_IMPERIAL_PALACE
 Imperialer Palast
 
 BLD_IMPERIAL_PALACE_DESC
-'''Erhöht Reichweite der [[metertype METER_SUPPLY]]slinie um 1, [[metertype METER_CONSTRUCTION]] um 20, [[metertype METER_DEFENSE]] um 5 sowie [[metertype METER_TROOPS]] um 3. Markiert die Heimatwelt des Imperiums.
+'''Erhöht auf dem Planeten, auf dem er steht:
+• die Reichweite für [[metertype METER_SUPPLY]] um [[value BLD_IMPERIAL_PALACE_MAX_SUPPLY_FLAT]]
+• [[metertype METER_TARGET_INFLUENCE]] um [[value BLD_IMPERIAL_PALACE_TARGET_INFLUENCE_FLAT]]
+• [[metertype METER_TARGET_CONSTRUCTION]] um [[value BLD_IMPERIAL_PALACE_TARGET_CONSTRUCTION_FLAT]]
+• [[metertype METER_DEFENSE]] um [[value BLD_IMPERIAL_PALACE_MAX_DEFENSE_FLAT]]
+• [[metertype METER_TROOPS]] um [[value BLD_IMPERIAL_PALACE_MAX_TROOPS_FLAT]]
 
-Der imperiale Palast spiegelt die Macht und das Ansehen eines Imperiums wider, und fungiert als Steuerzentrale über die Besitztümer des Imperiums.'''
+Erhöht [[metertype METER_TARGET_HAPPINESS]] um [[value BLD_IMPERIAL_PALACE_TARGET_HAPPINESS_FLAT]] auf allen Planeten des Imperiums mit derselben Spezies wie die Hauptstadt.
+
+Gibt für die Wirtschaft 1: [[encyclopedia ENC_POLICY_SLOTS]].
+
+Bestimmt die Hauptstadt des Imperiums.
+
+Der imperiale Palast spiegelt Macht und Ansehen des Imperiums wider und dient als Steuerzentrale seiner Besitztümer.'''
 
 BLD_REGIONAL_ADMIN
 Imperiale Regionalverwaltung
+
+BLD_REGIONAL_ADMIN_DESC
+Zählt wie das Gebäude [[buildingtype BLD_IMPERIAL_PALACE]] oder die Hauptstadt, wenn die Stabilität von Planeten von der Entfernung abhängt. Muss mindestens 6 Sprünge vom Palast und von jedem anderen Gebäude [[buildingtype BLD_REGIONAL_ADMIN]] des Imperiums entfernt sein. [[BUILDING_AVAILABLE_ON_OUTPOSTS]].
 
 BLD_MILITARY_COMMAND
 Militärkommando
@@ -12322,6 +12945,9 @@ BLD_MILITARY_COMMAND_DESC
 • Gibt einen weiteren für das Militär, wenn das Imperium mindestens 5 Schiffe zerstört hat: [[encyclopedia ENC_POLICY_SLOTS]].
 • Erhöht auf dem Planeten, auf dem es steht, die Höchstwerte für [[metertype METER_DEFENSE]] und, um 6, für [[metertype METER_TROOPS]].'''
 
+BLD_SUPER_TEST_DESC
+Ändert die Spezies des Planeten in Supertester. Für amtliche Testzwecke oder zum Mogeln.
+
 BLD_SHIPYARD_BASE
 Einfache Werft
 
@@ -12330,6 +12956,13 @@ Orbitale Produktionsanlage für den Bau interstellarer militärischer Raumschiff
 
 BLD_SHIPYARD_ORBITAL_DRYDOCK
 Orbitales Trockendock
+
+BLD_SHIPYARD_ORBITAL_DRYDOCK_DESC
+'''Eine Erweiterung für [[buildingtype BLD_SHIPYARD_BASE]] und Voraussetzung für einige weitere Erweiterungen der Werft. Sie repariert auch beschädigte Schiffe und stellt jede Runde [[metertype METER_STRUCTURE]] wieder her.
+
+Zu geringe [[metertype METER_HAPPINESS]] des Planeten oder ein Kampf im System kann das behindern: [[encyclopedia ORBITAL_DRYDOCK_REPAIR_TITLE]].
+
+Beim Bau eines großen interstellaren Schiffs ist es unpraktisch, große Teile mit Weltraumliften in die Umlaufbahn zu bringen. Viel praktischer ist es, die Teile in derselben Anlage im Orbit herzustellen und zusammenzubauen. Dann muss nichts besonders Schweres von der Oberfläche herauf.'''
 
 BLD_SHIPYARD_CON_NANOROBO
 Nanobot-Verarbeitungseinheit
@@ -12427,7 +13060,11 @@ BLD_LIGHTHOUSE
 Interstellarer Leuchtturm
 
 BLD_LIGHTHOUSE_DESC
-Reduziert die [[metertype METER_STEALTH]] aller Objekte im System um 30 und erhöht die [[metertype METER_SPEED]] aller verbündeten Schiffe innerhalb von 50uu um 20. [[BUILDING_AVAILABLE_ON_OUTPOSTS]] and unterstützt den Einsatz von [[buildingtype BLD_PLANET_DRIVE]]en.
+'''Senkt [[metertype METER_STEALTH]] aller Schiffe im selben System um [[value BLD_LIGHTHOUSE_IMMEDIATE_STEALTH_MALUS]]. Zusätzlich sinkt [[metertype METER_STEALTH]] aller Objekte um die Zahl der Runden, die der Leuchtturm in Betrieb ist, höchstens um [[value BLD_LIGHTHOUSE_CATALOG_STEALTH_MALUS]]. Außerdem steigt [[metertype METER_SPEED]] nicht feindlicher Schiffe, die die Runde höchstens [[value BLD_LIGHTHOUSE_SPEEDUP_DISTANCE]] uu entfernt beginnen, für diese Runde um [[value BLD_LIGHTHOUSE_SPEEDUP]]. [[BUILDING_AVAILABLE_ON_OUTPOSTS]] und kann den Einsatz dieses Gebäudes erleichtern: [[buildingtype BLD_PLANET_DRIVE]].
+
+Die Anlage sendet ein kompliziertes Muster aus elektromagnetischen Impulsen und Teilchenströmen, das verrät, wo sich im System Objekte befinden. Nach einer Weile sind alle gewöhnlichen Objekte in einem Katalog erfasst, sodass Ungewöhnliches leichter auffällt.
+
+Die Anlage selbst steht sofort im Katalog und ist sehr gut zu sehen: [[metertype METER_STEALTH]] sinkt bei ihr um [[value BLD_LIGHTHOUSE_SELF_STEALTH_MALUS]].'''
 
 BLD_LIGHTHOUSE_CATALOG_STEALTH_LABEL
 Systemkatalog des Leuchtturms
@@ -12436,7 +13073,7 @@ BLD_SCANNING_FACILITY
 Scananlage
 
 BLD_SCANNING_FACILITY_DESC
-'''Erhöht die [[metertype METER_DETECTION]] des Planeten um 75.
+'''Erhöht [[metertype METER_DETECTION]] des Planeten um [[value SCANNING_FACILITY_RANGE]].
 
 Durch die Kombination von Langstreckenscannern und Computeranalyse kann ein größerer Bereich nach Objekten abgesucht werden.'''
 
@@ -12444,29 +13081,40 @@ BLD_INDUSTRY_CENTER
 Industriezentrum
 
 BLD_INDUSTRY_CENTER_DESC
-'''Erhöht auf allen Planeten mit Industriefokus, die über die [[metertype METER_SUPPLY]]slinie verbunden sind, [[metertype METER_TARGET_INDUSTRY]] um 0,05 pro [[metertype METER_POPULATION]].
+'''Erhöht zunächst auf allen Planeten mit [[encyclopedia INDUSTRY_FOCUS_TITLE]], die durch [[metertype METER_SUPPLY]] verbunden sind, [[metertype METER_TARGET_INDUSTRY]] um [[value BLD_INDUSTRY_CENTER_1_TARGET_INDUSTRY_PERPOP]] pro [[metertype METER_POPULATION]].
+Die Wirkung setzt eine Stabilität von [[value BLD_INDUSTRY_CENTER_1_MIN_STABILITY]] voraus.
 [[NO_STACK_SUPPLY_CONNECTION_TEXT]]
 
-Die Verbesserung [[tech PRO_INDUSTRY_CENTER_II]] erhöht den Bonus auf das doppelte.
+Die Verbesserung [[tech PRO_INDUSTRY_CENTER_II]] erhöht den Bonus auf [[value BLD_INDUSTRY_CENTER_2_TARGET_INDUSTRY_PERPOP]] pro Bevölkerung und setzt eine Stabilität von [[value BLD_INDUSTRY_CENTER_2_MIN_STABILITY]] voraus.
 
-Die Verbesserung [[tech PRO_INDUSTRY_CENTER_III]] erhöht den Bonus auf das dreifache.'''
+Die Verbesserung [[tech PRO_INDUSTRY_CENTER_III]] erhöht den Bonus weiter auf [[value BLD_INDUSTRY_CENTER_3_TARGET_INDUSTRY_PERPOP]] pro Bevölkerung und setzt eine Stabilität von [[value BLD_INDUSTRY_CENTER_3_MIN_STABILITY]] voraus.'''
 
 BLD_INTERSPECIES_ACADEMY
 Spezies-InterDesign-Akademie
 
 BLD_INTERSPECIES_ACADEMY_DESC
-'''Erhöht Vorratsbildung um 10, wenn dieser Planet auf Vorrat fokussiert ist.
-Erhöht [[metertype METER_RESEARCH]] um 5, wenn dieser Planet auf Forschung fokussiert ist.
+'''Erhöht die Entnahmegrenze des imperialen Vorrats um [[value BLD_INTERSPECIES_ACADEMY_MAX_STOCKPILE_FLAT]], wenn der Planet diesen Fokus hat: [[encyclopedia STOCKPILE_FOCUS_TITLE]]. Mit [[encyclopedia RESEARCH_FOCUS_TITLE]] steigt stattdessen [[metertype METER_TARGET_RESEARCH]] um [[value BLD_INTERSPECIES_ACADEMY_TARGET_RESEARCH_FLAT]], mit [[encyclopedia INFLUENCE_FOCUS_TITLE]] [[metertype METER_TARGET_INFLUENCE]] um [[value BLD_INTERSPECIES_ACADEMY_TARGET_INFLUENCE_FLAT]].
+Der Bonus auf die Forschung setzt eine Stabilität von [[value BLD_INTERSPECIES_ACADEMY_MIN_STABILITY_RESEARCH]] voraus.
 
-Zum Entwerfen universell verwendbarer Werkzeuge ist ein Verständis der physischen Möglichkeiten anderer Spezies unabdingbar.
+Wer Werkzeuge für alle entwickeln will, muss lernen, Geräte für verschiedene Spezies zu entwerfen.
 
-Ein Imperium kann auf bis zu sechs Planeten Akademien unterhalten. Jede Akademie benötigt eine zufriedene [[metertype METER_POPULATION]] einer anderen Spezies und muss mindestens drei Sternstraßensprünge von den anderen Akademien entfernt sein.'''
+Ein Imperium kann auf bis zu sieben Planeten mit verschiedenen Spezies eine Akademie haben. Zum Bau braucht ein Planet eine Stabilität von [[value BLD_INTERSPECIES_ACADEMY_MIN_STABILITY_BUILD]] und muss mehr als drei Sprünge von der nächsten Akademie entfernt sein.'''
 
 BLD_STOCKPILING_CENTER
 Imperiales Verschränkungszentrum
 
+BLD_STOCKPILING_CENTER_DESC
+'''Erhöht [[metertype METER_STOCKPILE]] um 0,1 pro [[metertype METER_INDUSTRY]].
+
+Statt Fabriken unmittelbar zwischen Produktionsort und Heimat der Arbeiter zu verschränken, verbindet ein zentraler Knoten beliebige verschränkte Fabriken mit beliebigen verschränkten Arbeitern. Das macht die Wahl des Produktionsorts sehr flexibel.'''
+
 BLD_MEGALITH
 Megalith
+
+BLD_MEGALITH_DESC
+'''Dieses Gebäude kann nur in der Hauptstadt des Imperiums gebaut werden, wo es den Glanz des Gebäudes [[buildingtype BLD_IMPERIAL_PALACE]] noch mehrt. Alle Ressourcenwerte des Planeten erreichen ihr Ziel in einer einzigen Runde. Außerdem steigt dort [[metertype METER_TARGET_CONSTRUCTION]] um 30. Auf bewohnten Planeten des Imperiums steigt die Reichweite für [[metertype METER_SUPPLY]] um 1. Auf Planeten des Imperiums im Umkreis von zwei Sprüngen, auch auf Außenposten, steigt [[metertype METER_TROOPS]] um 10.
+
+Der Megalith ist ein ungeheuer großer Sternenkratzer mit mehreren Kilometern Durchmesser und ein Vorbild für Architekten im ganzen Imperium.'''
 
 BLD_SPACE_ELEVATOR
 Weltraumlift
@@ -12502,8 +13150,10 @@ BLD_COLLECTIVE_NET
 Kollektives Gedankennetzwerk
 
 BLD_COLLECTIVE_NET_DESC
-'''Erhöht [[metertype METER_TARGET_INDUSTRY]] auf Planeten mit Industriefokus um 0,1 pro [[metertype METER_POPULATION]] und [[metertype METER_TARGET_RESEARCH]] auf Planeten mit Forschungsfokus um 0,1 pro [[metertype METER_POPULATION]]. Sternstraßensprünge innerhalb von 200uu stören die Funktion dieses Gebäudes und negieren den Bonus.
-[[NO_STACK_SUPPLY_CONNECTION_TEXT]]
+'''• Erhöht [[metertype METER_TARGET_INDUSTRY]] von Planeten mit [[encyclopedia INDUSTRY_FOCUS_TITLE]] um [[value BLD_COLLECTIVE_NET_TARGET_INDUSTRY_PERPOP]] pro [[metertype METER_POPULATION]] und [[metertype METER_TARGET_RESEARCH]] von Planeten mit [[encyclopedia RESEARCH_FOCUS_TITLE]] um [[value BLD_COLLECTIVE_NET_TARGET_RESEARCH_PERPOP]] pro [[metertype METER_POPULATION]]. Reisen auf Sternstraßen im Umkreis von 200 uu stören das Gebäude und heben diese Boni auf.
+Die Wirkung setzt eine Stabilität von [[value BLD_COLLECTIVE_NET_MIN_STABILITY]] voraus.
+Gilt für alle Planeten des Imperiums. Mehrere dieser Gebäude wirken nicht zusammen.
+• Erhöht die höchste Stabilität durch [[policy PLC_DREAM_RECURSION]] um [[value PLC_INDOCTRINATION_STRENGTH_PER_COLLECTIVE_NET]].
 
 Durch die Übertragung des Geistes in den Cyberspace können unzählige Wesen vereint agieren und so Probleme lösen und Gedanken fassen, die einem einzelnen Wesen nicht möglich wären.'''
 
@@ -12519,8 +13169,9 @@ BLD_ENCLAVE_VOID
 Enklave der Leere
 
 BLD_ENCLAVE_VOID_DESC
-'''Erhöht [[metertype METER_TARGET_RESEARCH]] auf allen Planeten um 0,15 pro [[metertype METER_POPULATION]].
-Weitere Instanzen dieses Gebäudes haben keinen zusätzlichen Effekt.
+'''Erhöht [[metertype METER_TARGET_RESEARCH]] aller Planeten mit [[encyclopedia RESEARCH_FOCUS_TITLE]] um [[value BLD_ENCLAVE_VOID_TARGET_RESEARCH_PERPOP]] pro [[metertype METER_POPULATION]].
+Die Wirkung setzt eine Stabilität von [[value BLD_ENCLAVE_VOID_MIN_STABILITY]] voraus.
+Mehrere dieser Gebäude wirken nicht zusammen.
 
 Die Bevölkerung eines ganzen Planeten wird genetisch auf den Geist der Leere ausgerichtet und widmet sich ganz der Aufgabe, seine Weisheit dem Imperium mitzuteilen. Die Mitglieder der Enklave der Leere werden als Priester erachtet und als Vermittler höherer Weisheit. In allen wichtigen Angelegenheiten des Imperiums wird ihr Rat eingeholt. Botschafter der Enklave können auch ausgesandt werden, um bei Forschungsprojekten des Imperiums mitzuwirken.'''
 
@@ -12539,8 +13190,21 @@ Erschafft einen [[fieldtype FLD_SUBSPACE_RIFT]] mit 100uu Radius um das Gebäude
 BLD_FIELD_REPELLOR
 Feldabweiser
 
+BLD_FIELD_REPELLOR_DESC
+'''Drängt bewegliche Felder (die nicht in Systemen sind) von seinem Standort weg.
+Kann nur einmal pro Imperium gebaut werden.'''
+
 BLD_HYPER_DAM
 Hyperspatialdamm
+
+BLD_HYPER_DAM_DESC
+'''Bei Planeten mit [[encyclopedia INDUSTRY_FOCUS_TITLE]], die durch [[metertype METER_SUPPLY]] verbunden sind, aber nicht mit [[buildingtype BLD_BLACK_HOLE_POW_GEN]], steigt [[metertype METER_TARGET_INDUSTRY]] um [[value BLD_HYPER_DAM_TARGET_INDUSTRY_PERPOP]] pro [[metertype METER_POPULATION]]. Dafür sinkt dort [[metertype METER_TARGET_POPULATION]] ([[value BLD_HYPER_DAM_TARGET_POPULATION_PERSIZE]] pro Größe: [[SZ_TINY]] -1, [[SZ_SMALL]] -2, [[SZ_MEDIUM]] -3, [[SZ_LARGE]] -4, [[SZ_HUGE]] -5).
+Die Wirkung setzt eine Stabilität von [[value BLD_HYPER_DAM_MIN_STABILITY]] voraus.
+[[NO_STACK_SUPPLY_CONNECTION_TEXT]]
+
+Ein Riss im Gewebe des Universums, sicher beherrscht und nutzbar gemacht. Jeder Planet kann eigene Hyperraumdämme bauen, aber nur eine Zentrale sorgt dafür, dass das Raum-Zeit-Kontinuum der Belastung standhält. Auf allen Planeten mit solchen Dämmen treten gesundheitliche Probleme auf, außer bei einem Stern der Art [[STAR_BLACK]].
+
+Planeten, die mit [[buildingtype BLD_BLACK_HOLE_POW_GEN]] verbunden sind, bringt dieses Gebäude nichts. Es nützt aber Imperien, die keinen solchen Generator errichten können.'''
 
 BLD_SOL_ACCEL
 Solarbeschleuniger
@@ -12552,16 +13216,22 @@ BLD_SOL_ORB_GEN
 Sonnenorbitgenerator
 
 BLD_SOL_ORB_GEN_DESC
-'''Erhöht [[metertype METER_TARGET_INDUSTRY]] auf via [[metertype METER_SUPPLY]] verbundenen Planeten proportional zur [[metertype METER_POPULATION]], abhängig von der Farbe des Sterns:
-* [[STAR_BLUE]] oder [[STAR_WHITE]] (x0,15)
-* [[STAR_YELLOW]] oder [[STAR_ORANGE]] (x0,1)
-* [[STAR_RED]] (x0,05)
-[[NO_STACK_SUPPLY_CONNECTION_TEXT]] Der höchste Bonus ist gültig.
+'''Erhöht [[metertype METER_TARGET_INDUSTRY]] von Planeten mit [[encyclopedia INDUSTRY_FOCUS_TITLE]], die durch [[metertype METER_SUPPLY]] verbunden sind, pro [[metertype METER_POPULATION]] und je nach Stern im System des Gebäudes:
+• [[STAR_BLUE]] oder [[STAR_WHITE]] (x[[value BLD_SOL_ORB_GEN_BRIGHT_TARGET_INDUSTRY_PERPOP]])
+• [[STAR_YELLOW]] oder [[STAR_ORANGE]] (x[[value BLD_SOL_ORB_GEN_NORMAL_TARGET_INDUSTRY_PERPOP]])
+• [[STAR_RED]] (x[[value BLD_SOL_ORB_GEN_DIM_TARGET_INDUSTRY_PERPOP]])
+Die Wirkung setzt eine Stabilität von [[value BLD_SOL_ORB_GEN_MIN_STABILITY]] voraus.
+[[NO_STACK_SUPPLY_CONNECTION_TEXT]] Der höchste Bonus gilt.
 
 Ein elektrischer Generator in niedriger Umlaufbahn, welcher aus der Sonne, die er umkreist, Energie gewinnt. Da unterschiedliche Sterne unterschiedliche Mengen Energie abgeben, hängt die Effizienz des Generators vom Typ des Sterns ab. [[BUILDING_AVAILABLE_ON_OUTPOSTS]].'''
 
 BLD_CLONING_CENTER
 Kloncenter
+
+BLD_CLONING_CENTER_DESC
+'''Erhöht [[metertype METER_TARGET_POPULATION]] aller Planeten je nach Größe: ([[SZ_TINY]] +1) ([[SZ_SMALL]] +2) ([[SZ_MEDIUM]] +3) ([[SZ_LARGE]] +4) ([[SZ_HUGE]] +5).
+
+[[tech GRO_INDUSTRY_CLONE]] erlaubt es, Bevölkerung nach Bedarf industriell herzustellen, was sie deutlich wachsen lässt.'''
 
 BLD_TERRAFORM_BEST
 Populäre Terraformation
@@ -12626,6 +13296,9 @@ Terraformation in eine Welt, die [[PT_DESERT]] ist.
 BLD_REMOTE_TERRAFORM
 Fern-Terraforming
 
+BLD_REMOTE_TERRAFORM_DESC
+Bringt eine Welt der bevorzugten Umwelt ihrer Bewohner einen Schritt näher: [[encyclopedia ENVIRONMENT_TITLE]]. Das ist auch auf Außenposten möglich: [[encyclopedia OUTPOSTS_TITLE]].
+
 
 BLD_NEST_ERADICATOR
 Nestbeseitiger
@@ -12636,11 +13309,24 @@ Entfernt ein [[encyclopedia KRAKEN_NEST_SPECIAL]], [[encyclopedia SNOWFLAKE_NEST
 BLD_NEST_RESERVE
 Schutzgebiet für Megafauna
 
+BLD_NEST_RESERVE_DESC
+Ein Ort, der die meisten heimischen raumfahrenden Tiere davon abhält, den Planeten zu verlassen. Aus [[encyclopedia KRAKEN_NEST_SPECIAL]], [[encyclopedia SNOWFLAKE_NEST_SPECIAL]] oder [[encyclopedia JUGGERNAUT_NEST_SPECIAL]] auf dem Planeten schlüpfen seltener Tiere in den Weltraum (x[[value BLD_NEST_RESERVE_WILD_SPAWN_FACTOR]]). [[BUILDING_AVAILABLE_ON_OUTPOSTS]].
+
 BLD_NEUTRONIUM_EXTRACTOR
 Neutroniumextrahierer
 
+BLD_NEUTRONIUM_EXTRACTOR_DESC
+'''Macht dem Imperium Neutronium verfügbar. Mit dem Gebäude [[buildingtype BLD_NEUTRONIUM_FORGE]] lassen sich daraus Schiffe mit Neutroniumteilen bauen, etwa [[shippart AR_NEUTRONIUM_PLATE]].
+
+Bevor Teile daraus entstehen, muss Neutronium einem Stern der Art [[STAR_NEUTRON]] entzogen werden. Von hier wird es zu den Neutroniumschmieden im ganzen Imperium gebracht. [[BUILDING_AVAILABLE_ON_OUTPOSTS]].'''
+
 BLD_NEUTRONIUM_FORGE
 Neutroniumschmiede
+
+BLD_NEUTRONIUM_FORGE_DESC
+'''Dieses Gebäude wird am selben Ort wie [[buildingtype BLD_SHIPYARD_BASE]] gebraucht, um Schiffe mit Neutroniumteilen zu bauen.
+
+Die Verarbeitung von Neutronium erfordert eine große, spezialisierte Anlage. Darum geht das nicht auf Planeten der Art [[encyclopedia OUTPOSTS_TITLE]]. [[MACRO_NEUTRONIUM_BUILDINGS]]'''
 
 BLD_NEUTRONIUM_SYNTH
 Neutroniumsynthesierer
@@ -12654,7 +13340,9 @@ BLD_CONC_CAMP
 Konzentrationslager
 
 BLD_CONC_CAMP_DESC
-'''Reduziert [[metertype METER_POPULATION]] um 3 pro Zug, erhöht [[metertype METER_TARGET_INDUSTRY]] um das fünffache der [[metertype METER_POPULATION]] und reduziert [[metertype METER_TARGET_HAPPINESS]] auf null.
+'''Senkt [[metertype METER_POPULATION]] des Planeten ([[value BLD_CONC_CAMP_POPULATION_FLAT]] pro Runde), erhöht [[metertype METER_TARGET_INDUSTRY]] um [[value BLD_CONC_CAMP_TARGET_INDUSTRY_PERPOP]] pro [[metertype METER_POPULATION]] des Planeten und setzt [[metertype METER_INDUSTRY]] auf den Höchstwert und [[metertype METER_TARGET_HAPPINESS]] auf 0.
+
+Wird es entfernt, bleibt noch mehrere Runden lang dieses Gebäude zurück: [[buildingtype BLD_CONC_CAMP_REMNANT]].
 
 Die Einführung einer besseren Bewohnerspezies setzt das Verschwinden der ungewollten voraus. Durch ein planetenumfassendes Netzwerk von Lagern, in denen sich Insassen wortwörtlich zu Tode arbeiten, kann dieses Ziel schnell und effizient realisiert werden.'''
 
@@ -12668,26 +13356,29 @@ BLD_BLACK_HOLE_POW_GEN
 Schwarzes-Loch-Generator
 
 BLD_BLACK_HOLE_POW_GEN_DESC
-'''Erhöht auf allen via [[metertype METER_SUPPLY]] verbundenen Planeten mit Industriefokus [[metertype METER_TARGET_INDUSTRY]] um 0,2 per [[metertype METER_POPULATION]].
+'''Erhöht auf allen Planeten mit [[encyclopedia INDUSTRY_FOCUS_TITLE]], die durch [[metertype METER_SUPPLY]] verbunden sind, [[metertype METER_TARGET_INDUSTRY]] um [[value BLD_BLACK_HOLE_POW_GEN_TARGET_INDUSTRY_PERPOP]] pro [[metertype METER_POPULATION]].
+Die Wirkung setzt eine Stabilität von [[value BLD_BLACK_HOLE_POW_GEN_MIN_STABILITY]] voraus.
 [[NO_STACK_SUPPLY_CONNECTION_TEXT]]
 
-[[BUILDING_AVAILABLE_ON_OUTPOSTS]], setzt aber ein [[STAR_BLACK]] im System voraus.'''
+[[BUILDING_AVAILABLE_ON_OUTPOSTS]], aber nur in einem System mit einem Stern der Art [[STAR_BLACK]].'''
 
 BLD_PLANET_DRIVE
 Planetarer Sternenantrieb
 
 BLD_PLANET_DRIVE_DESC
-'''Ermöglicht einem Planeten die Reise zu anderen Systemen. Um einen erfolgreiche Passage zu gewährleisten, wird ein [[buildingtype BLD_LIGHTHOUSE]] innerhalb von 200uu des Zielsystems vorausgesetzt. Andernfalls besteht eine Wahrscheinlichkeit von 50%, das der Planet zerstört wird. Selbst im Idealfall ist die Reise aber noch hochgefährlich und nur die Hälfte der [[metertype METER_POPULATION]] wird den Transit überleben, unabhängig von Vorhandensein eines Leuchtturms. [[BUILDING_AVAILABLE_ON_OUTPOSTS]], benötigt aber eine Kolonie, um in Betrieb genommen zu werden.
+'''Lässt einen Planeten zwischen Sternsystemen reisen. Damit er sicher ankommt, muss vor der Reise im Umkreis von 200 uu um den Planeten ein Gebäude [[buildingtype BLD_LIGHTHOUSE]] stehen. Sonst wird er mit einer Wahrscheinlichkeit von 50% unterwegs zerstört. Gefährlich bleibt die Reise in jedem Fall: Selbst mit dem Leuchtturm überlebt nur die Hälfte von [[metertype METER_POPULATION]]. [[BUILDING_AVAILABLE_ON_OUTPOSTS]], kann aber nur auf besiedelten Planeten verwendet werden.
 
-Da manuelles Steuern nicht möglich ist, wird eine [[buildingtype BLD_PLANET_BEACON]] oder ein Schiff mit einer [[shippart SP_PLANET_BEACON]] am Zielort benötigt. Das Gebäude zerstört sich anschließend selbst, um eine spätere Weiterreise zu erlauben.
+Am anderen Ende der Sternstraße wird [[buildingtype BLD_PLANET_BEACON]] oder ein Schiff mit [[shippart SP_PLANET_BEACON]] gebraucht. Das Gebäude zerstört sich danach sofort selbst, damit der Planet später in ein anderes System weiterreisen kann.
 
-Um den Antrieb zu nutzen, muss vorher im benachbarten Zielsystem eine [[buildingtype BLD_PLANET_BEACON]] oder eine [[shippart SP_PLANET_BEACON]] platziert werden. Dann wird der Fokus des Planeten auf Planetenantrieb gesetzt, um den Transit einzuleiten. Eine Bake kann nicht im selben Zug zum Einsatz kommen, in dem sie fertiggebaut wurde beziehungsweise eingetroffen ist.'''
+So geht es: Baue im benachbarten Zielsystem [[buildingtype BLD_PLANET_BEACON]] oder schicke ein Schiff mit [[shippart SP_PLANET_BEACON]] dorthin und gib dem Planeten dann den Fokus Planetenantrieb. Der Planet wird in dieses System versetzt. Die Bake muss schon eine Runde im System sein: In der Runde, in der sie fertig wird oder das Schiff ankommt, wirkt der Antrieb nicht. Auch [[buildingtype BLD_TRANSFORMER]] kann wie dieses Gebäude wirken.
+
+[[buildingtype BLD_PLANET_BEACON]] kann nur in Systemen mit weniger als 7 Planeten gebaut werden (Gasriesen und Asteroiden zählen mit). Soll [[BLD_PLANET_DRIVE]] einen Planeten in ein volles System bringen, bleibt er unbeschadet, wo er ist, sofern im Umkreis von 200 uu [[buildingtype BLD_LIGHTHOUSE]] steht. Sonst wird er bei dem Versuch mit einer Wahrscheinlichkeit von 50% zerstört.'''
 
 BLD_PLANET_BEACON
 Planetarbake
 
 BLD_PLANET_BEACON_DESC
-'''Kennzeichnet das Ziel für den [[buildingtype BLD_PLANET_DRIVE]]. [[BUILDING_AVAILABLE_ON_OUTPOSTS]].'''
+Kennzeichnet das Ziel für [[buildingtype BLD_PLANET_DRIVE]]. Kann nur in Systemen mit weniger als 7 Planeten gebaut werden (Gasriesen und Asteroiden zählen mit). [[BUILDING_AVAILABLE_ON_OUTPOSTS]].
 
 BLD_ART_PLANET
 Künstlicher Planet
@@ -12703,6 +13394,9 @@ Wandelt einen Asteroidengürtel oder Gasriesen in einen künstlichen Planeten um
 
 BLD_ART_PARADISE_PLANET
 Künstliche Paradieswelt
+
+BLD_ART_PARADISE_PLANET_DESC
+Formt aus einem Asteroidengürtel oder Gasriesen einen künstlichen Paradiesplaneten. Aus [[PT_ASTEROIDS]] wird ein Planet der Größe [[SZ_TINY]] und der Art [[PT_BARREN]], aus [[PT_GASGIANT]] einer der Größe [[SZ_HUGE]] und der Art [[PT_BARREN]]. Der Planet erhält die Besonderheit [[special GAIA_SPECIAL]], die ihn schrittweise umformt, bis er seinen Bewohnern vollkommen entspricht. [[ARTIFICIAL_PLANET_PROCESS_LOCATION]]
 
 BLD_ART_MOON
 Künstlicher Mond
@@ -12722,6 +13416,11 @@ Versorgt einen Stern mit zusätzlichem Brennstoff, um ihn künstlich zu verjüng
 
 BLD_TRANSFORMER
 Transformator
+
+BLD_TRANSFORMER_DESC
+'''Ein vielseitiges und äußerst teures Gebäude, das wie mehrere andere wirken kann. Welche Wirkung es hat, bestimmt der Fokus des Planeten, auf dem es steht. Das nachgeahmte Gebäude muss freigeschaltet sein.
+
+Es kann wie [[buildingtype BLD_BIOTERROR_PROJECTOR]], [[buildingtype BLD_STARGATE]], [[buildingtype BLD_PLANET_DRIVE]], [[buildingtype BLD_PLANET_CLOAK]] oder [[buildingtype BLD_SPATIAL_DISTORT_GEN]] wirken, wenn das Imperium die passende Technologie hat.'''
 
 BLD_PLANET_CLOAK
 Planetares Tarngerät
@@ -12748,6 +13447,13 @@ Um das Tor zu nutzen, muss der Fokus des Startplaneten auf [[FOCUS_STARGATE_SEND
 BLD_GAS_GIANT_GEN
 Gasriesengenerator
 
+BLD_GAS_GIANT_GEN_DESC
+'''Dieses Gebäude kann nur auf einem Planeten der Art [[PT_GASGIANT]] gebaut werden. Es gibt Planeten mit [[encyclopedia INDUSTRY_FOCUS_TITLE]] im selben System einen Bonus von [[value BLD_GAS_GIANT_GEN_OUTPOST_TARGET_INDUSTRY_FLAT]] auf [[metertype METER_INDUSTRY]]. Steht [[BLD_GAS_GIANT_GEN]] auf einem bewohnten Gasriesen, beträgt der Bonus auf [[metertype METER_INDUSTRY]] nur [[value BLD_GAS_GIANT_GEN_COLONY_TARGET_INDUSTRY_FLAT]].
+Die Wirkung setzt eine Stabilität von [[value BLD_GAS_GIANT_GEN_MIN_STABILITY]] voraus.
+Mehrere im selben System wirken nicht zusammen.
+
+Ein Generator, der die Energie eines Planeten der Art [[PT_GASGIANT]] nutzt.'''
+
 BLD_STARLANE_BORE
 Sternstraßenbohrer
 
@@ -12771,11 +13477,16 @@ Sammelt Proben ausgestorbener Spezies, die in [[special ANCIENT_RUINS_SPECIAL]] 
 BLD_TRANSLATOR
 Fast universeller Übersetzer
 
+BLD_TRANSLATOR_DESC
+'''Gibt für Soziales 1: [[encyclopedia ENC_POLICY_SLOTS]].
+
+Erhöht den Einfluss seines Planeten, wenn dieser [[encyclopedia INFLUENCE_FOCUS_TITLE]] hat, um das [[value TRANSLATOR_PER_SPECIES_INFLUENCE]]-Fache der Quadratwurzel aus der Zahl der verschiedenen Spezies auf den Planeten des Imperiums, dem das Gebäude gehört.'''
+
 BLD_COLONY_BASE
 Siedlungsbasis
 
 BLD_COLONY_BASE_DESC
-Erstellt ein [[predefinedshipdesign SD_COLONY_BASE]], welches zur Besiedlung eines Planeten im gleichen System genutzt werden kann. Kann nur auf Planeten gebaut werden, die eine Bevölkerung von 3 oder mehr haben.
+Erstellt ein Schiff [[predefinedshipdesign SD_COLONY_BASE]], das einen anderen Planeten im selben System besiedeln kann. [[MIN_POPULATION_REQUIRED]].
 
 BLD_EXPERIMENTOR_OUTPOST
 Experimentor-Außenposten
@@ -12793,7 +13504,9 @@ BLD_SCRYING_SPHERE
 Hellsichtskugel
 
 BLD_SCRYING_SPHERE_DESC
-Macht alle Planeten sichtbar, die ebenfalls eine [[BLD_SCRYING_SPHERE]] haben.
+'''Gibt dem Besitzer für Soziales 1: [[encyclopedia ENC_POLICY_SLOTS]].
+
+Macht alle anderen Planeten sichtbar, auf denen ebenfalls dieses Gebäude steht.'''
 
 BLD_COL_ABADDONI
 Kolonie der [[SP_ABADDONI]]
@@ -13107,9 +13820,14 @@ SR_WEAPON_0_1
 Flugabwehrkanone
 
 SR_WEAPON_0_1_DESC
-'''Verursacht an Schiffen nur geringfügigen [[encyclopedia DAMAGE_TITLE]], ist aber kostengünstig und effektiv gegen Jagdflieger.
+'''Das Flakgeschütz ist billig und zerstört Jäger wirksam, zielt aber nicht auf Schiffe oder Planeten.
 
-[[SR_WEAPON_0_1]]n erhalten 1 zusätzlichen Schuss für jeden Level in der Pilotenfähigkeit der Spezies, die sie konstruiert hat (-1 Schuss für schlechte Piloten).'''
+Auf einem Schiff, das eine Spezies mit besonderen Pilotenfähigkeiten gebaut hat, gibt jedes Flakgeschütz pro Pilotenstufe 1 Schuss mehr ab (-1 Schuss bei schlechten Piloten).
+Auch fortschrittliche Waffentechnologien geben weitere Schüsse:
+- [[tech SHP_WEAPON_1_3]] [[value SHP_WEAPON_1_3_UPGRADE_SHOTS]]
+- [[tech SHP_WEAPON_2_3]] [[value SHP_WEAPON_2_3_UPGRADE_SHOTS]]
+- [[tech SHP_WEAPON_3_3]] [[value SHP_WEAPON_3_3_UPGRADE_SHOTS]]
+- [[tech SHP_WEAPON_4_3]] [[value SHP_WEAPON_4_3_UPGRADE_SHOTS]]'''
 
 SR_WEAPON_1_1
 Massenkatapult
@@ -13196,26 +13914,42 @@ Der [[encyclopedia DAMAGE_TITLE]] der Waffe ergibt sich aus dem Schaden pro Schu
 SR_GRAV_PULSE
 Gravitonenpulsar
 
+SR_GRAV_PULSE_DESC
+'''Ein Gravitonenimpuls, der den Rumpf jedes getroffenen Ziels beschädigt. Auch wenn er sich verteilt, ist er für Jäger tödlich, Schiffen und der Verteidigung von Planeten schadet er aber kaum.
+
+Er richtet im Kampf nur einmal [[encyclopedia DAMAGE_TITLE]] an, in Kampfrunde 2.'''
+
 SR_JAWS
 Kiefer
 
 SR_JAWS_DESC
-Maul eines Weltraummonsters, dass Schiffe beschädigen kann. Die größten Monster können sogar ganze Flotten verschlingen.
+'''Das Maul eines Weltraummonsters kann Schiffe und Planeten beschädigen. Riesige Monster können sogar ganze Flotten verschlingen.
+
+Es kann erst ab Kampfrunde [[value FIRST_COMBAT_ROUND_IN_CLOSE_TARGETING_RANGE]] [[encyclopedia DAMAGE_TITLE]] anrichten, weil die Ziele vorher zu weit entfernt sind.'''
 
 SR_SPINES
 Klaue
 
 SR_SPINES_DESC
-Gliedmaß eines Weltraummonsters, kann mit nur einem Schlag schweren Schaden verursachen.
+'''Die Stacheln eines Weltraummonsters. Ein kräftiger Hieb kann einem Schiff großen Schaden zufügen.
+
+Sie richten erst ab Kampfrunde [[value FIRST_COMBAT_ROUND_IN_CLOSE_TARGETING_RANGE]] [[encyclopedia DAMAGE_TITLE]] an, weil die Ziele vorher zu weit entfernt sind.'''
 
 SR_TENTACLE
 Tentakel
 
 SR_TENTACLE_DESC
-Gliedmaß eines Kraken, das Schiffe beschädigen kann.
+'''Der Fangarm eines Kraken beschädigt vor allem Schiffe, kann aber auch Jäger und Planeten angreifen.
+
+Fangarme können Schiffen erst ab Kampfrunde [[value FIRST_COMBAT_ROUND_IN_CLOSE_TARGETING_RANGE]] [[encyclopedia DAMAGE_TITLE]] zufügen, weil die Ziele vorher zu weit entfernt sind. Jäger zerstören sie, sobald sie in Kampfrunde 2 in Reichweite kommen. Jäger und Planeten greifen sie nur an, wenn keine Schiffe als Ziel da sind.'''
 
 SR_THRASHING_BODY
 Um sich schlagender Körper
+
+SR_THRASHING_BODY_DESC
+'''Der schnelle Körper eines Weltraummonsters zermalmt Jäger und Schiffe mit wenig Struktur, die ihm im Weg sind.
+
+Er kann erst ab Kampfrunde [[value FIRST_COMBAT_ROUND_IN_CLOSE_TARGETING_RANGE]] [[encyclopedia DAMAGE_TITLE]] anrichten, weil die Ziele vorher zu weit entfernt sind.'''
 
 SR_PLASMA_DISCHARGE
 Plasmaausstoß
@@ -13332,7 +14066,7 @@ DT_DETECTOR_2_DESC
 Mittelstreckenaufklärung.
 
 DT_DETECTOR_3
-Neutronen Scanner
+Neutronenscanner
 
 DT_DETECTOR_3_DESC
 Langstreckenaufklärung.
@@ -13388,7 +14122,10 @@ FU_BASIC_TANK
 Zusatztank
 
 FU_BASIC_TANK_DESC
-Erhöht die [[metertype METER_FUEL]]kapazität, was einen zusätzlichen Sprung ermöglicht. Weiterentwicklungen erlauben weitere Sprünge pro Tank.
+'''Erhöht die Kapazität für [[metertype METER_FUEL]] und erlaubt weitere Sprünge, je nach [[encyclopedia FUEL_EFFICIENCY_TITLE]]. Spätere Technologien erhöhen die Zahl der Sprünge pro Tank.
+Bonus durch Technologien bei einem Rumpf mit durchschnittlicher Treibstoffeffizienz:
+- [[tech SHP_DEUTERIUM_TANK]]: [[value SHP_DEUTERIUM_TANK_EFFECT_MULT]]
+- [[tech SHP_ANTIMATTER_TANK]]: [[value SHP_ANTIMATTER_TANK_EFFECT_MULT]].'''
 
 FU_ZERO_FUEL
 Nullpunkt-Treibstoffgenerator
@@ -13400,7 +14137,7 @@ FU_RAMSCOOP
 Bussardkollektor 
 
 FU_RAMSCOOP_DESC
-Erzeugt langsam [[metertype METER_FUEL]] in Sternensystemen, indem es den Wasserstoff im interplanetaren Raum sammelt.
+Erzeugt in Systemen langsam [[metertype METER_FUEL]], indem es Wasserstoff aus dem dünnen Gas im Raum sammelt. Erhöht [[metertype METER_FUEL]] um [[value FU_RAMSCOOP_REFUEL]], wenn das Schiff stillsteht.
 
 ST_CLOAK_1
 Elektromagnetische Dämpfung
@@ -13535,6 +14272,11 @@ SH_MULTISPEC_DESC
 
 SH_ROBOTIC_INTERFACE_SHIELDS
 Robotikinterface: Schild
+
+SH_ROBOTIC_INTERFACE_SHIELDS_DESC
+'''Roboterschnittstelle: Schilde hat eine Schildstärke von etwa 6 für jedes andere Schiff mit diesem Teil am selben Ort; je mehr es sind, desto weniger bringt jedes weitere. Mehr als 120 sind nicht möglich. Das gilt nur für Schiffe, deren Mannschaft das Merkmal [[encyclopedia ROBOTIC_SPECIES_TITLE]] hat, und das Teil passt nur in Rümpfe dieser Reihe: [[encyclopedia HULL_LINE_ROBOTIC]].
+
+Robotische Spezies können sich von Natur aus vernetzen und so ihre Rechenleistung stark erhöhen. Die Schilde berechnen mit diesem Netz die Flugbahn feindlicher Schüsse und verstärken sich genau dort, wo sie einschlagen.'''
 
 CO_COLONY_POD
 Besiedlungsmodul
@@ -13723,24 +14465,31 @@ SH_ROBOTIC
 Robotikrumpf
 
 SH_ROBOTIC_DESC
-'''Ein vollkommen automatischer Rumpf, dessen Funktiosweise den Prinzipien der [[tech SHP_MIL_ROBO_CONT]] entspricht. Hat vier externe sowie einen intenen Steckplatz und repariert jede Runde 2 Punkte [[metertype METER_STRUCTURE]], sofern das Schiff nicht in einen Kampf verwickelt ist.
+'''Ein völlig automatischer Rumpf, der nach den Prinzipien von [[tech SHP_MIL_ROBO_CONT]] arbeitet. Er hat vier externe Steckplätze und einen internen und repariert jede Runde [[value SHP_ROBOTIC_REPAIR]] Punkte [[metertype METER_STRUCTURE]], solange das Schiff nicht gekämpft hat.
 
-[[metertype METER_STEALTH]] ist durchschnittlich, [[metertype METER_DETECTION]] ist durchschnittlich und [[metertype METER_SPEED]] ist durchschnittlich.
+[[metertype METER_STEALTH]] ist mittel, [[metertype METER_DETECTION]] ist mittel und [[metertype METER_SPEED]] ist durchschnittlich.
 
 [[BLD_SHIPYARD_BASE_ORBITAL_DRYDOCK_REQUIRED]]'''
 
 SH_SMALL_ROBOTIC
 Kleiner Robotikrumpf
 
+SH_SMALL_ROBOTIC_DESC
+'''Dieser automatische Rumpf ist klein, aber erstaunlich geräumig und eignet sich daher für viele Hilfsaufgaben. Er hat drei interne Steckplätze und repariert jede Runde [[value SHP_ROBOTIC_REPAIR]] Punkte [[metertype METER_STRUCTURE]], solange das Schiff nicht gekämpft hat.
+
+[[metertype METER_STEALTH]] ist mittel, [[metertype METER_DETECTION]] ist mittel und [[metertype METER_SPEED]] ist durchschnittlich.
+
+[[BLD_SHIPYARD_BASE_ORBITAL_DRYDOCK_REQUIRED]]'''
+
 SH_SPATIAL_FLUX
 Raumflussrumpf
 
 SH_SPATIAL_FLUX_DESC
-'''Dieser kleine Rumpf kann dank des [[tech SHP_SPACE_FLUX_DRIVE]]s mit guter Geschwindigkeit über weite Distanzen reisen. Er hat allerdings nur zwei externe Steckplätze und nur geringe [[metertype METER_STRUCTURE]]. 
+'''Dieser kleine Rumpf ist dank [[tech SHP_SPACE_FLUX_DRIVE]] auch auf weiten Strecken recht schnell. Er hat zwei externe Steckplätze, aber einen geringen Höchstwert für [[metertype METER_STRUCTURE]].
 
-Beginnt mit einer [[metertype METER_STEALTH]] von 15. Der Wert erhöht sich um 10 im Stillstand, aber um 30 pro Zug wenn in Transit. Technologische Verbesserungen wie z.B. [[tech SPY_STEALTH_PART_1]] erhöhen [[METER_STEALTH]] um je 10 Punkte.
+[[FLUX_STEALTH_DESC]]
 
-[[metertype METER_DETECTION]] ist durchschnittlich und [[metertype METER_SPEED]] ist durchschnittlich.
+[[metertype METER_DETECTION]] ist mittel und [[metertype METER_SPEED]] ist durchschnittlich.
 
 [[BLD_SHIPYARD_BASE_ORBITAL_DRYDOCK_REQUIRED]]'''
 
@@ -13748,24 +14497,40 @@ SH_SPACE_FLUX_BUBBLE
 Raumflussblasenrumpf
 
 SH_SPACE_FLUX_BUBBLE_DESC
-'''Dieser kleine Rumpf kann dank des [[tech SHP_SPACE_FLUX_DRIVE]]s mit guter Geschwindigkeit über weite Distanzen reisen. Er hat allerdings nur einen internen Steckplatz und nur geringe [[metertype METER_STRUCTURE]]. 
+'''Dieser mittelgroße Rumpf ist dank [[tech SHP_SPACE_FLUX_BUBBLE]] auch auf weiten Strecken recht schnell. Er hat nur einen internen Steckplatz, aber einen ordentlichen Höchstwert für [[metertype METER_STRUCTURE]].
 
-Beginnt mit einer [[metertype METER_STEALTH]] von 15. Der Wert erhöht sich um 10 im Stillstand, aber um 30 pro Zug wenn in Transit. Technologische Verbesserungen wie z.B. [[tech SPY_STEALTH_PART_1]] erhöhen [[METER_STEALTH]] um je 10 Punkte.
+[[FLUX_STEALTH_DESC]]
 
-[[metertype METER_DETECTION]] ist durchschnittlich und [[metertype METER_SPEED]] ist durchschnittlich.
+[[metertype METER_DETECTION]] ist mittel und [[metertype METER_SPEED]] ist durchschnittlich.
 
 [[BLD_SHIPYARD_BASE_ORBITAL_DRYDOCK_REQUIRED]]'''
 
 SH_SPACE_FLUX_COMPOSITE
 Raumfluss-Verbundrumpf
 
+SH_SPACE_FLUX_COMPOSITE_DESC
+'''Ein großes Schiff, das mit [[tech SHP_SPACE_FLUX_COMPOSITION]] eigens um ein einziges Kernteil gebaut wird. Es ist auch auf weiten Strecken recht schnell. Es hat einen Kernsteckplatz, einen internen und einen externen Steckplatz, und sein Höchstwert für [[metertype METER_STRUCTURE]] ist hoch.
+
+[[FLUX_STEALTH_DESC]]
+
+[[metertype METER_DETECTION]] ist mittel und [[metertype METER_SPEED]] ist durchschnittlich.
+
+[[BLD_SHIPYARD_BASE_ORBITAL_DRYDOCK_REQUIRED]]'''
+
+FLUX_STEALTH_DESC
+'''Der Grundwert für [[metertype METER_STEALTH]] von Schiffen mit diesem Rumpf ist [[value SPATIAL_FLUX_STEALTH_HULL_BASE]] in einer Flotte, die von sich aus Kämpfe beginnt, und [[value SPATIAL_FLUX_STEALTH_NON_AGGRESSIVE]] bei allen anderen Haltungen.
+
+[[tech SPY_STEALTH_PART_1]], [[tech SPY_STEALTH_PART_2]], [[tech SPY_STEALTH_PART_3]] und [[tech SPY_STEALTH_4]] erhöhen den Grundwert um je [[value SPATIAL_FLUX_STEALTH_TECH_BONUS]], wenn die Flotte nicht von sich aus Kämpfe beginnt.
+
+Hält das Schiff in einem System an, sinkt seine Tarnung für 2 Runden um [[value SPATIAL_FLUX_STEALTH_ARRIVAL_MALUS]], weil der Fluss seinen Zusammenhang verliert.'''
+
 SH_SELF_GRAVITATING
 Eigengravitierender Rumpf
 
 SH_SELF_GRAVITATING_DESC
-'''Dieser Rumpf ist gewaltig in Größe wie auch in Stärke. Mit sechs externen, zwei internen und sogar einem Kernsteckplatz ist dieser Rumpf einer der fortschrittlichsten überhaupt. Er ist außerdem sehr robust, mit hoher [[metertype METER_STRUCTURE]].
+'''Dieser Rumpf ist gewaltig in Größe und Stärke. Mit fünf externen Steckplätzen, zwei internen und einem Kernsteckplatz ist er einer der wenigen, die so fortschrittliche Teile tragen können. Er ist auch recht robust, hat einen hohen Höchstwert für [[metertype METER_STRUCTURE]] und repariert jede Runde [[value SHP_ROBOTIC_REPAIR]] Punkte [[metertype METER_STRUCTURE]], solange das Schiff nicht gekämpft hat.
 
-[[metertype METER_STEALTH]] is gering, [[metertype METER_DETECTION]] ist durchschnittlich und [[metertype METER_SPEED]] ist durchschnittlich.
+[[metertype METER_STEALTH]] ist gering, [[metertype METER_DETECTION]] ist mittel und [[metertype METER_SPEED]] ist durchschnittlich.
 
 [[BLD_SHIPYARD_BASE_ORBITAL_DRYDOCK_CON_GEOINT_REQUIRED]]'''
 
@@ -13783,9 +14548,9 @@ SH_TITANIC
 Titanenrumpf
 
 SH_TITANIC_DESC
-'''Nur durch meisterhafte Ingenieurskunst lässt sich ein Rumpf dieser Größe überhaupt zum Bewegen zu bringen. Er hat fünfzehn externe, drei interne und einen Kernsteckplatz und sehr hohe [[metertype METER_STRUCTURE]]. Die enorme Größe des [[SH_TITANIC]] macht ein Verstecken nahezu unmöglich, selbst mit fortschrittlicher Tarntechnologie.
+'''Nur durch meisterhafte Ingenieurskunst lässt sich ein Rumpf dieser Größe überhaupt bewegen. Er hat fünfzehn externe Steckplätze, drei interne und einen Kernsteckplatz und einen sehr hohen Höchstwert für [[metertype METER_STRUCTURE]]. Er repariert auch jede Runde [[value SHP_ROBOTIC_REPAIR]] Punkte [[metertype METER_STRUCTURE]], solange das Schiff nicht gekämpft hat. Wegen seiner enormen Größe lässt er sich selbst mit fortschrittlicher Tarntechnik kaum verbergen.
 
-[[metertype METER_STEALTH]] ist sehr gering, [[metertype METER_DETECTION]] ist durchschnittlich und [[metertype METER_SPEED]] ist durchschnittlich.
+[[metertype METER_STEALTH]] ist sehr gering, [[metertype METER_DETECTION]] ist mittel und [[metertype METER_SPEED]] ist durchschnittlich.
 
 [[BLD_SHIPYARD_BASE_ORBITAL_DRYDOCK_CON_GEOINT_REQUIRED]]'''
 
@@ -13793,11 +14558,11 @@ SH_TRANSSPATIAL
 Zwischenraumrumpf
 
 SH_TRANSSPATIAL_DESC
-'''Ein experimenteller Rumpf, primär zum Testen neuer Technologien; er hat  einen externen und einen Kernsteckplatz und sehr geringe [[metertype METER_STRUCTURE]]. Der [[SH_TRANSSPATIAL]] wurde zusammen mit dem [[shippart FU_TRANSPATIAL_DRIVE]] entwickelt, mit dem er sich als höchst effektiver Späher einsetzen lässt.
+'''Ein billiger Versuchsrumpf, vor allem um neue Technik zu erproben. Er hat einen externen Steckplatz und einen Kernsteckplatz und einen äußerst geringen Höchstwert für [[metertype METER_STRUCTURE]]. Er repariert auch jede Runde [[value SHP_ROBOTIC_REPAIR]] Punkte [[metertype METER_STRUCTURE]], solange das Schiff nicht gekämpft hat. Er entstand bei der Entwicklung von [[shippart FU_TRANSPATIAL_DRIVE]] und gibt damit einen sehr guten heimlichen Kundschafter ab.
 
-[[metertype METER_STEALTH]] ist hoch, [[metertype METER_DETECTION]] ist durchschnittlich und [[metertype METER_SPEED]] ist durchschnittlich.
+[[metertype METER_STEALTH]] ist hoch, [[metertype METER_DETECTION]] ist hoch und [[metertype METER_SPEED]] ist durchschnittlich.
 
-Zum Bau müssen vor Ort eine [[buildingtype BLD_SHIPYARD_BASE]], eine [[buildingtype BLD_SHIPYARD_ORBITAL_DRYDOCK]] und ein [[buildingtype BLD_SHIPYARD_CON_ADV_ENGINE]] vorhanden sein.'''
+Zum Bau müssen vor Ort eine [[buildingtype BLD_SHIPYARD_BASE]] und ein [[buildingtype BLD_SHIPYARD_ORBITAL_DRYDOCK]] vorhanden sein.'''
 
 SH_LOGISTICS_FACILITATOR
 Logistikvermittler
@@ -13903,12 +14668,12 @@ SH_ORGANIC
 Organischer Rumpf
 
 SH_ORGANIC_DESC
-'''Ein lebender Rumpf mit drei externen und einem internen Steckplatz.
-Organisches Wachstum: Startet mit 5 [[metertype METER_STRUCTURE]], aber wächst um 5 [[metertype METER_STRUCTURE]] über 25 Züge.
+'''Ein lebender Rumpf mit einem externen und einem internen Steckplatz.
+Organisches Wachstum: beginnt mit [[value SH_ORGANIC_STRUCTURE]] [[metertype METER_STRUCTURE]] und gewinnt in [[value SH_ORGANIC_GROWTH_TURNS]] Runden weitere [[value SH_ORGANIC_GROWTH_STRUCTURE]] hinzu.
 
-[[metertype METER_STEALTH]] ist durchschnittlich, [[metertype METER_DETECTION]] ist gering und [[metertype METER_SPEED]] ist hoch.
+[[metertype METER_STEALTH]] ist mittel, [[metertype METER_DETECTION]] ist mittel und [[metertype METER_SPEED]] ist hoch.
 
-Eine billiger, vielseitiger Rumpf, der verschiedene Rollen ausfüllen kann, aber mit fortschreitender Technologie voraussichtlich obsolet wird. Mit geringer [[METER_DETECTION]] ist der Rumpf für Aufklärer weniger geeignet als für Kriegsschiffe.
+Ein billiger, vielseitiger Rumpf für viele Aufgaben in der Flotte. Weil er Treibstoff zurückgewinnt und [[encyclopedia FUEL_EFFICIENCY_TITLE]] hoch ist, eignet er sich gut zur Erkundung ferner Gebiete.
 
 [[LIVING_HULL_AUTO_REGEN]]
 
@@ -13930,14 +14695,14 @@ SH_ENDOMORPHIC
 Endomorphischer Rumpf
 
 SH_ENDOMORPHIC_DESC
-'''Ein halblebendiger Rumpf mit vier externen und zwei internen Steckplätzen.
-Organisches Wachstum: Startet mit 5 [[metertype METER_STRUCTURE]], aber wächst um 15 [[metertype METER_STRUCTURE]] über 30 Züge.
+'''Ein halb lebender Rumpf mit vier externen und zwei internen Steckplätzen.
+Organisches Wachstum: beginnt mit [[value SH_ENDOMORPHIC_STRUCTURE]] [[metertype METER_STRUCTURE]] und gewinnt in [[value SH_ENDOMORPHIC_GROWTH_TURNS]] Runden weitere [[value SH_ENDOMORPHIC_GROWTH_STRUCTURE]] hinzu.
 
-[[metertype METER_STEALTH]] ist durchschnittlich, [[metertype METER_DETECTION]] ist hoch und [[metertype METER_SPEED]] ist hoch.
+[[metertype METER_STEALTH]] ist mittel, [[metertype METER_DETECTION]] ist hoch und [[metertype METER_SPEED]] ist hoch.
 
-Hat Potential als Kriegsschiff.
+Kann ein gutes Kriegsschiff sein.
 
-Dieser Rumpf regeneriert weder [[metertype METER_STRUCTURE]], noch [[metertype METER_FUEL]] zwischen Kämpfen.
+Dieser Rumpf stellt [[metertype METER_STRUCTURE]] und [[metertype METER_FUEL]] nicht schneller wieder her als andere.
 
 [[BLD_SHIPYARD_BASE_ORG_ORB_INC_ORG_XENO_FAC_REQUIRED]]'''
 
@@ -13945,12 +14710,12 @@ SH_SYMBIOTIC
 Symbiotischer Rumpf
 
 SH_SYMBIOTIC_DESC
-'''Ein lebender Rumpf mit zwei externen und zwei internen Steckplätzen. Steht mit seiner Besatzung in einer symbiotischen Beziehung, was [[metertype METER_STEALTH]] und Geschwindigkeit erhöht.
-Organisches Wachstum: Startet mit 10 [[metertype METER_STRUCTURE]], aber wächst um 10 [[metertype METER_STRUCTURE]] über 50 Züge.
+'''Ein lebender Rumpf mit zwei internen und zwei externen Steckplätzen. Er lebt in Symbiose mit seiner Mannschaft, was [[metertype METER_STEALTH]] und Geschwindigkeit erhöht.
+Organisches Wachstum: beginnt mit [[value SH_SYMBIOTIC_STRUCTURE]] [[metertype METER_STRUCTURE]] und gewinnt in [[value SH_SYMBIOTIC_GROWTH_TURNS]] Runden weitere [[value SH_SYMBIOTIC_GROWTH_STRUCTURE]] hinzu.
 
 [[metertype METER_STEALTH]] ist hoch, [[metertype METER_DETECTION]] ist hoch und [[metertype METER_SPEED]] ist hoch.
 
-Mit wenigen externen Steckplätzen ist dieser Rumpf für die Frontlinie ungeeignet, aber die internen Steckplätze, [[METER_DETECTION]] und [[METER_STEALTH]] verleihen ihm Potential als Aufklärer oder Plünderer. 
+Mit so wenigen externen Steckplätzen taugt er nicht für die Front, aber dank der internen Steckplätze, der Aufklärungsreichweite und der Tarnung als Kundschafter oder Handelsstörer.
 
 [[LIVING_HULL_AUTO_REGEN]]
 
@@ -13960,36 +14725,79 @@ SH_PROTOPLASMIC
 Protoplasmischer Rumpf
 
 SH_PROTOPLASMIC_DESC
-'''Ein lebender Rumpf mit zwei externen und drei internen Steckplätzen
-Organisches Wachstum: Startet mit 5 [[metertype METER_STRUCTURE]], aber wächst um 25 [[metertype METER_STRUCTURE]] über 50 Züge.
+'''Ein lebender Rumpf mit drei internen und zwei externen Steckplätzen.
+Organisches Wachstum: beginnt mit [[value SH_PROTOPLASMIC_STRUCTURE]] [[metertype METER_STRUCTURE]] und gewinnt in [[value SH_PROTOPLASMIC_GROWTH_TURNS]] Runden weitere [[value SH_PROTOPLASMIC_GROWTH_STRUCTURE]] hinzu.
 
 [[metertype METER_STEALTH]] ist hoch, [[metertype METER_DETECTION]] ist hoch und [[metertype METER_SPEED]] ist hoch.
 
-Mit wenigen externen Steckplätzen ist dieser Rumpf für die Frontlinie ungeeignet, aber die internen Steckplätze, [[METER_DETECTION]] und [[METER_STEALTH]] verleihen ihm Potential als Aufklärer oder Plünderer. 
+Mit so wenigen externen Steckplätzen taugt er nicht für die Front, aber dank der internen Steckplätze, der Aufklärungsreichweite und der Tarnung als Kundschafter oder Handelsstörer.
+
+[[LIVING_HULL_AUTO_REGEN]]
 
 [[BLD_SHIPYARD_BASE_ORG_ORB_INC_ORG_CELL_GRO_CHAMB_REQUIRED]]'''
 
 SH_ENDOSYMBIOTIC
 Endosymbiotischer Rumpf
 
+SH_ENDOSYMBIOTIC_DESC
+'''Dieser lebende, einzellige Rumpf lebt in Symbiose mit seiner Mannschaft, die in seinem Zytoplasma schwebt und ihm als Organellen dient.
+Er hat vier externe und drei interne Steckplätze.
+
+Organisches Wachstum: beginnt mit [[value SH_ENDOSYMBIOTIC_STRUCTURE]] [[metertype METER_STRUCTURE]] und gewinnt in [[value SH_ENDOSYMBIOTIC_GROWTH_TURNS]] Runden weitere [[value SH_ENDOSYMBIOTIC_GROWTH_STRUCTURE]] hinzu.
+
+[[metertype METER_STEALTH]] ist hoch, [[metertype METER_DETECTION]] ist hoch und [[metertype METER_SPEED]] ist hoch.
+
+[[LIVING_HULL_AUTO_REGEN]]
+
+Kann ein starkes Kriegsschiff, ein Handelsstörer oder ein bewaffneter Kundschafter sein.
+
+[[BLD_SHIPYARD_BASE_ORG_ORB_INC_ORG_XENO_FAC_ORG_CELL_GRO_CHAMB_REQUIRED]]'''
+
 SH_RAVENOUS
 Gefräßiger Rumpf
 
+SH_RAVENOUS_DESC
+'''Dieser nicht lebende organische Rumpf, auch „Zombierumpf“ genannt, besteht aus Blut und Teilen seiner Artgenossen. Er hat fünf externe und zwei interne Steckplätze.
+
+Organisches Wachstum: beginnt mit [[value SH_RAVENOUS_STRUCTURE]] [[metertype METER_STRUCTURE]] und gewinnt in [[value SH_RAVENOUS_GROWTH_TURNS]] Runden weitere [[value SH_RAVENOUS_GROWTH_STRUCTURE]] hinzu.
+
+[[metertype METER_STEALTH]] ist mittel, [[metertype METER_DETECTION]] ist sehr hoch und [[metertype METER_SPEED]] ist hoch.
+
+Kann ein starkes, schnelles Kriegsschiff sein.
+
+Dieser Rumpf stellt [[metertype METER_STRUCTURE]] und [[metertype METER_FUEL]] nicht schneller wieder her als andere.
+
+[[BLD_SHIPYARD_BASE_ORG_ORB_INC_ORG_XENO_FAC_REQUIRED]]'''
+
 SH_BIOADAPTIVE
 Bio-Adaptiver Rumpf
+
+SH_BIOADAPTIVE_DESC
+'''Ein lebender Rumpf, dessen Geist und Körper im Einklang sind, ein Meister der Heilung und Ausdauer. Er hat drei externe und drei interne Steckplätze.
+Organisches Wachstum: beginnt mit [[value SH_BIOADAPTIVE_STRUCTURE]] [[metertype METER_STRUCTURE]] und gewinnt in [[value SH_BIOADAPTIVE_GROWTH_TURNS]] Runden weitere [[value SH_BIOADAPTIVE_GROWTH_STRUCTURE]] hinzu.
+
+[[metertype METER_STEALTH]] ist sehr hoch, [[metertype METER_DETECTION]] ist sehr hoch und [[metertype METER_SPEED]] ist hoch.
+
+Kann ein starker, schneller Handelsstörer, Angreifer aus dem Verborgenen oder Kundschafter sein.
+
+Dieser lebende Rumpf stellt [[metertype METER_STRUCTURE]] schnell wieder her: Jede Runde, auch im Kampf, kommt so viel hinzu, wie gerade vorhanden ist. Ab der Hälfte ist er also in der nächsten Runde ganz repariert. Im Stillstand gewinnt er außerdem [[value SHP_LIVING_HULL_FUEL_REGEN]] [[metertype METER_FUEL]] pro Runde.
+
+[[BLD_SHIPYARD_BASE_ORG_ORB_INC_ORG_CELL_GRO_CHAMB_REQUIRED]]'''
 
 SH_SENTIENT
 Empfindungsfähiger Rumpf
 
 SH_SENTIENT_DESC
-'''Ein ichbewusstes organisches Flaggschiff mit exzellenten analytischen Fähigkeiten und immenser Speicherkapazität, mit der es verbündete Schiffe anleitet und ihnen im Gefecht Informationen und taktische Hinweise zukommen lässt. Dadurch erhöht sich bei verbündeten Begleitschiffen [[metertype METER_STEALTH]] und [[metertype METER_DETECTION]]. Der Rumpf hat sechs externe, drei interne und einen Kernsteckplatz.
-Organisches Wachstum: Startet mit 12 [[metertype METER_STRUCTURE]], aber wächst um 45 [[metertype METER_STRUCTURE]] über 45 Züge.
+'''Ein organisches Flaggschiff mit eigenem Bewusstsein, das hervorragend analysieren kann und ein gewaltiges Gedächtnis hat. So lenkt es im Kampf befreundete Schiffe und versorgt sie mit nützlichen Nachrichten und feinen taktischen Hinweisen. Alle befreundeten Schiffe in seiner Begleitung erhalten einen Bonus auf [[metertype METER_STEALTH]] und [[metertype METER_DETECTION]]. Es hat sechs externe Steckplätze, drei interne und einen Kernsteckplatz.
+Organisches Wachstum: beginnt mit [[value SH_SENTIENT_STRUCTURE]] [[metertype METER_STRUCTURE]] und gewinnt in [[value SH_SENTIENT_GROWTH_TURNS]] Runden weitere [[value SH_SENTIENT_GROWTH_STRUCTURE]] hinzu.
 
 [[metertype METER_STEALTH]] ist sehr hoch, [[metertype METER_DETECTION]] ist sehr hoch und [[metertype METER_SPEED]] ist hoch.
 
 [[LIVING_HULL_AUTO_REGEN]]
 
-[[BLD_SHIPYARD_BASE_ORG_ORB_INC_ORG_XENO_FAC_ORG_CELL_GRO_CHAMB_REQUIRED]]'''
+[[BLD_SHIPYARD_BASE_ORG_ORB_INC_ORG_XENO_FAC_ORG_CELL_GRO_CHAMB_REQUIRED]]
+
+Imperien mit mindestens einem Schiff mit diesem Rumpf erhalten für das Militär außerdem einen weiteren: [[encyclopedia ENC_POLICY_SLOTS]].'''
 
 SH_COMPRESSED_ENERGY
 Pressenergierumpf
@@ -14359,7 +15167,7 @@ BLD_SHIPYARD_BASE_ORBITAL_DRYDOCK_CON_GEOINT_REQUIRED
 Zum Bau müssen vor Ort eine [[buildingtype BLD_SHIPYARD_BASE]], ein [[buildingtype BLD_SHIPYARD_ORBITAL_DRYDOCK]] und eine [[buildingtype BLD_SHIPYARD_CON_GEOINT]] vorhanden sein.
 
 LIVING_HULL_AUTO_REGEN
-Lebende Rümpfe stellen zwischen Gefechten [[metertype METER_STRUCTURE]] und [[metertype METER_FUEL]] wieder her.
+Ein lebender Rumpf stellt zwischen Kämpfen [[value SHP_LIVING_HULL_REPAIR]] [[metertype METER_STRUCTURE]] wieder her und im Stillstand [[value SHP_LIVING_HULL_FUEL_REGEN]] [[metertype METER_FUEL]].
 
 BLD_SHIPYARD_BASE_ORG_ORB_INC_REQUIRED
 Zum Bau müssen vor Ort eine [[buildingtype BLD_SHIPYARD_BASE]] und ein[[buildingtype BLD_SHIPYARD_ORG_ORB_INC]] vorhanden sein.
@@ -14368,7 +15176,7 @@ BLD_SHIPYARD_BASE_ORG_ORB_INC_ORG_XENO_FAC_REQUIRED
 Zum Bau müssen vor Ort eine [[buildingtype BLD_SHIPYARD_BASE]], ein [[buildingtype BLD_SHIPYARD_ORG_ORB_INC]] und eine [[buildingtype BLD_SHIPYARD_ORG_XENO_FAC]] vorhanden sein.
 
 MIN_POPULATION_REQUIRED
-Zum Bau muss vor Ort eine [[metertype METER_POPULATION]] von mindestens drei vorhanden sein
+Zum Bau muss vor Ort [[metertype METER_POPULATION]] mindestens [[value MIN_COLONY_SIZE]] betragen
 
 BLD_SHIPYARD_BASE_ORG_ORB_INC_ORG_CELL_GRO_CHAMB_REQUIRED
 Zum Bau müssen vor Ort eine [[buildingtype BLD_SHIPYARD_BASE]], ein [[buildingtype BLD_SHIPYARD_ORG_ORB_INC]]und eine [[buildingtype BLD_SHIPYARD_ORG_CELL_GRO_CHAMB]] vorhanden sein.
@@ -14624,7 +15432,7 @@ BAD_POPULATION_DESC
 −	Niedrige Bevölkerung 75%
 
 AVERAGE_POPULATION_DESC
-⋄	Normale Bevölkerung
+⋄	Durchschnittlich [[metertype METER_POPULATION]]: 100%
 
 GOOD_POPULATION_DESC
 +	Hohe Bevölkerung 125%
@@ -14792,12 +15600,12 @@ EXTREMELY_BAD_POPULATION_LABEL
 # %1% FIXME
 # %2% FIXME
 BAD_POPULATION_LABEL
-%2% Schlechte Bevölkerung 75%%
+%2% Schlechte Bevölkerung
 
 # %1% FIXME
 # %2% FIXME
 GOOD_POPULATION_LABEL
-%2% Gute Bevölkerung 125%%
+%2% Gute Bevölkerung
 
 # %1% FIXME
 # %2% FIXME

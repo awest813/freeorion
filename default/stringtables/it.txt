@@ -212,8 +212,41 @@ Mostri
 FLD_ION_STORM
 Tempesta di Ioni
 
+METER_STEALTH
+Occultamento
+
+METER_TARGET_HAPPINESS
+Stabilità obiettivo
+
+METER_TARGET_RESEARCH
+Ricerca obiettivo
+
+METER_TARGET_INDUSTRY
+Industria obiettivo
+
+METER_POPULATION
+Popolazione
+
+METER_STRUCTURE
+Struttura
+
+METER_FUEL
+Carburante
+
+ARMOR_TITLE
+Armatura
+
+INDUSTRY_FOCUS_TITLE
+Focus industriale
+
+ENC_POLICY_SLOTS
+Slot politica
+
+FU_BASIC_TANK
+Serbatoio di carburante
+
 FLD_ION_STORM_DESC
-Vortice magnetico di particelle cariche relativistiche che possono interferire con i sensori e danneggiare navi e pianeti.
+Vortice magnetico di particelle cariche relativistiche che può interferire con i sensori e nasconde tutti gli oggetti al suo interno. Tutti gli oggetti nella tempesta aumentano [[metertype METER_STEALTH]] di [[value FLD_ION_STORM_STEALTH_BONUS]], ma riducono [[metertype METER_DETECTION]] di [[value FLD_ION_STORM_DETECTION_MALUS]].
 
 
 ##
@@ -1650,7 +1683,7 @@ Schermo
 # %1% research points used this turn.
 # %2% research points available for this turn.
 TECH_TURN_COST_STR
-+%1% PR
++%1% / %2% PR
 
 # %1% number of remaining turns to complete the technology research.
 TECH_TURNS_LEFT_STR
@@ -1941,7 +1974,7 @@ Combattimento su %1% al turno %2%:
 #     acted).
 # %5% the draw number (a draw is the acting of a single combat unit).
 ENC_COMBAT_ATTACK_STR
-Round %4%: %1% attacca %2% e realizza %3% danno
+%1% attacca %2% e infligge %3% danni
 
 ENC_COMBAT_UNKNOWN_OBJECT
 Sconosciuto
@@ -2056,7 +2089,7 @@ PROTECTION_FOCUS_TITLE
 Focus sulla Protezione
 
 PROTECTION_FOCUS_TEXT
-Il focus sulla protezione rappresenta un pianeta interamente dedicato alla sua difesa.  [[metertype METER_TROOPS]], [[metertype METER_DEFENSE]] planetaria e [[metertype METER_SHIELD]] planetari sono raddoppiati.
+Il focus sulla protezione rappresenta un pianeta interamente dedicato alla sua difesa.  [[metertype METER_TROOPS]], [[metertype METER_DEFENSE]] planetaria e [[metertype METER_SHIELD]] planetari sono raddoppiati. [[metertype METER_TARGET_HAPPINESS]] aumenta di [[value PROTECION_FOCUS_STABILITY_BONUS]].
 
 ORGANIC_SPECIES_TITLE
 Metabolismo Organico
@@ -2273,7 +2306,7 @@ SITREP_TECH_RESEARCHED_LABEL
 Tecnologia Ricercata
 
 SITREP_COMBAT_SYSTEM
-Una battaglia si è verificata in %system%.
+%system%: si è verificato %combat%.
 
 SITREP_COMBAT_SYSTEM_LABEL
 Combattimento su Sistema
@@ -2357,43 +2390,43 @@ SITREP_PLANET_DEPOPULATED_LABEL
 Pianeta Distrutto
 
 SITREP_PLANET_COLONIZED
-%planet% è stato colonizzato.
+%planet% è stato colonizzato con %species%.
 
 SITREP_PLANET_COLONIZED_LABEL
 Pianeta Colonizzato
 
 SITREP_FLEET_ARRIVED_AT_DESTINATION
-%fleet% è arrivata in %system%.
+%system%: è arrivata %fleet% (%rawtext% navi).
 
 SITREP_FLEET_ARRIVED_AT_DESTINATION_LABEL
 Gen. Flotta Arrivata
 
 SITREP_MONSTER_FLEET_ARRIVED_AT_DESTINATION
-%fleet% è arrivata in %system%.
+%system%: è arrivata una flotta %fleet% (%rawtext% navi).
 
 SITREP_OWN_FLEET_ARRIVED_AT_DESTINATION
-%empire% %fleet% è arrivata in %system%.
+%system%: è arrivata la flotta '%fleet%' di %empire% (%rawtext% navi).
 
 SITREP_FOREIGN_FLEET_ARRIVED_AT_DESTINATION
-%empire% %fleet% è arrivata in %system%.
+%system%: è arrivata la flotta '%fleet%' di %empire% (%rawtext% navi).
 
 SITREP_FOREIGN_FLEET_ARRIVED_AT_DESTINATION_LABEL
 Arrivata Flotta Straniera
 
 EFFECT_DERELICT_MAP
-Informazioni sull'area sono state ottenute da un relitto abbandonato su %system%.
+%system%: informazioni sull'area sono state ottenute da un relitto abbandonato: %special%.
 
 EFFECT_DERELICT_MAP_LABEL
 Mappa da Relitto
 
 EFFECT_DERELICT_FUEL
-Le navi sono state rifornite tramite la fornitura residua trovata in un relitto abbandonato su %system%.
+%system%: le navi sono state rifornite con le scorte residue di un relitto abbandonato: %special%.
 
 EFFECT_DERELICT_FUEL_LABEL
 Carburante da Relitto
 
 EFFECT_BIOWEAPON
-%system% ha perso la popolazione a causa di un attacco biologico!
+%planet% ha perso %rawtext% di popolazione a causa di un attacco con %shippart%.
 
 EFFECT_BIOWEAPON_LABEL
 Attacco Arma Biologica
@@ -2464,9 +2497,10 @@ ANCIENT_RUINS_SPECIAL
 Antiche rovine
 
 ANCIENT_RUINS_SPECIAL_DESCRIPTION
-'''Questo pianeta possiede le rovine di un antica razza avanzata che sono stati dimenticati nei libri di storia, che forniscono un bonus alla ricerca.
+'''Aumenta [[metertype METER_TARGET_RESEARCH]] su questo pianeta di [[value ANCIENT_RUINS_TARGET_RESEARCH_PERPOP]] per ogni punto di [[metertype METER_POPULATION]] quando il focus è sulla ricerca.
+L'effetto richiede una stabilità di [[value ANCIENT_RUINS_MIN_STABILITY]].
 
-Questo pianeta conserva le rovine di una razza antica ignota, e avanzata. Il primo impero con la tecnologia [[tech LRN_XENOARCH]] Possedere questo pianeta permette di ricevere una tecnologia avanzata oppure scoprire un potente edificio o una nave.'''
+Questo pianeta conserva le rovine di un'antica e avanzata razza sconosciuta. Il primo impero con la tecnologia [[tech LRN_XENOARCH]] che possiede questo pianeta riceve gratuitamente una tecnologia avanzata oppure scopre un potente edificio o una nave. È anche probabile che si trovino corpi ben conservati di una specie estinta.'''
 
 ECCENTRIC_ORBIT_SPECIAL
 Orbita eccentrica
@@ -2835,18 +2869,18 @@ DESC_EMPIRE_AFFILIATION_NOT
 ''' che non appartengono ad un %1% dell'impero %2%'''
 
 DESC_EMPIRE_AFFILIATION_ANY_NOT
-''' che non appartengono solo ad un %1% dell'impero %2%'''
+''' che non appartiene a un impero'''
 
 DESC_SOURCE
 ''' che è l'oggetto sorgente'''
 
 # %1% name of the species.
 DESC_HOMEWORLD
-''' che è il sistema di provenienza'''
+''' che è un pianeta natale della specie %1%'''
 
 # %1% name of the species.
 DESC_HOMEWORLD_NOT
-''' che non è il sistema di provenienza'''
+''' che non è un pianeta natale della specie %1%'''
 
 DESC_CAPITAL
 ''' Che è un pianeta della capitale dell'impero'''
@@ -2974,7 +3008,7 @@ LRN_FORCE_FIELD
 Campi di forza Armonici
 
 LRN_FORCE_FIELD_DESC
-'''Aumenta il massimo [[metertype METER_SHIELD]] Su tutti i pianeti entro il 10 e sblocca la tecnologia di base della schermatura delle navi. [[metertype METER_SHIELD]] Sono generalmente molto più costosi dell'armatura, grazie alla tecnologia necessaria per produrre campi di schermatura, ma gli scudi forniscono una difesa molto più forte dell'armatura. Tuttavia, su una nave può esistere un solo generatore di scudo attivo, in modo che le parti dello schermo non si impilano.
+'''Aumenta il massimo di [[metertype METER_SHIELD]] su tutti i pianeti di [[value LRN_FORCE_FIELD_MAX_SHIELD_FLAT]] e sblocca la tecnologia di base degli scudi per navi. Gli [[metertype METER_SHIELD]] sono in genere molto più costosi di [[encyclopedia ARMOR_TITLE]], a causa della tecnologia necessaria per produrre i campi di schermatura, ma forniscono una difesa molto più forte. Tuttavia, su una nave può esserci un solo generatore di scudo attivo, quindi gli scudi non si sommano.
 
 Come nell'analisi di Fourier del suono, l'elettromagnetismo e le forze nucleari forti e deboli, possono essere espresse come armoniche quantiche di onde che si sovrapposizionano alle particelle portatrici di forze. Selettivamente amplificando queste armoniche, le forze possono essere controllate arbitrariamente per proteggere, attaccare, contenere o sostenere qualsiasi struttura.'''
 
@@ -3048,9 +3082,10 @@ PRO_ROBOTIC_PROD
 Produzione Robotica
 
 PRO_ROBOTIC_PROD_DESC
-'''Incrementa l'obiettivo [[metertype METER_INDUSTRY]] su tutti i pianeti con focus industriale di 0.05 per popolazione.
+'''Aumenta [[metertype METER_TARGET_INDUSTRY]] su tutti i pianeti con [[encyclopedia INDUSTRY_FOCUS_TITLE]] di [[value PRO_ROBOTIC_PROD_TARGET_INDUSTRY_PERPOP]] per ogni punto di [[metertype METER_POPULATION]].
+L'effetto richiede una stabilità di [[value PRO_ROBOTIC_PROD_MIN_STABILITY]].
 
-Gli Exobots, come diventano comunemente conosciuti, sono una meraviglia della forma unita alla funzione. Sono robot progettati per soddisfare quasi qualsiasi lavoro produttivo, in campi di ampia portata come l'elettronica per la costruzione su larga scala. Prodotti facilmente in massa, se ne trae maggior beneficio sulle colonie che danno la priorità all'industria. Ogni pieneta che si concentra principalmente sul quel settore riceve una squadra di Exobots, aumentando notevolmente la sua produzione industriale.
+Robot progettati per svolgere quasi qualsiasi lavoro, dall'elettronica alle costruzioni su larga scala, migliorano le prestazioni dei mondi dedicati soprattutto all'industria.
 
 Sebbene la progettazione iniziale di alto livello e la configurazione iniziale dell'impianto richiedono ancora un'attiva supervisione, l'eliminazione degli operatori dal processo di produzione reale elimina molti colli di bottiglia. I robot lavorano continuamente, senza richieste perpetue per una maggiore compensazione economica. I robot hanno una tolleranza molto superiore ai fattori di rischio ambientali in fabbrica e non necessitano di ulteriore spazio abitabile al di fuori del sito. I robot eseguono i loro compiti senza problemi in base a come vengono programmati.'''
 
@@ -3064,7 +3099,8 @@ PRO_FUSION_GEN
 Generatore di Fusione
 
 PRO_FUSION_GEN_DESC
-'''Incrementa l'obiettivo [[metertype METER_INDUSTRY]] su tutti i pianeti con focus industriale di 0.05 per popolazione.
+'''Aumenta [[metertype METER_TARGET_INDUSTRY]] sui pianeti con [[encyclopedia INDUSTRY_FOCUS_TITLE]] di [[value PRO_FUSION_GEN_TARGET_INDUSTRY_PERPOP]] per ogni punto di [[metertype METER_POPULATION]].
+L'effetto richiede una stabilità di [[value PRO_FUSION_GEN_MIN_STABILITY]].
 
 Le centrali di fusione, pur essendo costose da produrre e mantenere, si ammortizzano facilmente sui mondi industrializzati con maggiori potenzialità. La dipendenza da centri nucleari a base di fissione a poco a poco diventerà una cosa del passato.
 
@@ -3080,11 +3116,11 @@ PRO_SENTIENT_AUTOMATION
 Automazione Intelligente
 
 PRO_SENTIENT_AUTOMATION_DESC
-'''Aumenta l'obiettivo [[metertype METER_INDUSTRY]] su tutti i pianeti di 5.
+'''Aumenta [[metertype METER_TARGET_INDUSTRY]] su tutti i pianeti con [[encyclopedia INDUSTRY_FOCUS_TITLE]] di [[value PRO_SENTIENT_AUTO_TARGET_INDUSTRY_FLAT]].
 
-Produrre fabbriche automatizzate che operano senza supervisione diretta, è possibile aumentare la produzione industriale in un impianto completamente automatizzato. Queste fabbriche possono essere costruite e mantenute su qualsiasi pianeta, indipendentemente dalla messa a fuoco, offrendo un bonus all'industria in tutti i mondi.
+Concede 1 slot economico in più: [[encyclopedia ENC_POLICY_SLOTS]].
 
-Dato che l'apparecchiatura diventa sempre più automatizzata, diventa capace di replicare e mantenere senza supporto esterno, a parte le materie prime necessarie e un prodotto finale richiesto o suggerito per produrre. Quando controllato da una mente artificiale, l'intero sistema può imparare, pianificare, reagire e adattarsi autonomamente e può farlo senza le inefficienze ingombranti tradizionalmente necessarie per ospitare e impiegare i lavoratori.'''
+L'evoluzione naturale delle fabbriche automatizzate consiste nel dare alle menti artificiali che le controllano la capacità di dedurre e decidere da sole il modo migliore di raggiungere gli obiettivi dei proprietari, prima ancora che questi ci pensino. Ciò aumenta molto il rendimento degli impianti autonomi su tutti i mondi dedicati alla produzione industriale.'''
 
 PRO_NDIM_ASSMB
 Assemblaggio N-Dimensionale
@@ -3282,7 +3318,7 @@ Mine di Difesa del Sistema 1
 DEF_SYST_DEF_MINE_1_DESC
 '''Quando le navi amiche non sono presenti in un sistema, le navi nemiche sono libere di stazionarvi, fermando il trasferimento di risorse senza impegnare direttamente le difese planetarie, quindi senza alcun rischio di danni a se stessi. Una rete di mine di difesa del sistema può dissuadere queste tattiche danneggiando le navi nemiche ad ogni turno in cui restano nel sistema.
 
-La struttura di tutte le navi appartenenti ad un impero nemico che sono presenti in un sistema contenente un pianeta di proprietà dell'impero che possiede questa tecnologia sarà ridotto a 2 unità per turno.
+[[metertype METER_STRUCTURE]] di tutte le navi di un impero nemico presenti in un sistema con un pianeta dell'impero che possiede questa tecnologia si riduce di [[value DEF_SYST_DEF_MINE_1_DAMAGE]] per turno.
 
 Le mine si rigenerano ad ogni turno, quindi non si esauriscono con l'uso.'''
 
@@ -3290,19 +3326,19 @@ DEF_SYST_DEF_MINE_2
 Mine di Difesa del Sistema 2
 
 DEF_SYST_DEF_MINE_2_DESC
-Riduce la struttura delle navi nemiche di altri 4 punti per turno, cumulati con [[tech DEF_SYST_DEF_MINE_1]].
+Potenziamento di [[tech DEF_SYST_DEF_MINE_1]]. Le mine potenziate riducono [[metertype METER_STRUCTURE]] delle navi nemiche di [[value DEF_SYST_DEF_MINE_2_DAMAGE]] in totale per turno.
 
 DEF_SYST_DEF_MINE_3
 Mine di Difesa del Sistema 3
 
 DEF_SYST_DEF_MINE_3_DESC
-Riduce la struttura delle navi nemiche di altri 8 punti per turno, cumulativo con il prerequisito tecnologico.
+Potenziamento di [[tech DEF_SYST_DEF_MINE_2]]. Le mine potenziate riducono [[metertype METER_STRUCTURE]] delle navi nemiche di [[value DEF_SYST_DEF_MINE_3_DAMAGE]] in totale per turno.
 
 DEF_ROOT_DEFENSE
 Difesa Personale
 
 DEF_ROOT_DEFENSE_DESC
-'''Incrementa il limite delle [[metertype METER_TROOPS]] su tutti i pianeti di 2.
+'''Aumenta di 8 il massimo di [[metertype METER_SHIELD]] su ogni pianeta posseduto. Rigenera 8 [[metertype METER_SHIELD]] per turno, nei turni in cui il pianeta non è stato attaccato. Per le specie con truppe difensive di base, aumenta il massimo di [[metertype METER_TROOPS]] sul pianeta di [[value BASIC_DEFENSE_TROOPS_MAX_TROOPS_PERPOP]] per ogni punto di [[metertype METER_POPULATION]].
 
 Il concetto di 'difesa personale' è alla base di molti percorsi di progresso tecnologico.'''
 
@@ -3310,25 +3346,25 @@ DEF_GARRISON_1
 Presidio Planetario 1
 
 DEF_GARRISON_1_DESC
-Incrementa il numero massimo delle [[metertype METER_TROOPS]] su tutti i pianeti di 5.
+Aumenta il massimo di [[metertype METER_TROOPS]] su tutti i pianeti di [[value GARRISON_1_MAX_TROOPS_FLAT]], indipendentemente dai tratti della specie.
 
 DEF_GARRISON_2
 Presidio Planetario 2
 
 DEF_GARRISON_2_DESC
-Incrementa il numero massimo delle [[metertype METER_TROOPS]] su tutti i pianeti di 10.
+Aumenta il massimo di [[metertype METER_TROOPS]] su tutti i pianeti di [[value GARRISON_2_MAXTROOPS_PERPOP]] per ogni punto di [[metertype METER_POPULATION]] (modificato dal tratto difensivo della specie) e rigenera [[value GARRISON_2_TROOPREGEN_FLAT]] truppe in più per turno.
 
 DEF_GARRISON_3
 Presidio Planetario 3
 
 DEF_GARRISON_3_DESC
-Incrementa il numero massimo delle [[metertype METER_TROOPS]] su tutti i pianeti di 15.
+Aumenta il massimo di [[metertype METER_TROOPS]] su tutti i pianeti di [[value GARRISON_3_MAX_TROOPS_FLAT]] (indipendentemente dai tratti della specie) e rigenera [[value GARRISON_3_TROOPREGEN_FLAT]] truppe in più per turno, oltre a quelle di [[DEF_GARRISON_2]].
 
 DEF_GARRISON_4
 Presidio Planetario 4
 
 DEF_GARRISON_4_DESC
-Incrementa il numero massimo delle [[metertype METER_TROOPS]] su tutti i pianeti di 20.
+Aumenta il massimo di [[metertype METER_TROOPS]] su tutti i pianeti di [[value GARRISON_4_MAX_TROOPS_PERPOP]] per ogni punto di [[metertype METER_POPULATION]] (modificato dal tratto difensivo della specie) e rigenera [[value GARRISON_4_TROOPREGEN_FLAT]] truppe in più per turno, oltre a quelle di [[DEF_GARRISON_3]] e [[DEF_GARRISON_2]].
 
 SHP_FLEET_REPAIR_DESC
 Permette le navi all'interno [[metertype METER_SUPPLY]] Linee per riparare i danni ad una velocità di 1 per turno. Non funziona immediatamente dopo le battaglie.
@@ -3376,7 +3412,7 @@ SPY_DETECT_2
 Radar Attivo
 
 SPY_DETECT_2_DESC
-'''Sblocca il componente per nave Radar Attivo e la struttura impianto di scansione, incrementa il [[metertype METER_DETECTION]] di tutti i pianeti a 75, ed incrementa la [[encyclopedia DETECTION_TITLE]] a 30.
+'''Sblocca il componente per nave [[shippart DT_DETECTOR_2]] e l'edificio [[buildingtype BLD_SCANNING_FACILITY]], porta [[metertype METER_DETECTION]] di tutti i pianeti a [[value SPY_DETECT_2_RANGE]] e [[encyclopedia DETECTION_TITLE]] dell'impero a 30.
 
 Il passivo affidamento alla radiazione elettromagnetica in arrivo per informazioni sugli oggetti nelle vicinanze è grezzo e impraticabile, in quanto questa radiazione può essere mascherata o inumidita. Emettendo le radiazioni elettromagnetiche e rilevando la radiazione di ritorno, è possibile determinare la posizione e la velocità di molti oggetti.'''
 
@@ -3399,13 +3435,13 @@ SHP_DEUTERIUM_TANK
 Serbatoio di deuterio
 
 SHP_DEUTERIUM_TANK_DESC
-Piccolo aumento del raggio d'azione incrementando la capacità del serbatoio.
+Piccolo potenziamento di ogni componente [[shippart FU_BASIC_TANK]]. Aumenta la capacità di [[metertype METER_FUEL]] di [[value SHP_DEUTERIUM_TANK_EFFECT_MULT]] e quindi il numero di salti possibili senza rifornimento.
 
 SHP_ANTIMATTER_TANK
 Serbatoio di Antimateria
 
 SHP_ANTIMATTER_TANK_DESC
-Medio aumento del raggio d'azione incrementando la capacità del serbatoio.
+Medio potenziamento di ogni componente [[shippart FU_BASIC_TANK]]. Aumenta la capacità di [[metertype METER_FUEL]] di [[value SHP_ANTIMATTER_TANK_EFFECT_MULT]] e quindi il numero di salti possibili senza rifornimento.
 
 SHP_ORG_HULL
 Scafo Organico
@@ -3454,7 +3490,7 @@ BLD_SCANNING_FACILITY
 Impianto di Scansione
 
 BLD_SCANNING_FACILITY_DESC
-'''Incrementa la [[metertype METER_DETECTION]] del pianeta di 75.
+'''Aumenta [[metertype METER_DETECTION]] del pianeta di [[value SCANNING_FACILITY_RANGE]].
 
 Una combinazione di dispositivi di scansione a lunga percorrenza e una grande potenza di calcolo per analizzare i dati consente di scansionare un'area di spazio maggiore per qualsiasi oggetto.'''
 
