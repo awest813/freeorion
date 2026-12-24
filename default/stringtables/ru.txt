@@ -17770,7 +17770,7 @@ ULTIMATE_OFFENSE_TROOPS_DESC
 +++	Превосходные наступательные [[metertype METER_TROOPS]]: 300%
 
 BAD_DETECTION_DESC
-−	Плохая [[metertype METER_DETECTION]]: −20 (штраф)
+−	Плохая [[metertype METER_DETECTION]]: −20 (штраф), −9 у кораблей
 
 GOOD_DETECTION_DESC
 +	Хорошая [[metertype METER_DETECTION]]: +25 (премия)

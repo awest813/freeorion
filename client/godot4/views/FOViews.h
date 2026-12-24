@@ -199,7 +199,8 @@ public:
       * accounting is known (e.g. other empires' objects). */
     static godot::Dictionary get_meter_accounting(int object_id, const godot::String& meter_name);
 
-    /** Species a player can start with, by name: [{name, icon}]. Needs
+    /** Species a player can start with, by name: [{name, icon,
+      * traits (what it is good and bad at, with link markup)}]. Needs
       * parsed content; [] before. */
     static godot::Array get_playable_species();
 

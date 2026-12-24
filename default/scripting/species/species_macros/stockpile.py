@@ -8,6 +8,7 @@ from focs._value_refs import (
     Value,
 )
 from macros.base_prod import STOCKPILE_PER_POP
+from macros.misc import DESCRIPTION_EFFECTSGROUP_MACRO
 from macros.priorities import (
     AFTER_ALL_TARGET_MAX_METERS_PRIORITY,
     TARGET_EARLY_BEFORE_SCALING_PRIORITY,
@@ -28,7 +29,7 @@ def _stockpile_per_pop_effectsgroup(label: str, value):
     return EffectsGroup(description=label + "_STOCKPILE_DESC", **_stockpile_per_pop_effectsgroup_snip(label, value))
 
 
-NO_STOCKPILE = []
+NO_STOCKPILE = [DESCRIPTION_EFFECTSGROUP_MACRO("NO_STOCKPILE_DESC")]
 
 _STANDARD_STOCKPILE = [
     EffectsGroup(  # increase or decrease towards target meter, when not recently conquered

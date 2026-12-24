@@ -20755,7 +20755,7 @@ ULTIMATE_OFFENSE_TROOPS_DESC
 +++	Ultimate Offensive Ground [[metertype METER_TROOPS]]: 300%
 
 BAD_DETECTION_DESC
-−	Bad [[metertype METER_DETECTION]]: −20 malus
+−	Bad [[metertype METER_DETECTION]]: −20 malus, −9 on ships
 
 GOOD_DETECTION_DESC
 +	Good [[metertype METER_DETECTION]]: +25 bonus

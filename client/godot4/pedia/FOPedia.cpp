@@ -211,7 +211,16 @@ namespace {
                 return {};
             a["title"] = ToGodot(name);
             a["icon"] = ToGodot(species->Graphic());
-            a["text"] = Text(species->Description());
+            // Its skills, what it can't do, then its story.
+            std::string species_text = SpeciesTraits(*species);
+            for (const char* key : {species->CanProduceShips() ? "CAN_PRODUCE_SHIPS" : "CANNOT_PRODUCE_SHIPS",
+                                    species->CanColonize() ? "CAN_COLONIZE" : "CANNNOT_COLONIZE"})
+                species_text.append("\n").append(UserString(key));
+            if (!species->DefaultFocus().empty())
+                species_text.append("\n").append(UserString("FOCUS_PREFERENCE"))
+                    .append(UserString(species->DefaultFocus()));
+            species_text.append("\n\n").append(UserString(species->Description()));
+            a["text"] = ToGodot(species_text);
             for (const auto& like : species->Likes())
                 LinkAnything(links, like, "likes");
             for (const auto& dislike : species->Dislikes())
@@ -451,7 +460,11 @@ godot::String FOPedia::resolve_values(const godot::String& text) {
             out.append(it, (*m)[0].first);
             const std::string name = (*m)[1].str();
             const auto* value_ref = GetValueRefBase(name);
-            const std::string value = value_ref ? EvalInGame(*value_ref) : (*m)[2].str();
+            std::string value = value_ref ? EvalInGame(*value_ref) : (*m)[2].str();
+            // "-5", not "-5.00"
+            static const std::regex zeros{R"(^([-+]?\d+(\.\d*[1-9])?)\.?0*$)"};
+            if (value.find('.') != std::string::npos)
+                value = std::regex_replace(value, zeros, "$1");
             out.append("<value ").append(name).append(">").append(value).append("</value>");
             it = (*m)[0].second;
         }
@@ -734,6 +747,15 @@ namespace {
     }
 }
 
+std::string SpeciesTraits(const Species& species) {
+    // Its portrait is shown apart from the text.
+    static const std::regex img_regex{"<img[^>]*>(</img>)?\\s*"};
+    auto text = std::regex_replace(species.GameplayDescription(), img_regex, "");
+    const auto first = text.find_first_not_of(" \n");
+    const auto last = text.find_last_not_of(" \n");
+    return first == std::string::npos ? std::string{} : text.substr(first, last - first + 1);
+}
+
 godot::Array FOPedia::search(const godot::String& needle_text) {
     godot::Array result;
     const std::string needle = ToStd(needle_text.to_lower());
@@ -753,7 +775,7 @@ godot::Array FOPedia::search(const godot::String& needle_text) {
                 Index(result, "buildingtype", name);
         if (const auto* app = ClientApp::GetApp())
             for (const auto& [name, species] : app->GetSpeciesManager().AllSpecies())
-                if (matches(species.Description()))
+                if (matches(species.Description()) || contains(species.GameplayDescription()))
                     Index(result, "species", name);
         for (const auto name : SpecialNames())
             if (const auto* special = GetSpecial(name); special && contains(special->Description()))

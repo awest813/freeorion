@@ -1223,3 +1223,20 @@ generator picks one kind of monster per system at random.
 
 Compared with the code only: annexation costs, nest rates, wandering monsters, detection
 between systems, close combat range, conceding, shared victory, reseeding, hidden techs.
+
+## What each species is good and bad at
+
+The skills of all 50 species: tags, effects and texts compared, every Pedia article read, and
+Egassem, Fulver and Abaddoni started to compare the numbers.
+
+| Found | Fix |
+|-------|-----|
+| No screen showed a species' skills: the Pedia had only its story, the pickers for a new game and in the lobby only name and portrait. | The Pedia lists them above the story, with whether it builds ships and colonizes, and its default focus; the galaxy setup shows them under the portrait, both pickers as tooltips. The Pedia's search finds them. |
+| Values taken from the rules read "-5.00". | "-5". |
+| "Bad detection: -20" is -9 on ships. | Both said (en, de, fr, ru). |
+| Species without a stockpile, and the Fulver's Confederation policy, went unsaid. | Listed. |
+| Celestephytes claimed fast colonizing, but can't colonize. | Removed. |
+| Eaxaw and Taeghirus listed one dislike twice. | Once. |
+
+Matching: the percentages of every skill, the planet types each prefers, starting techs and
+policies.

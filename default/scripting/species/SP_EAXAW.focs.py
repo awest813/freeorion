@@ -72,7 +72,6 @@ Species(
         "TEMPORAL_ANOMALY_SPECIAL",
         "MINERALS_SPECIAL",
         "PROBIOTIC_SPECIAL",
-        "PLC_DIVERSITY",
         "PLC_ENVIRONMENTALISM",
         "PLC_ALLIED_REPAIR",
         "PLC_MODERATION",

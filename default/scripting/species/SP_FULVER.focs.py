@@ -125,15 +125,18 @@ Species(
             activation=Turn(high=1),
             effects=[GiveEmpireTech(name="PRO_GENERIC_SUPPLIES", empire=Target.Owner)],
         ),
+        EffectsGroup(
+            description="SLY_STARTING_UNLOCKS_DESC",
+            scope=IsSource,
+            activation=Planet() & ~Unowned & Capital,
+            effects=GiveEmpirePolicy(name="PLC_CONFEDERATION"),
+        ),
         # not for description,
         *AVERAGE_PLANETARY_SHIELDS,
         *AVERAGE_PLANETARY_DEFENSE,
         *LARGE_PLANET,
         NARROW_EP,
         *STANDARD_SHIP_SHIELDS,
-        EffectsGroup(
-            scope=IsSource, activation=Planet() & ~Unowned & Capital, effects=GiveEmpirePolicy(name="PLC_CONFEDERATION")
-        ),
     ],
     environments=TUNDRA_NARROW_EP,
     graphic="icons/species/insectoid-01.png",

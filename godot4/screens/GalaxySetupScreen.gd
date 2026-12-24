@@ -112,6 +112,8 @@ var _identity: Label
 var _portrait: TextureRect
 var _room: Label
 var _species_name: Label
+## What the species is good and bad at.
+var _traits: Label
 var _status: Label
 var _start: Button
 
@@ -318,9 +320,14 @@ func _build() -> void:
 	banner.add_child(_identity)
 	_species_name = ScreenKit.label("", "SecondaryLabel")
 	names.add_child(_species_name)
-	var spacer := Control.new()
-	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	side.add_child(spacer)
+	var traits_scroll := ScrollContainer.new()
+	traits_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	traits_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	side.add_child(traits_scroll)
+	_traits = ScreenKit.label("", "SecondaryLabel")
+	_traits.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_traits.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	traits_scroll.add_child(_traits)
 	var buttons := HBoxContainer.new()
 	buttons.alignment = BoxContainer.ALIGNMENT_END
 	side.add_child(buttons)
@@ -491,6 +498,7 @@ func _fill_species() -> void:
 		_species.add_item(tr(species["name"]))
 		var index := _species.item_count - 1
 		_species.set_item_metadata(index, species["name"])
+		_species.set_item_tooltip(index, FORichText.traits_text(species.get("traits", "")))
 		var icon := FOArt.icon(species.get("icon", ""))
 		if icon:
 			_species.set_item_icon(index, icon)
@@ -595,6 +603,9 @@ func _update_identity() -> void:
 	)
 	_species_name.text = (
 		_species.get_item_text(_species.selected) if _species and _species.selected >= 0 else ""
+	)
+	_traits.text = (
+		_species.get_item_tooltip(_species.selected) if _species and _species.selected >= 0 else ""
 	)
 
 

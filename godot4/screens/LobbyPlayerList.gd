@@ -26,7 +26,7 @@ const NAME_WIDTH := 72
 const SPECIES_WIDTH := 112
 const STATUS_WIDTH := 72
 
-## Species for the species pickers: [{name, icon}].
+## Species for the species pickers: [{name, icon, traits}].
 var species: Array = []
 ## Colours an empire can have.
 var colors := PackedColorArray()
@@ -374,9 +374,11 @@ func _species_picker(player: Dictionary, editable: bool) -> OptionButton:
 		var icon := FOArt.icon(entry.get("icon", ""))
 		if icon:
 			picker.set_item_icon(index, icon)
+		var traits := FORichText.traits_text(entry.get("traits", ""))
+		picker.set_item_tooltip(index, traits)
 		if entry["name"] == current:
 			picker.select(index)
-	picker.tooltip_text = picker.text
+			picker.tooltip_text = (picker.text + "\n" + traits).strip_edges()
 	picker.item_selected.connect(
 		func(i): _edit(player.get("player_id", -1), {"species": picker.get_item_metadata(i)})
 	)

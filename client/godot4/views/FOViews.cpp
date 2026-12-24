@@ -1,5 +1,6 @@
 #include "FOViews.h"
 #include "../orders/FOOrders.h"
+#include "../pedia/FOPedia.h"
 
 #include <set>
 #include <tuple>
@@ -1579,6 +1580,7 @@ godot::Array FOUniverse::get_playable_species() {
             godot::Dictionary entry;
             entry["name"] = ToGodot(name);
             entry["icon"] = ToGodot(species.Graphic());
+            entry["traits"] = ToGodot(SpeciesTraits(species));
             result.push_back(entry);
         }
     } catch (const std::exception& e) {

@@ -87,6 +87,11 @@ static func plain_text(text: String) -> String:
 	return _tag_regex.sub(resolve_values(text), "", true)
 
 
+## A species' traits as plain lines: a label shows no tab after the "+" or "−".
+static func traits_text(traits: String) -> String:
+	return plain_text(traits).replace("\t", "  ")
+
+
 ## \a text with each <value NAME> tag holding the named value's
 ## evaluation (FreeOrion's content values; unknown names keep their text).
 static func resolve_values(text: String) -> String:

@@ -17672,7 +17672,7 @@ ULTIMATE_OFFENSE_TROOPS_DESC
 +++	Parfait en [[metertype METER_TROOPS]] offensive : 300%
 
 BAD_DETECTION_DESC
-−	Faible en [[metertype METER_DETECTION]] : −20 malus
+−	Faible en [[metertype METER_DETECTION]] : −20 malus, −9 pour les vaisseaux
 
 GOOD_DETECTION_DESC
 +	Bon en [[metertype METER_DETECTION]] : +25 bonus

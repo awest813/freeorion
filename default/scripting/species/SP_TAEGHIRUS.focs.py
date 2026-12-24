@@ -67,7 +67,6 @@ Species(
         "BLD_COLLECTIVE_NET",
         "BLD_PLANET_BEACON",
         "BLD_GENOME_BANK",
-        "BLD_COLLECTIVE_NET",
         "RESONANT_MOON_SPECIAL",
         "TIDAL_LOCK_SPECIAL",
         "ECCENTRIC_ORBIT_SPECIAL",

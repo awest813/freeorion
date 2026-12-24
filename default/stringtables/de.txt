@@ -8278,7 +8278,7 @@ ULTIMATE_DEFENSE_TROOPS_DESC
 +++	Perfekte Boden[[metertype METER_TROOPS]]: 300%
 
 BAD_DETECTION_DESC
-−	Schlechte [[metertype METER_DETECTION]]: −20 Malus
+−	Schlechte [[metertype METER_DETECTION]]: −20 Malus, −9 bei Schiffen
 
 GOOD_DETECTION_DESC
 +	Gute [[metertype METER_DETECTION]]: +25 Bonus

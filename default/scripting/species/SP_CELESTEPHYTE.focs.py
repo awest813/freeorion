@@ -8,7 +8,6 @@ from species.species_macros.focus import (
     HAS_INFLUENCE_FOCUS,
     HAS_RESEARCH_FOCUS,
 )
-from species.species_macros.general import FAST_COLONIZATION
 from species.species_macros.happiness import BAD_HAPPINESS
 from species.species_macros.industry import VERY_BAD_INDUSTRY
 from species.species_macros.influence import AVERAGE_INFLUENCE
@@ -69,7 +68,6 @@ Species(
         *BAD_SUPPLY,
         *NO_OFFENSE_TROOPS,
         *BAD_DEFENSE_TROOPS,
-        FAST_COLONIZATION,
         # not for description
         *DEFAULT_NATIVE_DEFENSE,
         *STANDARD_SHIP_SHIELDS,

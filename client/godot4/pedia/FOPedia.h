@@ -2,11 +2,18 @@
 #define _FOPedia_h_
 
 #include <atomic>
+#include <string>
 
 #include <godot_cpp/classes/object.hpp>
 #include <godot_cpp/variant/array.hpp>
 #include <godot_cpp/variant/dictionary.hpp>
 #include <godot_cpp/variant/string.hpp>
+
+class Species;
+
+/** What \a species is good and bad at, as text with link markup (its
+  * gameplay description, without the portrait). */
+std::string SpeciesTraits(const Species& species);
 
 /** Static Pedia API for GDScript.
   *

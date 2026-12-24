@@ -126,7 +126,11 @@ func commit() -> bool:
 func playable_species() -> Array:
 	return [
 		{"name": "SP_HUMAN", "icon": "icons/species/human.png"},
-		{"name": "SP_EGASSEM", "icon": "icons/species/egassem.png"},
+		{
+			"name": "SP_EGASSEM",
+			"icon": "icons/species/egassem.png",
+			"traits": "++\tGreat <metertype METER_INDUSTRY>Industry</metertype>: 200%",
+		},
 	]
 
 
