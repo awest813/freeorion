@@ -8423,7 +8423,10 @@ SITREP_PLANET_DRIVE_FAILURE_LABEL
 Échec Navigation Planétaire
 
 EFFECT_PSY_DOM
-L'astronef '%ship%' de %empire% est passé sous contrôle psychique!
+%empire% a pris le contrôle psychique de l'équipage du %ship% '%rawtext%' !
+
+EFFECT_PSY_DOM_GAINED
+L'équipage de %ship% est désormais sous notre contrôle psychique !
 
 EFFECT_PSY_DOM_LABEL
 Contrôle psychique

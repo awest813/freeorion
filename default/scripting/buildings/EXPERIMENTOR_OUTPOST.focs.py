@@ -116,7 +116,12 @@ BuildingType(  # pyrefly: ignore[unbound-name]
             ],
         ),
         EffectsGroup(
-            scope=(IsSource & OwnedBy(affiliation=AnyEmpire) & HasSpecies(name=["SP_EXPERIMENTOR"])),
+            # the planet's species: a building itself has none
+            scope=(
+                IsSource
+                & OwnedBy(affiliation=AnyEmpire)
+                & ContainedBy(Object(id=Source.PlanetID) & HasSpecies(name=["SP_EXPERIMENTOR"]))
+            ),
             effects=[
                 Victory(reason="VICTORY_EXPERIMENTOR_CAPTURE"),
                 EXPERIMENTOR_ADD_STARLANE,

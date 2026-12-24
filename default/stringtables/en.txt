@@ -10703,7 +10703,7 @@ SITREP_PLANET_CAPTURED_LABEL
 Planet Captured
 
 SITREP_PLANET_CAPTURED_NEUTRALS
-%planet% became independent from %empire%
+%planet% became independent from the %empire%.
 
 SITREP_PLANET_CAPTURED_NEUTRALS_LABEL
 Planet Becomes Independent
@@ -11177,7 +11177,10 @@ SITREP_PLANET_DRIVE_FAILURE_LABEL
 Planetary Starlane Drive Failure
 
 EFFECT_PSY_DOM
-The %empire% ship %ship% has been psychically controlled!
+The %empire% has taken control of the minds aboard the %ship% '%rawtext%'!
+
+EFFECT_PSY_DOM_GAINED
+The minds aboard the %ship% are now under our control!
 
 EFFECT_PSY_DOM_LABEL
 Psychogenic Domination
@@ -12540,7 +12543,7 @@ SP_EXPERIMENTOR_GAMEPLAY_DESC
 '''
 
 SP_EXPERIMENTOR_DESC
-The Experimentors are an ancient precursor race, whose existence is devoted to the pursuit of knowledge. Their desire to learn is unmatched, and they unashamed to treat even entire galaxies as mere laboratories for their experiments.
+The Experimentors are an ancient precursor race, whose existence is devoted to the pursuit of knowledge. Their desire to learn is unmatched, and they are unashamed to treat even entire galaxies as mere laboratories for their experiments.
 
 SP_SUPER_TEST
 Super Testers

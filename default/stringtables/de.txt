@@ -3626,7 +3626,10 @@ EFFECT_STARGATE_LABEL
 Sternentor genutzt
 
 EFFECT_PSY_DOM
-Das Schiff  %ship% der %empire% wurde psychisch kontrolliert!
+%empire%: Die Besatzung des Schiffs '%rawtext%' (%ship%) steht nun unter geistiger Kontrolle dieses Reichs!
+
+EFFECT_PSY_DOM_GAINED
+Die Besatzung von %ship% steht nun unter unserer geistigen Kontrolle!
 
 EFFECT_PSY_DOM_LABEL
 Psychogenetische Beherrschung

@@ -86,6 +86,21 @@ Part
                 SetOwner empire = [[UNOWNED_EMPIRE_ID]]
             ]
 
+        EffectsGroup    // buildings are lost with the outpost
+            scope = And [
+                Building
+                ContainedBy And [
+                    Planet
+                    InSystem id = Source.SystemID
+                    OrderedBombardedBy condition = Source
+                    OwnedBy affiliation = EnemyOf empire = Source.Owner
+                    Population high = 0
+                    VisibleToEmpire empire = Source.Owner
+                ]
+            ]
+            priority = [[POPULATION_DEFAULT_PRIORITY]]
+            effects = SetOwner empire = [[UNOWNED_EMPIRE_ID]]
+
         EffectsGroup    // monsters use chaos wave on player planets
             scope = [[ONE_FOR_THE_TURN]]And [
                 Planet
@@ -165,6 +180,24 @@ Part
                     empire = Target.Owner
                 SetOwner empire = [[UNOWNED_EMPIRE_ID]]
             ]
+
+        EffectsGroup    // buildings are lost with the outpost, monsters' chaos wave
+            scope = And [
+                Building
+                ContainedBy [[ONE_FOR_THE_TURN]]And [
+                    Planet
+                    InSystem id = Source.SystemID
+                    OwnedBy affiliation = AnyEmpire
+                    Stealth high = Source.Detection
+                    Population high = 0
+                ]
+            ]
+            activation = And [
+                Unowned
+                InSystem
+            ]
+            priority = [[POPULATION_DEFAULT_PRIORITY]]
+            effects = SetOwner empire = [[UNOWNED_EMPIRE_ID]]
     ]
     icon = "icons/ship_parts/chaos-wave.png"
 

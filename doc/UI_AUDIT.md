@@ -1146,4 +1146,17 @@ nova over three outposts, and scouts taken between systems.
 | The Psionic Snowflake's report was dropped when the snowflake was between systems, and named the ship only by its design. | No system in the text; the ship's own name (en, de, fr, ru). |
 
 Left as it is: a Floater is not used up by the forest it founds and goes on to found more.
-Not played: capturing the experimentors' outpost for the victory.
+
+## Winning by capture or by technology
+
+One game: the experimentors' planet taken with troop ships, ships taken by a planet on
+domination focus, outposts lost to Black Krakens, and the last learning tech.
+
+| Found | Fix |
+|-------|-----|
+| Capturing the experimentors never won the game. The script asked for the species of the building, which has none. | It asks for the planet's. Report and victory dialog on the turn of the capture. |
+| Psychogenic Domination took the ships of allies and of empires at peace, though its text says enemy ships. | Only ships of empires at war, and unowned ones. Not played with an ally. |
+| Its report was dropped for unowned ships, and told the loser neither the ship's name nor who had taken it. | One report for each side (en, de, fr, ru). The gaining side's seen in play. |
+| Buildings on an outpost lost to a Chaos Wave were left with the old owner (found by reading). | They are lost with it. Seen with a monster's wave; the ordered kind uses the same rule. |
+
+The technology victory works: report and dialog on the turn after the tech is learned.

@@ -10,9 +10,11 @@ from focs._conditions import (
     Random,
     Ship,
     System,
+    Unowned,
     VisibleToEmpire,
 )
 from focs._effects import EffectsGroup, GenerateSitRepMessage, SetOwner
+from focs._enums import EnemyOf
 from focs._sources import Source, Target
 from focs._techs import Tech
 from macros.base_prod import TECH_COST_MULTIPLIER
@@ -29,7 +31,7 @@ Tech(
     effectsgroups=[
         EffectsGroup(
             scope=Ship
-            & ~OwnedBy(empire=Source.Owner)
+            & (OwnedBy(affiliation=EnemyOf, empire=Source.Owner) | Unowned)
             & VisibleToEmpire(empire=Source.Owner)
             & Random(probability=0.1)
             & ~Monster
@@ -53,14 +55,14 @@ Tech(
                     message="EFFECT_PSY_DOM",
                     label="EFFECT_PSY_DOM_LABEL",
                     icon="icons/sitrep/ship_produced.png",
-                    parameters={"empire": Target.Owner, "ship": Target.ID},
+                    parameters={"empire": Source.Owner, "ship": Target.ID, "rawtext": Target.Name},
                     empire=Target.Owner,
                 ),
                 GenerateSitRepMessage(
-                    message="EFFECT_PSY_DOM",
+                    message="EFFECT_PSY_DOM_GAINED",
                     label="EFFECT_PSY_DOM_LABEL",
                     icon="icons/sitrep/ship_produced.png",
-                    parameters={"empire": Target.Owner, "ship": Target.ID},
+                    parameters={"ship": Target.ID},
                     empire=Source.Owner,
                 ),
                 SetOwner(empire=Source.Owner),
