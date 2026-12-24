@@ -3545,7 +3545,10 @@ SITREP_FOREIGN_FLEET_ARRIVED_AT_DESTINATION_LABEL
 Fremde Flotte ist angekommen
 
 EFFECT_PSIONIC_CONTROL
-Bei %system%: Ein %predefinedshipdesign% hat die Besatzung von %ship% unter seine geistige Kontrolle gebracht. Sie hat das Reich verlassen.
+Ein %predefinedshipdesign% hat die Besatzung des Schiffs '%rawtext%' (%ship%) unter seine geistige Kontrolle gebracht. Sie hat das Reich verlassen.
+
+SITREP_UNEXPLORED_SYSTEM
+einem unerforschten System
 
 EFFECT_PSIONIC_CONTROL_LABEL
 Besatzung unter fremder Kontrolle

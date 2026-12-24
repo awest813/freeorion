@@ -113,8 +113,15 @@ namespace {
     {
         const int object_id = ToInt(data, INVALID_OBJECT_ID);
         auto obj = objects.getRaw(object_id);
-        if (!obj)
+        const bool is_system = tag == VarText::SYSTEM_ID_TAG;
+        if (!obj) {
+            // a system the empire hasn't heard of yet, eg. the Experimentors'
+            if (is_system && object_id != INVALID_OBJECT_ID)
+                return UserString("SITREP_UNEXPLORED_SYSTEM");
             return boost::none;
+        }
+        if (is_system && obj->Name().empty())
+            return WithTags(UserString("SITREP_UNEXPLORED_SYSTEM"), tag, data);
 
         return WithTags(GetVisibleObjectName(*obj), tag, data); // TODO: pass universe instead of relying on client's
     }

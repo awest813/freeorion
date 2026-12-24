@@ -40,7 +40,7 @@ Hull
                     icon = "icons/monsters/snowflake-4.png"
                     parameters = [
                         tag = "ship" data = Target.ID
-                        tag = "system" data = Source.SystemID
+                        tag = "rawtext" data = Target.Name
                         tag = "predefinedshipdesign" data = "SM_PSIONIC_SNOWFLAKE"
                     ]
                     empire = Target.Owner
@@ -64,7 +64,7 @@ Hull
                     icon = "icons/monsters/snowflake-4.png"
                     parameters = [
                         tag = "ship" data = Target.ID
-                        tag = "system" data = Source.SystemID
+                        tag = "rawtext" data = Target.Name
                         tag = "predefinedshipdesign" data = "SM_PSIONIC_SNOWFLAKE"
                     ]
                     empire = Target.Owner

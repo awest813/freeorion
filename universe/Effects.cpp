@@ -1614,6 +1614,15 @@ void SetOwner::Execute(ScriptingContext& context) const {
     ObjectMap& objects = context.ContextObjects();
     context.effect_target->SetOwner(empire_id);
 
+    // let the previous owner see that it is gone. with nothing else of theirs nearby to
+    // detect it, they would keep seeing it as their own at the place they last knew it
+    const int source_id = context.source ? context.source->ID() : INVALID_OBJECT_ID;
+    const auto show_previous_owner = [&universe, initial_owner, source_id](int object_id) {
+        static const ValueRef::Constant<Visibility> PARTIAL_VIS{Visibility::VIS_PARTIAL_VISIBILITY};
+        universe.SetEffectDerivedVisibility(initial_owner, object_id, source_id, &PARTIAL_VIS);
+    };
+    show_previous_owner(context.effect_target->ID());
+
     // TODO: handle planets? buildings?
     if (context.effect_target->ObjectType() == UniverseObjectType::OBJ_SHIP) {
         auto ship = static_cast<Ship*>(context.effect_target);
@@ -1634,13 +1643,19 @@ void SetOwner::Execute(ScriptingContext& context) const {
         if (auto system = objects.getRaw<System>(ship->SystemID())) {
             new_fleet = CreateNewFleet(system, ship, context, aggr);
         } else {
-            auto x = ship->X();
-            auto y = ship->Y();
-            new_fleet = CreateNewFleet(x, y, std::move(ship), context, aggr);
+            old_fleet->RemoveShips({ship->ID()});
+            new_fleet = CreateNewFleet(ship->X(), ship->Y(), ship, context, aggr);
         }
 
-        if (new_fleet)
-            new_fleet->SetNextAndPreviousSystems(old_fleet->NextSystemID(), old_fleet->PreviousSystemID());
+        if (new_fleet) {
+            const auto next_system_id = old_fleet->NextSystemID();
+            new_fleet->SetNextAndPreviousSystems(next_system_id, old_fleet->PreviousSystemID());
+            // between systems, continue to the next one. without a route, the fleet would
+            // forget which systems it is between, and be stuck there.
+            if (new_fleet->SystemID() == INVALID_OBJECT_ID && next_system_id != INVALID_OBJECT_ID)
+                new_fleet->SetRoute({next_system_id}, objects);
+            show_previous_owner(new_fleet->ID());
+        }
 
         // if old fleet is empty, destroy it.  Don't reassign ownership of fleet
         // in case that would reval something to the recipient that shouldn't be...

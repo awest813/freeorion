@@ -8342,7 +8342,10 @@ EFFECT_GATEWAY_VOID_DESTROY_LABEL
 Destruction par Portail du Vide
 
 EFFECT_PSIONIC_CONTROL
-À %system% : un %predefinedshipdesign% a pris le contrôle mental de l'équipage de %ship%, qui a abandonné l'empire.
+Un %predefinedshipdesign% a pris le contrôle mental de l'équipage du %ship% '%rawtext%', qui a abandonné l'empire.
+
+SITREP_UNEXPLORED_SYSTEM
+un système inexploré
 
 EFFECT_PSIONIC_CONTROL_LABEL
 Équipage sous contrôle mental

@@ -13,11 +13,7 @@ Part
                 Object id = Source.SystemID
                 System
             ]
-            activation = Number low = 1 condition = And [
-                Building name = "BLD_NOVA_BOMB_ACTIVATOR"
-                OwnedBy empire = Source.Owner
-                WithinStarlaneJumps jumps = 1 condition = Source
-            ]
+            activation = [[NOVA_BOMB_TRIGGERED]]
             stackinggroup = "NOVA_BOMB_ACTIVATION"
             effects = [
                 SetStarType type = NoStar
@@ -29,7 +25,27 @@ Part
                     parameters = [
                         tag = "system" data = Source.SystemID
                     ]
-                    affiliation = CanSee condition = Source
+                    // also those who lose a planet to a bomb they never saw
+                    affiliation = CanSee condition = Or [
+                        Source
+                        And [
+                            Planet
+                            OwnedBy affiliation = AnyEmpire
+                            InSystem id = Source.SystemID
+                        ]
+                    ]
+            ]
+
+        EffectsGroup    // show the burnt out star to those who lose their last eyes there
+            scope = And [
+                Or [ Planet Ship ]
+                OwnedBy affiliation = AnyEmpire
+                InSystem id = Source.SystemID
+            ]
+            activation = [[NOVA_BOMB_TRIGGERED]]
+            effects = SetVisibility empire = Target.Owner visibility = Full condition = And [
+                System
+                Object id = Source.SystemID
             ]
 
         EffectsGroup
@@ -37,19 +53,23 @@ Part
                 Object id = Source.SystemID
                 System
             ]
-            activation = Or [
+            activation = [[NOVA_BOMB_TRIGGERED]]
+            effects = Destroy
+    ]
+    icon = "icons/ship_parts/nova-bomb.png"
+
+// by its owner's activator, or by the mark a Cosmic Dragon puts on a planet
+NOVA_BOMB_TRIGGERED
+'''Or [
                 Number low = 1 condition = And [
                     Building name = "BLD_NOVA_BOMB_ACTIVATOR"
                     OwnedBy empire = Source.Owner
                     WithinStarlaneJumps jumps = 1 condition = Source
                 ]
                 ContainedBy And [
-                    System 
+                    System
                     Contains HasSpecial name = "NOVA_BOMB_ACTIVATOR_SPECIAL"
                 ]
-            ]
-            effects = Destroy
-    ]
-    icon = "icons/ship_parts/nova-bomb.png"
+            ]'''
 
 #include "/scripting/macros/upkeep.macros"

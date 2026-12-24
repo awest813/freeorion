@@ -11096,7 +11096,10 @@ EFFECT_GATEWAY_VOID_DESTROY_LABEL
 Gateway Void Destroy
 
 EFFECT_PSIONIC_CONTROL
-At %system%: a %predefinedshipdesign% has taken over the minds of the crew of %ship%, who have abandoned the empire.
+A %predefinedshipdesign% has taken over the minds of the crew of the %ship% '%rawtext%', who have abandoned the empire.
+
+SITREP_UNEXPLORED_SYSTEM
+an unexplored system
 
 EFFECT_PSIONIC_CONTROL_LABEL
 Crew Mind-Controlled

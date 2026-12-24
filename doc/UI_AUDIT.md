@@ -1133,5 +1133,17 @@ Left as it is, being questions of balance: a snowflake's beam gains power with a
 without the weapon damage factor that juggernauts and krakens get, and Kraken nests are
 handed out up to turn 2, where the other two kinds are only handed out before turn 1.
 
-Read but not played: Dyson Forests spreading, the Cosmic Dragon's nova, the
-experimentors' launches.
+Played in a second round, sped up: a Floater founding a Dyson Forest and the forest
+sending out Floaters, the experimentors' launches in all four stages, a Cosmic Dragon's
+nova over three outposts, and scouts taken between systems.
+
+| Found | Fix |
+|-------|-----|
+| The experimentors' warnings never reached a player who had not heard of their system yet: the report could not name it and was dropped. | "... at an unexplored system". Seen from the first launch on. |
+| A Cosmic Dragon's nova removed planets without a report, and the star shone on. The mark it sets was only read by the half of the script that destroys. | Both halves read it. Reported to all who lose a planet there, and their map shows the star gone. |
+| A ship that changed owner out of its old empire's sight stayed on that empire's map as its own, at its last known place. | The old owner sees it go. |
+| A ship that changed owner between systems stayed in its old fleet as well, and the new fleet lost its course (path errors in the server log). | It leaves the old fleet and continues to the next system. |
+| The Psionic Snowflake's report was dropped when the snowflake was between systems, and named the ship only by its design. | No system in the text; the ship's own name (en, de, fr, ru). |
+
+Left as it is: a Floater is not used up by the forest it founds and goes on to found more.
+Not played: capturing the experimentors' outpost for the victory.
