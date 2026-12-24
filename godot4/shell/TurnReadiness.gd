@@ -138,10 +138,8 @@ static func rebel_issues(planets: Array) -> Array:
 			. push_back(
 				{
 					"text":
-					(
-						tr_s("READINESS_REBELS")
-						. replace("%1%", str(holding.size()))
-						. replace("%2%", ", ".join(names))
+					tr_s("READINESS_REBELS").replace("%1%", str(holding.size())).replace(
+						"%2%", ", ".join(names)
 					),
 					"key": "rebels",
 					"target": {"system_id": holding[0].get("system_id", -1)},
