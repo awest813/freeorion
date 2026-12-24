@@ -1160,3 +1160,20 @@ domination focus, outposts lost to Black Krakens, and the last learning tech.
 | Buildings on an outpost lost to a Chaos Wave were left with the old owner (found by reading). | They are lost with it. Seen with a monster's wave; the ordered kind uses the same rule. |
 
 The technology victory works: report and dialog on the turn after the tech is learned.
+
+## Unrest and rebels
+
+One game: two colonies pushed to stability -7, then an influence debt of 280. One fell to
+rebels, the other held its garrison and recovered.
+
+| Found | Fix |
+|-------|-----|
+| The report on a rebellion said only "there was a ground battle". | It names the rebels, with their strength and the garrison's (en, de, fr, ru). |
+| The end-turn check said only that an unhappy planet won't grow, even on the turn before it was lost. | It warns of rebels on a planet, and says so when they outnumber the garrison: that planet falls this turn. |
+| The Objects list showed next turn's rebels, and so 0 while a battle was still to come. | It shows the rebels that fight this turn, as it does troops. |
+| A planet becoming independent had no alert card; rebels stopped automatic turns as "a ground battle". | A card, and a reason of its own. |
+| The Pedia called rebels "occupying troops", and said nothing of what stability below 0 does. | Both explained. |
+
+Fine as it is: rebels rise afresh each turn, their number from stability and population, and a
+tie holds the planet. Influence debt lowers stability on every planet but the capital, by half
+the square root of the debt. Not played: rebels and an invader on one planet; a capital in revolt.

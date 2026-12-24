@@ -127,7 +127,7 @@ namespace {
                 row["max_defense"] = MeterValue(*planet, MeterType::METER_MAX_DEFENSE);
                 row["max_shield"] = MeterValue(*planet, MeterType::METER_MAX_SHIELD);
                 row["max_troops"] = MeterValue(*planet, MeterType::METER_MAX_TROOPS);
-                row["rebels"] = MeterValue(*planet, MeterType::METER_REBEL_TROOPS);
+                row["rebels"] = MeterNow(*planet, MeterType::METER_REBEL_TROOPS);
                 row["detection"] = MeterValue(*planet, MeterType::METER_DETECTION);
                 row["stealth"] = MeterValue(*planet, MeterType::METER_STEALTH);
                 const auto empire = context.GetEmpire(planet->Owner());

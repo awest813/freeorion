@@ -208,6 +208,7 @@ private:
 
 [[nodiscard]] FO_COMMON_API SitRepEntry CreateCombatSitRep(int system_id, int log_id, int empire_id, int current_turn);
 [[nodiscard]] FO_COMMON_API SitRepEntry CreateGroundCombatSitRep(int planet_id, int empire_id, int current_turn);
+[[nodiscard]] FO_COMMON_API SitRepEntry CreateRebelCombatSitRep(int planet_id, double rebels, double garrison, int current_turn);
 [[nodiscard]] FO_COMMON_API SitRepEntry CreatePlanetCapturedSitRep(int planet_id, int empire_id, int current_turn);
 [[nodiscard]] FO_COMMON_API SitRepEntry CreatePlanetRebelledSitRep(int planet_id, int empire_id, int current_turn);
 [[nodiscard]] FO_COMMON_API SitRepEntry CreateCombatDamagedObjectSitRep(

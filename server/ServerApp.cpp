@@ -3230,6 +3230,16 @@ namespace {
                     planet->SetLastInvadedByEmpire(biggest_new_invader);
             }
 
+            // the owner's garrison (if any) against its own population, no other empire involved
+            const auto troops_of = [&empires_troops](int id) {
+                const auto it = empires_troops.find(id);
+                return it == empires_troops.end() ? 0.0 : it->second;
+            };
+            const double rebels = troops_of(ALL_EMPIRES);
+            const double garrison = troops_of(planet_initial_owner_id);
+            const bool only_rebels = planet_initial_owner_id != ALL_EMPIRES && rebels > 0.0 &&
+                all_involved_empires.size() == 1;
+
             if (empires_troops.size() == 1) {
                 const int empire_with_troops_id = empires_troops.begin()->first;
                 if (planet->Unowned() && empire_with_troops_id == ALL_EMPIRES)
@@ -3247,8 +3257,10 @@ namespace {
 
             for (int empire_id : all_involved_empires) {
                 if (auto empire = empires.GetEmpire(empire_id))
-                    empire->AddSitRepEntry(CreateGroundCombatSitRep(
-                        planet_id, EnemyId(empire_id, all_involved_empires), context.current_turn));
+                    empire->AddSitRepEntry(only_rebels ?
+                        CreateRebelCombatSitRep(planet_id, rebels, garrison, context.current_turn) :
+                        CreateGroundCombatSitRep(
+                            planet_id, EnemyId(empire_id, all_involved_empires), context.current_turn));
             }
 
 

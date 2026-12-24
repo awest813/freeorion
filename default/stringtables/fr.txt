@@ -6569,7 +6569,7 @@ METER_HAPPINESS_VALUE_LABEL
 Stabilité
 
 METER_HAPPINESS_VALUE_DESC
-'''La Stabilité de la [[metertype METER_POPULATION]] d'une colonie débute entre 1 et 5 suite à la colonisation initiale, et dépend de l'adaptation de l'[[encyclopedia ENC_SPECIES]] à l'[[encyclopedia ENVIRONMENT_TITLE]] de la planète. La Stabilité est réduite à 0 suite à une invasion, et peut également dépendre d'autres facteurs. Une Stabilité minimum de 5 est requise pour qu'une colonie puisse entreprendre la colonisation d'autres planètes. L'[[metertype METER_INDUSTRY]] et la [[metertype METER_RESEARCH]] augmentent lentement si la Stabilité est inférieure à 5.
+'''La Stabilité de la [[metertype METER_POPULATION]] d'une colonie débute entre 1 et 5 suite à la colonisation initiale, et dépend de l'adaptation de l'[[encyclopedia ENC_SPECIES]] à l'[[encyclopedia ENVIRONMENT_TITLE]] de la planète. La Stabilité est réduite à 0 suite à une invasion, et peut également dépendre d'autres facteurs. Une Stabilité minimum de 5 est requise pour qu'une colonie puisse entreprendre la colonisation d'autres planètes. L'[[metertype METER_INDUSTRY]] et la [[metertype METER_RESEARCH]] augmentent lentement si la Stabilité est inférieure à 5. En dessous de 0, des [[metertype METER_REBEL_TROOPS]] se soulèvent à chaque tour contre la garnison.
 
 La Projection Stabilité est le niveau optimal de Stabilité que la Population d'une planète tend à approcher, compte tenu des différents facteurs influençant la Stabilité planétaire. Sa valeur est liée aux <encyclopedia ENC_BUILDING_TYPE>Types de Structures</encyclopedia> bâtis sur la planète, aux [[encyclopedia ENC_TECH]] recherchées par l'empire, aux <encyclopedia ENC_SPECIAL>Particularités</encyclopedia> liées à la planète, ainsi que divers effets de jeu. Si ces facteurs changent, alors la valeur de Projection Stabilité est susceptible de fluctuer à son tour.
 
@@ -6695,7 +6695,7 @@ METER_REBEL_TROOPS_VALUE_LABEL
 Infanterie Rebelle
 
 METER_REBEL_TROOPS_VALUE_DESC
-Infanterie d'occupation étant hostile au propriétaire de l'objet.
+Troupes hostiles issues de la population même d'une planète. Tant que [[metertype METER_HAPPINESS]] est inférieure à 0, une nouvelle force se soulève à chaque tour, d'autant plus grande que la stabilité est basse et la [[metertype METER_POPULATION]] nombreuse, mais plus petite si l'environnement est adéquat, pauvre ou hostile. Elle combat à chaque tour les [[metertype METER_TROOPS]] de la planète. Si les rebelles sont plus nombreux, la planète devient indépendante.
 
 METER_SIZE_VALUE_LABEL
 Taille
@@ -7938,6 +7938,21 @@ Sur %planet% : une bataille terrestre a eu lieu.
 
 SITREP_GROUND_BATTLE_LABEL
 Bataille au sol
+
+SITREP_GROUND_BATTLE_REBELS
+Sur %planet% : des rebelles (%rawtext:rebels%) ont combattu la garnison (%rawtext:garrison%).
+
+SITREP_GROUND_BATTLE_REBELS_LABEL
+Bataille au sol - Rebelles
+
+AUTO_TURN_STOP_REBELS
+des rebelles ont combattu la garnison d'une de vos planètes.
+
+READINESS_REBELS_WINNING
+Les rebelles de %1% sont plus nombreux que sa garnison (%2% contre %3% troupes) : la planète sera perdue ce tour-ci.
+
+READINESS_REBELS
+Des rebelles combattent la garnison sur %1% de vos planètes (rebelles / troupes) : %2%.
 
 SITREP_GROUND_BATTLE_ENEMY
 Sur %planet% : une bataille terrestre a eu lieu contre %empire%.

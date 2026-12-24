@@ -2400,6 +2400,12 @@ READINESS_UNHAPPY_ONE
 READINESS_UNHAPPY_MANY
 %1% planets are very unhappy (stability 5 or less), among them %2%: their industry and research won't grow.
 
+READINESS_REBELS_WINNING
+Rebels on %1% outnumber its garrison (%2% against %3% troops): the planet will be lost this turn.
+
+READINESS_REBELS
+Rebels fight the garrison on %1% of your planets (rebels / troops): %2%.
+
 READINESS_INFLUENCE
 Influence falls by %1% a turn and runs out in %2% turns; then every planet's stability drops. Put a planet on influence focus or drop a policy.
 
@@ -3006,6 +3012,9 @@ your forces were in a battle.
 
 AUTO_TURN_STOP_INVASION
 there was a ground battle on one of your planets.
+
+AUTO_TURN_STOP_REBELS
+rebels fought the garrison on one of your planets.
 
 AUTO_TURN_STOP_SHIP_LOST
 one of your ships was destroyed.
@@ -9292,7 +9301,7 @@ METER_HAPPINESS_VALUE_LABEL
 Stability
 
 METER_HAPPINESS_VALUE_DESC
-'''The Stability of a colony's population starts out between 1 and 5 after initial colonization depending on how suitable the planet's [[encyclopedia ENVIRONMENT_TITLE]] is for that species. Stability is reduced to 0 after invasion and may also be affected by other factors. A minimum Stability of 5 is necessary for a colony to act as a source of settlers for colonizing other planets. Also [[metertype METER_INDUSTRY]] and [[metertype METER_RESEARCH]] grows slowly if Stability is below 5.
+'''The Stability of a colony's population starts out between 1 and 5 after initial colonization depending on how suitable the planet's [[encyclopedia ENVIRONMENT_TITLE]] is for that species. Stability is reduced to 0 after invasion and may also be affected by other factors. A minimum Stability of 5 is necessary for a colony to act as a source of settlers for colonizing other planets. Also [[metertype METER_INDUSTRY]] and [[metertype METER_RESEARCH]] grows slowly if Stability is below 5. Below 0, [[metertype METER_REBEL_TROOPS]] rise against the garrison every turn.
 
 The Target Stability is the stable Stability level a planet's population will approach, given the current factors influencing the planetary Stability. Its value is connected to [[encyclopedia ENC_BUILDING_TYPE]]s built on the planet, [[encyclopedia ENC_TECH]] researched by the empire, [[encyclopedia ENC_SPECIAL]]s linked to the planet, and various other game effects. If these factors change, then the Target Stability value is likely to shift.
 
@@ -9418,7 +9427,7 @@ METER_REBEL_TROOPS_VALUE_LABEL
 Rebel Troops
 
 METER_REBEL_TROOPS_VALUE_DESC
-Occupying troops that are hostile to the objects owner.
+Hostile troops raised by a planet's own population. While [[metertype METER_HAPPINESS]] is below 0, a new force rises every turn, larger the lower the stability and the larger the [[metertype METER_POPULATION]], but smaller where the [[encyclopedia ENVIRONMENT_TITLE]] is adequate, poor or hostile. It fights the planet's [[metertype METER_TROOPS]] each turn. If the rebels outnumber them, the planet becomes independent.
 
 METER_SIZE_VALUE_LABEL
 Size
@@ -10689,6 +10698,12 @@ On %planet%: there was a ground battle.
 
 SITREP_GROUND_BATTLE_LABEL
 Ground Battle
+
+SITREP_GROUND_BATTLE_REBELS
+On %planet%: %rawtext:rebels% rebel troops fought the garrison of %rawtext:garrison%.
+
+SITREP_GROUND_BATTLE_REBELS_LABEL
+Ground Battle - Rebels
 
 SITREP_GROUND_BATTLE_ENEMY
 On %planet%: there was a ground battle with %empire%.

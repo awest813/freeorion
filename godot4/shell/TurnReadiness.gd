@@ -4,7 +4,8 @@ extends RefCounted
 ## points, colony ships without orders, newly built fleets without orders,
 ## unarmed fleets (scouts) idle and not exploring, a free policy slot
 ## while a policy could be adopted into it, planets too unhappy to grow
-## (stability 5 or less: their industry and research stop increasing), and
+## (stability 5 or less: their industry and research stop increasing),
+## planets where rebels fight the garrison, and
 ## influence about to run out (then every planet's stability falls).
 ## An issue the player ended a turn anyway on isn't raised again for
 ## REMIND_TURNS turns or until it is resolved (unacknowledged()), so the same
@@ -93,6 +94,7 @@ static func check(data: Dictionary) -> Array:
 	for category: String in data.get("free_policy_slots", []):
 		var text := tr_s("READINESS_POLICY_SLOT").replace("%1%", tr_s(category))
 		issues.push_back({"text": text, "screen": "government", "key": "policy:" + category})
+	issues.append_array(rebel_issues(data.get("planets", [])))
 	var unhappy := unhappy_issue(data.get("planets", []))
 	if not unhappy.is_empty():
 		issues.push_back(unhappy)
@@ -102,13 +104,62 @@ static func check(data: Dictionary) -> Array:
 	return issues
 
 
+## The warnings for own \a planets (FOObjects' planet rows) with rebels: one
+## for each that falls this turn, its garrison outnumbered (a tie holds), and
+## one naming the first few of the others.
+static func rebel_issues(planets: Array) -> Array:
+	var issues := []
+	var holding := []
+	for planet: Dictionary in planets:
+		var rebels: float = planet.get("rebels", 0.0)
+		var troops: float = planet.get("troops", 0.0)
+		if rebels <= 0.0:
+			continue
+		if rebels <= troops:
+			holding.push_back(planet)
+			continue
+		var text := tr_s("READINESS_REBELS_WINNING").replace("%1%", str(planet.get("name", "")))
+		(
+			issues
+			. push_back(
+				{
+					"text": text.replace("%2%", "%.1f" % rebels).replace("%3%", "%.1f" % troops),
+					"key": "rebels_winning:%d" % planet.get("id", -1),
+					"target": {"system_id": planet.get("system_id", -1)},
+				}
+			)
+		)
+	if not holding.is_empty():
+		var names: Array = holding.slice(0, UNHAPPY_NAMED).map(
+			func(p): return "%s (%.1f / %.1f)" % [p.get("name", ""), p["rebels"], p["troops"]]
+		)
+		(
+			issues
+			. push_back(
+				{
+					"text":
+					(
+						tr_s("READINESS_REBELS")
+						. replace("%1%", str(holding.size()))
+						. replace("%2%", ", ".join(names))
+					),
+					"key": "rebels",
+					"target": {"system_id": holding[0].get("system_id", -1)},
+				}
+			)
+		)
+	return issues
+
+
 ## The warning for own \a planets (FOObjects' planet rows) too unhappy to
 ## grow, naming the first few; it opens the first one's system. {} if none.
+## Those with rebels have their own warning (rebel_issues()).
 static func unhappy_issue(planets: Array) -> Dictionary:
 	var unhappy := planets.filter(
 		func(p: Dictionary):
 			return (
 				p.get("population", 0.0) > 0.0
+				and p.get("rebels", 0.0) <= 0.0
 				and p.get("stability", UNHAPPY_STABILITY + 1.0) <= UNHAPPY_STABILITY
 			)
 	)

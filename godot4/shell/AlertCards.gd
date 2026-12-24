@@ -2,7 +2,7 @@ class_name AlertCards
 extends VBoxContainer
 ## The turn's important events as cards under the top bar: battles the
 ## empire was in, ground battles, own ships destroyed, planets depopulated
-## or captured. Each card has the event's icon and text (its links work)
+## captured or lost to rebels. Each card has the event's icon and text (its links work)
 ## and a close button; at most a few at once, and they fade away by
 ## themselves after a while so they never stay in the way.
 
@@ -14,9 +14,11 @@ const LABELS := [
 	"SITREP_COMBAT_SYSTEM_ENEMY_LABEL",
 	"SITREP_GROUND_BATTLE_LABEL",
 	"SITREP_GROUND_BATTLE_ENEMY_LABEL",
+	"SITREP_GROUND_BATTLE_REBELS_LABEL",
 	"SITREP_OWN_SHIP_DESTROYED_AT_SYSTEM_LABEL",
 	"SITREP_PLANET_DEPOPULATED_LABEL",
 	"SITREP_PLANET_CAPTURED_LABEL",
+	"SITREP_PLANET_CAPTURED_NEUTRALS_LABEL",
 ]
 const MAX_CARDS := 3
 ## Seconds a card stays before it fades.

@@ -197,6 +197,23 @@ func test_unhappy_planets_are_named():
 	)
 
 
+func test_rebels_are_warned_of():
+	var planets := [
+		{"id": 1, "name": "Falling", "rebels": 7.07, "troops": 3.9, "system_id": 7},
+		{"id": 2, "name": "Holding", "rebels": 5.0, "troops": 5.0, "system_id": 8},
+		{"id": 3, "name": "Calm", "rebels": 0.0, "troops": 0.0, "system_id": 9},
+	]
+	for planet: Dictionary in planets:
+		planet.merge({"population": 5.0, "stability": -4.0 if planet["rebels"] > 0.0 else 9.0})
+	var issues := TurnReadiness.check({"planets": planets})
+	assert_eq(issues.map(func(i): return i["key"]), ["rebels_winning:1", "rebels"], "No unhappy")
+	assert_eq(issues.map(func(i): return i["target"]["system_id"]), [7, 8])
+	assert_string_contains(issues[0]["text"], "Falling")
+	assert_string_contains(issues[0]["text"], "7.1")
+	assert_string_contains(issues[0]["text"], "3.9")
+	assert_string_contains(issues[1]["text"], "Holding (5.0 / 5.0)")
+
+
 func test_influence_running_out_is_warned_of():
 	var falling := {"influence": 12.0, "influence_change": -3.0}
 	var issues := TurnReadiness.check({"resources": falling})

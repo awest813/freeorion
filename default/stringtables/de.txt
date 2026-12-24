@@ -3484,6 +3484,21 @@ Ein Bodenangriff fand auf %planet% statt.
 SITREP_GROUND_BATTLE_LABEL
 Bodenangriff
 
+SITREP_GROUND_BATTLE_REBELS
+Auf %planet% kämpften Rebellen (%rawtext:rebels%) gegen die Garnison (%rawtext:garrison%).
+
+SITREP_GROUND_BATTLE_REBELS_LABEL
+Bodenkampf - Rebellen
+
+AUTO_TURN_STOP_REBELS
+Rebellen haben auf einem Ihrer Planeten gegen die Garnison gekämpft.
+
+READINESS_REBELS_WINNING
+Die Rebellen auf %1% sind der Garnison überlegen (%2% gegen %3% Truppen): Der Planet geht in dieser Runde verloren.
+
+READINESS_REBELS
+Rebellen kämpfen auf %1% Ihrer Planeten gegen die Garnison (Rebellen / Truppen): %2%.
+
 SITREP_GROUND_BATTLE_ENEMY
 Auf %planet%: Es hat ein Bodenkampf mit %empire% stattgefunden.
 
@@ -4503,7 +4518,10 @@ Truppe
 
 # Meter types
 METER_REBEL_TROOPS
-Rebellen Truppen
+Rebellentruppen
+
+METER_REBEL_TROOPS_VALUE_DESC
+Feindliche Truppen aus der eigenen Bevölkerung eines Planeten. Solange [[metertype METER_HAPPINESS]] unter 0 liegt, erhebt sich jede Runde eine neue Truppe: je niedriger die Stabilität und je größer die [[metertype METER_POPULATION]], desto größer, bei angemessener, schlechter oder feindlicher Umwelt aber kleiner. Sie kämpft jede Runde gegen die [[metertype METER_TROOPS]] des Planeten. Sind die Rebellen in der Überzahl, wird der Planet unabhängig.
 
 # Meter types
 METER_SUPPLY

@@ -192,6 +192,17 @@ SitRepEntry CreateGroundCombatSitRep(int planet_id, int enemy_id, int current_tu
     return sitrep;
 }
 
+SitRepEntry CreateRebelCombatSitRep(int planet_id, double rebels, double garrison, int current_turn) {
+    SitRepEntry sitrep(
+        UserStringNop("SITREP_GROUND_BATTLE_REBELS"), current_turn + 1,
+        "icons/sitrep/ground_combat.png",
+        UserStringNop("SITREP_GROUND_BATTLE_REBELS_LABEL"), true);
+    sitrep.AddVariable(VarText::PLANET_ID_TAG, std::to_string(planet_id));
+    sitrep.AddVariable("rebels", DoubleToString(rebels, 2, false));
+    sitrep.AddVariable("garrison", DoubleToString(garrison, 2, false));
+    return sitrep;
+}
+
 SitRepEntry CreatePlanetCapturedSitRep(int planet_id, int empire_id, int current_turn) {
     SitRepEntry sitrep(
         UserStringNop("SITREP_PLANET_CAPTURED"),
