@@ -493,7 +493,7 @@ A third driver played in German and in Russian. On the title, setup, map, panels
 
 Checked and left:
 - **Longer German and Russian text** fits: the setup, readiness dialog, panels, screens and options pages show no overlap, and cut text ends in an ellipsis.
-- **Translations are missing.** Of the 1035 strings the client uses, 821 have no German entry, 677 no Russian, 692 no French and 843 no Spanish. They show in English, so these screens mix two languages. This needs translators.
+- **Translations are missing.** Of the 1035 strings the client uses, 821 have no German entry, 677 no Russian, 692 no French and 843 no Spanish. They show in English, so these screens mix two languages. (French, Russian and Spanish done since: see the last section.)
 
 ## Designing, ordering and reloading
 
@@ -1291,3 +1291,30 @@ The 35 articles on meters, compared with the scripts and the engine.
 
 As described: the order in which supply is contested, ranges by star colour, unspent research,
 fuel and refuelling, planets' shields and defence, invasions.
+
+## French, Russian and Spanish
+
+The client's own texts in three more languages. Before, about 750 of the 1202 texts that the client
+names directly were missing in French and in Russian, and about 950 in Spanish; more are put together
+from parts. Now they are all there, except a few names that are the same in every language.
+
+- 864 new texts in French, 865 in Russian and 1182 in Spanish, the 12 rewritten Pedia guides and
+  meter articles included. A script compared each with the English: the same placeholders, links and
+  tags. `st-tool.py check` finds every reference.
+- Older translations that described the original client or had wrong rules are corrected: four
+  beginner hints (fr, ru, es), system blockade, stability and influence (fr, ru).
+- The translations were not written or reviewed by native speakers. Corrections are welcome.
+- Not translated: the game's content in Spanish (many species, buildings, policies and technologies,
+  about 3000 texts), about 200 texts in French and 130 in Russian that this client does not name
+  directly, and German, where some 930 of this client's texts are missing.
+
+The longer words showed faults in the layout, seen at 1280x800:
+
+| Found | Fix |
+|-------|-----|
+| Objects ran off the right edge, close button included. | The filters go below the tabs where both don't fit side by side. |
+| On the map, the map mode covered the event list. | It goes above the minimap where there is no room beside it. |
+| In the lobby, the columns didn't line up between people and AIs. | They do. |
+| "Find a planet" was cut off in Production. | Shorter words. |
+
+The screens with variants, now Objects too, are also compared in French and Spanish.

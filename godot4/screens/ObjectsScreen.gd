@@ -385,8 +385,8 @@ func _build() -> void:
 	var box := VBoxContainer.new()
 	margin.add_child(box)
 	_info = ScreenKit.header(box, "MAP_BTN_OBJECTS", close_requested.emit)
-	var toolbar := HBoxContainer.new()
-	toolbar.add_theme_constant_override("separation", FOUi.tokens.space_4)
+	# The filters go below the tabs where both don't fit side by side.
+	var toolbar := HFlowContainer.new()
 	box.add_child(toolbar)
 	_tabs = TabBar.new()
 	for entry in KINDS:
@@ -394,31 +394,33 @@ func _build() -> void:
 	_tabs.clip_tabs = false
 	_tabs.tab_changed.connect(_on_tab_changed)
 	toolbar.add_child(_tabs)
-	var spacer := Control.new()
-	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	toolbar.add_child(spacer)
+	var pickers := HBoxContainer.new()
+	pickers.alignment = BoxContainer.ALIGNMENT_END
+	pickers.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	pickers.add_theme_constant_override("separation", FOUi.tokens.space_4)
+	toolbar.add_child(pickers)
 	_only_mine = CheckBox.new()
 	_only_mine.text = tr("OBJECTS_ONLY_MINE")
 	_only_mine.button_pressed = true
 	_only_mine.toggled.connect(func(_on): refresh())
-	toolbar.add_child(_only_mine)
+	pickers.add_child(_only_mine)
 	_filter = OptionButton.new()
 	_filter.tooltip_text = tr("OBJECTS_FILTER_TIP")
 	_filter.item_selected.connect(func(_i): _rebuild())
-	toolbar.add_child(_filter)
+	pickers.add_child(_filter)
 	_group = OptionButton.new()
 	_group.fit_to_longest_item = false
 	_group.custom_minimum_size.x = 190
 	_group.clip_text = true
 	_group.tooltip_text = tr("OBJECTS_GROUP_TIP")
 	_group.item_selected.connect(func(_i): _rebuild())
-	toolbar.add_child(_group)
+	pickers.add_child(_group)
 	_search = LineEdit.new()
 	_search.placeholder_text = tr("OBJECTS_SEARCH")
 	_search.clear_button_enabled = true
 	_search.custom_minimum_size.x = 220
 	_search.text_changed.connect(func(_t): _rebuild())
-	toolbar.add_child(_search)
+	pickers.add_child(_search)
 
 	# Second row: conditions, visibility, folding.
 	var filters := HBoxContainer.new()

@@ -1,6 +1,6 @@
 extends "res://test/visual/visual_base.gd"
 ## Variant goldens (UI_OVERHAUL_PLAN.md 7.1): a few screens at 150% and 200%
-## UI scale and in German and Russian, one variant per run (VISUAL_VARIANT;
+## UI scale and in four languages, one variant per run (VISUAL_VARIANT;
 ## see visual_base.gd). Pending when VISUAL_VARIANT isn't set.
 
 
@@ -45,4 +45,15 @@ func test_variant_game_shell():
 			return shell,
 		"game_shell_system_panel",
 		_fill_shell
+	)
+
+
+func test_variant_objects_screen():
+	await _check_variant(
+		func():
+			var screen := ObjectsScreen.new()
+			screen.source = FAKE_OBJECTS.new()
+			return screen,
+		"objects_screen",
+		_fill_objects
 	)

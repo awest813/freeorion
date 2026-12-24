@@ -200,6 +200,9 @@ Espacio profundo
 UNEXPLORED_REGION
 Región inexplorada
 
+OBJECTS_DEEP_SPACE
+Espacio profundo
+
 UNEXPLORED_SYSTEM
 Sistema inexplorado
 
@@ -246,8 +249,8 @@ No se puede producir
 POPUP_MENU_PEDIA_PREFIX
 '''Ayuda: '''
 
-#*GENERAL
-#* <not translated 1970-01-01 01:00:00>
+GENERAL
+General
 
 TEST
 Prueba
@@ -1231,8 +1234,8 @@ Espacio habitable en gigantes gaseosos
 RULE_HABITABLE_SIZE_DESC
 Valor empleado para ajustarse a los cambios de [[METER_POPULATION]] en planetas de este tamaño.
 
-#*RULE_ALLOW_CONCEDE
-#* <not translated 1970-01-01 01:00:00>
+RULE_ALLOW_CONCEDE
+Permitir rendirse
 
 #*RULE_ALLOW_CONCEDE_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -1324,11 +1327,11 @@ Genera un archivo config.xml a partir de las opciones de configuración por defe
 #*OPTIONS_DB_RENDER_SIMPLE
 #* <not translated 1970-01-01 01:00:00>
 
-#*OPTIONS_DB_SOUND_ON
-#* <not translated 1970-01-01 01:00:00>
+OPTIONS_DB_SOUND_ON
+Activa el sonido del juego.
 
-#*OPTIONS_DB_MUSIC_ON
-#* <not translated 1970-01-01 01:00:00>
+OPTIONS_DB_MUSIC_ON
+Activa la música del juego.
 
 OPTIONS_DB_BG_MUSIC
 Selecciona la música de fondo para jugar.
@@ -1340,8 +1343,8 @@ Comienza la partida en pantalla completa.
 #* <not translated 1970-01-01 01:00:00>
 #* <not translated 1970-01-01 01:00:00>
 
-#*OPTIONS_DB_FULLSCREEN_MONITOR_ID
-#* <not translated 1970-01-01 01:00:00>
+OPTIONS_DB_FULLSCREEN_MONITOR_ID
+Elige el monitor que se usa a pantalla completa. El principal debería ser el 0. Puede requerir reiniciar.
 
 #*OPTIONS_DB_UI_SAVE_DIALOG_COLUMNS
 #* <not translated 1970-01-01 01:00:00>
@@ -1365,8 +1368,8 @@ Renderizar vías estelares alrededor de los sistemas. Puede retrasar el renderiz
 OPTIONS_DB_GALAXY_MAP_SCALE_LINE
 Mostrar línea de escala para la distancia del universo en el mapa de galaxia.
 
-#*OPTIONS_DB_GALAXY_MAP_SCALE_CIRCLE
-#* <not translated 1970-01-01 01:00:00>
+OPTIONS_DB_GALAXY_MAP_SCALE_CIRCLE
+Muestra la escala del mapa también como un círculo centrado en el sistema seleccionado (solo si se muestra la barra de escala).
 
 OPTIONS_DB_GALAXY_MAP_ZOOM_SLIDER
 Alterna entre enseñar o no la barra de nivel de zoom en el mapa de galaxia.
@@ -1503,11 +1506,11 @@ Alterna el límite FPS. El límite se establece con la opción Max FPS.
 OPTIONS_DB_MAX_FPS
 Desactiva el limite de FPS. La limitación se activa con Limit FPS
 
-#*OPTIONS_DB_LIMIT_FPS_NO_FOCUS
-#* <not translated 1970-01-01 01:00:00>
+OPTIONS_DB_LIMIT_FPS_NO_FOCUS
+Activa el límite de FPS cuando la ventana del juego no está activa.
 
-#*OPTIONS_DB_MAX_FPS_NO_FOCUS
-#* <not translated 1970-01-01 01:00:00>
+OPTIONS_DB_MAX_FPS_NO_FOCUS
+Límite de FPS cuando la ventana del juego no está activa, si está habilitado.
 
 OPTIONS_DB_UI_SOUND_VOLUME
 Volumen (de 0 a 255) en el que los efectos de sonido UI deben ser reproducidos.
@@ -1574,6 +1577,2532 @@ Establece el archivo de la fuente negrita.
 
 OPTIONS_DB_UI_FONT_SIZE
 Establece el tamaño de la fuente.
+
+OPTIONS_DB_UI_SCALE
+Escala de la interfaz del cliente Godot: «auto» para seguir la pantalla, o un factor de 0.75 a 2.0, como 1.25.
+
+OPTIONS_DB_UI_THEME
+Tema de colores del cliente Godot: «default» o «high_contrast».
+
+OPTIONS_DB_UI_REDUCE_MOTION
+Desactiva las animaciones de la interfaz del cliente Godot.
+
+OPTIONS_DB_UI_ACCENT_EMPIRE
+En la partida, colorea los botones y resaltados con el color de tu imperio.
+
+OPTIONS_DB_UI_GLASS
+Paneles translúcidos que dejan ver la galaxia desenfocada detrás (desactivado: paneles opacos).
+
+OPTIONS_INTERFACE
+Interfaz
+
+OPTIONS_UI_SCALE
+Escala de la interfaz
+
+OPTIONS_UI_SCALE_AUTO
+Automática
+
+OPTIONS_UI_THEME
+Tema
+
+OPTIONS_THEME_DEFAULT
+Predeterminado
+
+OPTIONS_THEME_HIGH_CONTRAST
+Alto contraste
+
+OPTIONS_REDUCE_MOTION
+Reducir el movimiento
+
+OPTIONS_AUDIO
+Sonido
+
+OPTIONS_VOLUME
+Volumen
+
+OPTIONS_SAVE_DESC
+Los cambios se aplican al momento; Guardar los conserva para el próximo inicio.
+
+OPTIONS_REDUCE_MOTION_DESC
+Muestra los cambios al instante, sin deslizar, fundir ni contar.
+
+OPTIONS_PAGE_DISPLAY
+Pantalla
+
+OPTIONS_GROUP_WINDOW
+Ventana
+
+OPTIONS_FULLSCREEN_DESC
+Ocupa toda la pantalla. Alt+Intro lo cambia en cualquier momento.
+
+OPTIONS_WINDOW_SIZE
+Tamaño de la ventana
+
+OPTIONS_WINDOW_SIZE_DESC
+Tamaños que caben en esta pantalla; también puedes arrastrar los bordes de la ventana.
+
+OPTIONS_WINDOW_SIZE_FULLSCREEN
+La pantalla completa ocupa todo; desactívala para elegir un tamaño.
+
+OPTIONS_MONITOR
+Monitor
+
+OPTIONS_MONITOR_N
+Monitor %1%
+
+OPTIONS_UI_SCALE_DESC
+Tamaño del texto y los controles. Automática sigue la resolución y los ajustes de tu pantalla.
+
+OPTIONS_UI_SCALE_TOO_BIG
+Demasiado grande para esta ventana: las pantallas no cabrían.
+
+OPTIONS_UI_SCALE_AUTO_NOW
+Automática (%1%%)
+
+OPTIONS_GROUP_FRAME_RATE
+Fotogramas por segundo
+
+OPTIONS_VSYNC
+Sincronización vertical
+
+OPTIONS_VSYNC_DESC
+Sigue la frecuencia de la pantalla: sin cortes en la imagen y con algo menos de consumo.
+
+OPTIONS_FPS_CAP
+Límite de fotogramas
+
+OPTIONS_FPS_CAP_DESC
+Un límite más bajo ahorra energía y mantiene frescos los portátiles.
+
+OPTIONS_FPS_UNLIMITED
+Sin límite
+
+OPTIONS_FPS_BACKGROUND
+Reducir en segundo plano
+
+OPTIONS_FPS_BACKGROUND_DESC
+Dibuja solo unos pocos fotogramas por segundo mientras otra ventana está delante.
+
+OPTIONS_FPS_SHOWN
+Mostrar fotogramas por segundo
+
+OPTIONS_FPS_SHOWN_DESC
+Un contador abajo a la derecha, para ver con qué fluidez va el juego.
+
+OPTIONS_SAVED_AUTO
+Guardado.
+
+OPTIONS_MASTER_VOLUME
+Volumen
+
+OPTIONS_MASTER_VOLUME_DESC
+Todo lo que suena en el juego, música y sonidos.
+
+OPTIONS_NO_MATCH
+Ningún ajuste avanzado coincide con «%1%». Los de pantalla, interfaz, sonido y juego están en sus propias páginas.
+
+OPTIONS_MUSIC_DESC
+La banda sonora; se vuelve tensa en los turnos con batallas.
+
+OPTIONS_SOUNDS_DESC
+Clics, alertas y el aviso de nuevo turno.
+
+OPTIONS_NEW_TURN_CHIME
+Aviso de nuevo turno
+
+OPTIONS_NEW_TURN_CHIME_DESC
+Un sonido al empezar cada turno.
+
+OPTIONS_DB_VSYNC
+Sincroniza el dibujado con la frecuencia de la pantalla.
+
+OPTIONS_DB_MASTER_VOLUME
+Volumen general, de 0 a 255.
+
+OPTIONS_PAGE_GAMEPLAY
+Juego
+
+OPTIONS_PAGE_ADVANCED
+Avanzado
+
+OPTIONS_ADVANCED_NOTE
+Ajustes para pruebas, resolución de problemas y servidores; la mayoría de jugadores no los necesita. Apunta a un nombre para verlo como aparece en el archivo de configuración.
+
+OPTIONS_HINTS
+Consejos
+
+OPTIONS_GLASS
+Paneles translúcidos
+
+OPTIONS_GLASS_DESC
+Paneles translúcidos que dejan ver la galaxia desenfocada detrás. Desactivado: paneles opacos.
+
+OPTIONS_EMPIRE_ACCENT
+Colores del imperio
+
+OPTIONS_EMPIRE_ACCENT_DESC
+En la partida, colorea los botones y resaltados con el color de tu imperio.
+
+OPTIONS_GROUP_TURNS
+Turnos
+
+OPTIONS_GROUP_FLEETS
+Flotas
+
+OPTIONS_GROUP_NEW_GAMES
+Partidas nuevas
+
+OPTIONS_GROUP_AUTOSAVE
+Autoguardados
+
+OPTIONS_GAME_READINESS
+Comprobar antes de terminar el turno
+
+OPTIONS_GAME_READINESS_DESC
+Antes de terminar un turno, avisa de los puntos sin gastar y de las naves sin órdenes.
+
+OPTIONS_GAME_SCOUTS
+Los exploradores exploran solos
+
+OPTIONS_GAME_SCOUTS_DESC
+Tus exploradores iniciales, y los que se construyen, salen a explorar sin órdenes.
+
+OPTIONS_GAME_NEW_FLEET_STANCE
+Actitud de las flotas nuevas
+
+OPTIONS_GAME_NEW_FLEET_STANCE_DESC
+La actitud de una flota formada al separar naves.
+
+OPTIONS_GAME_SAVED_DESIGNS
+Traer mis diseños guardados
+
+OPTIONS_GAME_SAVED_DESIGNS_DESC
+Empezar las partidas nuevas con los diseños de nave que has guardado.
+
+OPTIONS_GAME_PREMADE_DESIGNS
+Incluir los diseños predefinidos
+
+OPTIONS_GAME_PREMADE_DESIGNS_DESC
+Empezar las partidas nuevas con los diseños de nave del juego.
+
+OPTIONS_GAME_AUTOSAVE_TURN
+Autoguardar al empezar el turno
+
+OPTIONS_GAME_AUTOSAVE_TURN_DESC
+Guardar la partida al empezar un turno (un jugador).
+
+OPTIONS_GAME_AUTOSAVE_EVERY
+Turnos entre autoguardados
+
+OPTIONS_GAME_AUTOSAVE_EVERY_DESC
+Con 1 se guarda cada turno.
+
+OPTIONS_GAME_AUTOSAVE_KEEP
+Autoguardados que conservar
+
+OPTIONS_GAME_AUTOSAVE_KEEP_DESC
+Los autoguardados más antiguos que superen este número se borran.
+
+OPTIONS_GAME_AUTOSAVE_EXIT
+Autoguardar al salir
+
+OPTIONS_GAME_AUTOSAVE_EXIT_DESC
+Guardar la partida al salir de ella o cerrar la ventana.
+
+OPTIONS_ALL
+Todas las opciones
+
+OPTIONS_SEARCH
+Buscar opciones…
+
+OPTIONS_REFINE_SEARCH
+Hay más opciones que coinciden. Afina la búsqueda para verlas.
+
+OPTIONS_RESET
+Restablecer
+
+OPTIONS_APPLIED
+%1% cambiado
+
+OPTIONS_INVALID
+%1%: ese valor no está permitido
+
+OPTIONS_SAVED
+Opciones guardadas.
+
+OPTIONS_SAVE_FAILED
+No se pudieron guardar las opciones.
+
+TOPBAR_END_TURN
+Terminar turno
+
+TOPBAR_WAITING
+Esperando…
+
+TOPBAR_REVISE_TIP
+Recupera el turno para cambiar órdenes. Se puede hasta que el servidor empiece a procesarlo.
+
+OPTIONS_DB_UI_MAP_DETECTION_SHOWN
+Muestra en el mapa los rangos de detección de tus planetas y naves (Ctrl+D)
+
+OPTIONS_DB_UI_TURN_READINESS_CHECK
+Antes de terminar un turno, avisa de los puntos sin gastar y de las naves sin órdenes
+
+OPTIONS_DB_UI_FLEET_EXPLORE_SCOUTS
+Los exploradores iniciales, y los que se construyen, exploran solos
+
+HOTKEY_GODOT_OPTION
+Atajo de teclado del cliente Godot, como Ctrl+H o F2; vacío para ninguno
+
+HOTKEY_GODOT_PRODUCTION
+Abrir producción
+
+HOTKEY_GODOT_RESEARCH
+Abrir investigación
+
+HOTKEY_GODOT_GOVERNMENT
+Abrir gobierno
+
+HOTKEY_GODOT_DESIGN
+Abrir el diseñador de naves
+
+HOTKEY_GODOT_COMBAT
+Abrir los informes de combate
+
+HOTKEY_GODOT_OBJECTS
+Abrir la lista de objetos
+
+HOTKEY_GODOT_EMPIRES
+Abrir imperios y diplomacia
+
+HOTKEY_GODOT_PEDIA
+Abrir la Pedia
+
+HOTKEY_GODOT_SAVE
+Guardar la partida
+
+HOTKEY_GODOT_OPTIONS
+Abrir las opciones
+
+HOTKEY_GODOT_DETECTION
+Mostrar u ocultar los rangos de detección
+
+HOTKEY_GODOT_MINIMAP
+Mostrar u ocultar el minimapa
+
+HOTKEY_GODOT_MAP_MODE
+Siguiente modo de mapa
+
+OPTIONS_DB_UI_MAP_MODE
+Modo de mapa del cliente Godot: estándar, político, suministro, detección, recursos o amenaza
+
+MAP_MODE_STANDARD
+Mapa estándar
+
+MAP_MODE_POLITICAL
+Político
+
+MAP_MODE_SUPPLY
+Suministro
+
+MAP_MODE_DETECTION
+Detección
+
+MAP_MODE_RESOURCES
+Recursos
+
+MAP_MODE_THREAT
+Amenaza
+
+MAP_MODE_TIP_STANDARD
+Modo de mapa (%1% para el siguiente): sistemas, rutas, flotas y suministro.
+
+MAP_MODE_TIP_POLITICAL
+Cada sistema con el color del imperio que posee la mayoría de sus planetas.
+
+MAP_MODE_TIP_SUPPLY
+Resalta la zona de suministro de cada imperio.
+
+MAP_MODE_TIP_DETECTION
+Hasta dónde ven tus planetas y naves.
+
+MAP_MODE_TIP_RESOURCES
+La industria (izquierda, naranja) y la investigación (derecha, azul) de tus sistemas; más grande es más.
+
+MAP_MODE_TIP_THREAT
+Fuerza (estructura) de las flotas de monstruos y de imperios en guerra contigo, por sistema.
+
+MINIMAP_TIP
+Toda la galaxia: haz clic o arrastra para llevar allí el mapa. Los halos muestran el suministro de cada imperio.
+
+OPTIONS_DB_UI_MAP_MINIMAP_SHOWN
+Muestra el minimapa de toda la galaxia en la parte inferior del mapa (Ctrl+M)
+
+MAP_SCALE_UU
+%1% uu
+
+OPTIONS_HOTKEY_PRESS
+Pulsa una tecla… (Esc cancela)
+
+OPTIONS_HOTKEY_NONE
+Ninguno
+
+OPTIONS_HOTKEY_CHANGE
+Haz clic y pulsa la nueva tecla, con Ctrl, Mayús o Alt si quieres.
+
+OPTIONS_HOTKEY_CLEAR
+Quitar este atajo
+
+OPTIONS_HOTKEY_MOVED
+%1% se ha quitado de «%2%», que ahora no tiene tecla.
+
+GREETINGS_GUIDE_TEXT_GODOT
+'''[[GREETINGS_INTRO]]
+
+La Pedia se abre desde la barra superior o con F1. Sigue los enlaces de cualquier texto y usa las flechas de la parte superior de un artículo para ir atrás y adelante.
+[[GREETINGS_GUIDE_REFERENCE]]
+
+FreeOrion es un juego de ordenador libre y gratuito, por turnos, de imperios espaciales y conquista galáctica (4X), diseñado y creado por el proyecto FreeOrion. Se inspira en la tradición de los juegos Master of Orion, pero no es un clon ni una nueva versión de esa serie ni de ningún otro juego.
+
+Más información en freeorion.org'''
+
+QUICK_START_GUIDE_TEXT_GODOT
+'''Al empezar una partida, cuatro cosas merecen tu atención:
+
+1. <b>Explorar.</b> Tus flotas esperan en tu sistema natal. Haz clic en el marcador junto a la estrella y luego clic derecho en un sistema para enviar allí la flota; Mayús añade otra parada. Envía tus exploradores a sistemas distintos, o elige Explorar en el menú ⋯ del panel de la flota y ellos buscarán el camino. Ver [[encyclopedia FLEET_MOVEMENT_ARTICLE_TITLE]].
+
+2. <b>Producir.</b> Abre Producción (F2) y añade algo a la cola: otro explorador y una nave de puesto avanzado son buenas primeras opciones. Ver [[encyclopedia PRODUCTION_WINDOW_ARTICLE_TITLE]].
+
+3. <b>Investigar.</b> Abre Investigación (F3) y pon en cola varias tecnologías. [[tech GRO_PLANET_ECOL]], [[tech GRO_GENETIC_ENG]] y [[tech PRO_ROBOTIC_PROD]] son buenas primeras opciones. Ver [[encyclopedia RESEARCH_TECH_GUIDE_TITLE]].
+
+4. <b>Gobernar.</b> Abre Gobierno (F4) y adopta una política; [[policy PLC_PROPAGANDA]] aporta influencia, con la que se pagan más políticas y tus colonias.
+
+Después pulsa Terminar turno, arriba a la derecha (Ctrl+Intro). Si quedan puntos sin gastar o naves sin órdenes, antes se te avisa. Lo ocurrido durante el turno aparece abajo a la izquierda del mapa.
+
+Apunta a cualquier cosa para saber más: los indicadores de un planeta muestran de qué se componen, y los nombres subrayados de un texto llevan a su artículo.'''
+
+RESEARCH_TECH_GUIDE_TEXT_GODOT
+'''Los puntos de investigación van a las tecnologías de la cola (F3), de arriba abajo. Cada una tarda un número mínimo de turnos, así que pon varias a la vez. Al añadir una tecnología se añaden antes las que necesita. Haz doble clic en una para ponerla en cola; con Mayús va al principio. La vista Árbol muestra cómo se enlazan las tecnologías.
+
+Completar la [[metertype METER_RESEARCH]] de una tecnología que desbloquea un elemento solo da al imperio el conocimiento para construirlo. Construirlo puede tener otros requisitos, como cierto recurso. En Producción, el filtro No disponible muestra lo que no se puede construir en el planeta elegido, y al apuntar a un elemento se ve por qué.
+
+Lo que las tecnologías mejoran directamente, como los indicadores de los planetas, no necesita conexión de [[metertype METER_SUPPLY]]. Pero cuando una tecnología mejora una pieza de nave (un arma, por ejemplo), las naves ya construidas deben estar dentro de la zona de suministro, paradas y fuera de combate para recibir la mejora.'''
+
+SITREP_IGNORE_BLOCK_TEXT_GODOT
+'''La lista de abajo a la izquierda del mapa contiene los sucesos del turno. Haz clic derecho en uno para verlo menos a menudo:
+
+• Ignorar oculta ese suceso concreto, por ejemplo la llegada de una nave a un sistema, durante 5 turnos, 10 turnos o indefinidamente. Dura hasta que salgas de la partida.
+
+• Bloquear oculta todos los sucesos del mismo tipo, por ejemplo todas las llegadas de tus naves. Se conserva para otras partidas.
+
+El menú ☰ de la parte superior de la lista marca los tipos que se muestran. Allí también puedes ocultar o mostrar todos los tipos y recuperar los sucesos ignorados.
+
+Ignorar conviene para un suceso que se repite, como un aviso sobre un [[buildingtype BLD_GAS_GIANT_GEN]] en un planeta. Bloquear conviene para los tipos que no necesitas, como las [[encyclopedia BEGINNER_HINTS]] una vez leídas.'''
+
+DESIGN_WINDOW_ARTICLE_TEXT_GODOT
+'''En el diseñador de naves (F6) combinas un casco ([[encyclopedia ENC_SHIP_HULL]]) con piezas ([[encyclopedia ENC_SHIP_PART]]) para crear diseños que después se pueden producir.
+
+1. Elige un casco a la izquierda, o parte de uno de los diseños listados debajo.
+
+2. Llena las ranuras ([[encyclopedia SLOT_TITLE]]) del casco con las piezas de la derecha. Haz clic en una pieza para ponerla en la primera ranura libre donde quepa (Mayús: en todas), o arrástrala. Arrastra una pieza fuera del casco, o haz clic derecho en su ranura, para quitarla. Las cifras del diseño siguen cada cambio.
+
+3. Pon nombre al diseño y pulsa Crear diseño. Si no se puede crear, se indica el motivo. Un diseño puede tener ranuras vacías.
+
+<b>Tus diseños:</b> el menú de un diseño le cambia el nombre, lo mueve al principio o al final de la lista, o lo borra. «Apartar» hace que producción deje de ofrecerlo. «Guardar este diseño para otras partidas» lo guarda para que lo encuentres entre los diseños guardados de otras partidas. Nada de esto afecta a las naves en cola o ya construidas.
+
+<b>Los filtros</b> sobre los cascos y las piezas muestran los disponibles, los aún no disponibles o los marcados como obsoletos. Haz clic derecho en un casco o una pieza para marcarlo o leer su artículo. Los que aún no puedes usar necesitan investigación, o pertenecen a monstruos.'''
+
+FLEET_MOVEMENT_ARTICLE_TEXT_GODOT
+'''Las flotas aparecen como marcadores junto a una estrella, o en la ruta estelar por la que viajan. Haz clic en un marcador, o en una flota del panel del sistema, para abrir su panel.
+
+<b>Movimiento:</b> con una de tus flotas seleccionada, haz clic derecho en un sistema para enviarla allí. Con Mayús, ese sistema pasa a ser otra parada. La ruta aparece en el mapa con los turnos de cada tramo. Para cancelar, haz clic derecho en el sistema donde está la flota. Arrastra un recuadro en el espacio vacío para seleccionar varias flotas y enviarlas juntas.
+
+<b>Alcance:</b> fuera de tu zona de [[metertype METER_SUPPLY]], cada salto gasta [[metertype METER_FUEL]]. Se te avisa cuando una flota no puede llegar a su destino.
+
+<b>Actitud:</b> las flotas en Pasiva intentan seguir ocultas. Las que están en Defender solo disparan si se llega al combate. Bloquear además detiene a los enemigos (ver [[encyclopedia SYSTEM_BLOCKADE_TITLE]]). Atacar también inicia combates con monstruos y con imperios en guerra contigo.
+
+<b>Naves:</b> marca naves y pulsa Separar para formar una flota nueva, o une la flota a otra del mismo sistema. El menú ⋯ permite que la flota explore sola, separa las naves dañadas o sin combustible, desguaza naves o da la flota a un imperio en paz.'''
+
+HIDDEN_SETTINGS__ARTICLE_TEXT_GODOT
+Todos los ajustes del juego están en Opciones (F10), en la página Avanzado, incluidos los que no muestra ninguna otra página. Busca una palabra para encontrar uno, y apunta a su nombre para ver cómo se llama en el archivo de configuración. La mayoría de jugadores nunca los necesita.
+
+MAP_WINDOW_ARTICLE_TEXT_GODOT
+'''El mapa muestra la galaxia tal como la conoce tu imperio. Todo lo demás se abre encima.
+
+<b>Mirar alrededor:</b> gira la rueda del ratón para el zoom. Mueve el mapa arrastrando con el botón derecho o central, o con W, A, S y D. Ctrl+H vuelve a tu sistema natal. Haz clic en el minimapa (Ctrl+M) para saltar a cualquier lugar.
+
+<b>Seleccionar:</b> haz clic en un sistema para ver sus planetas y flotas, y en un planeta para sus detalles. Haz doble clic en un sistema para producir algo allí. Haz clic en el marcador de una flota para darle órdenes (ver [[encyclopedia FLEET_MOVEMENT_ARTICLE_TITLE]]). Haz clic en una nebulosa, una tormenta u otro campo para leer su artículo.
+
+<b>La barra superior</b> abre las demás pantallas. Bajo sus nombres están la industria, la investigación, la influencia, la reserva ([[encyclopedia STOCKPILE_TITLE]]), la población, las naves y la [[encyclopedia DETECTION_TITLE]] de tu imperio; apunta a cada una para ver los detalles. A la derecha están el turno actual, un interruptor que termina cada turno por sí solo, los mensajes y el botón Terminar turno.
+
+<b>Los sucesos del turno</b> están abajo a la izquierda. Sus enlaces llevan al lugar o al artículo. Ver [[encyclopedia SITREP_IGNORE_BLOCK_TITLE]].
+
+<b>Los modos de mapa</b> (Ctrl+Tab para el siguiente) colorean el mapa por propietario, suministro, detección, recursos o amenaza. Haz clic derecho en el espacio vacío para elegir qué dibuja el mapa.
+
+Estas son las teclas predeterminadas; puedes cambiarlas en Opciones.'''
+
+PRODUCTION_WINDOW_ARTICLE_TEXT_GODOT
+'''En Producción (F2) gastas los puntos de producción (PP) de tu imperio en naves, edificios y proyectos. La cola está a la izquierda; lo que se puede construir, a la derecha.
+
+<b>Añadir elementos:</b> elige el lugar en «Construir en» y haz doble clic en un elemento o pulsa su botón. Con Mayús va al principio de la cola. El botón ⌖ muestra todos los lugares donde se puede construir un elemento, para añadirlo en varios a la vez. El filtro No disponible muestra lo que no se puede construir allí; apunta a un elemento para ver el motivo.
+
+<b>Cómo se gastan los puntos:</b> de arriba abajo en la cola. Cada elemento tarda un número mínimo de turnos, así que cada turno recibe como mucho su coste dividido entre esos turnos. Un elemento que cuesta 30 PP y tarda al menos 3 turnos recibe hasta 10 PP por turno. Los puntos solo se pueden gastar en lugares conectados por [[metertype METER_SUPPLY]] a los planetas que los producen.
+
+<b>La reserva:</b> los PP sin gastar van a la reserva imperial ([[encyclopedia STOCKPILE_TITLE]]). Los elementos autorizados pueden usarla en cualquier lugar, hasta un límite por turno. Un botón en cada elemento lo permite o lo prohíbe.
+
+<b>Cambiar la cola:</b> arrastra los elementos para reordenarlos. Las naves tienen una cantidad y un tamaño de lote: las de un lote se construyen juntas y se terminan en un mismo turno. El menú ⋯ de un elemento lo mueve al principio o al final, lo duplica, muestra su lugar o separa los lotes no empezados. Para las naves también puede fijar un sistema al que ir una vez construidas: selecciona antes ese sistema en el mapa.
+
+Al quitar un elemento se pierden los puntos ya gastados en él, pero puedes recuperarlo hasta que termine el turno.
+
+El coste de las naves crece con el tamaño de tu flota: ver [[encyclopedia FLEET_UPKEEP_TITLE]].'''
+
+FIELDS_TEXT_GODOT
+Hay varios tipos de campo, cada uno con un aspecto característico y algo difuso. Apunta a uno en la [[encyclopedia MAP_WINDOW_ARTICLE_TITLE]] para ver su nombre, y haz clic en él para abrir su artículo.
+
+METER_SUPPLY_VALUE_DESC_GODOT
+'''El indicador de suministro de un planeta representa el número de rutas estelares por las que puede extenderse el suministro. Los planetas pequeños pueden abastecer a mayor distancia, los grandes a menor.
+
+Las líneas de suministro se muestran coloreando las rutas estelares con el color del imperio. Los planetas conectados por ellas forman un «grupo de recursos» y pueden compartir recursos físicos. Los puntos de producción (PP) creados en un planeta se pueden usar en cualquier planeta conectado para construir naves o edificios.
+
+Si en un grupo de recursos quedan PP sin usar, haz clic en la industria de la barra superior para ver dónde.
+
+Las líneas de suministro también sirven para reponer el [[metertype METER_FUEL]] de las naves.
+
+Los imperios en alianza ([[encyclopedia ALLIANCE_TITLE]]) usan las líneas de suministro de los demás.
+La extensión del suministro a un sistema puede ser impedida por naves enemigas armadas que estén en él, en flotas con la actitud Bloquear o Atacar. Son enemigas las naves de imperios en guerra ([[encyclopedia WAR_TITLE]]) con el imperio de la línea de suministro, y las neutrales o de monstruos.
+
+Si varios imperios compiten por el suministro de un sistema (sin que nada impida la extensión de ninguno), lo abastece el imperio con mayor alcance de suministro. Para deshacer empates se calcula una bonificación por imperio, que se suma antes de comparar.
+
+• Tiene una colonia en el sistema: +0.5
+• Tiene un puesto avanzado (pero ninguna colonia) en el sistema: +0.3
+• Tiene fuentes de suministro en el sistema: +(0.001 * suma de su suministro en el sistema)
+• Distancia a la fuente de suministro más fuerte, antes de extenderse, de las que llegan al sistema. Es decir, una fuente de 4 a 4 saltos es más fuerte que una de 3 a 3 saltos: +(0.0001 * distancia a ese sistema)
+• Tiene fuentes de suministro en el sistema: +(0.00001 * suma de su suministro máximo en el sistema)
+• Suministro total: +(0.00000001 * suma de su suministro en el imperio)
+Si aún hay empate y todos los empatados son aliados, se elige uno al azar. Si al menos uno no es aliado, no gana ninguno y el sistema no formará parte de ningún grupo de suministro.'''
+
+METER_DETECTION_VALUE_DESC_GODOT
+'''El rango de detección es la distancia, en uu, a la que llegan los sensores. Un imperio solo puede ver los objetos cuya [[metertype METER_STEALTH]] no supera su [[encyclopedia DETECTION_TITLE]] y que están dentro del rango de detección de una nave o un planeta que controla.
+
+Las naves y los planetas tienen un indicador de rango de detección. El mapa puede mostrar los rangos como círculos: haz clic derecho en el espacio vacío y elige Rangos de detección. Para calcular distancias, el mismo menú ofrece una barra de escala, y un círculo de escala de la misma longitud alrededor del sistema seleccionado.
+
+Algunas cosas permiten ver más allá de este rango. Entre ellas están las capacidades de las especies [[species SP_FULVER]], [[species SP_GEORGE]], [[SP_NIGHTSIDERS]] o [[species SP_TRITH]], la [[buildingtype BLD_SCRYING_SPHERE]], o hallar un mapa en un explorador abandonado al explorar sistemas nuevos.
+
+[[DETECTION_STAR_MODIFIERS]]'''
+
+HINT_TITLE
+Consejo
+
+HINT_GOT_IT
+Entendido
+
+HINT_STOP
+No mostrar más
+
+HINT_RESET
+Volver a mostrar los consejos
+
+HINT_RESET_DONE
+Los consejos volverán a aparecer.
+
+OPTIONS_DB_UI_HINTS_SEEN
+Consejos iniciales ya vistos en el cliente Godot
+
+OPTIONS_DB_UI_HINTS_ENABLED
+Muestra los consejos iniciales en el cliente Godot
+
+HINT_MAP
+Haz clic en un sistema para ver sus planetas y flotas. Con una de tus flotas seleccionada, haz clic derecho en un sistema para enviarla allí (Mayús añade una parada). Arrastra un recuadro en el espacio vacío para seleccionar varias flotas. Los informes del turno están abajo a la izquierda.
+
+HINT_END_TURN
+Cuando hayas dado tus órdenes, termina el turno aquí (%1%). Antes se te avisa de los puntos sin gastar y de las naves sin órdenes.
+
+HINT_FLEET
+Las naves, la actitud y la ruta de una flota. Marca naves para separarlas, arrastra una nave a otra flota para pasarla allí y haz clic en su nombre para ver los detalles.
+
+HINT_PLANET
+Apunta al nombre de un indicador para ver de qué se compone su valor. «¿Quién podría vivir aquí?» muestra cuáles de tus especies podrían asentarse en este planeta.
+
+HINT_PRODUCTION
+Los puntos de producción se gastan de arriba abajo en la cola. Elige a la derecha dónde construir, o ⌖ para ver todos los planetas que pueden construir un elemento.
+
+HINT_RESEARCH
+Los puntos de investigación van a la cola empezando por arriba. Al añadir una tecnología se añaden antes las que necesita. La vista Árbol muestra cómo se enlazan.
+
+HINT_GOVERNMENT
+Una política cuesta influencia una sola vez, en el turno en que se adopta. Adopta una de la lista de la derecha en un hueco libre de su categoría; si no se puede, se indica el motivo.
+
+HINT_DESIGN
+Elige un casco a la izquierda y llena sus ranuras con las piezas de la derecha. Pon nombre al diseño para crearlo; después se podrá construir.
+
+HINT_OBJECTS
+Todos los planetas, flotas, naves y edificios que conoces. Agrúpalos y fíltralos arriba; clic derecho en un título para elegir columnas, y en una fila para las acciones.
+
+HINT_EMPIRES
+Propón aquí la paz o una alianza a los demás imperios. La pestaña Estadísticas compara los imperios a lo largo del tiempo.
+
+HINT_PEDIA
+Busca en la enciclopedia, o sigue los enlaces de cualquier texto del juego hasta su artículo.
+
+READINESS_TITLE
+Antes de terminar el turno
+
+READINESS_MESSAGE
+Puede que algo aún necesite tu atención. Elige una entrada para ir allí.
+
+READINESS_END_TURN
+Terminar el turno igualmente
+
+READINESS_BACK
+Volver al juego
+
+READINESS_DONT_ASK
+No comprobar antes de terminar turnos
+
+READINESS_PP
+La cola de producción deja %1% PP sin usar.
+
+READINESS_PP_EMPTY
+La cola de producción está vacía: %1% PP sin usar.
+
+READINESS_RP
+La cola de investigación deja %1% RP sin usar.
+
+READINESS_RP_EMPTY
+La cola de investigación está vacía: %1% RP sin usar.
+
+READINESS_COLONY_SHIPS
+%1% (%2%) lleva naves coloniales pero no tiene órdenes: su panel indica dónde asentarse.
+
+READINESS_NEW_FLEET
+%1% (%2%) es nueva y no tiene órdenes.
+
+READINESS_IDLE_SCOUT
+%1% (%2%) está desarmada e inactiva: envíala a algún sitio o ponla a explorar (menú de la flota).
+
+READINESS_POLICY_SLOT
+Hay un hueco de política libre (%1%): tienes influencia suficiente para adoptar una.
+
+READINESS_UNHAPPY_ONE
+%1% está descontento (estabilidad menor de 5): su industria y su investigación crecen despacio, o nada a partir de 0 hacia abajo, y no puede enviar colonos.
+
+READINESS_UNHAPPY_MANY
+%1% planetas están descontentos (estabilidad menor de 5), entre ellos %2%: su industria y su investigación crecen despacio, o nada a partir de 0 hacia abajo.
+
+READINESS_REBELS_WINNING
+Los rebeldes de %1% superan a su guarnición (%2% contra %3% tropas): el planeta se perderá este turno.
+
+READINESS_REBELS
+Los rebeldes luchan contra la guarnición en %1% de tus planetas (rebeldes / tropas): %2%.
+
+READINESS_INFLUENCE
+La influencia baja %1% por turno y se agotará en %2% turnos; entonces bajará la estabilidad de todos los planetas. Pon un planeta en foco de influencia o abandona una política.
+
+READINESS_INFLUENCE_NEXT_TURN
+La influencia baja %1% por turno y se agotará el próximo turno; entonces bajará la estabilidad de todos los planetas. Pon un planeta en foco de influencia o abandona una política.
+
+READINESS_INFLUENCE_GONE
+La influencia se ha agotado y sigue bajando %1% por turno: la estabilidad de todos los planetas está cayendo. Pon un planeta en foco de influencia o abandona una política.
+
+PANEL_CLOSE
+Cerrar
+
+TITLE_NEW_GAME
+Partida nueva
+
+TITLE_NEW_GAME_HINT
+Elige tu imperio, da forma a una galaxia y juega.
+
+TITLE_QUICK_START_HINT
+Empezar al momento en una galaxia nueva, con los últimos ajustes que usaste.
+
+GAME_MENU_LOAD_HINT
+Abrir una partida guardada.
+
+MAP_BTN_PEDIA_HINT
+Lee sobre especies, tecnologías, edificios, naves y cómo funciona el juego.
+
+OPTIONS_TITLE_HINT
+Ajustes de interfaz, sonido, juego y teclado.
+
+TITLE_ABOUT_HINT
+Quién hizo FreeOrion, su visión y su licencia.
+
+TITLE_EXIT_HINT
+Cerrar FreeOrion.
+
+TITLE_QUICK_START
+Inicio rápido
+
+TITLE_EXIT
+Salir
+
+TITLE_LOADING
+Cargando el contenido del juego…
+
+TITLE_STARTING
+Iniciando la partida…
+
+TITLE_BACK
+Atrás
+
+TITLE_START_GAME
+Empezar la partida
+
+GSETUP_TAB_GALAXY
+Galaxia
+
+GSETUP_TAB_RULES
+Reglas del juego
+
+GSETUP_RULE_RESET
+Volver al valor predeterminado
+
+TITLE_LOADING_GAME
+Cargando la partida…
+
+SAVES_EMPTY
+Aún no hay partidas guardadas.
+
+SAVES_NAME
+Nombre de la partida
+
+SAVES_SAVE
+Guardar
+
+SAVES_LOAD
+Cargar
+
+SAVES_SAVING
+Guardando…
+
+SAVES_SAVED
+%1% guardada.
+
+SAVES_FAILED
+No se puede guardar la partida ahora.
+
+SAVES_LOAD_FAILED
+No se pudo cargar esa partida.
+
+SAVES_OVERWRITE
+Al guardar se reemplazará esta partida.
+
+SAVES_REPLACE
+Reemplazar
+
+SAVES_REPLACE_CONFIRM
+¿Reemplazar la partida %1%? No se puede deshacer.
+
+SAVES_TODAY
+hoy %1%
+
+SAVES_YESTERDAY
+ayer %1%
+
+SAVES_AUTOSAVE
+Autoguardado
+
+SAVES_AUTOSAVES
+Autoguardados
+
+SAVES_AUTOSAVES_TIP
+Mostrar también las partidas guardadas automáticamente cada turno
+
+SAVES_DELETE
+Borrar
+
+SAVES_DELETE_CONFIRM
+¿Borrar %1%? No se puede deshacer.
+
+SAVES_DELETED
+%1% borrada.
+
+SAVES_DELETE_FAILED
+No se pudo borrar %1%.
+
+MENU_RESUME
+Continuar
+
+MENU_QUIT_TO_TITLE
+Salir al menú principal
+
+MENU_CONFIRM_LEAVE
+¿Salir de esta partida? Se perderá lo jugado desde la última vez que guardaste.
+
+MENU_LEAVING
+Saliendo de la partida…
+
+GAME_ABORTED_TITLE
+La partida ha terminado
+
+GAME_NOT_STARTED_TITLE
+No se pudo iniciar la partida
+
+SERVER_ERROR_TITLE
+Error del servidor
+
+GAME_OVER_VICTORY_TITLE
+Victoria
+
+GAME_OVER_VICTORY
+Tu imperio ha ganado la partida. Puedes seguir jugando.
+
+GAME_OVER_DEFEAT_TITLE
+Derrota
+
+GAME_OVER_DEFEAT
+Tu imperio ha sido eliminado.
+
+GAME_OVER_SUMMARY
+Turno %1% · planetas: %2% · naves: %3% · población: %4%
+
+GAME_OVER_KEEP_PLAYING
+Seguir jugando
+
+GAME_OVER_KEEP_WATCHING
+Seguir mirando
+
+TOPBAR_MENU
+Menú (Esc)
+
+TOPBAR_INDUSTRY
+Industria: %1% PP producidos, %2% gastados.
+
+TOPBAR_RESEARCH
+Investigación: %1% RP producidos, %2% gastados.
+
+TOPBAR_WASTED
+%1% quedan sin gastar este turno.
+
+TOPBAR_INFLUENCE
+Influencia: %1% IP en reserva, %2% el próximo turno.
+
+TOPBAR_INFLUENCE_DETAIL
+%1% IP de ingresos este turno, menos %2% IP por adoptar políticas y anexionar planetas.
+
+TOPBAR_INFLUENCE_INCOME
+%1% IP de ingresos este turno.
+
+TOPBAR_STOCKPILE
+Reserva imperial de PP.
+
+TOPBAR_POPULATION
+Población de tus planetas.
+
+TOPBAR_SHIPS
+Tus naves.
+
+TOPBAR_DETECTION
+Potencia de detección: dentro del alcance, ves los objetos cuya ocultación no la supera.
+
+COMBAT_TAB
+Combate
+
+EMPIRES_TAB
+Imperios
+
+EMPIRES_TITLE
+Imperios y diplomacia
+
+EMPIRES_TAB_DIPLOMACY
+Diplomacia
+
+EMPIRES_TAB_STATISTICS
+Estadísticas
+
+EMPIRES_NO_STATISTICS
+Aún no hay estadísticas.
+
+CHART_TURN
+Turno %1%
+
+DIPLOMACY_YOU
+Tu imperio
+
+DIPLOMACY_ELIMINATED
+Eliminado
+
+DIPLOMACY_STATUS_WAR
+En guerra
+
+DIPLOMACY_STATUS_PEACE
+En paz
+
+DIPLOMACY_STATUS_ALLIED
+Aliados
+
+DIPLOMACY_INCOMING_PEACE
+Propone la paz
+
+DIPLOMACY_INCOMING_ALLIES
+Propone una alianza
+
+DIPLOMACY_OUTGOING_PEACE
+Propusiste la paz
+
+DIPLOMACY_OUTGOING_ALLIES
+Propusiste una alianza
+
+DIPLOMACY_PROPOSE_PEACE
+Proponer la paz
+
+DIPLOMACY_ACCEPT_PEACE
+Aceptar la paz
+
+DIPLOMACY_PROPOSE_ALLIANCE
+Proponer una alianza
+
+DIPLOMACY_ACCEPT_ALLIANCE
+Aceptar la alianza
+
+DIPLOMACY_REJECT
+Rechazar
+
+DIPLOMACY_CANCEL
+Retirar la propuesta
+
+DIPLOMACY_END_ALLIANCE
+Romper la alianza
+
+DIPLOMACY_DECLARE_WAR
+Declarar la guerra
+
+DIPLOMACY_SENT
+Enviado. Los demás imperios responden cuando se procesa su turno.
+
+DIPLOMACY_REFUSED
+Las reglas del juego no lo permiten.
+
+DIPLOMACY_FORBIDDEN
+Las reglas del juego prohíben la diplomacia
+
+COMBAT_REPORTS_EMPTY
+Aún no hay combates.
+
+COMBAT_REPORTS_FETCHING
+Obteniendo los informes de combate…
+
+COMBAT_REPORT_AT
+Combate en %1%
+
+COMBAT_REPORT_LOSSES
+Perdiste %1%, los demás %2%
+
+COMBAT_REPORT_LOST
+Perdidos: %1% de %2%
+
+COMBAT_REPORT_DAMAGE
+Daño causado: %1%
+
+COMBAT_REPORT_DESTROYED
+Destruido
+
+COMBAT_REPORT_UNKNOWN_OBJECT
+Objeto desconocido
+
+COMBAT_REPORT_SHOW_SHOTS
+Mostrar cada disparo
+
+COMBAT_REPORT_NO_EVENTS
+No ocurrió nada que tu imperio pudiera ver.
+
+OBJECTS_PLANETS
+Planetas
+
+OBJECTS_FLEETS
+Flotas
+
+OBJECTS_SHIPS
+Naves
+
+OBJECTS_BUILDINGS
+Edificios
+
+OBJECTS_SYSTEMS
+Sistemas
+
+OBJECTS_ONLY_MINE
+Solo los míos
+
+OBJECTS_SEARCH
+Filtrar por nombre…
+
+OBJECTS_COL_SIZE
+Tamaño
+
+OBJECTS_COL_COLONY_SHIPS
+Naves coloniales
+
+OBJECTS_FILTER_TIP
+Mostrar solo algunos
+
+OBJECTS_FILTER_ALL
+Todos
+
+OBJECTS_FILTER_POPULATED
+Poblados
+
+OBJECTS_FILTER_OUTPOSTS
+Puestos avanzados
+
+OBJECTS_FILTER_MOVING
+En movimiento
+
+OBJECTS_FILTER_IDLE
+Inactivas
+
+OBJECTS_FILTER_DAMAGED
+Dañadas
+
+OBJECTS_GROUP_TIP
+Agrupa las filas, con totales por grupo. Clic derecho en un título para elegir las columnas.
+
+OBJECTS_GROUP_NONE
+Sin agrupar
+
+OBJECTS_GROUP_BY
+Por %1%
+
+OBJECTS_GROUP_UNKNOWN
+(ninguno)
+
+OBJECTS_SHOW_ON_MAP
+Mostrar en el mapa
+
+OBJECTS_PEDIA
+Pedia: %1%
+
+OBJECTS_BUILD_HERE
+Construir aquí
+
+OPTIONS_DB_UI_OBJECTS_COLUMNS
+Columnas de la lista de objetos, respecto a las predeterminadas
+
+OBJECTS_COUNT_ONE
+1 objeto
+
+OBJECTS_COUNT
+%1% objetos
+
+OBJECTS_EMPTY
+Nada que mostrar.
+
+OBJECTS_ACTIVATE_HINT
+Haz doble clic en una fila para mostrarla en el mapa.
+
+OBJECTS_COL_LOCATION
+Lugar
+
+OBJECTS_COL_TYPE
+Tipo
+
+OBJECTS_COL_DESIGN
+Diseño
+
+OBJECTS_COL_FLEET
+Flota
+
+OBJECTS_COL_SHIPS
+Naves
+
+OBJECTS_COL_DESTINATION
+Destino
+
+OBJECTS_COL_STANCE
+Actitud
+
+OBJECTS_COL_ETA
+Llega
+
+OBJECTS_COL_PLANET
+Planeta
+
+OBJECTS_COL_STAR
+Estrella
+
+OBJECTS_COL_PLANETS
+Planetas
+
+OBJECTS_COL_FLEETS
+Flotas
+
+SYSTEM_PANEL_PLANETS
+Planetas
+
+SYSTEM_PANEL_NO_PLANETS
+Sin planetas conocidos
+
+SYSTEM_PANEL_FLEETS
+%1% flotas aquí, %2% tuyas
+
+SYSTEM_PANEL_FLEETS_ONE
+1 flota aquí, %2% tuyas
+
+SYSTEM_PANEL_FLEETS_UNSEEN
+Flotas detectadas: %1%, tuyas: %2%, no vistas: %3%
+
+SYSTEM_PANEL_FLEET_LINE
+%1% · %2% naves
+
+SYSTEM_PANEL_FLEET_LINE_ONE_SHIP
+%1% · 1 nave
+
+SYSTEM_PANEL_FLEET_LAST_SEEN
+(turno %1%)
+
+SYSTEM_PANEL_FLEET_HIDDEN
+(no detectada)
+
+SYSTEM_PANEL_FLEET_HIDDEN_DESC
+Combatió aquí al empezar este turno, pero ahora ninguno de tus detectores la ve.
+
+SYSTEM_PANEL_FLEET_DESTINATION
+→ %1%
+
+SYSTEM_PANEL_MOVE_HINT
+Haz clic derecho en un sistema del mapa para enviar allí la flota seleccionada.
+
+SYSTEM_PANEL_ORDER_REFUSED
+La flota seleccionada no puede ir a ese sistema.
+
+DESIGNER_EMPTY_SLOT
+1 ranura está vacía: el diseño se puede añadir igualmente.
+
+DESIGNER_EMPTY_SLOTS
+%1% ranuras están vacías: el diseño se puede añadir igualmente.
+
+EMPIRES_STRENGTH
+Fuerza conocida: %1%× la tuya (industria, naves y planetas vistos)
+
+GSETUP_ROOM
+%1% sistemas · %2% imperios · unos %3% sistemas cada uno
+
+GSETUP_ROOM_ALONE
+%1% sistemas y ningún otro imperio: la partida cuenta como ganada desde el principio y puedes explorar la galaxia a tu gusto.
+
+GSETUP_ROOM_CROWDED
+Apretado: vecinos cerca, guerras tempranas probables.
+
+GSETUP_ROOM_BALANCED
+Espacio equilibrado para cada imperio.
+
+GSETUP_ROOM_SPACIOUS
+Amplio: un inicio largo y tranquilo antes de encontrar a nadie.
+
+GSETUP_TAB_EMPIRE
+Imperio
+
+GSETUP_NEXT
+Siguiente
+
+COMBAT_OUTCOME_VICTORY
+Victoria
+
+COMBAT_OUTCOME_DEFEAT
+Derrota
+
+COMBAT_OUTCOME_BOTH
+Bajas en ambos bandos
+
+COMBAT_OUTCOME_NONE
+Sin bajas
+
+EMPIRES_LOCATE
+Mostrar en el mapa
+
+EMPIRES_LOCATE_CAPITAL
+Ir a la capital de este imperio.
+
+EMPIRES_LOCATE_PLANET
+Ir al planeta de este imperio más cercano a tu capital (la suya no se conoce).
+
+EMPIRES_LOCATE_FLEET
+Ir a donde se vio por última vez una flota de este imperio (no se conoce ninguno de sus planetas).
+
+EMPIRES_NOT_LOCATED
+Aún no se ha visto nada de este imperio: explora más lejos o amplía tu detección.
+
+SETTLE_TARGETS_TITLE
+Lugares donde asentarse
+
+SETTLE_TARGETS_NONE
+Estas naves no tienen a su alcance ningún planeta libre conocido. Explora más lejos o investiga tecnologías de crecimiento.
+
+SETTLE_TARGETS_OUTPOST
+puesto avanzado
+
+SETTLE_TARGETS_POPULATION
+población %1%
+
+SETTLE_TARGETS_HERE
+aquí
+
+SETTLE_TARGETS_SETTLE
+Asentarse ahora en este planeta (la orden sale al terminar el turno).
+
+SETTLE_TARGETS_SEND
+Enviar la flota a %1%. Una vez allí, asiéntate desde el panel del sistema.
+
+MOVE_PROBLEM_NO_ROUTE
+Ninguna ruta estelar conocida lleva allí. Explora antes los sistemas más cercanos.
+
+MOVE_PROBLEM_IMMOBILE
+Esta flota no puede moverse: su velocidad es 0.
+
+MOVE_PROBLEM_FUEL
+Demasiado lejos del suministro para su combustible: la flota se detendrá donde se le acabe.
+
+MOVE_PROBLEM_NO_ROUTE_SHORT
+Sin ruta conocida
+
+MOVE_PROBLEM_IMMOBILE_SHORT
+No puede moverse
+
+MOVE_PROBLEM_FUEL_SHORT
+Sin combustible suficiente
+
+MOVE_PROBLEM_UNKNOWN
+Solo puedes enviar tus propias flotas, y solo a sistemas conocidos.
+
+AUTO_TURN_STOPPED
+Avance automático de turnos detenido: %1%
+
+AUTO_TURN_STOP_COMBAT
+tus fuerzas entraron en combate.
+
+AUTO_TURN_STOP_INVASION
+hubo una batalla terrestre en uno de tus planetas.
+
+AUTO_TURN_STOP_REBELS
+los rebeldes lucharon contra la guarnición en uno de tus planetas.
+
+AUTO_TURN_STOP_SHIP_LOST
+una de tus naves fue destruida.
+
+AUTO_TURN_STOP_PLANET_LOST
+perdiste un planeta.
+
+AUTO_TURN_STOP_ENEMY_SIGHTED
+hay una flota enemiga armada dentro de tu zona de suministro.
+
+AUTO_TURN_STOP_DEPOPULATED
+uno de tus planetas perdió su población.
+
+SYSTEM_PANEL_ACTION_REFUSED
+Esa orden no es posible ahora.
+
+SYSTEM_PANEL_PLANET_DETAILS
+Mostrar los detalles del planeta
+
+FLEET_PANEL_STATIONARY
+Sin moverse
+
+FLEET_PANEL_RENAME
+Nombre de la flota. Pulsa Intro para cambiarlo.
+
+FLEET_PANEL_SPLIT
+Separar
+
+FLEET_PANEL_SPLIT_DESC
+Pasa las naves marcadas a una flota nueva. También puedes arrastrar naves aquí, o a otra de tus flotas en el panel del sistema.
+
+FLEET_PANEL_MERGE
+Unir
+
+FLEET_PANEL_MERGE_DESC
+Pasa todas las naves de esta flota a la flota elegida.
+
+FLEET_PANEL_SELECT_SHIP
+Márcala para incluir esta nave al separar.
+
+FLEET_PANEL_DRAG_SHIPS
+%1% naves
+
+FLEET_PANEL_SHIP_DETAIL
+Detalles de esta nave: indicadores, piezas y fuerza de combate
+
+SHIP_PANEL_PARTS
+Piezas
+
+SHIP_PANEL_CAPACITY
+Capacidad: daño por disparo, combustible, rango de detección, cazas... según la pieza
+
+SHIP_PANEL_DAMAGE_TIP
+Daño por combate contra una nave sin escudos, cazas incluidos.
+
+SHIP_PANEL_DESTROY_TIP
+Cazas que esta nave puede derribar por combate.
+
+FLEET_PANEL_SCRAPPING
+se desguaza el próximo turno
+
+PLANET_PANEL_BUILDINGS
+Edificios
+
+PLANET_PANEL_SPECIALS
+Especiales
+
+PLANET_PANEL_SUITABILITY
+¿Quién podría vivir aquí?
+
+PLANET_PANEL_SUITABILITY_TIP
+Tus especies y otras que podrías asentar aquí, cómo vive cada una en este planeta y la población que alcanzaría.
+
+PLANET_PANEL_SUITABILITY_NONE
+Ninguna de tus especies podría vivir aquí.
+
+PLANET_PANEL_SUITABILITY_POP
+Población que alcanzaría aquí, con tus tecnologías y políticas
+
+STEALTH_HIDDEN_FROM
+Oculto para %1%
+
+STEALTH_HIDDEN_FROM_ALL
+Oculto para todos los imperios rivales
+
+STEALTH_HIDDEN_TIP
+Su ocultación supera la potencia de detección de ellos y de sus aliados. Atacar puede delatarlo, y también una mejor tecnología de detección.
+
+PLANET_PANEL_TARGET
+Objetivo o máximo hacia el que crece este indicador
+
+PLANET_PANEL_METER_TIP
+%1%: %2% ahora, %3% el próximo turno, hacia %4%.
+
+PLANET_PANEL_SCRAP
+Desguazar
+
+PLANET_PANEL_CANCEL_SCRAP
+Conservar
+
+PLANET_PANEL_CAPACITY
+Capacidad %1%
+
+FLEET_PANEL_ARMED
+armada
+
+FLEET_PANEL_COLONY
+colonos
+
+FLEET_PANEL_TROOPS
+tropas
+
+FLEET_PANEL_STRUCTURE
+Estructura
+
+FLEET_STANCE_PASSIVE
+Pasiva
+
+FLEET_STANCE_DEFENSIVE
+Defender
+
+FLEET_STANCE_OBSTRUCTIVE
+Bloquear
+
+FLEET_STANCE_AGGRESSIVE
+Atacar
+
+MAP_ROUTE_ETA
+%1% turnos
+
+MAP_ROUTE_ETA_ONE
+1 turno
+
+MAP_ROUTE_UNREACHABLE
+Inalcanzable
+
+NOTIFICATIONS_FILTER
+Elegir qué tipos de informe mostrar
+
+NOTIFICATIONS_HIDDEN
+(%1% ocultos)
+
+NOTIFICATIONS_COPY
+Copiar el texto
+
+NOTIFICATIONS_HEADER
+Turno %1% · %2% sucesos
+
+NOTIFICATIONS_PREVIOUS_TURN
+Informes del turno anterior
+
+NOTIFICATIONS_NEXT_TURN
+Informes del turno siguiente
+
+NOTIFICATIONS_HEADER_ONE
+Turno %1% · 1 suceso
+
+PRODUCTION_POINTS
+%1% / %2% PP
+
+PRODUCTION_LOCATION
+Construir en
+
+PRODUCTION_FILTER_ALL
+Todo
+
+PRODUCTION_FILTER_BUILDING
+Edificios
+
+PRODUCTION_FILTER_SHIP
+Naves
+
+PRODUCTION_SEARCH
+Buscar…
+
+PRODUCTION_ADD
+Añadir
+
+PRODUCTION_WHERE
+¿Dónde se puede construir? Añádelo en varios lugares a la vez.
+
+PRODUCTION_WHERE_MESSAGE
+Lugares donde se puede construir ahora: %1%. Marca dónde añadirlo.
+
+PRODUCTION_ADD_AT_TICKED
+Añadir en los marcados
+
+PRODUCTION_SHOW_ON_MAP
+Mostrar en el mapa
+
+PRODUCTION_PLACE_HINT
+Construir %1%: haz clic en un sistema con anillo para ponerlo allí en la cola.
+
+PRODUCTION_PLACE_ADDED
+%1% añadido a la cola.
+
+PRODUCTION_PLACE_DONE
+Listo
+
+FLEETS_SELECTED
+%1% flotas seleccionadas: haz clic derecho en un sistema para enviarlas todas.
+
+SHIP_PANEL_RENAME
+Escribe un nombre nuevo y pulsa Intro para cambiar el de la nave
+
+FLEET_PANEL_MENU
+Más acciones de la flota
+
+FLEET_PANEL_NEW_FLEET_STANCE
+Actitud de las flotas nuevas
+
+FLEETS_MERGE_ALL
+Unir en una
+
+FLEETS_CLEAR
+Quitar selección
+
+FLEETS_ORDERED
+%1% de %2% en camino.
+
+TOPBAR_WASTED_SHOW
+Haz clic para ver dónde.
+
+MAP_MENU_CIRCLES
+Círculos alrededor de los sistemas
+
+MAP_MENU_LANE_COLOURS
+Rutas estelares con el color del suministro
+
+MAP_MENU_SUPPLY
+Zonas de suministro de las flotas
+
+MAP_MENU_GAS
+Nebulosas
+
+MAP_MENU_STARFIELDS
+Estrellas de fondo
+
+MAP_MENU_DETECTION
+Rangos de detección
+
+MAP_MENU_SCALE_LINE
+Barra de escala
+
+MAP_MENU_SCALE_CIRCLE
+Círculo de escala
+
+MAP_MENU_ZOOM
+Control de zoom
+
+MAP_MENU_MINIMAP
+Minimapa
+
+MAP_MENU_FLEET_PATHS
+Líneas de movimiento de las flotas
+
+SYSTEM_PANEL_RENAME
+Escribe un nombre nuevo y pulsa Intro para cambiar el del sistema
+
+SYSTEM_PANEL_PICK
+Elegir otro sistema
+
+SYSTEM_PANEL_PREV
+Sistema anterior
+
+SYSTEM_PANEL_NEXT
+Sistema siguiente
+
+PLANET_PANEL_RENAME
+Escribe un nombre nuevo y pulsa Intro para cambiar el del planeta
+
+PLANET_PANEL_MENU
+Más acciones del planeta
+
+PLANET_PANEL_NO_GIFT
+No hay aquí ningún imperio en paz al que dárselo
+
+FLEET_PANEL_BLOCKADED
+Bloqueada
+
+PLANET_PANEL_PRODUCING
+Construyendo %1% · %2%
+
+PLANET_PANEL_SPECIAL_ADDED
+Añadido en el turno %1%
+
+TOPBAR_STOCKPILE_DETAIL
+Reserva: %1% PP; se pueden extraer hasta %2% PP por turno; %3% PP el próximo turno.
+
+TOPBAR_CENSUS_SPECIES
+Por especie
+
+TOPBAR_CENSUS_TAGS
+Por rasgo de especie
+
+SHIP_PANEL_HANGAR_LINE
+%1% cazas, %2% de daño cada uno
+
+SHIP_PANEL_BAY_LINE
+lanza %1% por asalto
+
+FLEET_PANEL_EXPLORING
+Explorando
+
+NOTIFICATIONS_LATEST
+Volver al último turno
+
+NOTIFICATIONS_HIDE_ALL
+Ocultar todos los tipos
+
+COMBAT_SUMMARY_BAR_HEIGHT
+Altura de las barras según el tamaño
+
+COMBAT_SUMMARY_BAR_WIDTH
+Anchura de las barras según el tamaño
+
+COMBAT_SUMMARY_SMOOTH
+Sin huecos
+
+COMBAT_SUMMARY_GRAPH_HEIGHT
+Altura de las filas según el bando
+
+COMBAT_INITIAL_FORCES_COUNT
+Fuerzas iniciales (%1%)
+
+COMBAT_LOSSES
+Bajas (%1%)
+
+OBJECTS_FIELDS
+Campos
+
+OBJECTS_COL_ENVIRONMENT
+Entorno (especie de la capital)
+
+OBJECTS_COL_SPECIALS
+Especiales
+
+OBJECTS_COL_LAST_ATTACKED
+Último ataque
+
+OBJECTS_COL_DISTANCE
+Distancia a la selección
+
+OBJECTS_COL_HULL
+Casco
+
+OBJECTS_COL_PARTS
+Piezas
+
+OBJECTS_COL_COST
+Coste
+
+OBJECTS_COL_NEAR
+Sistema más cercano
+
+OBJECTS_COL_RADIUS
+Radio
+
+OBJECTS_CONDITIONS
+Condiciones
+
+OBJECTS_ADD_CONDITION
+Añadir una condición
+
+OBJECTS_REMOVE_CONDITION
+Quitar esta condición
+
+OBJECTS_TRAIT_HOMEWORLD
+Es un mundo natal
+
+OBJECTS_TRAIT_CAPITAL
+Es una capital
+
+OBJECTS_TRAIT_ARMED
+Está armado
+
+OBJECTS_TRAIT_COLONIZE
+Puede colonizar
+
+OBJECTS_OP_AT_LEAST
+al menos
+
+OBJECTS_OP_AT_MOST
+como mucho
+
+OBJECTS_OP_EQUAL
+igual a
+
+OBJECTS_OP_IS
+es
+
+OBJECTS_OP_CONTAINS
+contiene
+
+OBJECTS_OP_NOT
+no es
+
+OBJECTS_OP_TRUE
+sí
+
+OBJECTS_OP_FALSE
+no
+
+OBJECTS_VISIBILITY
+Visibilidad
+
+OBJECTS_VIS_VISIBLE
+Visible ahora
+
+OBJECTS_VIS_SEEN
+Visto antes
+
+OBJECTS_VIS_DESTROYED
+Destruido
+
+OBJECTS_EXPAND_ALL
+Desplegar todo
+
+OBJECTS_COLLAPSE_ALL
+Plegar todo
+
+OBJECTS_NESTED_PLANETS
+Sistema › planeta › edificio
+
+OBJECTS_NESTED_FLEETS
+Flota › nave
+
+OBJECTS_SET_FOCUS
+Fijar el foco de %1% seleccionados
+
+OBJECTS_QUEUE_AT
+Poner en cola en %1% seleccionados
+
+OBJECTS_QUEUED
+En cola en %1% planetas.
+
+OBJECTS_FOCUS_SOME
+Foco fijado en %1% de %2% planetas; los demás no pueden tenerlo.
+
+FOCUS_UNAVAILABLE
+Este foco ya no está disponible aquí. El planeta lo conserva hasta que elijas otro; después no podrá volver a él.
+
+OBJECTS_QUEUED_ONE
+En cola en 1 planeta.
+
+PRODUCTION_FILTER_UNAVAILABLE
+No disponible
+
+PRODUCTION_GROUP_POINTS
+Grupo de suministro: %1% PP, %2% PP gastados
+
+PRODUCTION_TIP_COST
+Cuesta %1% PP (%2% PP por turno)
+
+PRODUCTION_TIP_MIN_TURNS
+Tarda al menos %1% turnos
+
+PRODUCTION_TIP_MIN_TURNS_ONE
+Tarda al menos 1 turno
+
+PRODUCTION_TIP_ALLOCATED
+Recibe %1% PP este turno
+
+PRODUCTION_TIP_UNAVAILABLE
+No se puede construir aquí:
+
+RESEARCH_STATUS_COMPLETE
+Investigada
+
+RESEARCH_STATUS_RESEARCHABLE
+Se puede investigar
+
+RESEARCH_STATUS_PARTIAL
+Algunos requisitos investigados
+
+RESEARCH_STATUS_UNRESEARCHABLE
+Faltan requisitos
+
+RESEARCH_STATUS_FILTER
+Estado
+
+RESEARCH_MORE_CATEGORIES
+Mostrar más categorías a la vez
+
+RESEARCH_SORT
+Ordenar las tecnologías
+
+RESEARCH_SORT_COST
+Las más baratas primero
+
+RESEARCH_SORT_NAME
+Por nombre
+
+RESEARCH_SORT_TURNS
+Las más rápidas primero
+
+RESEARCH_SORT_CATEGORY
+Por categoría
+
+RESEARCH_ZOOM_OUT
+Alejar
+
+RESEARCH_ZOOM_FIT
+Ver todo el árbol
+
+RESEARCH_ZOOM_IN
+Acercar
+
+RESEARCH_TIP_NEEDS
+Necesita:
+
+RESEARCH_TIP_UNLOCKS
+Desbloquea:
+
+RESEARCH_TIP_KEYS
+Doble clic para poner en cola; Mayús+clic o Mayús+doble clic para ponerla al principio.
+
+DESIGNER_PP
+PP
+
+DESIGNER_CAPACITY
+capacidad
+
+DESIGNER_MOUNTS
+Se monta en: %1%
+
+DESIGNER_REDUNDANT_TIP
+Mostrar las piezas que otra disponible supera sin costar más
+
+DESIGNER_PART_CLASSES
+Clases
+
+DESIGNER_NO_PARTS
+Ninguna pieza coincide con los filtros.
+
+DESIGNER_CANT_BUILD
+aún no se puede construir
+
+DESIGNER_FILL_SLOTS
+Llenar todas las ranuras libres donde quepa
+
+DESIGNER_UNMARK_OBSOLETE
+Ya no es obsoleto
+
+DESIGNER_NAME_SPACES
+El nombre de un diseño no puede empezar ni acabar con espacios.
+
+DESIGNER_NAME_CHARS
+El nombre de un diseño no puede contener «%1%».
+
+DESIGNER_DESCRIPTION_HINT
+Para qué sirve el diseño (opcional)
+
+DESIGNER_NOT_YET_AVAILABLE
+Aún no se puede construir: %1% no disponible.
+
+DESIGNER_UPDATED
+«%1%» actualizado.
+
+DESIGNER_TOO_MANY_PARTS
+Más piezas que ranuras tiene el casco.
+
+DESIGNER_WRONG_SLOT
+%1% no cabe en la ranura donde está.
+
+PEDIA_SHOW_ON_MAP
+Mostrar en el mapa
+
+PEDIA_REQUIREMENTS
+Dónde se puede construir
+
+PEDIA_IN_TEXT
+en el texto
+
+PEDIA_LINKS_LEADS_TO
+Lleva a
+
+PEDIA_LINKS_UNLOCKED_BY
+Lo desbloquea
+
+PEDIA_LINKS_EXCLUSIONS
+Excluye
+
+PEDIA_LINKS_HULL
+Casco
+
+PEDIA_LINKS_PARTS
+Piezas
+
+PEDIA_LINKS_LIKED_BY
+Gusta a
+
+PEDIA_LINKS_DISLIKED_BY
+Disgusta a
+
+PEDIA_LINKS_POLICIES
+Políticas
+
+PEDIA_LINKS_PLANETS
+Planetas
+
+PEDIA_KIND_METERTYPE
+Indicadores
+
+PEDIA_KIND_EMPIRE
+Imperios
+
+PEDIA_KIND_SHIPDESIGN
+Diseños de nave
+
+PEDIA_KIND_PLANET
+Planeta
+
+PEDIA_KIND_SYSTEM
+Sistema
+
+PEDIA_KIND_FLEET
+Flota
+
+PEDIA_KIND_SHIP
+Nave
+
+PEDIA_KIND_BUILDING
+Edificio
+
+PEDIA_FACT_PLANET_TYPE
+Tipo
+
+PEDIA_FACT_PLANET_SIZE
+Tamaño
+
+PEDIA_FACT_STAR
+Estrella
+
+PEDIA_FACT_ATTACK
+Ataque
+
+PEDIA_FACT_SHIELDS
+Escudos
+
+PEDIA_FACT_DETECTION
+Detección
+
+PEDIA_FACT_STEALTH
+Ocultación
+
+PEDIA_FACT_AVAILABLE
+Se puede construir
+
+PEDIA_FACT_PLANETS
+Planetas
+
+PEDIA_FACT_TECHS
+Tecnologías investigadas
+
+PEDIA_SPECIES
+Especie
+
+PEDIA_DESIGN
+Diseño
+
+PEDIA_FLEET
+Flota
+
+PEDIA_PLANET
+Planeta
+
+PEDIA_SYSTEM
+Sistema
+
+PEDIA_OWNER
+Propietario
+
+PEDIA_PLAYER
+Jugador
+
+SAVES_SORT
+Ordenar las partidas
+
+SAVES_SORT_NEWEST
+Las más recientes primero
+
+SAVES_SORT_OLDEST
+Las más antiguas primero
+
+SAVES_SORT_TURN
+El turno más avanzado primero
+
+SAVES_SORT_EMPIRE
+Por imperio
+
+SAVES_SORT_FILE
+Por nombre de archivo
+
+SAVES_SORT_SYSTEMS
+La galaxia más grande primero
+
+SAVES_GALAXY
+%1% sistemas · %2% · %3% imperios (%4% humanos)
+
+SAVES_PLAYER
+Jugador
+
+SAVES_VERSION
+Versión
+
+EMPIRES_SUMMARY_SHIPS
+Naves conocidas
+
+EMPIRES_SUMMARY_PLANETS
+Planetas conocidos
+
+EMPIRES_SUMMARY_INDUSTRY
+Industria de los planetas conocidos
+
+EMPIRES_SUMMARY_RESEARCH
+Investigación de los planetas conocidos
+
+EMPIRES_SUMMARY_INFLUENCE
+Influencia de los planetas conocidos
+
+EMPIRES_SUMMARY_DETECTION
+Potencia de detección: dentro del alcance, ve los objetos cuya ocultación no la supera.
+
+EMPIRES_HUMAN_PLAYER
+Jugador humano
+
+EMPIRES_WON
+Ganó la partida
+
+EMPIRES_ELIMINATED
+Eliminado
+
+PRODUCTION_NEXT_AND_DONE
+siguiente: %1%, todos: %2%
+
+PRODUCTION_DRAWN
+%1% PP extraídos este turno
+
+PRODUCTION_WASTED
+%1% PP desperdiciados
+
+RESEARCH_WASTED
+%1% RP sin usar este turno: pon más investigación en la cola
+
+PLANET_REFUSED_NO_COLONY_SHIP
+Ninguna nave de aquí puede asentarse en este planeta.
+
+PLANET_REFUSED_COLONIZE
+Este planeta no se puede colonizar ahora.
+
+PLANET_REFUSED_NO_TROOPS
+Ninguna nave de tropas de aquí puede desembarcar.
+
+PLANET_INVADE_DETAIL
+Naves de tropas que desembarcan: %1%, con %2% tropas contra %3% defensores. Las naves que desembarcan se consumen.
+
+PLANET_INVADE_TOO_FEW
+No basta para tomar el planeta: deben desembarcar más tropas de las que lo defienden.
+
+PLANET_REFUSED_HIDDEN
+Tu imperio no detecta bien este planeta: su ocultación supera tu potencia de detección, o ninguno de tus detectores está a su alcance.
+
+PLANET_BOMBARD_DETAIL
+Naves que bombardean: %1%. Siguen cada turno hasta que lo canceles o se vayan.
+
+PLANET_REFUSED_SHIELDED
+Sus escudos están activos: derríbalos antes de desembarcar tropas.
+
+PLANET_REFUSED_INVADE
+Las tropas no pueden desembarcar ahora.
+
+PLANET_REFUSED_ANNEX_IP
+No hay influencia suficiente para anexionarlo este turno.
+
+PLANET_REFUSED_ANNEX
+Sus habitantes no quieren unirse a tu imperio ahora.
+
+PLANET_REFUSED_NO_BOMBARD_SHIPS
+Ninguna nave de aquí puede bombardear este planeta.
+
+FLEET_SCRAP_PICK_SHIPS
+Marca antes las naves que quieres desguazar.
+
+FLEET_SCRAP_NEEDS_SYSTEM
+Las naves se desguazan en un sistema, no en tránsito.
+
+PRODUCTION_ENQUEUE_REFUSED
+%1% no se puede construir en %2% ahora. Elige otro lugar en «Construir en», o mira en No disponible qué necesita.
+
+PRODUCTION_REFUSED
+Ese cambio no se aceptó; la cola sigue igual.
+
+ORDER_REFUSED_RENAME
+Ese nombre no se puede usar.
+
+ORDER_REFUSED_STANCE
+La actitud no se puede cambiar ahora.
+
+ORDER_REFUSED_SPLIT
+Esas naves no pueden formar aquí una flota nueva.
+
+ORDER_REFUSED_MERGE
+Esas flotas no están en el mismo lugar.
+
+ORDER_REFUSED_SCRAP
+Algunas naves no se pueden desguazar aquí.
+
+MAP_MOVE_NEEDS_OWN_FLEET
+Esta flota no es tuya: elige una de las tuyas para moverla.
+
+MP_READY_RESET
+Ya no figuras como listo: los ajustes cambiaron. Revísalos y pulsa Listo de nuevo.
+
+MP_STARTING
+Iniciando…
+
+MP_NEEDS_HUMAN_PLAYER
+Hace falta al menos un jugador con imperio (observadores y moderadores no cuentan).
+
+PRODUCTION_LOCATION_SEARCH
+Planeta…
+
+PRODUCTION_FILTER_STOCKPILE
+Proyectos
+
+RESEARCH_TIP_QUEUED
+En cola: %1%% hecho · %2% RP este turno (máximo %3% por turno) · %4%
+
+FLEETS_STANCE_SET
+%1% de %2% flotas ajustadas.
+
+FLEETS_EXPLORING
+Explorando.
+
+FLEETS_EXPLORE
+Explorar
+
+EMPIRES_NOT_KNOWN
+Desconocido: no se ha visto ninguna de sus naves ni de sus planetas.
+
+MODERATOR_FOLD
+Plegar o desplegar las herramientas
+
+RESEARCH_ADD_TOP
+Añadir al principio de la cola
+
+PRODUCTION_ADD_ANYWAY
+Añadir igualmente
+
+PRODUCTION_ADD_ANYWAY_TIP
+Ahora no se puede construir aquí; espera en la cola, sin recibir puntos, hasta que se pueda.
+
+PRODUCTION_TIP_DESIGN
+'''Casco: %1%
+Piezas: %2%'''
+
+FLEET_PANEL_NEXT_SYSTEM
+próximo sistema: %1%
+
+MESSAGES_ZOOM_NOT_FOUND
+No se conoce nada llamado %1%.
+
+PEDIA_KIND_MONSTERDESIGN
+Monstruos
+
+CHAT_NO_MESSAGES
+Aún no hay mensajes.
+
+OPTIONS_SECTION_GENERAL
+General
+
+GAME_MENU_SAVE_WAIT
+Para guardar hay que esperar a que se procese el turno y los jugadores IA terminen el suyo.
+
+MP_ALONE
+Eres el único imperio: añade jugadores IA o espera a que se unan otros, o la partida se ganará nada más empezar.
+
+OPTIONS_LANGUAGE_NAME
+Idioma
+
+OPTIONS_LANGUAGE_CHANGED
+Idioma cambiado. Lo usarán las pantallas que abras a partir de ahora; reinicia el juego para verlo en todas partes.
+
+GSETUP_UNNAMED
+Imperio sin nombre
+
+GSETUP_NEEDS_NAMES
+Escribe antes un nombre de jugador y uno de imperio (paso Imperio).
+
+GSETUP_SEED_TIP
+La misma semilla y los mismos ajustes dan la misma galaxia. Déjala vacía para una al azar.
+
+GSETUP_RANDOMIZE_SEED
+Generar otra semilla al azar
+
+PRODUCTION_MOVE_TOP
+Mover al principio
+
+PRODUCTION_MOVE_BOTTOM
+Mover al final
+
+PRODUCTION_DUPLICATE
+Duplicar
+
+PRODUCTION_SPLIT_INCOMPLETE
+Separar los lotes no empezados
+
+PRODUCTION_RALLY
+Reunir las naves en %1%
+
+PRODUCTION_RALLY_CLEAR
+Dejar de reunir las naves
+
+PRODUCTION_RALLY_TO
+las naves se reúnen en %1%
+
+PRODUCTION_SHOW_LOCATION
+Mostrar dónde se construye
+
+PRODUCTION_ITEM_MENU
+Más acciones para este elemento
+
+PRODUCTION_BLOCKSIZE
+Naves por lote: cada lote se construye junto y se termina en un mismo turno
+
+PRODUCTION_REMOVED_THIS_TURN
+Quitados este turno
+
+PRODUCTION_RESTORE
+Restaurar
+
+QUEUE_ADD_TOP_TIP
+Mayús+clic para añadir al principio de la cola
+
+RESEARCH_PAUSE
+Pausar esta tecnología; conserva su lugar en la cola
+
+RESEARCH_RESUME
+Reanudar esta tecnología
+
+PRODUCTION_NEVER
+Nunca
+
+PRODUCTION_EMPTY_QUEUE
+La cola está vacía. Añade elementos de la lista de la derecha.
+
+PRODUCTION_NOTHING_BUILDABLE
+Aquí no se puede construir nada que coincida.
+
+PRODUCTION_NO_SHIPS_HERE
+Aquí no se pueden construir naves: hace falta un astillero en un planeta poblado.
+
+PRODUCTION_BUILD_AT
+Construir en %1%
+
+PRODUCTION_ITEM_COST
+%1% PP · %2%
+
+PRODUCTION_QUEUE_DETAIL
+En %1% · %2% PP este turno
+
+PRODUCTION_QUANTITY
+Cantidad
+
+PRODUCTION_PAUSE
+Pausar: no recibe PP hasta que se reanude
+
+PRODUCTION_RESUME
+Reanudar
+
+PRODUCTION_PAUSED
+en pausa
+
+PRODUCTION_STOCKPILE_USE
+Permitir que este elemento use PP de la reserva imperial
+
+PRODUCTION_STOCKPILE
+Reserva imperial: %1% PP · hasta %2% PP por turno · %3% el próximo turno
+
+PRODUCTION_STOCKPILE_TIP
+Los PP sin gastar van a la reserva imperial; los elementos autorizados extraen de ella hasta el límite de cada turno.
+
+PRODUCTION_MOVE_UP
+Subir
+
+PRODUCTION_MOVE_DOWN
+Bajar
+
+PRODUCTION_REMOVE
+Quitar de la cola
+
+RESEARCH_POINTS
+%1% / %2% RP
+
+RESEARCH_FILTER_RESEARCHABLE
+Disponibles
+
+RESEARCH_FILTER_OPEN
+Sin investigar
+
+RESEARCH_FILTER_COMPLETE
+Investigadas
+
+RESEARCH_EMPTY_QUEUE
+La cola está vacía. Añade tecnologías de la lista de la derecha.
+
+RESEARCH_ALL_DONE
+Se han investigado todas las tecnologías.
+
+RESEARCH_NOTHING_MATCHES
+Ninguna tecnología coincide.
+
+RESEARCH_QUEUE_DETAIL
+%1% · %2% RP este turno
+
+RESEARCH_VIEW_LIST
+Lista
+
+RESEARCH_VIEW_TREE
+Árbol
+
+RESEARCH_TREE_HINT
+Arrastra para mover, usa la rueda para el zoom. Haz clic en una tecnología para ver sus detalles y su cadena; doble clic para ponerla en cola.
+
+RESEARCH_ITEM_COST
+%1% RP · %2% · %3%
+
+RESEARCH_CARD_COST
+%1% RP · %2%
+
+RESEARCH_DONE_ON_TURN
+Lista en el turno %1%
+
+RESEARCH_NEEDS_PREREQS
+añade los requisitos
+
+RESEARCH_ADD_WITH_PREREQS
+Añadir con sus requisitos
+
+RESEARCH_ADD_WITH_PREREQS_TIP
+Pone en cola primero los requisitos que faltan y luego esta tecnología.
+
+RESEARCH_QUEUED
+En cola
+
+GOVERNMENT_TAB
+Gobierno
+
+GOVERNMENT_INFLUENCE
+%1% IP · adoptar este turno cuesta %2% IP
+
+GOVERNMENT_NO_SLOTS
+Aún no hay huecos de política.
+
+GOVERNMENT_EMPTY_SLOT
+Hueco libre
+
+GOVERNMENT_REVERT_NOTHING
+No hay cambios de política que deshacer este turno.
+
+GOVERNMENT_REVERT_TIP
+Deshace los cambios de política de este turno.
+
+SAVES_PICK_ONE
+Elige antes una partida guardada de la lista.
+
+SAVES_NEED_NAME
+Escribe antes un nombre para la partida.
+
+GOVERNMENT_EMPTY_SLOT_TIP
+Arrastra aquí una política de esta categoría, o usa su botón Adoptar.
+
+PRODUCTION_CONFIRM_DESTRUCTIVE
+%1% en %2% puede dejar planetas sin habitantes o destruir naves y planetas. Lee antes su artículo de la Pedia. ¿Añadirlo a la cola?
+
+GOVERNMENT_UPKEEP
+%1% IP por adoptarla
+
+GOVERNMENT_REVOKE
+Abandonar esta política
+
+GOVERNMENT_POLICY_DETAIL
+%1% IP por adoptarla · %2%
+
+GOVERNMENT_ADOPT
+Adoptar
+
+GOVERNMENT_NO_FREE_SLOT
+no hay hueco libre
+
+GOVERNMENT_BLOCKED
+le faltan requisitos o está excluida
+
+GOVERNMENT_EXCLUDED_BY
+excluida por %1%
+
+GOVERNMENT_NEEDS
+necesita antes %1%
+
+GOVERNMENT_NO_SLOT_YET
+aún no hay hueco para ella
+
+GOVERNMENT_UNAFFORDABLE
+influencia insuficiente
+
+GOVERNMENT_NOTHING_MATCHES
+Ninguna política coincide.
+
+DESIGNER_TAB
+Diseño
+
+DESIGNER_HULLS
+Cascos
+
+DESIGNER_DESIGNS
+Tus diseños
+
+DESIGNER_KIND_EMPIRE
+Tuyos
+
+DESIGNER_KIND_OBSOLETE
+Apartados
+
+DESIGNER_KIND_PREMADE
+Predefinidos
+
+DESIGNER_KIND_MONSTER
+Monstruos
+
+DESIGNER_KIND_SAVED
+Guardados
+
+DESIGNER_RENAME
+Cambiar nombre
+
+DESIGNER_ACTIONS
+Cambiar nombre, guardar para otras partidas, apartar o borrar
+
+DESIGNER_SAVE_TO_DISK
+Guardar este diseño para otras partidas
+
+DESIGNER_SAVED_TO_DISK
+%1% queda guardado para otras partidas.
+
+DESIGNER_ADD_SAVED
+Añadir este diseño guardado a tu imperio
+
+DESIGNER_ADDED
+Ya es uno de tus diseños
+
+DESIGNER_NO_DESIGNS
+No hay diseños aquí.
+
+DESIGNER_OBSOLETE
+Apartar: producción deja de ofrecer este diseño
+
+DESIGNER_RESTORE
+Devolver a producción
+
+DESIGNER_ADD_PREMADE
+Añadir a tus diseños
+
+DESIGNER_DELETE
+Borrar el diseño
+
+DESIGNER_DELETE_CONFIRM
+¿Borrar el diseño %1%? Las naves ya construidas lo conservan.
+
+DESIGNER_COMPARED_WITH
+Cambios respecto a %1%
+
+DESIGNER_NAME
+Nombre del diseño
+
+DESIGNER_CREATE
+Crear diseño
+
+DESIGNER_INVALID
+Diseño aún no válido: cada pieza debe caber en su ranura.
+
+DESIGNER_CREATED
+%1% creado. Se puede construir desde la pantalla de producción.
+
+DESIGNER_CREATED_LATER
+%1% creado. Se podrá construir cuando se investiguen su casco y sus piezas.
+
+DESIGNER_REFUSED
+No se pudo crear ese diseño. ¿Ya se usa el nombre?
+
+DESIGNER_NO_SLOT
+Ninguna ranura libre admite esa pieza.
+
+DESIGNER_SLOT_HINT
+Elige una ranura y haz clic en una pieza, o haz clic en una pieza para llenar la primera ranura libre donde quepa (Mayús: todas). Arrastra piezas a las ranuras, entre ellas o fuera del casco. Clic derecho en una ranura, o Supr tras elegirla, para vaciarla.
+
+DESIGNER_FITS
+Cabe en la ranura elegida
+
+DESIGNER_SLOT_EXTERNAL
+Externa
+
+DESIGNER_SLOT_INTERNAL
+Interna
+
+DESIGNER_SLOT_CORE
+Núcleo
+
+DESIGNER_STAT_ATTACK
+Ataque
+
+DESIGNER_STAT_STRUCTURE
+Estructura
+
+DESIGNER_STAT_SHIELDS
+Escudos
+
+DESIGNER_STAT_SPEED
+Velocidad
+
+DESIGNER_STAT_FUEL
+Combustible
+
+DESIGNER_STAT_DETECTION
+Detección
+
+DESIGNER_STAT_STEALTH
+Ocultación
+
+DESIGNER_STAT_COLONY
+Colonos
+
+DESIGNER_STAT_TROOPS
+Tropas
+
+DESIGNER_STAT_COST
+Coste (PP)
+
+DESIGNER_STAT_TURNS
+Turnos de construcción
+
+PEDIA_SEARCH
+Buscar en la Pedia…
+
+PEDIA_EMPTY
+Busca un tema, o sigue un enlace desde el mapa, los sucesos del turno o las pantallas de investigación y producción.
+
+PEDIA_NO_RESULTS
+No se encontraron artículos.
+
+PEDIA_ALL_TOPICS
+Todos los temas
+
+PEDIA_BACK
+Atrás
+
+PEDIA_FORWARD
+Adelante
+
+PEDIA_OPEN
+Abrir en la Pedia
+
+PEDIA_LINKS_PREREQUISITES
+Requiere
+
+PEDIA_LINKS_UNLOCKS
+Desbloquea
+
+PEDIA_LINKS_LIKES
+Le gusta
+
+PEDIA_LINKS_DISLIKES
+Le disgusta
+
+PEDIA_LINKS_HOMEWORLDS
+Mundos natales
+
+PEDIA_FACT_CATEGORY
+Categoría
+
+PEDIA_FACT_COST
+Coste
+
+PEDIA_FACT_TIME
+Turnos
+
+PEDIA_FACT_CAPACITY
+Capacidad
+
+PEDIA_FACT_STRUCTURE
+Estructura
+
+PEDIA_FACT_SPEED
+Velocidad
+
+PEDIA_FACT_FUEL
+Combustible
+
+PEDIA_FACT_ADOPTION_COST
+Coste de adopción
+
+PEDIA_KIND_TECH
+Tecnología
+
+PEDIA_KIND_BUILDINGTYPE
+Edificio
+
+PEDIA_KIND_SPECIES
+Especie
+
+PEDIA_KIND_SPECIAL
+Especial
+
+PEDIA_KIND_SHIPPART
+Pieza de nave
+
+PEDIA_KIND_SHIPHULL
+Casco de nave
+
+PEDIA_KIND_FIELDTYPE
+Campo
+
+PEDIA_KIND_POLICY
+Política
+
+PEDIA_KIND_ENCYCLOPEDIA
+Artículo
 
 OPTIONS_DB_UI_TITLE_FONT
 Establece el archivo de fuentes de título.
@@ -1968,8 +4497,8 @@ Habilitar autoguardado al final del turno en las partidas multijugador
 OPTIONS_DB_AUTOSAVE_TURNS
 Establece el número de turnos que pasarán entre auto guardados.
 
-#*OPTIONS_DB_AUTOSAVE_LIMIT
-#* <not translated 1970-01-01 01:00:00>
+OPTIONS_DB_AUTOSAVE_LIMIT
+Número máximo de autoguardados que se conservan.
 
 OPTIONS_DB_AUTOSAVE_GALAXY_CREATION
 Habilitar el autoguardado al crear la galaxia.
@@ -1992,11 +4521,14 @@ El volumen (de 0 a 255) en el que la música se reproduce.
 OPTIONS_DB_QUICKSTART
 Comienza un nuevo juego rápido, sin pasar por el menu.
 
-#*OPTIONS_DB_CONTINUE
-#* <not translated 1970-01-01 01:00:00>
+OPTIONS_DB_AUTO_CONNECT
+Se conecta al servidor multijugador sin pasar por la ventana de conexión.
 
-#*OPTIONS_DB_AUTO_N_TURNS
-#* <not translated 1970-01-01 01:00:00>
+OPTIONS_DB_CONTINUE
+Continúa desde la última partida guardada, sin pasar por el menú principal.
+
+OPTIONS_DB_AUTO_N_TURNS
+Pulsa solo el botón de turno los primeros N turnos (hasta 400; cero por defecto); útil para pruebas, sobre todo con --quickstart o --load, y quizá también con --auto-quit.
 
 #*OPTIONS_DB_CHECKED_GL_VERSION
 #* <not translated 1970-01-01 01:00:00>
@@ -2028,8 +4560,8 @@ Especifica el número de hilos empleados para el procesamiento de efectos para l
 OPTIONS_DB_EFFECTS_THREADS_SERVER_DESC
 Especifica el número de hilos empleados para el procesamiento de efectos del servidor. Usar más de un hilo puede llevar a errores impredecibles.
 
-#*OPTIONS_DB_AUTO_QUIT
-#* <not translated 1970-01-01 01:00:00>
+OPTIONS_DB_AUTO_QUIT
+Sale solo al completar los turnos indicados en --auto-advance-n-turns (cero por defecto); útil para pruebas, sobre todo con --quickstart o --load.
 
 OPTIONS_DB_BINARY_SERIALIZATION
 Usar serialización binaria para guardar el juego. La serialización binartia es más rápida para guardar y cargar partidas,pero puede no ser posible cargar el archivo en un sistema operativo distinto.
@@ -2079,8 +4611,8 @@ Al salvar partidas usando serialización XML, comprime gran parte del XML antes 
 #*OPTIONS_DB_WINDOW_RESET
 #* <not translated 1970-01-01 01:00:00>
 
-#*OPTIONS_DB_HIDDEN_SITREP_TEMPLATES_DESC
-#* <not translated 1970-01-01 01:00:00>
+OPTIONS_DB_HIDDEN_SITREP_TEMPLATES_DESC
+Plantillas de informe ocultas
 
 #*OPTIONS_DB_PRODUCTION_PEDIA_HIDDEN
 #* <not translated 1970-01-01 01:00:00>
@@ -2097,8 +4629,8 @@ Al salvar partidas usando serialización XML, comprime gran parte del XML antes 
 #*OPTIONS_DB_OBJECTS_LIST_COLUMN_WIDTH
 #* <not translated 1970-01-01 01:00:00>
 
-#*OPTIONS_DB_FLEET_WND_AGGRESSION
-#* <not translated 1970-01-01 01:00:00>
+OPTIONS_DB_FLEET_WND_AGGRESSION
+Actitud predeterminada de la ventana de flotas
 
 #*OPTIONS_DB_UI_COMBAT_SUMMARY_BAR_WIDTH_PROPORTIONAL
 #* <not translated 1970-01-01 01:00:00>
@@ -2126,6 +4658,9 @@ Al salvar partidas usando serialización XML, comprime gran parte del XML antes 
 
 #*OPTIONS_DB_NETWORK_MESSAGE_PORT
 #* <not translated 1970-01-01 01:00:00>
+
+OPTIONS_DB_FREEORIOND_PATH
+Ruta del ejecutable del servidor freeoriond.
 
 
 ##
@@ -2294,8 +4829,8 @@ Cargar partida
 INTRO_BTN_OPTIONS
 Opciones
 
-#*INTRO_BTN_PEDIA
-#* <not translated 1970-01-01 01:00:00>
+INTRO_BTN_PEDIA
+[[MAP_BTN_PEDIA]]
 
 INTRO_BTN_ABOUT
 Sobre FreeOrion
@@ -2346,14 +4881,14 @@ Actualizar lista
 ## Password Dialog
 ##
 
-#*AUTHENTICATION_WINDOW_TITLE
-#* <not translated 1970-01-01 01:00:00>
+AUTHENTICATION_WINDOW_TITLE
+Autenticación
 
-#*AUTHENTICATION_DESC
-#* <not translated 1970-01-01 01:00:00>
+AUTHENTICATION_DESC
+Este nombre de jugador requiere autenticación. ¡Atención! La contraseña se envía como texto sin cifrar.
 
-#*PASSWORD_LABEL
-#* <not translated 1970-01-01 01:00:00>
+PASSWORD_LABEL
+Contraseña
 
 
 ##
@@ -2365,6 +4900,27 @@ Configurar Multijugador
 
 MULTIPLAYER_GAME_START_CONDITIONS
 Nombres de imperio único y colores requerido
+
+MP_ALL_SET
+Todo listo: la partida empieza cuando todos los jugadores estén listos.
+
+MP_NO_SAVE_PICKED
+Elige antes una partida guardada: aquí aparecerán sus imperios.
+
+MP_NOT_YOURS
+Solo el anfitrión y el propio jugador pueden cambiar esto.
+
+MP_PICK_EMPIRE
+Elige, junto a tu nombre, el imperio guardado con el que jugarás.
+
+MP_EMPIRE_UNNAMED
+El imperio de %1% necesita un nombre.
+
+MP_EMPIRE_NAME_TWICE
+Dos imperios se llaman %1%: cada uno necesita su propio nombre.
+
+MP_EMPIRE_COLOR_TWICE
+%1% y %2% tienen el mismo color: cada uno necesita el suyo.
 
 #*MULTIPLAYER_PLAYER_LIST_TYPES
 #* <not translated 1970-01-01 01:00:00>
@@ -2384,11 +4940,11 @@ Jugador anterior
 MULTIPLAYER_PLAYER_LIST_STARTING_SPECIES
 Especies Iniciales
 
-#*EDITABLE_GALAXY_SETTINGS
-#* <not translated 1970-01-01 01:00:00>
+EDITABLE_GALAXY_SETTINGS
+Todos pueden cambiar los ajustes
 
-#*EDITABLE_GALAXY_SETTINGS_DESC
-#* <not translated 1970-01-01 01:00:00>
+EDITABLE_GALAXY_SETTINGS_DESC
+Todos los jugadores pueden cambiar los ajustes de la galaxia y de la IA.
 
 NEW_GAME_BN
 Nueva partida
@@ -2399,11 +4955,92 @@ Cargar partida
 START_GAME_BN
 Iniciar partida
 
-#*READY_BN
-#* <not translated 1970-01-01 01:00:00>
+READY_BN
+Aceptar
 
-#*NOT_READY_BN
-#* <not translated 1970-01-01 01:00:00>
+NOT_READY_BN
+Rechazar
+
+MP_GAME_ENDED_CONCEDED
+Te rendiste: tu imperio se ha retirado de la partida.
+
+MP_GAME_ENDED_PLAYER_LEFT
+Un jugador perdió la conexión con el servidor, así que este terminó la partida.
+
+MP_SERVER_ADDRESS
+Dirección del servidor
+
+MP_LAN_GAMES
+Partidas en tu red
+
+MP_LAN_LOOK
+Actualiza para buscar partidas en tu red, o escribe arriba la dirección de un servidor.
+
+MP_SEARCHING_LAN
+Buscando servidores en la red local…
+
+MP_NO_LAN_SERVERS
+Ningún servidor respondió en la red local.
+
+MP_HOST_TIP
+Iniciar un servidor en este ordenador y alojar en él una partida
+
+MP_STARTING_SERVER
+Iniciando el servidor…
+
+MP_CONNECTING
+Conectando con %1%…
+
+ERR_ALREADY_CONNECTED
+Ya hay conexión con un servidor.
+
+MP_LOBBY_PLAYERS
+Jugadores
+
+MP_LOBBY_CHAT
+Chat
+
+MP_LEAVE
+Salir
+
+MP_PLAYER_READY
+Listo
+
+MP_PLAYER_NOT_READY
+No listo
+
+MP_ORIGINAL_PLAYER
+Jugado por %1%
+
+MP_SETTINGS_LOCKED
+Solo el anfitrión puede cambiar los ajustes de la partida.
+
+MP_SAVE_NONE
+Aún no se ha elegido una partida guardada.
+
+MP_SAVE_PICK
+Elegir una partida guardada…
+
+MP_SAVE_ENTRY
+%1% (turno %2%)
+
+MP_TURN_DONE
+Turno terminado
+
+MP_TURN_PLAYING
+Jugando
+
+MP_CHAT_TO
+Para
+
+MP_CHAT_EVERYONE
+Todos
+
+CHAT_PLACEHOLDER
+Escribe un mensaje y pulsa Intro
+
+TOPBAR_TURN_TIMEOUT
+quedan %1%
 
 # %1% is a turn progress phase
 #*PLAYING_GAME
@@ -2498,12 +5135,12 @@ GSETUP_DISC
 Disco
 
 # A galaxy shape to select when generating a universe.
-#*GSETUP_BOX
-#* <not translated 1970-01-01 01:00:00>
+GSETUP_BOX
+Caja
 
 # A galaxy shape to select when generating a universe.
-#*GSETUP_IRREGULAR
-#* <not translated 1970-01-01 01:00:00>
+GSETUP_IRREGULAR
+Irregular
 
 # A galaxy shape to select when generating a universe.
 GSETUP_RING
@@ -2517,6 +5154,12 @@ Aleatorio
 GSETUP_NONE
 Ninguna
 
+GSETUP_EXTREMELY_LOW
+Extremadamente bajo
+
+GSETUP_VERY_LOW
+Muy bajo
+
 # Frequency value of starlanes, planets, specials, monsters and native species.
 GSETUP_LOW
 Baja
@@ -2528,6 +5171,12 @@ Media
 # Frequency value of starlanes, planets, specials, monsters and native species.
 GSETUP_HIGH
 Alta
+
+GSETUP_VERY_HIGH
+Muy alto
+
+GSETUP_EXTREMELY_HIGH
+Extremadamente alto
 
 # A galaxy age to select when generating a universe.
 GSETUP_YOUNG
@@ -2583,6 +5232,12 @@ Sobre FreeOrion
 VISION
 Visión
 
+ABOUT_GODOT
+Motor Godot
+
+TITLE_ABOUT
+Acerca de
+
 FREEORION_VISION
 FreeOrion, un juego de código abierto inspirado en Master of Orion, es un juego por turnos de estrategia espacial del clásico modelo 4X que incorpora elementos de construcción de naciones de juegos como Europa Universalis 2 y un motor de combate táctico versátil. Su diseño modular de código abierto permite a la comunidad un grado significativo de personalización del motor del juego y de los elementos de la historia. El equipo de FreeOrion esta dedicado a la construcción de un universo vivo en un modelo de 'gran campaña'.
 
@@ -2623,6 +5278,15 @@ SAVE_DISABLED_BROWSE_TEXT
 
 GAME_MENU_REALLY_CONCEDE
 ¿Confirma la rendición? Este imperio será eliminado de la partida.
+
+GAME_MENU_LAST_SAVED
+Último guardado en el turno %1%, %2%.
+
+GAME_MENU_LAST_SAVED_AUTO
+Último autoguardado en el turno %1%, %2%.
+
+GAME_MENU_NEVER_SAVED
+Esta partida aún no se ha guardado.
 
 GAME_MENU_CONFIRM_NOT_READY
 ¿Confirma que desea salir? No se han enviado las órdenes de este turno.
@@ -3273,6 +5937,15 @@ Turno %1%
 MAP_BTN_TURN_UNREADY
 Revisar %1%
 
+TOPBAR_TURN_MENU_END
+Terminar el turno %1%
+
+TOPBAR_TURN_MENU_UNDO
+Deshacer las órdenes de este turno (%1%)
+
+TOPBAR_TURN_MENU_UNDO_TIP
+Anula todas las órdenes dadas este turno: movimientos, colas, políticas, todo.
+
 MAP_BTN_TURN_TOOLTIP
 Empezar turno
 
@@ -3290,6 +5963,9 @@ MAP_BTN_TURN_TOOLTIP_DESC_MP
 
 MAP_BTN_TURN_TOOLTIP_DESC_OBS
 Los observadores no pueden iniciar el procesamiento de un turno.
+
+TOPBAR_ELIMINATED_TIP
+Tu imperio ha sido eliminado. Los turnos siguen sin él.
 
 MAP_BTN_TURN_TOOLTIP_DESC_MOD
 '''Comienza el procesamiento del turno incluso si algunos jugadores todavía no han enviado sus órdenes al servidor.
@@ -3399,8 +6075,8 @@ Grafo
 #*MAP_BTN_GRAPH_DESC
 #* <not translated 1970-01-01 01:00:00>
 
-#*MAP_BTN_PEDIA
-#* <not translated 1970-01-01 01:00:00>
+MAP_BTN_PEDIA
+Pedia
 
 #*MAP_BTN_PEDIA_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -3467,29 +6143,32 @@ Desperdiciado
 #*CENSUS_TAG_HEADER
 #* <not translated 1970-01-01 01:00:00>
 
-#*MAP_DETECTION_TITLE
-#* <not translated 1970-01-01 01:00:00>
+MAP_DETECTION_TITLE
+Detección del imperio
 
 #*MAP_DETECTION_TEXT
 #* <not translated 1970-01-01 01:00:00>
 
+MAP_INFLUENCE_TITLE
+Influencia
+
 #*MAP_FLEET_SHIP_COUNT
 #* <not translated 1970-01-01 01:00:00>
 
-#*MAP_FLEET_ARMED_COUNT
-#* <not translated 1970-01-01 01:00:00>
+MAP_FLEET_ARMED_COUNT
+Naves armadas
 
-#*MAP_FLEET_UNARMED_COUNT
-#* <not translated 1970-01-01 01:00:00>
+MAP_FLEET_UNARMED_COUNT
+Naves desarmadas
 
-#*MAP_FLEET_TROOP_COUNT
-#* <not translated 1970-01-01 01:00:00>
+MAP_FLEET_TROOP_COUNT
+Naves de transporte de tropas
 
-#*MAP_FLEET_COLONY_COUNT
-#* <not translated 1970-01-01 01:00:00>
+MAP_FLEET_COLONY_COUNT
+Naves coloniales
 
-#*MAP_FLEET_CARRIER_COUNT
-#* <not translated 1970-01-01 01:00:00>
+MAP_FLEET_CARRIER_COUNT
+Naves portacazas
 
 #*MAP_FLEET_PART_COUNT
 #* <not translated 1970-01-01 01:00:00>
@@ -3554,30 +6233,56 @@ Panel del Planeta
 #*PL_ASTEROID_BELT_OF_SYSTEM
 #* <not translated 1970-01-01 01:00:00>
 
+PL_ANNEX
+Anexionar (%1% IP)
+
+PL_ANNEX_FREE
+Anexionar
+
+PL_ANNEXABLE
+Anexionable por %1% IP
+
+PL_ANNEXATION_RESTRICTED
+No anexionable
+
+PL_CANCEL_ANNEX
+Cancelar la anexión (%1% IP)
+
+ANNEX_BUTTON_TOOLTIP
+'''Opinión de %1% sobre %2%: %3%
+Opinión de %1% sobre %4%: %5%
+Estabilidad del planeta: %6%
+Población del planeta: %7%
+Coste de producción de los edificios: %8%
+Coste de anexión para %2%: %9%
+
+Condiciones:
+%10%'''
+
 # %1% size of the population this planet is colonized with.
 # %2% maximum population this planet can support.
 PL_COLONIZE
 Colonizar (%1% / %2%)
 
-#*PL_CANCEL_COLONIZE
-#* <not translated 1970-01-01 01:00:00>
+PL_CANCEL_COLONIZE
+Cancelar la colonización
 
-#*PL_OUTPOST
-#* <not translated 1970-01-01 01:00:00>
+PL_OUTPOST
+Establecer puesto avanzado
 
 # %1% number of ground troops that will be deployed on the planet.
 # %2% number of defending troops present on planet
-#*PL_INVADE
-#* <not translated 1970-01-01 01:00:00>
+PL_INVADE
+Invadir (+%1% / %2%)
 
-#*PL_CANCEL_INVADE
-#* <not translated 1970-01-01 01:00:00>
+PL_CANCEL_INVADE
+Cancelar la invasión
 
-#*PL_BOMBARD
-#* <not translated 1970-01-01 01:00:00>
+PL_BOMBARD
+Bombardear
 
-#*PL_CANCEL_BOMBARD
-#* <not translated 1970-01-01 01:00:00>
+PL_CANCEL_BOMBARD
+Cancelar el bombardeo
 
 # %1% the planet size as text (small, medium, large, ...).
 # %2% type of the planet environment (desert, oceanic, terran, ...).
@@ -3591,37 +6296,37 @@ Colonizar (%1% / %2%)
 #*PL_TYPE_SIZE_ENV
 #* <not translated 1970-01-01 01:00:00>
 
-#*PL_NO_VISIBILITY
-#* <not translated 1970-01-01 01:00:00>
+PL_NO_VISIBILITY
+El planeta no es visible ahora.
 
-#*PL_BASIC_VISIBILITY
-#* <not translated 1970-01-01 01:00:00>
+PL_BASIC_VISIBILITY
+El planeta está oculto a los sensores.
 
 # %1% turn number where this planet was completely visible to the querying
 #     player.
-#*PL_LAST_TURN_SEEN
-#* <not translated 1970-01-01 01:00:00>
+PL_LAST_TURN_SEEN
+Visto por última vez en el turno %1%.
 
 # %1% turn number where this planet was scanned by the querying player.
-#*PL_LAST_TURN_SCANNED
-#* <not translated 1970-01-01 01:00:00>
+PL_LAST_TURN_SCANNED
+Escaneado por última vez en el turno %1%.
 
-#*PL_NEVER_SEEN
-#* <not translated 1970-01-01 01:00:00>
+PL_NEVER_SEEN
+Tu imperio nunca ha visto este planeta.
 
-#*PL_NEVER_SCANNED
-#* <not translated 1970-01-01 01:00:00>
+PL_NEVER_SCANNED
+Tu imperio nunca ha escaneado a fondo este planeta.
 
-#*PL_NOT_IN_RANGE
-#* <not translated 1970-01-01 01:00:00>
+PL_NOT_IN_RANGE
+Este planeta está fuera del alcance de los escáneres.
 
 # %1% last known stealth value of the planet.
 # %2% detection strength of the empire which scanned the planet.
-#*PL_APPARENT_STEALTH_EXCEEDS_DETECTION
-#* <not translated 1970-01-01 01:00:00>
+PL_APPARENT_STEALTH_EXCEEDS_DETECTION
+La última [[metertype METER_STEALTH]] conocida (%1%) supera la [[DETECTION_TITLE]] (%2%).
 
-#*PL_APPARENT_STEALTH_DOES_NOT_EXCEED_DETECTION
-#* <not translated 1970-01-01 01:00:00>
+PL_APPARENT_STEALTH_DOES_NOT_EXCEED_DETECTION
+La última [[metertype METER_STEALTH]] conocida está anticuada. La real supera la [[DETECTION_TITLE]], o el [[METER_DETECTION_VALUE_LABEL]] local está demasiado reducido.
 
 #*MENUITEM_SET_FOCUS
 #* <not translated 1970-01-01 01:00:00>
@@ -3690,8 +6395,8 @@ Cambio
 
 # %1% the meter name displayed.
 # %2% the meter value.
-#*TT_BREAKDOWN_SUMMARY
-#* <not translated 1970-01-01 01:00:00>
+TT_BREAKDOWN_SUMMARY
+%1%: %2%
 
 TT_INHERENT
 Inherente
@@ -3730,6 +6435,9 @@ Especies <i>%2%</i>
 # %2% name of field
 #*TT_FIELD
 #* <not translated 1970-01-01 01:00:00>
+
+TT_POLICY
+Política de %1% <i>%2%</i>
 
 #*TT_FIGHTER_LAUNCH
 #* <not translated 1970-01-01 01:00:00>
@@ -3817,6 +6525,12 @@ Controlar sistema
 
 FW_AGGRESSIVE_DESC
 La flota bloqueará sistemas enemigos y sus líneas de suministro, e iniciará combate con naves o planetas enemigos.
+
+FW_OBSTRUCTIVE
+[[FLEET_OBSTRUCTIVE]]
+
+FW_DEFENSIVE
+[[FLEET_DEFENSIVE]]
 
 FW_PASSIVE
 Ocultarse
@@ -3910,17 +6624,20 @@ Nave extranjera
 #*FW_ROGUE_SHIP
 #* <not translated 1970-01-01 01:00:00>
 
-#*SHIP_DAMAGE_STAT_TITLE
-#* <not translated 1970-01-01 01:00:00>
+SHIP_DAMAGE_STAT_TITLE
+Daño estructural
 
-#*SHIP_TROOPS_TITLE
-#* <not translated 1970-01-01 01:00:00>
+SHIP_DESTRUCTION_STAT_TITLE
+Cazas destruidos
 
-#*SHIP_TROOPS_STAT
-#* <not translated 1970-01-01 01:00:00>
+SHIP_TROOPS_TITLE
+Tropas
 
-#*SHIP_FIGHTERS_TITLE
-#* <not translated 1970-01-01 01:00:00>
+SHIP_TROOPS_STAT
+Capacidad total de tropas de esta nave.
+
+SHIP_FIGHTERS_TITLE
+Cazas
 
 #*SHIP_FIGHTER_BAY_SUMMARY
 #* <not translated 1970-01-01 01:00:00>
@@ -3931,14 +6648,14 @@ Nave extranjera
 #*SHIP_FIGHTERS_DAMAGE_TOTAL
 #* <not translated 1970-01-01 01:00:00>
 
-#*SHIP_FIGHTERS_STAT
-#* <not translated 1970-01-01 01:00:00>
+SHIP_FIGHTERS_STAT
+Total de cazas de esta nave.
 
-#*SHIP_COLONY_TITLE
-#* <not translated 1970-01-01 01:00:00>
+SHIP_COLONY_TITLE
+Colonos
 
-#*SHIP_COLONY_STAT
-#* <not translated 1970-01-01 01:00:00>
+SHIP_COLONY_STAT
+Capacidad de colonización de esta nave.
 
 FW_FLEET_FUEL_SUMMARY
 Combustible de Flota - Equivalente al mínimo combustible de todas las naves de la flota.
@@ -3946,26 +6663,29 @@ Combustible de Flota - Equivalente al mínimo combustible de todas las naves de 
 FW_FLEET_SPEED_SUMMARY
 Velocidad de Flota – Equivalente a la velocidad mínima de las naves en la flota.
 
-#*FW_FLEET_SHIELD_SUMMARY
-#* <not translated 1970-01-01 01:00:00>
+FW_FLEET_SHIELD_SUMMARY
+Escudos de la flota: la media de los escudos de sus naves.
 
-#*FW_FLEET_STRUCTURE_SUMMARY
-#* <not translated 1970-01-01 01:00:00>
+FW_FLEET_STRUCTURE_SUMMARY
+Estructura de la flota: la suma de la estructura de sus naves.
 
-#*FW_FLEET_DAMAGE_SUMMARY
-#* <not translated 1970-01-01 01:00:00>
+FW_FLEET_DAMAGE_SUMMARY
+Daño estructural de la flota: el daño máximo total que causan sus naves y cazas.
 
-#*FW_FLEET_FIGHTER_SUMMARY
-#* <not translated 1970-01-01 01:00:00>
+FW_FLEET_DESTROY_SUMMARY
+Destrucción de cazas de la flota: el máximo total de cazas que destruyen sus naves y cazas.
 
-#*FW_FLEET_COUNT_SUMMARY
-#* <not translated 1970-01-01 01:00:00>
+FW_FLEET_FIGHTER_SUMMARY
+Cazas de la flota: el total de cazas de la flota.
 
-#*FW_FLEET_TROOP_SUMMARY
-#* <not translated 1970-01-01 01:00:00>
+FW_FLEET_COUNT_SUMMARY
+Tamaño de la flota: el total de naves de la flota.
 
-#*FW_FLEET_COLONY_SUMMARY
-#* <not translated 1970-01-01 01:00:00>
+FW_FLEET_TROOP_SUMMARY
+Tropas de la flota: el total de tropas de la flota.
+
+FW_FLEET_COLONY_SUMMARY
+Colonos de la flota: la capacidad de colonización total de sus naves.
 
 #*FW_FLEET_INDUSTRY_SUMMARY
 #* <not translated 1970-01-01 01:00:00>
@@ -3973,114 +6693,114 @@ Velocidad de Flota – Equivalente a la velocidad mínima de las naves en la flo
 #*FW_FLEET_RESEARCH_SUMMARY
 #* <not translated 1970-01-01 01:00:00>
 
-#*FW_MERGE_SYSTEM_FLEETS
-#* <not translated 1970-01-01 01:00:00>
+FW_MERGE_SYSTEM_FLEETS
+Unir las naves del sistema a la flota
 
-#*FW_SPLIT_DAMAGED_FLEET
-#* <not translated 1970-01-01 01:00:00>
+FW_SPLIT_DAMAGED_FLEET
+Separar de la flota las naves dañadas
 
-#*FW_SPLIT_UNFUELED_FLEET
-#* <not translated 1970-01-01 01:00:00>
+FW_SPLIT_UNFUELED_FLEET
+Separar de la flota las naves sin combustible
 
-#*FW_SPLIT_NOT_FULL_FIGHTERS_FLEET
-#* <not translated 1970-01-01 01:00:00>
+FW_SPLIT_NOT_FULL_FIGHTERS_FLEET
+Separar de la flota las naves a las que faltan cazas
 
 FW_SPLIT_FLEET
 Dividir la Flota
 
-#*FW_SPLIT_SHIPS_THIS_DESIGN
-#* <not translated 1970-01-01 01:00:00>
+FW_SPLIT_SHIPS_THIS_DESIGN
+Separar de la flota las naves de este diseño
 
-#*FW_SPLIT_SHIPS_ALL_DESIGNS
-#* <not translated 1970-01-01 01:00:00>
+FW_SPLIT_SHIPS_ALL_DESIGNS
+Separar las naves en una flota por diseño
 
 # Remove old visibility information from the client empire's saved information
-#*FW_ORDER_DISMISS_SENSOR_GHOST
-#* <not translated 1970-01-01 01:00:00>
+FW_ORDER_DISMISS_SENSOR_GHOST
+Descartar el eco de sensor
 
-#*FW_ORDER_DISMISS_SENSOR_GHOST_ALL
-#* <not translated 1970-01-01 01:00:00>
+FW_ORDER_DISMISS_SENSOR_GHOST_ALL
+Descartar todos los ecos de sensor de aquí
 
 ORDER_SHIP_SCRAP
 Destruir Nave
 
-#*ORDER_FLEET_SCRAP
-#* <not translated 1970-01-01 01:00:00>
+ORDER_FLEET_SCRAP
+Desguazar naves
 
 ORDER_CANCEL_SHIP_SCRAP
 Cancelar Destruir Nave
 
-#*ORDER_CANCEL_FLEET_SCRAP
-#* <not translated 1970-01-01 01:00:00>
+ORDER_CANCEL_FLEET_SCRAP
+Cancelar el desguace de naves
 
-#*ORDER_FLEET_EXPLORE
-#* <not translated 1970-01-01 01:00:00>
+ORDER_FLEET_EXPLORE
+Explorar
 
-#*ORDER_CANCEL_FLEET_EXPLORE
-#* <not translated 1970-01-01 01:00:00>
+ORDER_CANCEL_FLEET_EXPLORE
+Dejar de explorar
 
-#*ORDER_GIVE_FLEET_TO_EMPIRE
-#* <not translated 1970-01-01 01:00:00>
+ORDER_GIVE_FLEET_TO_EMPIRE
+Dar la flota a...
 
-#*ORDER_CANCEL_GIVE_FLEET
-#* <not translated 1970-01-01 01:00:00>
+ORDER_CANCEL_GIVE_FLEET
+Cancelar la entrega de la flota
 
-#*ORDER_GIVE_PLANET_TO_EMPIRE
-#* <not translated 1970-01-01 01:00:00>
+ORDER_GIVE_PLANET_TO_EMPIRE
+Dar el planeta a...
 
-#*ORDER_CANCEL_GIVE_PLANET
-#* <not translated 1970-01-01 01:00:00>
+ORDER_CANCEL_GIVE_PLANET
+Cancelar la entrega del planeta
 
 
 ##
 ## Fleet Button
 ##
 
-#*FB_TOOLTIP_BLOCKADE_WITH_EXIT
-#* <not translated 1970-01-01 01:00:00>
+FB_TOOLTIP_BLOCKADE_WITH_EXIT
+Una flota hostil bloquea esta flota. Solo puede ir a los siguientes sistemas:
 
-#*FB_TOOLTIP_BLOCKADE_NO_EXIT
-#* <not translated 1970-01-01 01:00:00>
+FB_TOOLTIP_BLOCKADE_NO_EXIT
+Una flota hostil bloquea esta flota. No puede moverse.
 
-#*FB_TOOLTIP_BLOCKADE_MONSTER
-#* <not translated 1970-01-01 01:00:00>
+FB_TOOLTIP_BLOCKADE_MONSTER
+Una flota imperial bloquea esta flota de monstruos. Los monstruos bloqueados por flotas imperiales no pueden moverse.
 
 
 ##
 ## Moderator
 ##
 
-#*MOD_NONE
-#* <not translated 1970-01-01 01:00:00>
+MOD_NONE
+Sin acción de moderador
 
-#*MOD_CREATE_PLANET
-#* <not translated 1970-01-01 01:00:00>
+MOD_CREATE_PLANET
+Añadir planeta
 
-#*MOD_CREATE_SYSTEM
-#* <not translated 1970-01-01 01:00:00>
+MOD_CREATE_SYSTEM
+Añadir sistema
 
-#*MOD_DESTROY
-#* <not translated 1970-01-01 01:00:00>
+MOD_DESTROY
+Destruir
 
-#*MOD_SET_OWNER
-#* <not translated 1970-01-01 01:00:00>
+MOD_SET_OWNER
+Fijar propietario
 
-#*MOD_ADD_STARLANE
-#* <not translated 1970-01-01 01:00:00>
+MOD_ADD_STARLANE
+Añadir ruta estelar
 
-#*MOD_REMOVE_STARLANE
-#* <not translated 1970-01-01 01:00:00>
+MOD_REMOVE_STARLANE
+Quitar ruta estelar
 
 
 ##
 ## Diplomacy
 ##
 
-#*DIPLOMACY
-#* <not translated 1970-01-01 01:00:00>
+DIPLOMACY
+Diplomacia
 
-#*PEACE
-#* <not translated 1970-01-01 01:00:00>
+PEACE
+Paz
 
 #*AT_PEACE_WITH
 #* <not translated 1970-01-01 01:00:00>
@@ -4200,6 +6920,48 @@ Vde Árbol / De Lista
 #*TECH_WND_LIST_COLUMN_DESCRIPTION
 #* <not translated 1970-01-01 01:00:00>
 
+POLICY_LOCKED
+Política no disponible; adoptarla costaría %1% IP
+
+POLICY_RESTRICTED
+Política restringida; adoptarla costaría %1% IP
+
+POLICY_EXCLUDED
+Política no adoptable: excluida por %1%
+
+POLICY_PREREQ_MISSING
+Política no adoptable: requiere %1%
+
+POLICY_PREREQ_MET
+Política adoptable gracias al requisito %1%
+
+POLICY_ADOPTABLE_COST
+Política adoptable por %1% IP
+
+POLICY_ADOPTED
+Política adoptada. Adoptarla ahora habría costado %1% IP.
+
+POLICY_ADOPTION_TIMES_CURRENT_AND_TOTAL
+Política adoptada desde hace %1% turnos, %2% turnos en total.
+
+POLICY_ADOPTION_TIME_TOTAL
+Política no adoptada ahora. Lo ha estado %2% turnos en total.
+
+POLICY_LIST_ADOPTED
+Adoptadas
+
+POLICY_LIST_ADOPTABLE
+Adoptables
+
+POLICY_LIST_UNAFFORDABLE
+Demasiado caras
+
+POLICY_LIST_RESTRICTED
+Restringidas
+
+POLICY_LIST_LOCKED
+Bloqueadas
+
 
 ##
 ## Production info panel
@@ -4281,8 +7043,8 @@ Edificios
 PRODUCTION_WND_CATEGORY_BT_SHIP
 Naves
 
-#*PRODUCTION_WND_AVAILABILITY_OBSOLETE
-#* <not translated 1970-01-01 01:00:00>
+PRODUCTION_WND_AVAILABILITY_OBSOLETE
+Obsoleto
 
 PRODUCTION_WND_AVAILABILITY_AVAILABLE
 Disponible
@@ -4294,8 +7056,8 @@ No disponible
 #* <not translated 1970-01-01 01:00:00>
 #* <not translated 1970-01-01 01:00:00>
 
-#*PRODUCTION_WND_REDUNDANT
-#* <not translated 1970-01-01 01:00:00>
+PRODUCTION_WND_REDUNDANT
+Redundante
 
 # %1% currently used amount of production points used per turn to build an item.
 # %2% maximum available amount of production points for this turn.
@@ -4477,11 +7239,11 @@ En %1%
 #*PRODUCTION_QUEUE_ENQUEUED_ITEM_LOCATION
 #* <not translated 1970-01-01 01:00:00>
 
-#*PRODUCTION_LOCATION_OK
-#* <not translated 1970-01-01 01:00:00>
+PRODUCTION_LOCATION_OK
+Se puede producir aquí
 
-#*PRODUCTION_LOCATION_INVALID
-#* <not translated 1970-01-01 01:00:00>
+PRODUCTION_LOCATION_INVALID
+NO se puede producir aquí
 
 #*IMPERIAL_STOCKPILE
 #* <not translated 1970-01-01 01:00:00>
@@ -4563,14 +7325,14 @@ Ir a %1%
 #*DESIGN_WND_DELETE_SAVED
 #* <not translated 1970-01-01 01:00:00>
 
-#*DESIGN_WND_ADD_ALL_SAVED_NOW
-#* <not translated 1970-01-01 01:00:00>
+DESIGN_WND_ADD_ALL_SAVED_NOW
+Añadir ahora todos los diseños guardados al imperio
 
-#*DESIGN_WND_ADD_ALL_SAVED_START
-#* <not translated 1970-01-01 01:00:00>
+DESIGN_WND_ADD_ALL_SAVED_START
+Añadir todos los diseños guardados al empezar la partida
 
-#*DESIGN_WND_ADD_ALL_DEFAULT_START
-#* <not translated 1970-01-01 01:00:00>
+DESIGN_WND_ADD_ALL_DEFAULT_START
+Añadir todos los diseños predeterminados al empezar la partida
 
 #*DESIGN_WND_OBSOLETE_DESIGN
 #* <not translated 1970-01-01 01:00:00>
@@ -4578,14 +7340,14 @@ Ir a %1%
 #*DESIGN_WND_UNOBSOLETE_DESIGN
 #* <not translated 1970-01-01 01:00:00>
 
-#*DESIGN_WND_OBSOLETE_HULL
-#* <not translated 1970-01-01 01:00:00>
+DESIGN_WND_OBSOLETE_HULL
+Casco obsoleto
 
 #*DESIGN_WND_UNOBSOLETE_HULL
 #* <not translated 1970-01-01 01:00:00>
 
-#*DESIGN_WND_OBSOLETE_PART
-#* <not translated 1970-01-01 01:00:00>
+DESIGN_WND_OBSOLETE_PART
+Pieza obsoleta
 
 #*DESIGN_WND_UNOBSOLETE_PART
 #* <not translated 1970-01-01 01:00:00>
@@ -4618,7 +7380,7 @@ Diseños Guardados
 #* <not translated 1970-01-01 01:00:00>
 
 DESIGN_WND_PART_PALETTE_TITLE
-Partes de Nave
+Piezas de nave
 
 DESIGN_WND_MAIN_PANEL_TITLE
 Detalles del Diseño
@@ -4630,7 +7392,7 @@ DESIGN_WND_DESIGN_DESCRIPTION
 Descripción
 
 DESIGN_WND_CLEAR
-Limpiar Partes
+Quitar piezas
 
 #*DESIGN_RENAME
 #* <not translated 1970-01-01 01:00:00>
@@ -4644,18 +7406,18 @@ Limpiar Partes
 #*DESIGN_INV_MODERATOR
 #* <not translated 1970-01-01 01:00:00>
 
-#*DESIGN_INV_NO_HULL
-#* <not translated 1970-01-01 01:00:00>
+DESIGN_INV_NO_HULL
+Para empezar un diseño de nave, elige su casco.
 
-#*DESIGN_INV_NO_NAME
-#* <not translated 1970-01-01 01:00:00>
+DESIGN_INV_NO_NAME
+El nombre del diseño no puede estar vacío.
 
 #*DESIGN_WND_KNOWN
 #* <not translated 1970-01-01 01:00:00>
 
 # %1% name of the equivalent ship design.
-#*DESIGN_WND_KNOWN_DETAIL
-#* <not translated 1970-01-01 01:00:00>
+DESIGN_WND_KNOWN_DETAIL
+Este diseño es un duplicado de «%1%».
 
 #*DESIGN_WND_RENAME_FINISHED
 #* <not translated 1970-01-01 01:00:00>
@@ -4673,8 +7435,8 @@ Limpiar Partes
 
 # %1% first conflicting ship part name.
 # %2% second conflicting ship part name.
-#*DESIGN_WND_COMPONENT_CONFLICT_DETAIL
-#* <not translated 1970-01-01 01:00:00>
+DESIGN_WND_COMPONENT_CONFLICT_DETAIL
+Un diseño de nave no puede contener a la vez %1% y %2%.
 
 #*DESIGN_WND_ADD_FINISHED
 #* <not translated 1970-01-01 01:00:00>
@@ -4685,17 +7447,17 @@ Limpiar Partes
 #* <not translated 1970-01-01 01:00:00>
 #* <not translated 1970-01-01 01:00:00>
 
-#*DESIGN_WND_UPDATE_FINISHED
-#* <not translated 1970-01-01 01:00:00>
+DESIGN_WND_UPDATE_FINISHED
+Actualizar el diseño terminado
 
 # %1% previous name of the existing design.
 # %2% new name of the existing design.
-#*DESIGN_WND_UPDATE_FINISHED_DETAIL
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+DESIGN_WND_UPDATE_FINISHED_DETAIL
+'''Reemplazar el diseño terminado
+«%1%»
+por el nuevo diseño
+«%2%»
+entre los diseños terminados.'''
 
 #*DESIGN_WND_ADD_SAVED
 #* <not translated 1970-01-01 01:00:00>
@@ -4706,17 +7468,17 @@ Limpiar Partes
 #* <not translated 1970-01-01 01:00:00>
 #* <not translated 1970-01-01 01:00:00>
 
-#*DESIGN_WND_UPDATE_SAVED
-#* <not translated 1970-01-01 01:00:00>
+DESIGN_WND_UPDATE_SAVED
+Actualizar el diseño guardado
 
 # %1% old name of the saved design.
 # %2% new name of the saved design.
-#*DESIGN_WND_UPDATE_SAVED_DETAIL
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+DESIGN_WND_UPDATE_SAVED_DETAIL
+'''Reemplazar el diseño guardado
+«%1%»
+por el nuevo diseño
+«%2%»
+entre los diseños guardados.'''
 
 #*DESIGN_UPDATE_INVALID_NO_CANDIDATE
 #* <not translated 1970-01-01 01:00:00>
@@ -4741,6 +7503,18 @@ Limpiar Partes
 # %1% File path of unwritable file
 #*ERROR_UNABLE_TO_WRITE_FILE
 #* <not translated 1970-01-01 01:00:00>
+
+GOVERNMENT_WND_REVERT
+Deshacer
+
+ECONOMIC_CATEGORY
+Económica
+
+SOCIAL_CATEGORY
+Social
+
+MILITARY_CATEGORY
+Militar
 
 
 ##
@@ -4885,19 +7659,19 @@ ENC_GALAXY_SETUP
 # %9% natives frequency in the current galaxy.
 # %10% upper AI aggression level in this galaxy.
 # %11% game UID
-#*ENC_GALAXY_SETUP_SETTINGS
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+ENC_GALAXY_SETUP_SETTINGS
+'''Semilla: %1%
+Número de sistemas: %2%
+Forma: %3%
+Edad: %4%
+Rutas estelares: %5%
+Planetas: %6%
+Especiales: %7%
+Monstruos: %8%
+Nativos: %9%
+Agresividad máxima de la IA: %10%
+UID de la partida: %11%
+'''
 
 ENC_GAME_RULES
 [Partida - Reglas]
@@ -4920,6 +7694,9 @@ Tecnología
 #*ENC_TECH_DESC
 #* <not translated 1970-01-01 01:00:00>
 
+ENC_POLICY
+Políticas
+
 ENC_SPECIAL
 Especial
 
@@ -4935,8 +7712,8 @@ Especies
 #*ENC_SPECIES_DESC
 #* <not translated 1970-01-01 01:00:00>
 
-#*ENC_FIELD_TYPE
-#* <not translated 1970-01-01 01:00:00>
+ENC_FIELD_TYPE
+Tipo de campo
 
 ENC_SHIP_DESIGN
 [Partida - Diseños de naves]
@@ -4953,14 +7730,14 @@ Diseño incompleto
 ENC_EMPIRE
 [Partida - Imperios]
 
-#*EMPIRE_CAPITAL
-#* <not translated 1970-01-01 01:00:00>
+EMPIRE_CAPITAL
+'''Capital: '''
 
-#*NO_CAPITAL
-#* <not translated 1970-01-01 01:00:00>
+NO_CAPITAL
+Capital desconocida
 
-#*EMPIRE_ID
-#* <not translated 1970-01-01 01:00:00>
+EMPIRE_ID
+ID del imperio
 
 #*EMPIRE_METERS
 #* <not translated 1970-01-01 01:00:00>
@@ -5396,8 +8173,8 @@ No puede estar en diseños con
 ## Combat report
 ##
 
-#*NEUTRAL
-#* <not translated 1970-01-01 01:00:00>
+NEUTRAL
+Neutral
 
 #*COMBAT_INITIAL_FORCES
 #* <not translated 1970-01-01 01:00:00>
@@ -5405,11 +8182,11 @@ No puede estar en diseños con
 #*COMBAT_SUMMARY_DESTROYED
 #* <not translated 1970-01-01 01:00:00>
 
-#*COMBAT_REPORT_TITLE
-#* <not translated 1970-01-01 01:00:00>
+COMBAT_REPORT_TITLE
+Informe de combate
 
-#*COMBAT_SUMMARY
-#* <not translated 1970-01-01 01:00:00>
+COMBAT_SUMMARY
+Resumen
 
 #*COMBAT_SUMMARY_PARTICIPANT_RELATIVE
 #* <not translated 1970-01-01 01:00:00>
@@ -5471,8 +8248,35 @@ Daño
 OPTIONS_COMBAT_SUMMARY_HEALTH_COLOR
 Salud
 
-#*COMBAT_LOG
-#* <not translated 1970-01-01 01:00:00>
+COMBAT_REPLAY
+Repetición
+
+COMBAT_REPLAY_BEFORE
+Antes del combate
+
+COMBAT_REPLAY_AFTER
+Tras el asalto %1% de %2%
+
+COMBAT_CHART_AFTER
+Tras el asalto %1%
+
+COMBAT_REPLAY_WHOLE
+Combate completo
+
+COMBAT_REPLAY_WHOLE_SHOWN
+Ya se muestra el combate completo.
+
+COMBAT_REPLAY_ALL
+Los %1% asaltos
+
+COMBAT_REPLAY_PREVIOUS
+Antes en el combate
+
+COMBAT_REPLAY_NEXT
+Después en el combate
+
+COMBAT_LOG
+Registro
 
 # %1% nombre de la facción beligerante.
 # %2% salud actual de todas las unidades.
@@ -5548,8 +8352,8 @@ Lista no exhaustiva de características de la interfaz de FreeOrion:
 ## Encyclopedia articles in Game Concepts category
 ##
 
-#*DIPLOMACY_TITLE
-#* <not translated 1970-01-01 01:00:00>
+DIPLOMACY_TITLE
+Diplomacia
 
 #*DIPLOMACY_TEXT
 #* <not translated 1970-01-01 01:00:00>
@@ -5559,6 +8363,9 @@ Lista no exhaustiva de características de la interfaz de FreeOrion:
 
 #*METABOLISM_TEXT
 #* <not translated 1970-01-01 01:00:00>
+
+STOCKPILE_TITLE
+Reserva imperial
 
 #*PLANET_MANAGEMENT_TITLE
 #* <not translated 1970-01-01 01:00:00>
@@ -5584,19 +8391,19 @@ Lista no exhaustiva de características de la interfaz de FreeOrion:
 #*SPECIES_TRAITS_TEXT
 #* <not translated 1970-01-01 01:00:00>
 
-#*SYSTEM_BLOCKADE_TITLE
-#* <not translated 1970-01-01 01:00:00>
+SYSTEM_BLOCKADE_TITLE
+Bloqueo de sistemas
 
-#*SYSTEM_BLOCKADE_TEXT
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+SYSTEM_BLOCKADE_TEXT
+'''Cuando una flota armada con la actitud Bloquear o Atacar llega a un sistema, establece un bloqueo contra todos los imperios con los que está en [[encyclopedia WAR_TITLE]] y que no bloquean ya el sistema. Al establecerse un bloqueo, se interrumpe la extensión del [[metertype METER_SUPPLY]] del imperio bloqueado.
+
+Una vez establecido, la fuerza que bloquea vigila todas las entradas de rutas estelares del sistema, de modo que las fuerzas hostiles que entren solo pueden salir por la ruta por la que llegaron. Sin embargo, si llegan más flotas del imperio bloqueado por otras rutas, esas entradas también quedan disponibles como salida. Si todas las flotas armadas del imperio bloqueado son destruidas o dejan el sistema antes de que lleguen otras suyas, las salidas abiertas antes vuelven a cerrarse.
+
+Las flotas aliadas no influyen directamente en el bloqueo del suministro ni en las rutas disponibles, salvo ayudando a eliminar las fuerzas del imperio que bloquea.
+
+Si flotas de dos o más imperios hostiles llegan a la vez a un sistema sin bloqueo, ninguno de ellos bloquea a los otros, pero sí a los demás imperios hostiles que lleguen más tarde.
+
+Los monstruos espaciales también pueden establecer bloqueos. Sin embargo, si un monstruo bloquea una flota imperial, el bloqueo termina tras el combate, y la flota podrá salir por cualquier ruta estelar o bloquear a su vez al monstruo. Además, si la flota bloqueada está armada y tiene la actitud Bloquear o Atacar, se restablece la extensión del suministro. Si un monstruo y una flota imperial llegan a la vez, la flota actúa primero y puede bloquear al monstruo.'''
 
 
 ##
@@ -5687,8 +8494,8 @@ Lista no exhaustiva de características de la interfaz de FreeOrion:
 #*METER_MAX_TROOPS_VALUE_DESC
 #* <not translated 1970-01-01 01:00:00>
 
-#*METER_POPULATION_VALUE_LABEL
-#* <not translated 1970-01-01 01:00:00>
+METER_POPULATION_VALUE_LABEL
+Población
 
 #*METER_POPULATION_VALUE_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -5698,8 +8505,8 @@ Lista no exhaustiva de características de la interfaz de FreeOrion:
 #* <not translated 1970-01-01 01:00:00>
 #* <not translated 1970-01-01 01:00:00>
 
-#*METER_INDUSTRY_VALUE_LABEL
-#* <not translated 1970-01-01 01:00:00>
+METER_INDUSTRY_VALUE_LABEL
+Industria
 
 #*METER_INDUSTRY_VALUE_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -5711,8 +8518,8 @@ Lista no exhaustiva de características de la interfaz de FreeOrion:
 #* <not translated 1970-01-01 01:00:00>
 #* <not translated 1970-01-01 01:00:00>
 
-#*METER_RESEARCH_VALUE_LABEL
-#* <not translated 1970-01-01 01:00:00>
+METER_RESEARCH_VALUE_LABEL
+Investigación
 
 #*METER_RESEARCH_VALUE_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -5724,21 +8531,52 @@ Lista no exhaustiva de características de la interfaz de FreeOrion:
 #* <not translated 1970-01-01 01:00:00>
 #* <not translated 1970-01-01 01:00:00>
 
-#*METER_CONSTRUCTION_VALUE_LABEL
-#* <not translated 1970-01-01 01:00:00>
+METER_INFLUENCE_VALUE_LABEL
+Influencia
+
+METER_INFLUENCE_VALUE_DESC
+'''La influencia (o IP, puntos de influencia) de todos los planetas del imperio representa cosas como la influencia diplomática, los tratos a puerta cerrada, el espionaje, las relaciones públicas, la propaganda y la influencia cultural. Sirve para adoptar [[encyclopedia ENC_POLICY]] de gobierno, y se consume en el mantenimiento de las colonias pobladas. Cuando el coste total de mantenimiento supera la producción total de IP del imperio, la reserva de influencia disminuye. Si se sigue consumiendo más de la que se genera, el imperio puede endeudarse, lo que puede reducir la estabilidad y hacer aparecer tropas rebeldes en sus colonias. Se genera más influencia asignando planetas al [[encyclopedia INFLUENCE_FOCUS_TITLE]].
+
+La influencia objetivo es el nivel estable de producción al que tenderá un planeta según los factores actuales. Depende de los edificios construidos en el planeta ([[encyclopedia ENC_BUILDING_TYPE]]), las tecnologías investigadas por el imperio ([[encyclopedia ENC_TECH]]), los especiales del planeta ([[encyclopedia ENC_SPECIAL]]), las políticas adoptadas ([[encyclopedia ENC_POLICY]]) y otros efectos. Si estos factores cambian, es probable que cambie también la influencia objetivo.
+
+La influencia no necesita líneas de [[metertype METER_SUPPLY]] para usarse, pero las colonias consumen más cuando no están conectadas a la capital. Cuantas más colonias tiene un imperio, más consume cada una.'''
+
+METER_CONSTRUCTION_VALUE_LABEL
+Infraestructura
 
 #*METER_CONSTRUCTION_VALUE_DESC
 #* <not translated 1970-01-01 01:00:00>
 #* <not translated 1970-01-01 01:00:00>
 #* <not translated 1970-01-01 01:00:00>
 
-#*METER_HAPPINESS_VALUE_LABEL
-#* <not translated 1970-01-01 01:00:00>
+METER_HAPPINESS_VALUE_LABEL
+Estabilidad
 
 #*METER_HAPPINESS_VALUE_DESC
 #* <not translated 1970-01-01 01:00:00>
 #* <not translated 1970-01-01 01:00:00>
 #* <not translated 1970-01-01 01:00:00>
+
+STABILITY_MODIFIERS
+'''• -/+ 5 Conexión de suministro con la capital: según la distancia en saltos a la capital o a un edificio de administración regional. No afecta a las especies [[encyclopedia INDEPENDENT]]. Con la política [[policy PLC_CONFEDERATION]] no hay penalización.
+• -10 Sin conexión de suministro con la capital: no conectado a la capital ni a ningún edificio de administración regional, o ya no hay capital. Se aplican las mismas excepciones.
+• +5 Especie en su mundo natal: las especies en su propio mundo natal son más estables.
+• +5 Especie de la capital: las colonias con la misma especie que la capital son más estables. No se aplica a la propia capital.
+• +10 Capital: la colonia tiene [[buildingtype BLD_IMPERIAL_PALACE]].
+• +[[value PROTECION_FOCUS_STABILITY_BONUS]] Foco de protección: la cantidad es una regla de la partida.
+• Entorno: bonificación o penalización según la preferencia de entorno de la especie. Las cantidades son reglas de la partida.
+• Tamaño del planeta: bonificación en planetas pequeños, penalización en los grandes. Las cantidades son reglas de la partida.
+• +1 Aprecio artesano: 2 o más especies artísticas en el mismo sistema.
+• +2/-2 Foco que gusta/disgusta: el disgusto cambia con las políticas [[policy PLC_LIBERTY]] y [[policy PLC_CONFORMANCE]].
+• +2/-2 Políticas que gustan/disgustan: el disgusto cambia con las políticas [[policy PLC_LIBERTY]] y [[policy PLC_CONFORMANCE]].
+• Edificios que gustan/disgustan (en el planeta): cambia con las políticas [[policy PLC_LIBERTY]] y [[policy PLC_CONFORMANCE]].
+• Edificios que gustan/disgustan (en el sistema): cambia con las políticas [[policy PLC_LIBERTY]] y [[policy PLC_CONFORMANCE]].
+• Edificios que gustan/disgustan (fuera del sistema): cambia con las políticas [[policy PLC_LIBERTY]] y [[policy PLC_CONFORMANCE]].
+• Especiales que gustan/disgustan (en el planeta): cambia con las políticas [[policy PLC_LIBERTY]] y [[policy PLC_CONFORMANCE]].
+• Especiales que gustan/disgustan (en el sistema): cambia con las políticas [[policy PLC_LIBERTY]] y [[policy PLC_CONFORMANCE]].
+• Especiales: por ejemplo [[special GAIA_SPECIAL]] y [[special WORLDTREE_SPECIAL]].
+• Políticas
+• Rasgos de la especie'''
 
 #*METER_CAPACITY_VALUE_LABEL
 #* <not translated 1970-01-01 01:00:00>
@@ -5753,8 +8591,8 @@ Lista no exhaustiva de características de la interfaz de FreeOrion:
 #*METER_SECONDARY_STAT_VALUE_DESC
 #* <not translated 1970-01-01 01:00:00>
 
-#*METER_FUEL_VALUE_LABEL
-#* <not translated 1970-01-01 01:00:00>
+METER_FUEL_VALUE_LABEL
+Combustible
 
 #*METER_FUEL_VALUE_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -5763,8 +8601,8 @@ Lista no exhaustiva de características de la interfaz de FreeOrion:
 #* <not translated 1970-01-01 01:00:00>
 #* <not translated 1970-01-01 01:00:00>
 
-#*METER_SHIELD_VALUE_LABEL
-#* <not translated 1970-01-01 01:00:00>
+METER_SHIELD_VALUE_LABEL
+Escudos
 
 #*METER_SHIELD_VALUE_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -5776,20 +8614,20 @@ Lista no exhaustiva de características de la interfaz de FreeOrion:
 #* <not translated 1970-01-01 01:00:00>
 #* <not translated 1970-01-01 01:00:00>
 
-#*METER_STRUCTURE_VALUE_LABEL
-#* <not translated 1970-01-01 01:00:00>
+METER_STRUCTURE_VALUE_LABEL
+Estructura
 
 #*METER_STRUCTURE_VALUE_DESC
 #* <not translated 1970-01-01 01:00:00>
 
-#*METER_DEFENSE_VALUE_LABEL
-#* <not translated 1970-01-01 01:00:00>
+METER_DEFENSE_VALUE_LABEL
+Defensa
 
 #*METER_DEFENSE_VALUE_DESC
 #* <not translated 1970-01-01 01:00:00>
 
-#*METER_SUPPLY_VALUE_LABEL
-#* <not translated 1970-01-01 01:00:00>
+METER_SUPPLY_VALUE_LABEL
+Suministro
 
 #*METER_SUPPLY_VALUE_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -5802,16 +8640,16 @@ Lista no exhaustiva de características de la interfaz de FreeOrion:
 #* <not translated 1970-01-01 01:00:00>
 #* <not translated 1970-01-01 01:00:00>
 
-#*METER_STOCKPILE_VALUE_LABEL
-#* <not translated 1970-01-01 01:00:00>
+METER_STOCKPILE_VALUE_LABEL
+Distribución de reservas
 
 #*METER_STOCKPILE_VALUE_DESC
 #* <not translated 1970-01-01 01:00:00>
 #* <not translated 1970-01-01 01:00:00>
 #* <not translated 1970-01-01 01:00:00>
 
-#*METER_TROOPS_VALUE_LABEL
-#* <not translated 1970-01-01 01:00:00>
+METER_TROOPS_VALUE_LABEL
+Tropas
 
 #*METER_TROOPS_VALUE_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -5822,20 +8660,20 @@ Lista no exhaustiva de características de la interfaz de FreeOrion:
 #* <not translated 1970-01-01 01:00:00>
 #* <not translated 1970-01-01 01:00:00>
 
-#*METER_REBEL_TROOPS_VALUE_LABEL
-#* <not translated 1970-01-01 01:00:00>
+METER_REBEL_TROOPS_VALUE_LABEL
+Tropas rebeldes
 
 #*METER_REBEL_TROOPS_VALUE_DESC
 #* <not translated 1970-01-01 01:00:00>
 
-#*METER_SIZE_VALUE_LABEL
-#* <not translated 1970-01-01 01:00:00>
+METER_SIZE_VALUE_LABEL
+Tamaño
 
 #*METER_SIZE_VALUE_DESC
 #* <not translated 1970-01-01 01:00:00>
 
-#*METER_STEALTH_VALUE_LABEL
-#* <not translated 1970-01-01 01:00:00>
+METER_STEALTH_VALUE_LABEL
+Ocultación
 
 #*METER_STEALTH_VALUE_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -5852,8 +8690,19 @@ Rango de detección
 #* <not translated 1970-01-01 01:00:00>
 #* <not translated 1970-01-01 01:00:00>
 
-#*METER_SPEED_VALUE_LABEL
-#* <not translated 1970-01-01 01:00:00>
+DETECTION_STAR_MODIFIERS
+'''El rango de detección y la ocultación de las naves dependen del tipo de estrella del sistema:
+• Sin estrella: +10 de rango de detección. [[value SPY_DECEPTION_EMPTY_SPACE_PENALTY]] de ocultación de naves.
+• Estrella de neutrones: -15 de rango de detección. [[value SPY_DECEPTION_NEUTRON_INTERFERENCE]] de ocultación de naves.
+• Agujero negro: +5 de rango de detección. [[value SPY_DECEPTION_BLACK_INTERFERENCE]] de ocultación de naves.
+• Estrella roja: [[value SPY_DECEPTION_DIM_STAR_PENALTY]] de ocultación de naves.
+• Estrella naranja: sin cambios.
+• Estrella amarilla: -5 de rango de detección.
+• Estrella blanca: -10 de rango de detección.
+• Estrella azul: -15 de rango de detección.'''
+
+METER_SPEED_VALUE_LABEL
+Velocidad
 
 #*METER_SPEED_VALUE_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -5864,20 +8713,20 @@ Rango de detección
 #*METER_DETECTION_STRENGTH_VALUE_DESC
 #* <not translated 1970-01-01 01:00:00>
 
-#*WAR_TITLE
-#* <not translated 1970-01-01 01:00:00>
+WAR_TITLE
+Guerra
 
 #*WAR_TEXT
 #* <not translated 1970-01-01 01:00:00>
 
-#*PEACE_TITLE
-#* <not translated 1970-01-01 01:00:00>
+PEACE_TITLE
+Paz
 
 #*PEACE_TEXT
 #* <not translated 1970-01-01 01:00:00>
 
-#*ALLIANCE_TITLE
-#* <not translated 1970-01-01 01:00:00>
+ALLIANCE_TITLE
+Alianza
 
 #*ALLIANCE_TEXT
 #* <not translated 1970-01-01 01:00:00>
@@ -5919,6 +8768,9 @@ Foco de crecimiento
 #* <not translated 1970-01-01 01:00:00>
 #* <not translated 1970-01-01 01:00:00>
 #* <not translated 1970-01-01 01:00:00>
+
+INFLUENCE_FOCUS_TITLE
+Foco de influencia
 
 #*PROTECTION_FOCUS_TITLE
 #* <not translated 1970-01-01 01:00:00>
@@ -6171,8 +9023,8 @@ Opciones ocultas
 ## Guides
 ##
 
-#*GENERAL_PEDIA_REFERENCE
-#* <not translated 1970-01-01 01:00:00>
+GENERAL_PEDIA_REFERENCE
+La información como esta se encuentra en la Pedia: [[encyclopedia ENC_INDEX]].
 
 #*DETAILED_PEDIA_REFERENCE
 #* <not translated 1970-01-01 01:00:00>
@@ -6366,28 +9218,28 @@ MESSAGES_PANEL_TITLE
 Mensajes
 
 # %1% and %2% are color coded empire names
-#*MESSAGES_WAR_DECLARATION
-#* <not translated 1970-01-01 01:00:00>
+MESSAGES_WAR_DECLARATION
+%1% y %2% están ahora en guerra.
 
 # %1% and %2% are color coded empire names
-#*MESSAGES_PEACE_TREATY
-#* <not translated 1970-01-01 01:00:00>
+MESSAGES_PEACE_TREATY
+%1% y %2% están ahora en paz.
 
 # %1% and %2% are color coded empire names
-#*MESSAGES_ALLIANCE
-#* <not translated 1970-01-01 01:00:00>
+MESSAGES_ALLIANCE
+%1% y %2% han formado una alianza.
 
-#*MESSAGES_HELP_COMMAND
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+MESSAGES_HELP_COMMAND
+'''/pedia [artículo]: abre ese artículo en la pedia
+/pm [jugador] [mensaje]: envía un mensaje privado a ese jugador
+/zoom [objeto]: acerca el mapa a ese objeto (sistema, planeta, nave, flota o edificio)
+'''
 
-#*MESSAGES_WHISPER
-#* <not translated 1970-01-01 01:00:00>
+MESSAGES_WHISPER
+(Susurra)
 
-#*MESSAGES_INVALID
-#* <not translated 1970-01-01 01:00:00>
+MESSAGES_INVALID
+Jugador no válido o mensaje vacío.
 
 
 ##
@@ -6687,114 +9539,126 @@ Ignorar
 SITREP_BLOCK_MENU
 Bloquear
 
-#*SITREP_SNOOZE_5_TURNS
-#* <not translated 1970-01-01 01:00:00>
+SITREP_SNOOZE_5_TURNS
+Ignorar este informe durante 5 turnos
 
-#*SITREP_SNOOZE_10_TURNS
-#* <not translated 1970-01-01 01:00:00>
+SITREP_SNOOZE_10_TURNS
+Ignorar este informe durante 10 turnos
 
-#*SITREP_SNOOZE_INDEFINITE
-#* <not translated 1970-01-01 01:00:00>
+SITREP_SNOOZE_INDEFINITE
+Ignorar este informe por completo
 
 #*SITREP_SNOOZE_CLEAR_INDEFINITE
 #* <not translated 1970-01-01 01:00:00>
 
-#*SITREP_SNOOZE_CLEAR_ALL
-#* <not translated 1970-01-01 01:00:00>
+SITREP_SNOOZE_CLEAR_ALL
+Mostrar todos los informes ignorados
 
 # %1% localized name of SitRep template
-#*SITREP_HIDE_TEMPLATE
-#* <not translated 1970-01-01 01:00:00>
+SITREP_HIDE_TEMPLATE
+Bloquear todos los informes de %1%
 
-#*SITREP_SHOWALL_TEMPLATES
-#* <not translated 1970-01-01 01:00:00>
+SITREP_SHOWALL_TEMPLATES
+Mostrar todos los informes bloqueados
 
 #*SITREP_WELCOME
 #* <not translated 1970-01-01 01:00:00>
 
-#*SITREP_WELCOME_LABEL
-#* <not translated 1970-01-01 01:00:00>
+SITREP_WELCOME_LABEL
+Bienvenida
 
 #*SITREP_SYSTEM_GOT_INCOMING_WARNING
 #* <not translated 1970-01-01 01:00:00>
 
-#*SITREP_SYSTEM_GOT_INCOMING_WARNING_LABEL
-#* <not translated 1970-01-01 01:00:00>
+SITREP_SYSTEM_GOT_INCOMING_WARNING_LABEL
+Se acercan enemigos
 
 #*SITREP_GAS_GIANT_GENERATION_REMINDER
 #* <not translated 1970-01-01 01:00:00>
 
+SITREP_GAS_GIANT_GENERATION_REMINDER_LABEL
+Aviso de generador de gigante gaseoso
+
+SITREP_GAS_GIANT_GENERATION_PRIME_REMINDER
+%planet% es un lugar ideal para: %buildingtype%, pero no se está construyendo allí.
+
 SITREP_SHIP_BUILT
 En %system%: producido nuevo %shipdesign%, la nave %ship%.
 
-#*SITREP_SHIP_BUILT_LABEL
-#* <not translated 1970-01-01 01:00:00>
+SITREP_SHIP_BUILT_LABEL
+Nave producida
 
 #*SITREP_SHIP_BATCH_BUILT
 #* <not translated 1970-01-01 01:00:00>
 
-#*SITREP_SHIP_BATCH_BUILT_LABEL
-#* <not translated 1970-01-01 01:00:00>
+SITREP_SHIP_BATCH_BUILT_LABEL
+Lote de naves producido
 
 SITREP_BUILDING_BUILT
 Un nuevo %building% esta disponible en %planet%.
 
-#*SITREP_BUILDING_BUILT_LABEL
-#* <not translated 1970-01-01 01:00:00>
+SITREP_BUILDING_BUILT_LABEL
+Edificio producido
 
 SITREP_TECH_RESEARCHED
 Investigación de %tech% completada.
 
-#*SITREP_TECH_RESEARCHED_LABEL
-#* <not translated 1970-01-01 01:00:00>
+SITREP_TECH_RESEARCHED_LABEL
+Tecnología investigada
 
 #*SITREP_EMPIRE_TECH_RESEARCHED_DETECTION
 #* <not translated 1970-01-01 01:00:00>
 
-#*SITREP_EMPIRE_TECH_RESEARCHED_DETECTION_LABEL
-#* <not translated 1970-01-01 01:00:00>
+SITREP_EMPIRE_TECH_RESEARCHED_DETECTION_LABEL
+Mejora de la detección del imperio
 
 #*SITREP_TECH_UNLOCKED
 #* <not translated 1970-01-01 01:00:00>
 
-#*SITREP_TECH_UNLOCKED_LABEL
-#* <not translated 1970-01-01 01:00:00>
+SITREP_TECH_UNLOCKED_LABEL
+Tecnología desbloqueada
+
+SITREP_POLICY_UNLOCKED_LABEL
+Política desbloqueada
 
 #*SITREP_SHIP_PART_UNLOCKED
 #* <not translated 1970-01-01 01:00:00>
 
-#*SITREP_SHIP_PART_UNLOCKED_LABEL
-#* <not translated 1970-01-01 01:00:00>
+SITREP_SHIP_PART_UNLOCKED_LABEL
+Pieza de nave desbloqueada
 
 #*SITREP_SHIP_HULL_UNLOCKED
 #* <not translated 1970-01-01 01:00:00>
 
-#*SITREP_SHIP_HULL_UNLOCKED_LABEL
-#* <not translated 1970-01-01 01:00:00>
+SITREP_SHIP_HULL_UNLOCKED_LABEL
+Casco de nave desbloqueado
 
 #*SITREP_BUILDING_TYPE_UNLOCKED
 #* <not translated 1970-01-01 01:00:00>
 
-#*SITREP_BUILDING_TYPE_UNLOCKED_LABEL
-#* <not translated 1970-01-01 01:00:00>
+SITREP_BUILDING_TYPE_UNLOCKED_LABEL
+Tipo de edificio desbloqueado
 
 #*SITREP_WEAPONS_UPGRADED
 #* <not translated 1970-01-01 01:00:00>
 
-#*SITREP_WEAPONS_UPGRADED_LABEL
-#* <not translated 1970-01-01 01:00:00>
+SITREP_WEAPONS_UPGRADED_LABEL
+Mejora de armas
+
+SITREP_WEAPON_SHOTS_UPGRADED_LABEL
+Mejora de armas
 
 SITREP_COMBAT_SYSTEM
 Una batalla tuvo lugar en %system%.
 
-#*SITREP_COMBAT_SYSTEM_LABEL
-#* <not translated 1970-01-01 01:00:00>
+SITREP_COMBAT_SYSTEM_LABEL
+Combate en un sistema
 
 #*SITREP_COMBAT_SYSTEM_ENEMY
 #* <not translated 1970-01-01 01:00:00>
 
-#*SITREP_COMBAT_SYSTEM_ENEMY_LABEL
-#* <not translated 1970-01-01 01:00:00>
+SITREP_COMBAT_SYSTEM_ENEMY_LABEL
+Combate en un sistema: un solo imperio
 
 #*COMBAT
 #* <not translated 1970-01-01 01:00:00>
@@ -6802,194 +9666,239 @@ Una batalla tuvo lugar en %system%.
 #*SITREP_OBJECT_DESTROYED_AT_SYSTEM
 #* <not translated 1970-01-01 01:00:00>
 
-#*SITREP_OBJECT_DESTROYED_AT_SYSTEM_LABEL
-#* <not translated 1970-01-01 01:00:00>
+SITREP_OBJECT_DESTROYED_AT_SYSTEM_LABEL
+Objeto destruido
 
 #*SITREP_OWN_SHIP_DESTROYED_AT_SYSTEM
 #* <not translated 1970-01-01 01:00:00>
 
-#*SITREP_OWN_SHIP_DESTROYED_AT_SYSTEM_LABEL
-#* <not translated 1970-01-01 01:00:00>
+SITREP_OWN_SHIP_DESTROYED_AT_SYSTEM_LABEL
+Nave propia destruida
 
 #*SITREP_SHIP_DESTROYED_AT_SYSTEM
 #* <not translated 1970-01-01 01:00:00>
 
-#*SITREP_SHIP_DESTROYED_AT_SYSTEM_LABEL
-#* <not translated 1970-01-01 01:00:00>
+SITREP_SHIP_DESTROYED_AT_SYSTEM_LABEL
+Nave imperial destruida
 
 #*SITREP_UNOWNED_SHIP_DESTROYED_AT_SYSTEM
 #* <not translated 1970-01-01 01:00:00>
 
-#*SITREP_UNOWNED_SHIP_DESTROYED_AT_SYSTEM_LABEL
-#* <not translated 1970-01-01 01:00:00>
+SITREP_UNOWNED_SHIP_DESTROYED_AT_SYSTEM_LABEL
+Nave sin dueño destruida
 
 #*SITREP_FLEET_DESTROYED_AT_SYSTEM
 #* <not translated 1970-01-01 01:00:00>
 
-#*SITREP_FLEET_DESTROYED_AT_SYSTEM_LABEL
-#* <not translated 1970-01-01 01:00:00>
+SITREP_FLEET_DESTROYED_AT_SYSTEM_LABEL
+Flota imperial destruida
 
 #*SITREP_UNOWNED_FLEET_DESTROYED_AT_SYSTEM
 #* <not translated 1970-01-01 01:00:00>
 
-#*SITREP_UNOWNED_FLEET_DESTROYED_AT_SYSTEM_LABEL
-#* <not translated 1970-01-01 01:00:00>
+SITREP_UNOWNED_FLEET_DESTROYED_AT_SYSTEM_LABEL
+Flota sin dueño destruida
 
 #*SITREP_PLANET_DESTROYED_AT_SYSTEM
 #* <not translated 1970-01-01 01:00:00>
 
-#*SITREP_PLANET_DESTROYED_AT_SYSTEM_LABEL
-#* <not translated 1970-01-01 01:00:00>
+SITREP_PLANET_DESTROYED_AT_SYSTEM_LABEL
+Planeta imperial destruido
 
 #*SITREP_UNOWNED_PLANET_DESTROYED_AT_SYSTEM
 #* <not translated 1970-01-01 01:00:00>
 
-#*SITREP_UNOWNED_PLANET_DESTROYED_AT_SYSTEM_LABEL
-#* <not translated 1970-01-01 01:00:00>
+SITREP_UNOWNED_PLANET_DESTROYED_AT_SYSTEM_LABEL
+Planeta sin dueño destruido
 
 #*SITREP_BUILDING_DESTROYED_ON_PLANET_AT_SYSTEM
 #* <not translated 1970-01-01 01:00:00>
 
-#*SITREP_BUILDING_DESTROYED_ON_PLANET_AT_SYSTEM_LABEL
-#* <not translated 1970-01-01 01:00:00>
+SITREP_BUILDING_DESTROYED_ON_PLANET_AT_SYSTEM_LABEL
+Edificio imperial destruido
 
 #*SITREP_UNOWNED_BUILDING_DESTROYED_ON_PLANET_AT_SYSTEM
 #* <not translated 1970-01-01 01:00:00>
 
-#*SITREP_UNOWNED_BUILDING_DESTROYED_ON_PLANET_AT_SYSTEM_LABEL
-#* <not translated 1970-01-01 01:00:00>
+SITREP_UNOWNED_BUILDING_DESTROYED_ON_PLANET_AT_SYSTEM_LABEL
+Edificio sin dueño destruido
 
 #*SITREP_OBJECT_DAMAGED_AT_SYSTEM
 #* <not translated 1970-01-01 01:00:00>
 
-#*SITREP_OBJECT_DAMAGED_AT_SYSTEM_LABEL
-#* <not translated 1970-01-01 01:00:00>
+SITREP_OBJECT_DAMAGED_AT_SYSTEM_LABEL
+Objeto dañado
 
 #*SITREP_SHIP_DAMAGED_AT_SYSTEM
 #* <not translated 1970-01-01 01:00:00>
 
-#*SITREP_SHIP_DAMAGED_AT_SYSTEM_LABEL
-#* <not translated 1970-01-01 01:00:00>
+SITREP_SHIP_DAMAGED_AT_SYSTEM_LABEL
+Nave imperial dañada
 
 #*SITREP_UNOWNED_SHIP_DAMAGED_AT_SYSTEM
 #* <not translated 1970-01-01 01:00:00>
 
-#*SITREP_UNOWNED_SHIP_DAMAGED_AT_SYSTEM_LABEL
-#* <not translated 1970-01-01 01:00:00>
+SITREP_UNOWNED_SHIP_DAMAGED_AT_SYSTEM_LABEL
+Nave sin dueño dañada
 
 #*SITREP_PLANET_ATTACKED_AT_SYSTEM
 #* <not translated 1970-01-01 01:00:00>
 
-#*SITREP_PLANET_ATTACKED_AT_SYSTEM_LABEL
-#* <not translated 1970-01-01 01:00:00>
+SITREP_PLANET_ATTACKED_AT_SYSTEM_LABEL
+Planeta imperial atacado
 
 #*SITREP_UNOWNED_PLANET_ATTACKED_AT_SYSTEM
 #* <not translated 1970-01-01 01:00:00>
 
-#*SITREP_UNOWNED_PLANET_ATTACKED_AT_SYSTEM_LABEL
-#* <not translated 1970-01-01 01:00:00>
+SITREP_UNOWNED_PLANET_ATTACKED_AT_SYSTEM_LABEL
+Planeta sin dueño atacado
 
 #*SITREP_GROUND_BATTLE
 #* <not translated 1970-01-01 01:00:00>
 
-#*SITREP_GROUND_BATTLE_LABEL
-#* <not translated 1970-01-01 01:00:00>
+SITREP_GROUND_BATTLE_LABEL
+Batalla terrestre
+
+SITREP_GROUND_BATTLE_REBELS_LABEL
+Batalla terrestre: rebeldes
 
 #*SITREP_GROUND_BATTLE_ENEMY
 #* <not translated 1970-01-01 01:00:00>
 
-#*SITREP_GROUND_BATTLE_ENEMY_LABEL
-#* <not translated 1970-01-01 01:00:00>
+SITREP_GROUND_BATTLE_ENEMY_LABEL
+Batalla terrestre: un solo imperio
 
 SITREP_PLANET_CAPTURED
 %planet% fue capturado por %empire%.
 
-#*SITREP_PLANET_CAPTURED_LABEL
-#* <not translated 1970-01-01 01:00:00>
+SITREP_PLANET_CAPTURED_LABEL
+Planeta capturado
+
+SITREP_PLANET_CAPTURED_NEUTRALS_LABEL
+Un planeta se independiza
 
 SITREP_PLANET_DEPOPULATED
 La población entera en %planet% se muere de hambre. ¡El planeta esta perdido!
 
-#*SITREP_PLANET_DEPOPULATED_LABEL
-#* <not translated 1970-01-01 01:00:00>
+SITREP_PLANET_DEPOPULATED_LABEL
+Planeta destruido
+
+SITREP_PLANET_ANNEXED_LABEL
+Planeta neutral anexionado
+
+SITREP_PLANET_ANNEXED_FROM_OTHER_EMPIRE_LABEL
+Planeta imperial anexionado
 
 SITREP_PLANET_COLONIZED
 %planet% ha sido colonizado.
 
-#*SITREP_PLANET_COLONIZED_LABEL
-#* <not translated 1970-01-01 01:00:00>
+SITREP_PLANET_COLONIZED_LABEL
+Planeta colonizado
 
 #*SITREP_PLANET_OUTPOSTED
 #* <not translated 1970-01-01 01:00:00>
 
-#*SITREP_PLANET_OUTPOSTED_LABEL
-#* <not translated 1970-01-01 01:00:00>
+SITREP_PLANET_OUTPOSTED_LABEL
+Puesto avanzado establecido
+
+SITREP_PLANET_ESTABLISH_FAILED_LABEL
+La nave no pudo asentarse
+
+SITREP_PLANET_ESTABLISH_FAILED_VISIBLE_OTHER_LABEL
+La nave no pudo asentarse
+
+SITREP_PLANET_ESTABLISH_FAILED_ARMED_LABEL
+La nave no pudo asentarse
+
+SITREP_PLANET_ESTABLISH_FAILED_ARMED_NEUTRAL_LABEL
+La nave no pudo asentarse
+
+SITREP_OUTPOST_ABANDONED_PREPARATION_LABEL
+Abandono de un puesto avanzado
+
+SITREP_OUTPOST_ABANDONED_LABEL
+Puesto avanzado abandonado
+
+SITREP_COLONY_INDEPENDENT_LABEL
+Independencia de una colonia
 
 #*SITREP_NEW_COLONY_ESTABLISHED
 #* <not translated 1970-01-01 01:00:00>
 
-#*SITREP_NEW_COLONY_ESTABLISHED_LABEL
-#* <not translated 1970-01-01 01:00:00>
+SITREP_NEW_COLONY_ESTABLISHED_LABEL
+Nueva colonia establecida
 
 #*SITREP_FLEET_GIFTED
 #* <not translated 1970-01-01 01:00:00>
 
-#*SITREP_FLEET_GIFTED_LABEL
-#* <not translated 1970-01-01 01:00:00>
+SITREP_FLEET_GIFTED_LABEL
+Flota regalada
 
 #*SITREP_PLANET_GIFTED
 #* <not translated 1970-01-01 01:00:00>
 
-#*SITREP_PLANET_GIFTED_LABEL
-#* <not translated 1970-01-01 01:00:00>
+SITREP_PLANET_GIFTED_LABEL
+Planeta regalado
 
 SITREP_FLEET_ARRIVED_AT_DESTINATION
 %fleet% ha llegado al sistema %system% y espera ordenes.
 
-#*SITREP_FLEET_ARRIVED_AT_DESTINATION_LABEL
-#* <not translated 1970-01-01 01:00:00>
+SITREP_FLEET_ARRIVED_AT_DESTINATION_LABEL
+Llegada de otras flotas
 
 #*SITREP_MONSTER_SHIP_ARRIVED_AT_DESTINATION
 #* <not translated 1970-01-01 01:00:00>
 
-#*SITREP_MONSTER_SHIP_ARRIVED_AT_DESTINATION_LABEL
-#* <not translated 1970-01-01 01:00:00>
+SITREP_MONSTER_SHIP_ARRIVED_AT_DESTINATION_LABEL
+Llegada de un monstruo
 
 #*SITREP_MONSTER_FLEET_ARRIVED_AT_DESTINATION
 #* <not translated 1970-01-01 01:00:00>
 
-#*SITREP_MONSTER_FLEET_ARRIVED_AT_DESTINATION_LABEL
-#* <not translated 1970-01-01 01:00:00>
+SITREP_MONSTER_FLEET_ARRIVED_AT_DESTINATION_LABEL
+Llegada de una flota de monstruos
 
 #*SITREP_OWN_SHIP_ARRIVED_AT_DESTINATION
 #* <not translated 1970-01-01 01:00:00>
 
-#*SITREP_OWN_SHIP_ARRIVED_AT_DESTINATION_LABEL
-#* <not translated 1970-01-01 01:00:00>
+SITREP_OWN_SHIP_ARRIVED_AT_DESTINATION_LABEL
+Llegada de una nave propia
 
 #*SITREP_OWN_FLEET_ARRIVED_AT_DESTINATION
 #* <not translated 1970-01-01 01:00:00>
 
-#*SITREP_OWN_FLEET_ARRIVED_AT_DESTINATION_LABEL
-#* <not translated 1970-01-01 01:00:00>
+SITREP_OWN_FLEET_ARRIVED_AT_DESTINATION_LABEL
+Llegada de una flota propia
 
 #*SITREP_FOREIGN_SHIP_ARRIVED_AT_DESTINATION
 #* <not translated 1970-01-01 01:00:00>
 
-#*SITREP_FOREIGN_SHIP_ARRIVED_AT_DESTINATION_LABEL
-#* <not translated 1970-01-01 01:00:00>
+SITREP_FOREIGN_SHIP_ARRIVED_AT_DESTINATION_LABEL
+Llegada de una nave extranjera
 
 #*SITREP_FOREIGN_FLEET_ARRIVED_AT_DESTINATION
 #* <not translated 1970-01-01 01:00:00>
 
-#*SITREP_FOREIGN_FLEET_ARRIVED_AT_DESTINATION_LABEL
-#* <not translated 1970-01-01 01:00:00>
+SITREP_FOREIGN_FLEET_ARRIVED_AT_DESTINATION_LABEL
+Llegada de una flota extranjera
+
+SITREP_FLEET_BLOCKADED_BY_MONSTERS
+En %system%: unos monstruos detuvieron la flota %fleet% (%empire:blockaded%).
+
+SITREP_FLEET_BLOCKADED_LABEL
+Flota bloqueada
+
+SITREP_FLEET_BLOCKADED_NO_EMPIRE_LABEL
+Flota bloqueada
 
 #*SITREP_POP_THRESHOLD
 #* <not translated 1970-01-01 01:00:00>
 
-#*SITREP_POP_THRESHOLD_LABEL
-#* <not translated 1970-01-01 01:00:00>
+SITREP_POP_THRESHOLD_LABEL
+Umbral para colonizar
+
+SITREP_NOVA_DETECTED_LABEL
+Supernova detectada
 
 #*EFFECT_EXPERIMENT_MONSTERS_LAUNCH
 #* <not translated 1970-01-01 01:00:00>
@@ -7246,8 +10155,8 @@ SITREP_FLEET_ARRIVED_AT_DESTINATION
 #*SITREP_PLANET_DRIVE_FAILURE
 #* <not translated 1970-01-01 01:00:00>
 
-#*SITREP_PLANET_DRIVE_FAILURE_LABEL
-#* <not translated 1970-01-01 01:00:00>
+SITREP_PLANET_DRIVE_FAILURE_LABEL
+Fallo del motor estelar planetario
 
 #*EFFECT_PSY_DOM
 #* <not translated 1970-01-01 01:00:00>
@@ -7303,6 +10212,9 @@ SITREP_FLEET_ARRIVED_AT_DESTINATION
 #*HEAD_ON_A_SPIKE_MESSAGE_LABEL
 #* <not translated 1970-01-01 01:00:00>
 
+SITREP_FIELD_RESEARCH_LABEL
+Investigación por exploración
+
 #*CUSTOM_SITREP_INTRODUCTION
 #* <not translated 1970-01-01 01:00:00>
 
@@ -7339,14 +10251,14 @@ El imperio %empire% ha alcanzado una victoria como único superviviente.
 #*VICTORY_EXPERIMENTOR_CAPTURE
 #* <not translated 1970-01-01 01:00:00>
 
-#*SITREP_VICTORY_LABEL
-#* <not translated 1970-01-01 01:00:00>
+SITREP_VICTORY_LABEL
+Victoria
 
 SITREP_EMPIRE_ELIMINATED
 El imperio %empire% ha sido eliminado.
 
-#*SITREP_EMPIRE_ELIMINATED_LABEL
-#* <not translated 1970-01-01 01:00:00>
+SITREP_EMPIRE_ELIMINATED_LABEL
+Imperio eliminado
 
 
 ##
@@ -7437,13 +10349,13 @@ BEGINNER_HINT_09
 9: Una [[predefinedshipdesign SD_COLONY_SHIP]] tarda más en construirse que el resto de [[predefinedshipdesign SD_OUTPOST_SHIP]]s, pero pueden colonizar planetas fuera de su rango de [[metertype METER_SUPPLY]].
 
 BEGINNER_HINT_10
-10: Con un sistema seleccionado en la [[encyclopedia MAP_WINDOW_ARTICLE_TITLE]], clique con el botón derecho en la imagen de un planeta en el panel del sistema para acceder al reporte de idoneidad planetaria. Esto informará de qué especies del imperio podrán establecerse exitosamente en dicho planeta. Un número en verde indica la [[metertype METER_POPULATION]] máxima que el planeta podría alcanzar si lo colonizase una especie, mientras que un número rojo indica que la especie moriría si intentase colonizar dicho planeta.
+10: Selecciona un planeta en el panel del sistema y abre «¿Quién podría vivir aquí?». Allí verás qué especies de tu imperio podrán establecerse con éxito en ese planeta. Un número en verde indica la [[metertype METER_POPULATION]] máxima que el planeta podría alcanzar si lo colonizase esa especie, mientras que un número rojo indica que la especie moriría si intentase colonizarlo.
 
 BEGINNER_HINT_11
 11: La [[metertype METER_POPULATION]] máxima alcanzable por un planeta puede ser aumentada investigando varias tecnologías de crecimiento. Algunos especiales inusuales pueden incrementar la [[metertype METER_TARGET_POPULATION]] para especies con metabolismos específicos, consulte [[encyclopedia GROWTH_FOCUS_TITLE]] para más información sobre estos especiales.
 
 BEGINNER_HINT_12
-12: Presta atención a los planetas con [[encyclopedia ENC_SPECIAL]]es, habitualmente indican la presencia de algún recurso especial que puede beneficiar a tu imperio si lo utilizas de manera apropiada. Clica con el botón derecho sobre el icono del recurso especial para acceder a su página de la Pedia y descubrir más.
+12: Presta atención a los planetas con [[encyclopedia ENC_SPECIAL]]es, habitualmente indican la presencia de algún recurso especial que puede beneficiar a tu imperio si lo utilizas de manera apropiada. Haz clic en un especial en los detalles del planeta para abrir su página de la Pedia y descubrir más.
 
 BEGINNER_HINT_13
 13: Únicamente los [[species SP_EXOBOT]]s pueden colonizar cinturones de asteroides. Si descubres muchos cinturones de asteroides próximos, puede que quieras investigar como construirlos más pronto que tarde.
@@ -7467,10 +10379,10 @@ BEGINNER_HINT_19
 19: Se puede construir una colonia en un [[encyclopedia OUTPOSTS_TITLE]] construyendo un edificio colonial o mediante una [[predefinedshipdesign SD_COLONY_SHIP]]. La mayoría de edificios coloniales requieren una conexión de [[metertype METER_SUPPLY]] a un planeta con un medidor de [[metertype METER_HAPPINESS]] de al menos 5, y una [[metertype METER_POPULATION]] de 3. Cuando se desbloquea una especie, como al investigar [[tech PRO_EXOBOTS]], no se aplica este requisito para su edificio colonial.
 
 BEGINNER_HINT_20
-20: Informes de situación concretos (como este) pueden ser temporalmente ignorados haciendo clic con el botón derecho del ratón en su icono y seleccionando una de las opciones disponibles. Ciertos tipos de reportes pueden ser filtrados de manera permanente usando el menú de filtros en la parte inferior de esta pantalla. Estas pistas iniciales están agrupadas como [[encyclopedia BEGINNER_HINTS]] en la lista de filtros.
+20: Un suceso concreto (como este) puede ignorarse temporalmente haciendo clic derecho en él y eligiendo una de las opciones. Los sucesos de cierto tipo se pueden ocultar para siempre con el menú ☰ de la parte superior de esta lista. Estas pistas iniciales están agrupadas allí como [[encyclopedia BEGINNER_HINTS]].
 
 BEGINNER_HINT_21
-21: Puedes fijar un destino para una nave mientras está todavía en la cola de producción. Con la pantalla de producción abierta: haz clic en el sistema destino en el mapa galáctico y haz click con el botón derecho del ratón sobre la nave en la cola de producción. Cuando aparezca el menú con las distintas opciones, elige 'Ir a' y entonces debería aparecer el nombre del sistema seleccionado al que quieres que viaje la nave tan pronto como esté construida.
+21: Puedes fijar un destino para una nave que todavía está en la cola de producción. Selecciona el sistema de destino en el mapa, abre Producción y elige la opción de reunión en el menú ⋯ de la nave. Irá allí por sí sola en cuanto esté construida.
 
 BEGINNER_HINT_22
 22: Seleccionar un sistema y pulsar ALT-C proporciona un círculo de rango para ese sistema, haz zoom para comparar la distancia mirando el tamaño de la barra de escala en la esquina superior izquierda del mapa.
@@ -7490,17 +10402,17 @@ BEGINNER_HINT_22
 #*UNKNOWN_PLANET
 #* <not translated 1970-01-01 01:00:00>
 
-#*CANNOT_PRODUCE_SHIPS
-#* <not translated 1970-01-01 01:00:00>
+CANNOT_PRODUCE_SHIPS
+No puede producir naves
 
-#*CAN_PRODUCE_SHIPS
-#* <not translated 1970-01-01 01:00:00>
+CAN_PRODUCE_SHIPS
+Puede producir naves
 
-#*CANNNOT_COLONIZE
-#* <not translated 1970-01-01 01:00:00>
+CANNNOT_COLONIZE
+No puede colonizar planetas
 
-#*CAN_COLONIZE
-#* <not translated 1970-01-01 01:00:00>
+CAN_COLONIZE
+Puede colonizar planetas
 
 #*OCCUPIED_PLANETS
 #* <not translated 1970-01-01 01:00:00>
@@ -7508,14 +10420,17 @@ BEGINNER_HINT_22
 #*ENVIRONMENTAL_PREFERENCES
 #* <not translated 1970-01-01 01:00:00>
 
-#*FOCUS_PREFERENCE
-#* <not translated 1970-01-01 01:00:00>
+FOCUS_PREFERENCE
+'''[[encyclopedia FOCUS_TITLE]] predeterminado: '''
 
 #*OPINIONS_OF_EMPIRES
 #* <not translated 1970-01-01 01:00:00>
 
 #*OPINIONS_OF_OTHER_SPECIES
 #* <not translated 1970-01-01 01:00:00>
+
+SPECIES_OPINIONS
+Opiniones de la especie:
 
 
 ##
@@ -8040,6 +10955,9 @@ Humana
 #* <not translated 1970-01-01 01:00:00>
 #* <not translated 1970-01-01 01:00:00>
 #* <not translated 1970-01-01 01:00:00>
+
+SP_NIGHTSIDERS
+Nightsiders
 
 #*SP_NYMNMN
 #* <not translated 1970-01-01 01:00:00>
@@ -9037,6 +11955,9 @@ Aumenta la capacidad de extracción de la reserva imperial
 FOCUS_RESEARCH
 Investigación
 
+FOCUS_INFLUENCE
+Influencia
+
 # Focus types
 FOCUS_LOGISTICS
 Logística
@@ -9046,8 +11967,11 @@ FOCUS_STEALTH
 Ocultación
 
 # Focus types
-#*FOCUS_BIOTERROR
-#* <not translated 1970-01-01 01:00:00>
+FOCUS_BIOTERROR
+Bioterror
+
+FOCUS_BIOTERROR_DESC
+Reduce en 4 la población objetivo de los planetas enemigos a 4 saltos o menos, salvo que su imperio tenga un banco de genomas
 
 # Focus types
 FOCUS_STARGATE_SEND
@@ -9066,8 +11990,14 @@ Abre la puerta estelar para recibir naves enviadas desde otro lugar.
 FOCUS_PLANET_DRIVE
 Unidad de Planeta
 
+FOCUS_PLANET_DRIVE_DESC
+Mueve el planeta al sistema adyacente con una baliza planetaria, a costa de la mitad de su población
+
 FOCUS_DISTORTION
 Distorsión espacial
+
+FOCUS_DISTORTION_DESC
+Empuja las naves enemigas que se dirigen a este sistema de vuelta por la ruta estelar por la que vienen
 
 FOCUS_PROTECTION
 Protección
@@ -9080,6 +12010,18 @@ Dominación psiquica
 
 FOCUS_DOMINATION_DESC
 Controla psíquicamente naves enemigas.
+
+FLEET_AGGRESSIVE
+Iniciar combate
+
+FLEET_OBSTRUCTIVE
+Bloquear el paso
+
+FLEET_DEFENSIVE
+Ocultación defensiva
+
+FLEET_PASSIVE
+Ocultación pasiva
 
 # Meter types
 INVALID_METER_TYPE
@@ -9103,7 +12045,7 @@ Infraestructura objetivo
 
 # Meter types
 METER_TARGET_HAPPINESS
-Felicidad objetivo
+Estabilidad objetivo
 
 # Meter types
 METER_MAX_CAPACITY
@@ -9153,13 +12095,16 @@ Industria
 METER_RESEARCH
 Investigación
 
+METER_INFLUENCE
+Influencia
+
 # Meter types
 METER_CONSTRUCTION
 Infraestructura
 
 # Meter types
 METER_HAPPINESS
-Felicidad
+Estabilidad
 
 # Meter types
 METER_CAPACITY
@@ -9190,16 +12135,16 @@ METER_SUPPLY
 Suministro
 
 # Meter types
-#*METER_STOCKPILE
-#* <not translated 1970-01-01 01:00:00>
+METER_STOCKPILE
+Distribución de reservas
 
 # Meter types
-#*METER_TROOPS
-#* <not translated 1970-01-01 01:00:00>
+METER_TROOPS
+Tropas
 
 # Meter types
-#*METER_REBEL_TROOPS
-#* <not translated 1970-01-01 01:00:00>
+METER_REBEL_TROOPS
+Tropas rebeldes
 
 # Meter types
 #*METER_SIZE
@@ -9218,8 +12163,8 @@ METER_SPEED
 Velocidad
 
 # Meter types
-#*METER_DETECTION_STRENGTH
-#* <not translated 1970-01-01 01:00:00>
+METER_DETECTION_STRENGTH
+[[DETECTION_TITLE]]
 
 #*METER_BUILDING_COST_FACTOR
 #* <not translated 1970-01-01 01:00:00>
@@ -9314,8 +12259,8 @@ Interno
 #* <not translated 1970-01-01 01:00:00>
 
 # Ship part classes
-#*PC_DIRECT_WEAPON
-#* <not translated 1970-01-01 01:00:00>
+PC_DIRECT_WEAPON
+Arma directa
 
 #*PC_DIRECT_WEAPON_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -9323,8 +12268,8 @@ Interno
 #* <not translated 1970-01-01 01:00:00>
 
 # Ship part classes
-#*PC_FIGHTER_HANGAR
-#* <not translated 1970-01-01 01:00:00>
+PC_FIGHTER_HANGAR
+Hangar
 
 #*PC_FIGHTER_HANGAR_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -9335,8 +12280,8 @@ Interno
 #* <not translated 1970-01-01 01:00:00>
 
 # Ship part classes
-#*PC_FIGHTER_BAY
-#* <not translated 1970-01-01 01:00:00>
+PC_FIGHTER_BAY
+Bahía de lanzamiento
 
 #*PC_FIGHTER_BAY_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -9359,8 +12304,8 @@ Armadura
 #* <not translated 1970-01-01 01:00:00>
 
 # Ship part classes
-#*PC_TROOPS
-#* <not translated 1970-01-01 01:00:00>
+PC_TROOPS
+Tropas terrestres
 
 #*PC_TROOPS_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -9417,22 +12362,22 @@ Colonización
 #* <not translated 1970-01-01 01:00:00>
 
 # Ship part classes
-#*PC_SPEED
-#* <not translated 1970-01-01 01:00:00>
+PC_SPEED
+Velocidad
 
 #*PC_SPEED_DESC
 #* <not translated 1970-01-01 01:00:00>
 
 # Ship part classes
-#*PC_GENERAL
-#* <not translated 1970-01-01 01:00:00>
+PC_GENERAL
+General
 
 #*PC_GENERAL_DESC
 #* <not translated 1970-01-01 01:00:00>
 
 # Ship part classes
-#*PC_BOMBARD
-#* <not translated 1970-01-01 01:00:00>
+PC_BOMBARD
+Bombardeo
 
 #*PC_BOMBARD_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -9440,22 +12385,25 @@ Colonización
 #* <not translated 1970-01-01 01:00:00>
 
 # Ship part classes
-#*PC_INDUSTRY
-#* <not translated 1970-01-01 01:00:00>
+PC_INDUSTRY
+Industria
 
 #*PC_INDUSTRY_DESC
 #* <not translated 1970-01-01 01:00:00>
 
 # Ship part classes
-#*PC_RESEARCH
-#* <not translated 1970-01-01 01:00:00>
+PC_RESEARCH
+Investigación
 
 #*PC_RESEARCH_DESC
 #* <not translated 1970-01-01 01:00:00>
 
+PC_INFLUENCE
+Influencia
+
 # Ship part classes
-#*PC_PRODUCTION_LOCATION
-#* <not translated 1970-01-01 01:00:00>
+PC_PRODUCTION_LOCATION
+Producción
 
 #*PC_PRODUCTION_LOCATION_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -10703,6 +13651,18 @@ DESC_HAS_TAG
 # %1% an object tag string.
 DESC_HAS_TAG_NOT
 ''' que no es %1%'''
+
+PLC_CONFEDERATION
+Confederación
+
+PLC_CONFORMANCE
+Conformidad
+
+PLC_LIBERTY
+Libertad
+
+PLC_PROPAGANDA
+Propaganda
 
 
 ##
@@ -12531,11 +15491,14 @@ Experiencia adicional e instalaciones mejoradas para extender el alcance y tama�
 ## Buildings
 ##
 
-#*BLD_EVACUATION
-#* <not translated 1970-01-01 01:00:00>
+BLD_EVACUATION
+Evacuar el planeta
 
 #*BLD_EVACUATION_DESC
 #* <not translated 1970-01-01 01:00:00>
+
+BLD_ABANDON_OUTPOST
+Abandonar el puesto avanzado
 
 BLD_OBSERVATORY
 Observatorio
@@ -13025,8 +15988,8 @@ Crea una nave Colonia Base que puede ser usada para colonizar otro planeta en el
 #*BLD_EXPERIMENTOR_OUTPOST_DESC
 #* <not translated 1970-01-01 01:00:00>
 
-#*BLD_NOVA_BOMB_ACTIVATOR
-#* <not translated 1970-01-01 01:00:00>
+BLD_NOVA_BOMB_ACTIVATOR
+Activador de bomba nova
 
 #*BLD_NOVA_BOMB_ACTIVATOR_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -15418,6 +18381,9 @@ SHIPDESIGN_PLANET_INVASION
 #*STYLISH
 #* <not translated 1970-01-01 01:00:00>
 
+INDEPENDENT
+Independiente
+
 #*ORGANIC
 #* <not translated 1970-01-01 01:00:00>
 
@@ -15836,8 +18802,8 @@ Mostrar ventana de la pedia
 #*HOTKEY_MAP_PRODUCTION
 #* <not translated 1970-01-01 01:00:00>
 
-#*HOTKEY_MAP_SIT_REP
-#* <not translated 1970-01-01 01:00:00>
+HOTKEY_MAP_SIT_REP
+Mostrar u ocultar el informe de situación
 
 #*HOTKEY_MAP_MENU
 #* <not translated 1970-01-01 01:00:00>
@@ -15845,62 +18811,62 @@ Mostrar ventana de la pedia
 #*HOTKEY_MAP_RETURN_TO_MAP
 #* <not translated 1970-01-01 01:00:00>
 
-#*HOTKEY_MAP_ZOOM_IN
-#* <not translated 1970-01-01 01:00:00>
+HOTKEY_MAP_ZOOM_IN
+Acercar
 
 #*HOTKEY_MAP_ZOOM_IN_ALT
 #* <not translated 1970-01-01 01:00:00>
 
-#*HOTKEY_MAP_ZOOM_OUT
-#* <not translated 1970-01-01 01:00:00>
+HOTKEY_MAP_ZOOM_OUT
+Alejar
 
 #*HOTKEY_MAP_ZOOM_OUT_ALT
 #* <not translated 1970-01-01 01:00:00>
 
-#*HOTKEY_MAP_ZOOM_HOME_SYSTEM
-#* <not translated 1970-01-01 01:00:00>
+HOTKEY_MAP_ZOOM_HOME_SYSTEM
+Ir al sistema natal
 
-#*HOTKEY_MAP_ZOOM_PREV_SYSTEM
-#* <not translated 1970-01-01 01:00:00>
+HOTKEY_MAP_ZOOM_PREV_SYSTEM
+Ir al sistema anterior
 
-#*HOTKEY_MAP_ZOOM_NEXT_SYSTEM
-#* <not translated 1970-01-01 01:00:00>
+HOTKEY_MAP_ZOOM_NEXT_SYSTEM
+Ir al sistema siguiente
 
-#*HOTKEY_MAP_ZOOM_PREV_OWNED_SYSTEM
-#* <not translated 1970-01-01 01:00:00>
+HOTKEY_MAP_ZOOM_PREV_OWNED_SYSTEM
+Ir al sistema anterior con planetas propios
 
-#*HOTKEY_MAP_ZOOM_NEXT_OWNED_SYSTEM
-#* <not translated 1970-01-01 01:00:00>
+HOTKEY_MAP_ZOOM_NEXT_OWNED_SYSTEM
+Ir al sistema siguiente con planetas propios
 
-#*HOTKEY_MAP_ZOOM_PREV_FLEET
-#* <not translated 1970-01-01 01:00:00>
+HOTKEY_MAP_ZOOM_PREV_FLEET
+Ir a la flota anterior
 
-#*HOTKEY_MAP_ZOOM_NEXT_FLEET
-#* <not translated 1970-01-01 01:00:00>
+HOTKEY_MAP_ZOOM_NEXT_FLEET
+Ir a la flota siguiente
 
-#*HOTKEY_MAP_ZOOM_PREV_IDLE_FLEET
-#* <not translated 1970-01-01 01:00:00>
+HOTKEY_MAP_ZOOM_PREV_IDLE_FLEET
+Ir a la flota inactiva anterior
 
-#*HOTKEY_MAP_ZOOM_NEXT_IDLE_FLEET
-#* <not translated 1970-01-01 01:00:00>
+HOTKEY_MAP_ZOOM_NEXT_IDLE_FLEET
+Ir a la flota inactiva siguiente
 
-#*HOTKEY_MAP_PAN_RIGHT
-#* <not translated 1970-01-01 01:00:00>
+HOTKEY_MAP_PAN_RIGHT
+Mover el mapa a la derecha
 
-#*HOTKEY_MAP_PAN_LEFT
-#* <not translated 1970-01-01 01:00:00>
+HOTKEY_MAP_PAN_LEFT
+Mover el mapa a la izquierda
 
-#*HOTKEY_MAP_PAN_UP
-#* <not translated 1970-01-01 01:00:00>
+HOTKEY_MAP_PAN_UP
+Mover el mapa hacia arriba
 
-#*HOTKEY_MAP_PAN_DOWN
-#* <not translated 1970-01-01 01:00:00>
+HOTKEY_MAP_PAN_DOWN
+Mover el mapa hacia abajo
 
-#*HOTKEY_MAP_TOGGLE_SCALE_LINE
-#* <not translated 1970-01-01 01:00:00>
+HOTKEY_MAP_TOGGLE_SCALE_LINE
+Mostrar u ocultar la barra de escala
 
-#*HOTKEY_MAP_TOGGLE_SCALE_CIRCLE
-#* <not translated 1970-01-01 01:00:00>
+HOTKEY_MAP_TOGGLE_SCALE_CIRCLE
+Mostrar u ocultar el círculo de escala
 
 #*HOTKEY_CUT
 #* <not translated 1970-01-01 01:00:00>

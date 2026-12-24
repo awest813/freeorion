@@ -67,8 +67,11 @@ func show_lobby(lobby: Dictionary, my_id: int, is_host: bool, can_setup: bool) -
 	_can_setup = can_setup
 	ScreenKit.clear(_rows)
 	var new_game: bool = lobby.get("new_game", true)
+	var player_rows: Array[HBoxContainer] = []
 	for player: Dictionary in lobby.get("players", []):
-		_rows.add_child(_player_row(player, new_game))
+		player_rows.push_back(_player_row(player, new_game))
+		_rows.add_child(player_rows[-1])
+	_align_columns(player_rows)
 	if not new_game:
 		for empire: Dictionary in unassigned_empires(lobby):
 			_rows.add_child(_empire_row(empire))
@@ -248,6 +251,17 @@ func _add_ai_for(empire: Dictionary) -> void:
 
 
 # Rows ----------------------------------------------------------------
+
+
+# The first and last cells as wide as their widest, so the columns line up
+# whatever the words are.
+func _align_columns(rows: Array[HBoxContainer]) -> void:
+	for column in [0, -1]:
+		var width := 0.0
+		for row in rows:
+			width = maxf(width, row.get_child(column).get_combined_minimum_size().x)
+		for row in rows:
+			row.get_child(column).custom_minimum_size.x = width
 
 
 func _player_row(player: Dictionary, new_game: bool) -> HBoxContainer:

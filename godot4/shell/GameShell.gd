@@ -191,31 +191,25 @@ func _ready() -> void:
 	middle.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	middle.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	body.add_child(middle)
-	var map_aids := HBoxContainer.new()
-	map_aids.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var map_aids := MapAidsRow.new()
 	map_aids.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
 	map_aids.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	map_aids.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	map_aids.offset_bottom = -_gap()
 	middle.add_child(map_aids)
-	# Mode picker above the scale bar, to keep the row narrow.
-	var mode_and_scale := VBoxContainer.new()
-	mode_and_scale.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	mode_and_scale.alignment = BoxContainer.ALIGNMENT_END
-	map_aids.add_child(mode_and_scale)
 	map_mode_picker = OptionButton.new()
 	for mode in GalaxyMap.MODES:
 		map_mode_picker.add_item(tr("MAP_MODE_" + mode.to_upper()))
 	map_mode_picker.item_selected.connect(
 		func(index: int): map_modes.set_map_mode(GalaxyMap.MODES[index])
 	)
-	mode_and_scale.add_child(map_mode_picker)
+	map_aids.modes.add_child(map_mode_picker)
 	map_scale = MapScale.new()
-	mode_and_scale.add_child(map_scale)
+	map_aids.modes.add_child(map_scale)
 	minimap = MiniMap.new()
-	map_aids.add_child(minimap)
+	map_aids.maps.add_child(minimap)
 	zoom_slider = _make_zoom_slider()
-	map_aids.add_child(zoom_slider)
+	map_aids.maps.add_child(zoom_slider)
 	var panel_margin := MarginContainer.new()
 	panel_margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for side in ["margin_left", "margin_right", "margin_top", "margin_bottom"]:

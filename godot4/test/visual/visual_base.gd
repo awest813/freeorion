@@ -13,7 +13,7 @@ extends GutTest
 ## run, with VISUAL_VARIANT set; the 100% English goldens are pending then:
 ##   VISUAL_VARIANT=scale150 ... --resolution 1920x1080  (1280x720 at 150%)
 ##   VISUAL_VARIANT=scale200 ... --resolution 2560x1600  (1280x800 at 200%)
-##   VISUAL_VARIANT=de / ru  ... --resolution 1280x800
+##   VISUAL_VARIANT=de / ru / fr / es ... --resolution 1280x800
 ## Their goldens are in golden/<variant>/.
 ## Failing comparisons save the actual image and a diff to user://visual/.
 
@@ -21,6 +21,7 @@ const FAKE_OPTIONS := preload("res://test/unit/fake_options_source.gd")
 const FAKE_PRODUCTION := preload("res://test/unit/fake_production_source.gd")
 const FAKE_RESEARCH := preload("res://test/unit/fake_research_source.gd")
 const FAKE_DESIGNER := preload("res://test/unit/fake_designer_source.gd")
+const FAKE_OBJECTS := preload("res://test/unit/fake_objects_source.gd")
 const GALAXY_MAP_VIEW := preload("res://map/GalaxyMapView.tscn")
 const GOLDEN_DIR := "res://test/visual/golden/"
 const SIZE := Vector2i(1280, 800)
@@ -34,6 +35,8 @@ const VARIANTS := {
 	"scale200": {"scale": 2.0, "size": Vector2i(2560, 1600)},
 	"de": {"language": "de"},
 	"ru": {"language": "ru"},
+	"fr": {"language": "fr"},
+	"es": {"language": "es"},
 }
 
 var _variant := OS.get_environment("VISUAL_VARIANT")
@@ -293,3 +296,9 @@ func _fill_shell(shell: GameShell) -> void:
 	map.set_route(map.system_position(10), PackedInt32Array([85, 22]), GameShell.eta_text(3))
 	shell.feed.show_entries(preload("res://test/unit/test_notification_feed.gd").ENTRIES, 12)
 	map.hover_system(50)
+
+
+func _fill_objects(screen: ObjectsScreen) -> void:
+	screen._only_mine.button_pressed = false
+	screen.sort_by("population")
+	screen._tree.get_root().get_child(1).select(0)

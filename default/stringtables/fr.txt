@@ -211,6 +211,9 @@ EMPTY_SPACE
 UNEXPLORED_REGION
 ''' (inexploré)'''
 
+OBJECTS_DEEP_SPACE
+Espace profond
+
 UNEXPLORED_SYSTEM
 ''' (inexploré)'''
 
@@ -1902,6 +1905,617 @@ Adresse du fichier ressource fixant la police de caractères (gras) de l'interfa
 OPTIONS_DB_UI_FONT_SIZE
 Fixe la taille des caractères de l'interface utilisateur.
 
+OPTIONS_DB_UI_SCALE
+Échelle de l'interface du client Godot : « auto » pour suivre l'écran, ou un facteur de 0.75 à 2.0, par exemple 1.25.
+
+OPTIONS_DB_UI_THEME
+Thème de couleurs du client Godot : « default » ou « high_contrast ».
+
+OPTIONS_DB_UI_REDUCE_MOTION
+Désactive les animations de l'interface du client Godot.
+
+OPTIONS_DB_UI_ACCENT_EMPIRE
+En partie, colore les boutons et les surbrillances de la couleur de votre empire.
+
+OPTIONS_DB_UI_GLASS
+Panneaux translucides laissant voir la galaxie floutée derrière eux (désactivé : panneaux opaques).
+
+OPTIONS_INTERFACE
+Interface
+
+OPTIONS_UI_SCALE
+Échelle de l'interface
+
+OPTIONS_UI_SCALE_AUTO
+Automatique
+
+OPTIONS_UI_THEME
+Thème
+
+OPTIONS_THEME_DEFAULT
+Par défaut
+
+OPTIONS_THEME_HIGH_CONTRAST
+Contraste élevé
+
+OPTIONS_REDUCE_MOTION
+Réduire les animations
+
+OPTIONS_AUDIO
+Son
+
+OPTIONS_VOLUME
+Volume
+
+OPTIONS_SAVE_DESC
+Les changements s'appliquent aussitôt ; Sauvegarder les garde pour le prochain démarrage.
+
+OPTIONS_REDUCE_MOTION_DESC
+Affiche les changements d'un coup, sans glissement, fondu ni décompte.
+
+OPTIONS_PAGE_DISPLAY
+Affichage
+
+OPTIONS_GROUP_WINDOW
+Fenêtre
+
+OPTIONS_FULLSCREEN_DESC
+Remplit l'écran. Alt+Entrée permet de basculer à tout moment.
+
+OPTIONS_WINDOW_SIZE
+Taille de la fenêtre
+
+OPTIONS_WINDOW_SIZE_DESC
+Les tailles adaptées à cet écran ; vous pouvez aussi tirer les bords de la fenêtre.
+
+OPTIONS_WINDOW_SIZE_FULLSCREEN
+Le plein écran occupe tout l'écran ; désactivez-le pour choisir une taille.
+
+OPTIONS_MONITOR
+Écran
+
+OPTIONS_MONITOR_N
+Écran %1%
+
+OPTIONS_UI_SCALE_DESC
+Taille du texte et des commandes. Automatique suit la résolution et les réglages d'affichage de votre écran.
+
+OPTIONS_UI_SCALE_TOO_BIG
+Trop grand pour cette fenêtre : les écrans n'y tiendraient pas.
+
+OPTIONS_UI_SCALE_AUTO_NOW
+Automatique (%1%%)
+
+OPTIONS_GROUP_FRAME_RATE
+Fréquence d'images
+
+OPTIONS_VSYNC
+Synchronisation verticale
+
+OPTIONS_VSYNC_DESC
+Suit la fréquence de l'écran : pas de déchirure, un peu moins d'énergie.
+
+OPTIONS_FPS_CAP
+Limite d'images par seconde
+
+OPTIONS_FPS_CAP_DESC
+Une limite plus basse économise l'énergie et garde les portables au frais.
+
+OPTIONS_FPS_UNLIMITED
+Sans limite
+
+OPTIONS_FPS_BACKGROUND
+Ralentir en arrière-plan
+
+OPTIONS_FPS_BACKGROUND_DESC
+N'affiche que quelques images par seconde quand une autre fenêtre est devant.
+
+OPTIONS_FPS_SHOWN
+Afficher les images par seconde
+
+OPTIONS_FPS_SHOWN_DESC
+Un compteur en bas à droite, pour voir si le jeu est fluide.
+
+OPTIONS_SAVED_AUTO
+Enregistré.
+
+OPTIONS_MASTER_VOLUME
+Volume
+
+OPTIONS_MASTER_VOLUME_DESC
+Tout ce que joue le jeu, musique et sons ensemble.
+
+OPTIONS_NO_MATCH
+Aucun réglage avancé ne correspond à « %1% ». Les réglages d'affichage, d'interface, de son et de jeu ont leurs propres pages.
+
+OPTIONS_MUSIC_DESC
+La bande-son ; elle se tend pendant les tours de bataille.
+
+OPTIONS_SOUNDS_DESC
+Clics, alertes et signal de nouveau tour.
+
+OPTIONS_NEW_TURN_CHIME
+Signal de nouveau tour
+
+OPTIONS_NEW_TURN_CHIME_DESC
+Un son au début de chaque tour.
+
+OPTIONS_DB_VSYNC
+Synchronise l'affichage avec la fréquence de l'écran.
+
+OPTIONS_DB_MASTER_VOLUME
+Volume général, de 0 à 255.
+
+OPTIONS_PAGE_GAMEPLAY
+Jeu
+
+OPTIONS_PAGE_ADVANCED
+Avancé
+
+OPTIONS_ADVANCED_NOTE
+Réglages pour les tests, le dépannage et les serveurs ; la plupart des joueurs n'en ont jamais besoin. Survolez un nom pour voir celui du fichier de configuration.
+
+OPTIONS_HINTS
+Astuces
+
+OPTIONS_GLASS
+Panneaux translucides
+
+OPTIONS_GLASS_DESC
+Panneaux translucides laissant voir la galaxie floutée derrière eux. Désactivé : panneaux opaques.
+
+OPTIONS_EMPIRE_ACCENT
+Couleurs de l'empire
+
+OPTIONS_EMPIRE_ACCENT_DESC
+En partie, colore les boutons et les surbrillances de la couleur de votre empire.
+
+OPTIONS_GROUP_TURNS
+Tours
+
+OPTIONS_GROUP_FLEETS
+Flottes
+
+OPTIONS_GROUP_NEW_GAMES
+Nouvelles parties
+
+OPTIONS_GROUP_AUTOSAVE
+Sauvegardes automatiques
+
+OPTIONS_GAME_READINESS
+Vérifier avant de finir un tour
+
+OPTIONS_GAME_READINESS_DESC
+Avant la fin d'un tour, signale les points non dépensés et les astronefs sans ordres.
+
+OPTIONS_GAME_SCOUTS
+Les éclaireurs explorent seuls
+
+OPTIONS_GAME_SCOUTS_DESC
+Vos éclaireurs de départ, puis ceux qui sont construits, partent explorer sans ordres.
+
+OPTIONS_GAME_NEW_FLEET_STANCE
+Posture des nouvelles flottes
+
+OPTIONS_GAME_NEW_FLEET_STANCE_DESC
+La posture d'une flotte formée en détachant des astronefs.
+
+OPTIONS_GAME_SAVED_DESIGNS
+Apporter mes modèles enregistrés
+
+OPTIONS_GAME_SAVED_DESIGNS_DESC
+Commencer les nouvelles parties avec les modèles d'astronefs que vous avez enregistrés.
+
+OPTIONS_GAME_PREMADE_DESIGNS
+Inclure les modèles prédéfinis
+
+OPTIONS_GAME_PREMADE_DESIGNS_DESC
+Commencer les nouvelles parties avec les modèles d'astronefs fournis par le jeu.
+
+OPTIONS_GAME_AUTOSAVE_TURN
+Sauvegarder au début des tours
+
+OPTIONS_GAME_AUTOSAVE_TURN_DESC
+Sauvegarder la partie au début d'un tour (un joueur).
+
+OPTIONS_GAME_AUTOSAVE_EVERY
+Tours entre les sauvegardes automatiques
+
+OPTIONS_GAME_AUTOSAVE_EVERY_DESC
+1 sauvegarde à chaque tour.
+
+OPTIONS_GAME_AUTOSAVE_KEEP
+Sauvegardes automatiques à conserver
+
+OPTIONS_GAME_AUTOSAVE_KEEP_DESC
+Au-delà de ce nombre, les plus anciennes sont supprimées.
+
+OPTIONS_GAME_AUTOSAVE_EXIT
+Sauvegarder en quittant
+
+OPTIONS_GAME_AUTOSAVE_EXIT_DESC
+Sauvegarder la partie quand vous la quittez ou fermez la fenêtre.
+
+OPTIONS_ALL
+Toutes les options
+
+OPTIONS_SEARCH
+Chercher une option…
+
+OPTIONS_REFINE_SEARCH
+D'autres options correspondent. Précisez la recherche pour les voir.
+
+OPTIONS_RESET
+Valeur par défaut
+
+OPTIONS_APPLIED
+%1% modifié
+
+OPTIONS_INVALID
+%1% : cette valeur n'est pas permise
+
+OPTIONS_SAVED
+Options enregistrées.
+
+OPTIONS_SAVE_FAILED
+Les options n'ont pas pu être enregistrées.
+
+TOPBAR_END_TURN
+Finir le tour
+
+TOPBAR_WAITING
+En attente…
+
+TOPBAR_REVISE_TIP
+Reprendre le tour pour changer vos ordres. Possible tant que le serveur ne l'a pas commencé.
+
+OPTIONS_DB_UI_MAP_DETECTION_SHOWN
+Affiche les champs de détection de vos planètes et astronefs sur la carte (Ctrl+D)
+
+OPTIONS_DB_UI_TURN_READINESS_CHECK
+Avant la fin d'un tour, signale les points non dépensés et les astronefs sans ordres
+
+OPTIONS_DB_UI_FLEET_EXPLORE_SCOUTS
+Les éclaireurs de départ, puis ceux qui sont construits, explorent seuls
+
+HOTKEY_GODOT_OPTION
+Raccourci clavier du client Godot, tel que Ctrl+H ou F2 ; vide pour aucun
+
+HOTKEY_GODOT_PRODUCTION
+Ouvrir la production
+
+HOTKEY_GODOT_RESEARCH
+Ouvrir la recherche
+
+HOTKEY_GODOT_GOVERNMENT
+Ouvrir le gouvernement
+
+HOTKEY_GODOT_DESIGN
+Ouvrir la conception d'astronefs
+
+HOTKEY_GODOT_COMBAT
+Ouvrir les rapports de combat
+
+HOTKEY_GODOT_OBJECTS
+Ouvrir la liste des objets
+
+HOTKEY_GODOT_EMPIRES
+Ouvrir empires et diplomatie
+
+HOTKEY_GODOT_PEDIA
+Ouvrir l'Encyclopédie
+
+HOTKEY_GODOT_SAVE
+Sauvegarder la partie
+
+HOTKEY_GODOT_OPTIONS
+Ouvrir les options
+
+HOTKEY_GODOT_DETECTION
+Afficher ou masquer les champs de détection
+
+HOTKEY_GODOT_MINIMAP
+Afficher ou masquer la mini-carte
+
+HOTKEY_GODOT_MAP_MODE
+Mode de carte suivant
+
+OPTIONS_DB_UI_MAP_MODE
+Mode de carte du client Godot : standard, politique, approvisionnement, détection, ressources ou menace
+
+MAP_MODE_STANDARD
+Carte standard
+
+MAP_MODE_POLITICAL
+Politique
+
+MAP_MODE_SUPPLY
+Approvisionnement
+
+MAP_MODE_DETECTION
+Détection
+
+MAP_MODE_RESOURCES
+Ressources
+
+MAP_MODE_THREAT
+Menace
+
+MAP_MODE_TIP_STANDARD
+Mode de carte (%1% pour le suivant) : systèmes, voies, flottes et approvisionnement.
+
+MAP_MODE_TIP_POLITICAL
+Chaque système à la couleur de l'empire qui possède le plus de ses planètes.
+
+MAP_MODE_TIP_SUPPLY
+La zone d'approvisionnement de chaque empire mise en avant.
+
+MAP_MODE_TIP_DETECTION
+Là où vos planètes et vos astronefs peuvent voir.
+
+MAP_MODE_TIP_RESOURCES
+L'industrie (à gauche, orange) et la recherche (à droite, bleu) de vos systèmes ; plus c'est gros, plus il y en a.
+
+MAP_MODE_TIP_THREAT
+Force (résistance) des flottes de monstres et des empires en guerre avec vous, par système.
+
+MINIMAP_TIP
+Toute la galaxie : cliquez ou glissez pour y déplacer la carte. Les halos montrent l'approvisionnement de chaque empire.
+
+OPTIONS_DB_UI_MAP_MINIMAP_SHOWN
+Affiche la mini-carte de toute la galaxie en bas de la carte (Ctrl+M)
+
+MAP_SCALE_UU
+%1% uu
+
+OPTIONS_HOTKEY_PRESS
+Appuyez sur une touche… (Échap annule)
+
+OPTIONS_HOTKEY_NONE
+Aucun
+
+OPTIONS_HOTKEY_CHANGE
+Cliquez, puis appuyez sur la nouvelle touche, avec Ctrl, Maj ou Alt au besoin.
+
+OPTIONS_HOTKEY_CLEAR
+Supprimer ce raccourci
+
+OPTIONS_HOTKEY_MOVED
+%1% a été retiré à « %2% », qui n'a plus de touche.
+
+GREETINGS_GUIDE_TEXT_GODOT
+'''[[GREETINGS_INTRO]]
+
+[[GENERAL_PEDIA_REFERENCE]]  Elle s'ouvre depuis la barre du haut ou avec F1. Suivez les liens de tout texte, et utilisez les flèches en haut d'un article pour revenir en arrière ou avancer.
+[[GREETINGS_GUIDE_REFERENCE]]
+
+FreeOrion est un jeu vidéo libre et gratuit de conquête galactique (4X) au tour par tour, conçu et développé par le projet FreeOrion. Il s'inspire de la tradition des jeux Master of Orion, mais n'est ni un clone ni une refonte de cette série ou d'un autre jeu.
+
+Plus d'informations sur freeorion.org'''
+
+QUICK_START_GUIDE_TEXT_GODOT
+'''Au début d'une nouvelle partie, quatre choses méritent votre attention :
+
+1. <b>Explorer.</b> Vos flottes attendent dans votre système natal. Cliquez sur le marqueur à côté de l'étoile, puis faites un clic droit sur un système pour y envoyer la flotte ; Maj ajoute une étape. Envoyez vos éclaireurs vers des systèmes différents, ou choisissez Explorer dans le menu ⋯ du panneau de la flotte pour qu'ils trouvent leur chemin seuls. Voir [[encyclopedia FLEET_MOVEMENT_ARTICLE_TITLE]].
+
+2. <b>Produire.</b> Ouvrez Production (F2) et ajoutez quelque chose à la file : un éclaireur de plus et un avant-poste sont de bons premiers choix. Voir [[encyclopedia PRODUCTION_WINDOW_ARTICLE_TITLE]].
+
+3. <b>Rechercher.</b> Ouvrez Recherche (F3) et ajoutez plusieurs technologies à la file. [[tech GRO_PLANET_ECOL]], [[tech GRO_GENETIC_ENG]] et [[tech PRO_ROBOTIC_PROD]] sont de bons premiers choix. Voir [[encyclopedia RESEARCH_TECH_GUIDE_TITLE]].
+
+4. <b>Gouverner.</b> Ouvrez Gouvernement (F4) et adoptez une politique ; [[policy PLC_PROPAGANDA]] rapporte de l'influence, qui paie les politiques suivantes et vos colonies.
+
+Appuyez ensuite sur Finir le tour, en haut à droite (Ctrl+Entrée). Si des points restent inutilisés ou si des astronefs attendent des ordres, vous en êtes d'abord averti. Ce qui s'est passé pendant le tour est listé en bas à gauche de la carte.
+
+Survolez n'importe quoi pour en savoir plus : les indicateurs d'une planète montrent ce qui les compose, et tout nom souligné dans un texte mène à son article.'''
+
+RESEARCH_TECH_GUIDE_TEXT_GODOT
+'''Les points de recherche vont aux technologies de la file de recherche (F3), du haut vers le bas. Chacune prend un nombre minimum de tours : ajoutez-en donc plusieurs à la fois. Ajouter une technologie ajoute d'abord celles qu'elle exige. Double-cliquez sur une technologie pour l'ajouter à la file ; avec Maj, elle va en tête. La vue Arbre montre comment les technologies s'enchaînent.
+
+Achever la [[metertype METER_RESEARCH]] d'une technologie qui débloque un élément donne seulement à l'empire le savoir pour le construire. La construction peut avoir d'autres conditions, comme une ressource précise. Dans Production, le filtre Indisponibles montre ce qui ne peut pas être construit sur la planète choisie, et survoler un élément indique pourquoi.
+
+Ce que les technologies améliorent directement, comme les indicateurs des planètes, n'exige aucune connexion d'[[metertype METER_SUPPLY]]. Mais quand une technologie améliore un équipement (une arme, par exemple), les astronefs déjà construits doivent être dans la zone d'approvisionnement, à l'arrêt et hors combat pour en profiter.'''
+
+SITREP_IGNORE_BLOCK_TEXT_GODOT
+'''La liste en bas à gauche de la carte contient les événements du tour. Faites un clic droit sur l'un d'eux pour le voir moins souvent :
+
+• Ignorer masque cet événement précis, par exemple l'arrivée d'un astronef dans un système, pendant 5 tours, 10 tours ou indéfiniment. Cela dure jusqu'à ce que vous quittiez la partie.
+
+• Bloquer masque tous les événements du même type, par exemple toutes les arrivées de vos astronefs. Ce choix est gardé pour les parties suivantes.
+
+Le menu ☰ en haut de la liste coche les types affichés. Vous pouvez aussi y masquer ou afficher tous les types, et faire revenir les événements ignorés.
+
+Ignorer convient à un événement qui se répète, comme un rappel sur un [[buildingtype BLD_GAS_GIANT_GEN]] d'une planète. Bloquer convient aux types dont vous n'avez pas besoin, comme les [[encyclopedia BEGINNER_HINTS]] une fois lues.'''
+
+DESIGN_WINDOW_ARTICLE_TEXT_GODOT
+'''Dans l'écran de conception (F6), vous combinez une [[encyclopedia ENC_SHIP_HULL]] et des équipements ([[encyclopedia ENC_SHIP_PART]]) en modèles qui peuvent ensuite être produits.
+
+1. Choisissez une coque à gauche, ou partez d'un des modèles listés sous les coques.
+
+2. Remplissez les niches ([[encyclopedia SLOT_TITLE]]) de la coque avec les équipements de droite. Cliquez sur un équipement pour le placer dans la première niche libre qui convient (Maj : dans toutes), ou glissez-le. Glissez-le hors de la coque, ou faites un clic droit sur sa niche, pour le retirer. Les chiffres du modèle suivent chaque changement.
+
+3. Nommez le modèle et appuyez sur Créer le modèle. Si c'est impossible, la raison est indiquée. Un modèle peut garder des niches vides.
+
+<b>Vos modèles :</b> le menu d'un modèle permet de le renommer, de le placer en haut ou en bas de la liste, ou de le supprimer. « Mettre de côté » fait que la production ne le propose plus. « Garder ce modèle pour d'autres parties » l'enregistre : vous le retrouverez parmi les modèles enregistrés de vos autres parties. Rien de cela ne touche les astronefs déjà en file ou construits.
+
+<b>Les filtres</b> au-dessus des coques et des équipements montrent ceux qui sont disponibles, pas encore disponibles ou marqués obsolètes. Faites un clic droit sur une coque ou un équipement pour le marquer, ou pour lire son article. Ceux que vous ne pouvez pas encore utiliser exigent des recherches, ou appartiennent aux monstres.'''
+
+FLEET_MOVEMENT_ARTICLE_TEXT_GODOT
+'''Les flottes apparaissent comme des marqueurs à côté d'une étoile, ou sur la Voie spatiale qu'elles parcourent. Cliquez sur un marqueur, ou sur une flotte du panneau du système, pour ouvrir son panneau.
+
+<b>Déplacement :</b> avec une de vos flottes sélectionnée, un clic droit sur un système l'y envoie. Avec Maj, ce système devient une étape de plus. La route apparaît sur la carte avec le nombre de tours de chaque partie. Pour annuler, faites un clic droit sur le système où se trouve la flotte. Tracez un cadre dans l'espace vide pour sélectionner plusieurs flottes et les envoyer ensemble.
+
+<b>Portée :</b> hors de votre zone d'[[metertype METER_SUPPLY]], chaque saut consomme du [[metertype METER_FUEL]]. Vous êtes averti quand une flotte ne peut pas atteindre sa destination.
+
+<b>Posture :</b> les flottes en mode Passive essaient de rester cachées. Celles en mode Défendre ne tirent que si un combat éclate. Bloquer arrête aussi les ennemis (voir [[encyclopedia SYSTEM_BLOCKADE_TITLE]]). Attaquer engage en plus le combat contre les monstres et les empires en guerre avec vous.
+
+<b>Astronefs :</b> cochez des astronefs et appuyez sur Détacher pour former une nouvelle flotte, ou fusionnez la flotte avec une autre du même système. Le menu ⋯ permet à la flotte d'explorer seule, de détacher les astronefs endommagés ou sans carburant, de mettre des astronefs au rebut, ou de donner la flotte à un empire en paix.'''
+
+HIDDEN_SETTINGS__ARTICLE_TEXT_GODOT
+Tous les réglages du jeu sont listés sous Options (F10), à la page Avancé, y compris ceux qu'aucune autre page ne montre. Cherchez un mot pour en trouver un, et survolez son nom pour voir celui qu'il porte dans le fichier de configuration. La plupart des joueurs n'en ont jamais besoin.
+
+MAP_WINDOW_ARTICLE_TEXT_GODOT
+'''La carte montre la galaxie telle que votre empire la connaît. Tout le reste s'ouvre par-dessus.
+
+<b>Se déplacer :</b> tournez la molette pour zoomer. Déplacez la carte en glissant avec le bouton droit ou central de la souris, ou avec W, A, S et D. Ctrl+H revient à votre système natal. Cliquez sur la mini-carte (Ctrl+M) pour aller n'importe où.
+
+<b>Sélectionner :</b> cliquez sur un système pour voir ses planètes et ses flottes, puis sur une planète pour ses détails. Double-cliquez sur un système pour y produire quelque chose. Cliquez sur le marqueur d'une flotte pour lui donner des ordres (voir [[encyclopedia FLEET_MOVEMENT_ARTICLE_TITLE]]). Cliquez sur une nébuleuse, une tempête ou un autre champ pour lire son article.
+
+<b>La barre du haut</b> ouvre les autres écrans. Sous leurs noms figurent l'industrie, la recherche, l'influence, le [[encyclopedia STOCKPILE_TITLE]], la population, les astronefs et la [[encyclopedia DETECTION_TITLE]] de votre empire ; survolez-les pour les détails. À droite se trouvent le tour actuel, un commutateur qui finit chaque tour de lui-même, les messages et le bouton Finir le tour.
+
+<b>Les événements du tour</b> sont en bas à gauche. Leurs liens mènent au lieu ou à l'article. Voir [[encyclopedia SITREP_IGNORE_BLOCK_TITLE]].
+
+<b>Les modes de carte</b> (Ctrl+Tab pour le suivant) colorent la carte par propriétaire, approvisionnement, détection, ressources ou menace. Faites un clic droit dans l'espace vide pour choisir ce que la carte affiche.
+
+Ces touches sont celles par défaut ; elles se changent sous Options.'''
+
+PRODUCTION_WINDOW_ARTICLE_TEXT_GODOT
+'''Dans Production (F2), vous dépensez les Points de Production (PP) de votre empire en astronefs, structures et projets. La file est à gauche ; ce qui peut être construit est à droite.
+
+<b>Ajouter des éléments :</b> choisissez le lieu sous « Construire à », puis double-cliquez sur un élément ou appuyez sur son bouton. Avec Maj, il va en tête de la file. Le bouton ⌖ montre tous les lieux où un élément peut être construit, pour l'ajouter à plusieurs à la fois. Le filtre Indisponibles montre ce qui ne peut pas y être construit ; survolez un élément pour savoir pourquoi.
+
+<b>Dépense des points :</b> du haut de la file vers le bas. Chaque élément prend un nombre minimum de tours : il ne reçoit donc pas plus, par tour, que son coût divisé par ce nombre. Un élément qui coûte 30 PP et prend au moins 3 tours reçoit jusqu'à 10 PP par tour. Les points ne peuvent être dépensés que dans des lieux reliés par l'[[metertype METER_SUPPLY]] aux planètes qui les produisent.
+
+<b>Le stock :</b> les PP non dépensés vont au [[encyclopedia STOCKPILE_TITLE]]. Les éléments autorisés peuvent y puiser n'importe où, jusqu'à une limite par tour. Un bouton sur chaque élément l'autorise ou l'interdit.
+
+<b>Modifier la file :</b> glissez les éléments pour changer leur ordre. Les astronefs ont une quantité et une taille de lot : ceux d'un lot sont construits ensemble et terminés au même tour. Le menu ⋯ d'un élément le met en tête ou en queue, le duplique, montre son lieu ou sépare les lots non commencés. Pour des astronefs, il peut aussi fixer un système où se rendre une fois construits : sélectionnez d'abord ce système sur la carte.
+
+Retirer un élément fait perdre les points déjà dépensés pour lui, mais vous pouvez le rétablir jusqu'à la fin du tour.
+
+Le coût des astronefs augmente avec la taille de votre flotte : voir [[encyclopedia FLEET_UPKEEP_TITLE]].'''
+
+FIELDS_TEXT_GODOT
+Il existe plusieurs types de champs, chacun ayant une apparence distincte et quelque peu diffuse. Survolez-en un dans la [[encyclopedia MAP_WINDOW_ARTICLE_TITLE]] pour voir son nom, et cliquez dessus pour ouvrir son article.
+
+METER_SUPPLY_VALUE_DESC_GODOT
+'''L'indicateur d'approvisionnement d'une planète représente le nombre de Voies spatiales sur lesquelles l'approvisionnement peut être distribué. Les petites planètes peuvent déployer l'approvisionnement sur de grandes distances mais peu de lignes, tandis que les grandes planètes peuvent approvisionner davantage de lignes mais sur de moins grandes distances.
+
+Les lignes d'approvisionnement sont représentées par les Voies spatiales aux couleurs de l'empire. Les planètes reliées par ces lignes forment un "Groupe Ressource" et peuvent échanger des ressources matérielles. La capacité de Production (ou Points de Production, PP) d'une planète peut être utilisée par toute autre planète de l'empire qui lui est reliée, afin de construire astronefs ou structures.
+
+Si des PP restent inutilisés dans un Groupe Ressource, cliquez sur l'industrie dans la barre du haut pour voir où.
+
+Les lignes d'approvisionnement peuvent également servir à ravitailler en [[metertype METER_FUEL]] les astronefs.
+
+Les empires sous traité d'[[encyclopedia ALLIANCE_TITLE]] partagent leurs lignes d'approvisionnement.
+L'extension des lignes d'approvisionnement depuis les planètes sources vers un système peut être bloquée par des astronefs ennemis armés se trouvant dans ce système, au sein de flottes réglées sur '[[FLEET_OBSTRUCTIVE]]' ou '[[FLEET_AGGRESSIVE]]'. Les astronefs ennemis correspondent aux astronefs d'empires en [[encyclopedia WAR_TITLE]] avec celui possédant les lignes d'approvisionnement, ou bien à des astronefs neutres ou des monstres errants.
+
+Si de multiples empires sont en compétition pour l'approvisionnement d'un système (sans faire obstruction à la propagation de l'approvisionnement de chacun d'eux), l'empire avec la portée la plus élevée de propagation de l'approvisionnement fournira ce système. Pour prévenir les cas d'égalité, un bonus par empire est calculé et ajouté à la propagation de l'approvisionnement avant comparaison.
+
+• Possède une colonie dans le système : +0.5
+• Possède un avant-poste (mais aucune colonie) dans le système : +0.3
+* Possède des sources d'approvisionnement dans le système : +(0.001 * SUM(propre appro. dans le système))
+* Distance à la source d'approvisionnement fournissant ce système et qui, avant propagation, est la plus importante. Par exemple, une source de volume 4 à 4 Voies spatiales de distance est plus importante qu'une source de volume 3 à 3 Voies spatiales de distance : +(0.0001 * distance au système offrant l'approvisionnement maximum)
+* Possède des sources d'approvisionnement dans le système : +(0.00001 * SUM(propre appro. maximum dans le système))
+* Total de l'approvisionnement : +(0.00000001 * SUM(propre appro. dans l'empire))
+S'il résulte toujours une égalité, et que tous les empires à égalité sont alliés, un des empires alliés est choisi au hasard. Si au moins un des empires à égalité n'est pas allié avec les autres, aucun empire ne l'emporte et le système ne fera partie d'aucun Groupe Ressource.'''
+
+METER_DETECTION_VALUE_DESC_GODOT
+'''L'indicateur 'Champ de Détection' indique, en nombre d'uus (unité universelle), la portée des capteurs. Un empire ne peut voir que les objets ayant une [[metertype METER_STEALTH]] inférieure ou égale à sa [[encyclopedia DETECTION_TITLE]], et qui se trouvent dans le Champ de Détection d'un astronef ou d'une planète qu'il contrôle.
+
+Les astronefs et les planètes ont un indicateur 'Champ de Détection'. La carte peut montrer ces champs sous forme de cercles : faites un clic droit dans l'espace vide et choisissez Champs de détection. Pour évaluer une distance, le même menu offre une barre d'échelle, et un cercle d'échelle de même longueur autour du système sélectionné.
+
+Certaines caractéristiques permettent la vision de zones situées en dehors du Champ de Détection. Cela inclut les aptitudes des espèces [[species SP_FULVER]], [[species SP_GEORGE]], [[SP_NIGHTSIDERS]] ou [[species SP_TRITH]], les effets induits par la structure [[buildingtype BLD_SCRYING_SPHERE]], ou l'obtention d'une carte dans une épave d'Éclaireur lors de l'exploration de nouveaux systèmes.
+
+[[DETECTION_STAR_MODIFIERS]]'''
+
+HINT_TITLE
+Astuce
+
+HINT_GOT_IT
+Compris
+
+HINT_STOP
+Plus d'astuces
+
+HINT_RESET
+Réafficher les astuces
+
+HINT_RESET_DONE
+Les astuces s'afficheront à nouveau.
+
+OPTIONS_DB_UI_HINTS_SEEN
+Astuces de première visite déjà vues dans le client Godot
+
+OPTIONS_DB_UI_HINTS_ENABLED
+Affiche les astuces de première visite dans le client Godot
+
+HINT_MAP
+Cliquez sur un système pour voir ses planètes et ses flottes. Avec une de vos flottes sélectionnée, un clic droit sur un système l'y envoie (Maj ajoute une étape). Tracez un cadre dans l'espace vide pour sélectionner plusieurs flottes. Les rapports du tour sont en bas à gauche.
+
+HINT_END_TURN
+Une fois vos ordres donnés, finissez le tour ici (%1%). Avant la fin, les points non dépensés et les astronefs sans ordres vous sont signalés.
+
+HINT_FLEET
+Les astronefs, la posture et la route d'une flotte. Cochez des astronefs pour les détacher, glissez-en un sur une autre flotte pour l'y transférer, et cliquez sur son nom pour ses détails.
+
+HINT_PLANET
+Survolez le nom d'un indicateur pour voir tout ce qui compose sa valeur. « Qui pourrait vivre ici ? » montre lesquelles de vos espèces pourraient s'établir sur cette planète.
+
+HINT_PRODUCTION
+Les points de production sont dépensés du haut de la file vers le bas. Choisissez à droite un lieu de construction, ou ⌖ pour voir toutes les planètes qui peuvent construire un élément.
+
+HINT_RESEARCH
+Les points de recherche vont à la file, en commençant par le haut. Ajouter une technologie ajoute d'abord celles qu'elle exige. La vue Arbre montre comment elles s'enchaînent.
+
+HINT_GOVERNMENT
+Une politique coûte de l'influence une seule fois, au tour où elle est adoptée. Adoptez-en une depuis la liste de droite dans un emplacement libre de sa catégorie ; si c'est impossible, la raison est indiquée.
+
+HINT_DESIGN
+Choisissez une coque à gauche, puis remplissez ses niches avec les équipements de droite. Nommez le modèle pour le créer ; il peut ensuite être construit.
+
+HINT_OBJECTS
+Toutes les planètes, flottes, astronefs et structures que vous connaissez. Groupez-les et filtrez-les en haut ; clic droit sur un titre de colonne pour choisir les colonnes, et sur une ligne pour les actions.
+
+HINT_EMPIRES
+Proposez ici la paix ou une alliance aux autres empires. L'onglet Statistiques compare les empires au fil du temps.
+
+HINT_PEDIA
+Cherchez dans l'Encyclopédie, ou suivez les liens de tout texte du jeu vers leur article.
+
+READINESS_TITLE
+Avant de finir le tour
+
+READINESS_MESSAGE
+Certains points méritent peut-être votre attention. Choisissez-en un pour y aller.
+
+READINESS_END_TURN
+Finir le tour quand même
+
+READINESS_BACK
+Retour au jeu
+
+READINESS_DONT_ASK
+Ne plus vérifier avant la fin des tours
+
+READINESS_PP
+%1% PP ne sont pas utilisés par la file de production.
+
+READINESS_PP_EMPTY
+La file de production est vide : %1% PP restent inutilisés.
+
+READINESS_RP
+%1% PR ne sont pas utilisés par la file de recherche.
+
+READINESS_RP_EMPTY
+La file de recherche est vide : %1% PR restent inutilisés.
+
+READINESS_COLONY_SHIPS
+%1% (%2%) transporte des colons mais n'a pas d'ordres : son panneau liste les lieux où s'établir.
+
+READINESS_NEW_FLEET
+%1% (%2%) est nouvelle et n'a pas d'ordres.
+
+READINESS_IDLE_SCOUT
+%1% (%2%) est désarmée et inactive : envoyez-la quelque part ou faites-la explorer (menu de la flotte).
+
+READINESS_POLICY_SLOT
+Un emplacement de politique est libre (%1%) : vous avez assez d'influence pour y adopter une politique.
+
+READINESS_UNHAPPY_ONE
+%1% est mécontente (stabilité inférieure à 5) : son industrie et sa recherche augmentent lentement, ou pas du tout à partir de 0 et en dessous, et elle ne peut pas envoyer de colons.
+
+READINESS_UNHAPPY_MANY
+%1% planètes sont mécontentes (stabilité inférieure à 5), dont %2% : leur industrie et leur recherche augmentent lentement, ou pas du tout à partir de 0 et en dessous.
+
 OPTIONS_DB_UI_TITLE_FONT
 Adresse du fichier ressource fixant la police de caractères des titres de l'interface utilisateur.
 
@@ -2337,6 +2951,9 @@ Fixe le volume sonore de la musique (de 0 à 255).
 OPTIONS_DB_QUICKSTART
 Lance une nouvelle partie en court-circuitant le menu principal en mode solo ou le salon en multijoueur. En multijoueur, nécessite le mode sans hôte et aucune restriction sur le nombre minimum de joueurs connectés, car le serveur démarrera sans joueurs connectés.
 
+OPTIONS_DB_AUTO_CONNECT
+Se connecte au serveur multijoueur sans passer par la fenêtre de connexion.
+
 OPTIONS_DB_CONTINUE
 Reprend une partie depuis la sauvegarde la plus récente, sans passer par le menu principal.
 
@@ -2720,6 +3337,27 @@ Configuration multijoueur
 MULTIPLAYER_GAME_START_CONDITIONS
 Noms et couleurs uniques requis
 
+MP_ALL_SET
+Tout est prêt : la partie commence quand tous les joueurs sont prêts.
+
+MP_NO_SAVE_PICKED
+Choisissez d'abord une partie sauvegardée : ses empires s'afficheront ici.
+
+MP_NOT_YOURS
+Seuls l'hôte et le joueur lui-même peuvent changer cela.
+
+MP_PICK_EMPIRE
+Choisissez, à côté de votre nom, l'empire sauvegardé que vous jouerez.
+
+MP_EMPIRE_UNNAMED
+L'empire de %1% n'a pas de nom.
+
+MP_EMPIRE_NAME_TWICE
+Deux empires s'appellent %1% : chacun doit avoir son nom.
+
+MP_EMPIRE_COLOR_TWICE
+%1% et %2% ont la même couleur : chacun doit avoir la sienne.
+
 MULTIPLAYER_PLAYER_LIST_TYPES  # translated
 Type
 
@@ -2758,6 +3396,87 @@ Accepter
 
 NOT_READY_BN
 Refuser
+
+MP_GAME_ENDED_CONCEDED
+Vous avez abandonné : votre empire a été retiré de la partie.
+
+MP_GAME_ENDED_PLAYER_LEFT
+Un joueur a perdu sa connexion au serveur, qui a donc mis fin à la partie.
+
+MP_SERVER_ADDRESS
+Adresse du serveur
+
+MP_LAN_GAMES
+Parties sur votre réseau
+
+MP_LAN_LOOK
+Actualisez pour chercher des parties sur votre réseau, ou saisissez ci-dessus l'adresse d'un serveur.
+
+MP_SEARCHING_LAN
+Recherche de serveurs sur le réseau local…
+
+MP_NO_LAN_SERVERS
+Aucun serveur n'a répondu sur le réseau local.
+
+MP_HOST_TIP
+Démarrer un serveur sur cet ordinateur et y héberger une partie
+
+MP_STARTING_SERVER
+Démarrage du serveur…
+
+MP_CONNECTING
+Connexion à %1%…
+
+ERR_ALREADY_CONNECTED
+Déjà connecté à un serveur.
+
+MP_LOBBY_PLAYERS
+Joueurs
+
+MP_LOBBY_CHAT
+Discussion
+
+MP_LEAVE
+Quitter
+
+MP_PLAYER_READY
+Prêt
+
+MP_PLAYER_NOT_READY
+Pas prêt
+
+MP_ORIGINAL_PLAYER
+Joué par %1%
+
+MP_SETTINGS_LOCKED
+Seul l'hôte peut changer les réglages de la partie.
+
+MP_SAVE_NONE
+Aucune partie sauvegardée choisie.
+
+MP_SAVE_PICK
+Choisir une partie sauvegardée…
+
+MP_SAVE_ENTRY
+%1% (tour %2%)
+
+MP_TURN_DONE
+Tour fini
+
+MP_TURN_PLAYING
+Joue
+
+MP_CHAT_TO
+À
+
+MP_CHAT_EVERYONE
+Tout le monde
+
+CHAT_PLACEHOLDER
+Saisissez un message et appuyez sur Entrée
+
+TOPBAR_TURN_TIMEOUT
+reste %1%
 
 # %1% is a turn progress phase
 PLAYING_GAME
@@ -2953,6 +3672,9 @@ ABOUT_WINDOW_TITLE
 VISION  # translated
 Vision
 
+TITLE_ABOUT
+À propos
+
 FREEORION_VISION
 FreeOrion, projet open-source s'inspirant de Master of Orion, est un jeu épique de stratégie spatiale au tour par tour, incorporant au modèle classique des "4X", des éléments de développement de nation présents dans des titres tels Europa Universalis 2, ainsi qu'un moteur polyvalent de combat tactique. Bien que sa conception modulaire et ouverte autorise des modifications et personnalisations significatives par la communauté, tant au niveau du moteur de jeu que des éléments de scénario, l'équipe de FreeOrion se consacre à la conception d'un univers vivant et cohérent sur le modèle d'une 'grande campagne'.
 
@@ -2993,6 +3715,15 @@ SAVE_DISABLED_BROWSE_TEXT
 
 GAME_MENU_REALLY_CONCEDE
 Confirmer la capitulation? Cet empire sera supprimé de cette partie.
+
+GAME_MENU_LAST_SAVED
+Dernière sauvegarde au tour %1%, %2%.
+
+GAME_MENU_LAST_SAVED_AUTO
+Dernière sauvegarde automatique au tour %1%, %2%.
+
+GAME_MENU_NEVER_SAVED
+Cette partie n'a pas encore été sauvegardée.
 
 GAME_MENU_CONFIRM_NOT_READY
 Confirmer quitter? Ordres non finalisés.
@@ -3678,6 +4409,15 @@ Tour %1%
 MAP_BTN_TURN_UNREADY
 Réviser %1%
 
+TOPBAR_TURN_MENU_END
+Finir le tour %1%
+
+TOPBAR_TURN_MENU_UNDO
+Annuler les ordres de ce tour (%1%)
+
+TOPBAR_TURN_MENU_UNDO_TIP
+Annule tous les ordres donnés ce tour : déplacements, files, politiques, tout.
+
 MAP_BTN_TURN_REVOKE
 Annuler ordres %2% et relancer tour %1%
 
@@ -3701,6 +4441,9 @@ MAP_BTN_TURN_TOOLTIP_DESC_MP
 
 MAP_BTN_TURN_TOOLTIP_DESC_OBS
 Les spectateurs ne peuvent pas lancer le traitement d'un tour.
+
+TOPBAR_ELIMINATED_TIP
+Votre empire a été éliminé. Les tours continuent sans lui.
 
 MAP_BTN_TURN_TOOLTIP_DESC_MOD
 '''Lance le traitement du tour même si certains joueurs n'ont pas envoyé leurs ordres au serveur.
@@ -6250,6 +6993,33 @@ Dommages
 OPTIONS_COMBAT_SUMMARY_HEALTH_COLOR
 Santé
 
+COMBAT_REPLAY
+Rediffusion
+
+COMBAT_REPLAY_BEFORE
+Avant le combat
+
+COMBAT_REPLAY_AFTER
+Après la manche %1% sur %2%
+
+COMBAT_CHART_AFTER
+Après la manche %1%
+
+COMBAT_REPLAY_WHOLE
+Combat entier
+
+COMBAT_REPLAY_WHOLE_SHOWN
+Le combat entier est déjà affiché.
+
+COMBAT_REPLAY_ALL
+Les %1% manches
+
+COMBAT_REPLAY_PREVIOUS
+Plus tôt dans le combat
+
+COMBAT_REPLAY_NEXT
+Plus tard dans le combat
+
 COMBAT_LOG  # translated
 Log
 
@@ -6405,7 +7175,7 @@ SYSTEM_BLOCKADE_TITLE
 Blocus Système
 
 SYSTEM_BLOCKADE_TEXT
-'''Une flotte armée et en mode Agression arrivant dans un système, établira un blocus de ce système contre tous les empires avec lesquels la flotte est en [[encyclopedia WAR_TITLE]] (si ce système n'est pas déjà soumis à un blocus). Une fois le blocus établi, la propagation de l'[[metertype METER_SUPPLY]] est interrompue pour l'empire soumis au blocus.
+'''Une flotte armée en mode Bloquer ou Attaquer arrivant dans un système, établira un blocus de ce système contre tous les empires avec lesquels la flotte est en [[encyclopedia WAR_TITLE]] (si ce système n'est pas déjà soumis à un blocus). Une fois le blocus établi, la propagation de l'[[metertype METER_SUPPLY]] est interrompue pour l'empire soumis au blocus.
 
 Lors d'un blocus, tous les accès par Voies spatiales au système bloqué seront gardés par la force appliquant le blocus. Par conséquent, toutes forces hostiles entrant dans le système ne pourra en sortir que par la Voie spatiale empruntée pour y entrer. Toutefois, si des flottes supplémentaires de l'empire bloqué entrent dans le système par d'autres Voies spatiales, ces entrées deviendront alors également disponibles comme sorties. Si toutes les flottes armées appartenant à l'empire bloqué sont détruites ou quittent le système avant l'arrivée de nouvelles flottes de ce même empire, les points de sortie précédemment ouverts seront à nouveau bloqués.
 
@@ -6413,7 +7183,7 @@ Les flottes alliées n'ont pas d'impact direct sur l'interruption de l'Approvisi
 
 Si des flottes de deux empires hostiles ou plus arrivent simultanément dans un système non soumis à un blocus, aucun des deux empires ou plus n'établira un blocus à l'encontre de l'autre, mais ces derniers bloqueront le système contre tout autre empire hostile voulant éventuellement accéder au système par la suite.
 
-Les Monstres spatiaux peuvent également établir des blocus. Cependant, si une flotte de l'empire est bloquée par un monstre spatial, le blocus sera interrompu dès qu'un combat aura eu lieu, permettant ainsi à la flotte de l'empire de quitter le système par n'importe quelle Voie spatiale, ou bien d'établir à son tour un blocus à l'encontre du monstre. De plus, si la flotte bloquée est armée et en mode Agression, la propagation de l'Approvisionnement sera rétablie. Si un Monstre spatial et une flotte de l'empire entrent dans le système simultanément, la flotte de l'empire pourra agir en premier et établir un blocus contre le Monstre.'''
+Les Monstres spatiaux peuvent également établir des blocus. Cependant, si une flotte de l'empire est bloquée par un monstre spatial, le blocus sera interrompu dès qu'un combat aura eu lieu, permettant ainsi à la flotte de l'empire de quitter le système par n'importe quelle Voie spatiale, ou bien d'établir à son tour un blocus à l'encontre du monstre. De plus, si la flotte bloquée est armée et en mode Bloquer ou Attaquer, la propagation de l'Approvisionnement sera rétablie. Si un Monstre spatial et une flotte de l'empire entrent dans le système simultanément, la flotte de l'empire pourra agir en premier et établir un blocus contre le Monstre.'''
 
 
 ##
@@ -6555,7 +7325,7 @@ METER_INFLUENCE_VALUE_DESC
 
 La Projection Influence est le niveau optimal de capacité en Influence qu'une planète tend à approcher, compte tenu des différents facteurs influençant les ressources en Influence. Sa valeur est liée aux <encyclopedia ENC_BUILDING_TYPE>Types de Structures</encyclopedia> bâtis sur la planète, aux [[encyclopedia ENC_TECH]] recherchées par l'empire, aux <encyclopedia ENC_SPECIAL>Particularités</encyclopedia> liées à la planète, aux [[encyclopedia ENC_POLICY]] adoptées par l'empire, ainsi que divers effets de jeu. Si ces facteurs changent, alors la valeur de Projection Influence est susceptible de fluctuer à son tour.
 
-L'Influence ne requiert pas de connexions aux lignes d'[[metertype METER_SUPPLY]] de l'empire pour être utilisée, mais les colonies peuvent consommer plus d'Influence si non-connectées à la Capitale, ou bien très éloignées du [[buildingtype BLD_IMPERIAL_PALACE]] ou d'une [[buildingtype BLD_REGIONAL_ADMIN]].'''
+L'Influence ne requiert pas de connexions aux lignes d'[[metertype METER_SUPPLY]] de l'empire pour être utilisée, mais les colonies consomment plus d'Influence si elles ne sont pas connectées à la Capitale. Plus un empire a de colonies, plus chacune d'elles en consomme.'''
 
 METER_CONSTRUCTION_VALUE_LABEL
 Infrastructure
@@ -6578,17 +7348,17 @@ Modificateurs de base de la Stabilité:
 '''
 
 STABILITY_MODIFIERS
-'''• -/+ 5 Connexion par lignes d'[[metertype METER_SUPPLY]] à la Capitale - Dépend de la distance en nombre de Voies Spatiales à la Capitale ou à une structure [[buildingtype BLD_REGIONAL_ADMIN]]. Ne concerne pas les espèces de type [[encyclopedia INDEPENDENT]] et les empires ayant adopté la Politique [[policy PLC_CONFEDERATION]].
+'''• -/+ 5 Connexion par lignes d'[[metertype METER_SUPPLY]] à la Capitale - Dépend de la distance en nombre de Voies Spatiales à la Capitale ou à une structure [[buildingtype BLD_REGIONAL_ADMIN]]. Ne concerne pas les espèces de type [[encyclopedia INDEPENDENT]]. Avec la Politique [[policy PLC_CONFEDERATION]], il n'y a pas de pénalité.
 • -10 Sans connexion par lignes d'[[metertype METER_SUPPLY]] à la Capitale ni à une [[buildingtype BLD_REGIONAL_ADMIN]]. Mêmes exceptions.
 • +[[value PROTECION_FOCUS_STABILITY_BONUS]] Focus Protection - Défini par les règles de la partie.
 • +5 Monde Natal - les espèces vivant sur leur propre planète natale sont plus stables.
 • +5 Espèce de la Capitale - Les colonies abritant la même espèce que celle de la Capitale sont plus stables. Ne s'applique pas à la Capitale elle-même.
 • +10 Capitale - La colonie abrite une structure [[buildingtype BLD_IMPERIAL_PALACE]].
-• Environnement - Bonus ou pénalité selon la préférence environnementale de l'espèce. Est défini au démarrage selon les règles de la partie dans Divers: onglet Stabilité.
-• Taille de la planète - Bonus ou pénalité selon la taille de la planète. Est défini au démarrage selon les règles de la partie dans Divers: onglet Stabilité.
+• Environnement - Bonus ou pénalité selon la préférence environnementale de l'espèce. Les montants sont des règles de la partie.
+• Taille de la planète - Bonus sur les petites planètes, pénalité sur les grandes. Les montants sont des règles de la partie.
 • +1 Appréciation artisanale - 2 espèces artistiques ou plus dans le même système.
-• -2/+2 Focus aimés/détestés - Modifié par les Politiques [[policy PLC_LIBERTY]] et [[policy PLC_CONFORMANCE]].
-• -2/+2 Politiques aimées/détestées - Modifié par les Politiques [[policy PLC_LIBERTY]] et [[policy PLC_CONFORMANCE]].
+• +2/-2 Focus aimés/détestés - Aversion modifiée par les Politiques [[policy PLC_LIBERTY]] et [[policy PLC_CONFORMANCE]].
+• +2/-2 Politiques aimées/détestées - Aversion modifiée par les Politiques [[policy PLC_LIBERTY]] et [[policy PLC_CONFORMANCE]].
 • Structures aimées/détestées (sur planète) - Modifié par les Politiques [[policy PLC_LIBERTY]] et [[policy PLC_CONFORMANCE]].
 • Structures aimées/détestées (dans système) - Modifié par les Politiques [[policy PLC_LIBERTY]] et [[policy PLC_CONFORMANCE]].
 • Structures aimées/détestées (hors système) - Modifié par les Politiques [[policy PLC_LIBERTY]] et [[policy PLC_CONFORMANCE]].
@@ -7758,6 +8528,12 @@ Ennemis en approche
 SITREP_GAS_GIANT_GENERATION_REMINDER
 La planète %planet% est un emplacement favorable pour la structure %buildingtype%, mais aucune n'y est construite à ce jour.
 
+SITREP_GAS_GIANT_GENERATION_REMINDER_LABEL
+Rappel : générateur de géante gazeuse
+
+SITREP_GAS_GIANT_GENERATION_PRIME_REMINDER
+%planet% est un lieu idéal pour : %buildingtype%, mais rien de tel n'y est en construction.
+
 SITREP_SHIP_BUILT
 Dans %system% : un astronef %shipdesign%, baptisé '%ship%', a été produit.
 
@@ -7950,11 +8726,1914 @@ Bataille au sol - Rebelles
 AUTO_TURN_STOP_REBELS
 des rebelles ont combattu la garnison d'une de vos planètes.
 
+AUTO_TURN_STOP_SHIP_LOST
+un de vos astronefs a été détruit.
+
+AUTO_TURN_STOP_PLANET_LOST
+vous avez perdu une planète.
+
+AUTO_TURN_STOP_ENEMY_SIGHTED
+une flotte ennemie armée est dans votre zone d'approvisionnement.
+
+AUTO_TURN_STOP_DEPOPULATED
+une de vos planètes a perdu sa population.
+
+SYSTEM_PANEL_ACTION_REFUSED
+Cet ordre n'est pas possible pour l'instant.
+
+SYSTEM_PANEL_PLANET_DETAILS
+Afficher les détails de la planète
+
+FLEET_PANEL_STATIONARY
+À l'arrêt
+
+FLEET_PANEL_RENAME
+Nom de la flotte. Entrée pour renommer.
+
+FLEET_PANEL_SPLIT
+Détacher
+
+FLEET_PANEL_SPLIT_DESC
+Transfère les astronefs cochés dans une nouvelle flotte. Vous pouvez aussi glisser des astronefs ici, ou sur une autre de vos flottes du panneau du système.
+
+FLEET_PANEL_MERGE
+Fusionner
+
+FLEET_PANEL_MERGE_DESC
+Transfère tous les astronefs de cette flotte dans la flotte choisie.
+
+FLEET_PANEL_SELECT_SHIP
+Cochez pour inclure cet astronef dans la flotte détachée.
+
+FLEET_PANEL_DRAG_SHIPS
+%1% astronefs
+
+FLEET_PANEL_SHIP_DETAIL
+Détails de cet astronef : indicateurs, équipements, force de combat
+
+SHIP_PANEL_PARTS
+Équipements
+
+SHIP_PANEL_CAPACITY
+Capacité : dégâts par tir, carburant, champ de détection, chasseurs... selon l'équipement
+
+SHIP_PANEL_DAMAGE_TIP
+Dégâts par combat contre un astronef sans boucliers, chasseurs compris.
+
+SHIP_PANEL_DESTROY_TIP
+Chasseurs que cet astronef peut abattre par combat.
+
+FLEET_PANEL_SCRAPPING
+mis au rebut au prochain tour
+
+PLANET_PANEL_BUILDINGS
+Structures
+
+PLANET_PANEL_SPECIALS
+Particularités
+
+PLANET_PANEL_SUITABILITY
+Qui pourrait vivre ici ?
+
+PLANET_PANEL_SUITABILITY_TIP
+Vos espèces et celles que vous pourriez établir ici, leur adaptation à cette planète et la population qu'elles atteindraient.
+
+PLANET_PANEL_SUITABILITY_NONE
+Aucune de vos espèces ne pourrait vivre ici.
+
+PLANET_PANEL_SUITABILITY_POP
+Population qu'elle atteindrait ici, avec vos technologies et politiques
+
+STEALTH_HIDDEN_FROM
+Caché à %1%
+
+STEALTH_HIDDEN_FROM_ALL
+Caché à tous les empires rivaux
+
+STEALTH_HIDDEN_TIP
+Sa furtivité dépasse leur capacité de détection et celle de leurs alliés. Attaquer peut le trahir, de même qu'une meilleure technologie de détection.
+
+PLANET_PANEL_TARGET
+Valeur projetée ou maximale vers laquelle tend cet indicateur
+
+PLANET_PANEL_METER_TIP
+%1% : %2% maintenant, %3% au prochain tour, vers %4%.
+
+PLANET_PANEL_SCRAP
+Démolir
+
+PLANET_PANEL_CANCEL_SCRAP
+Conserver
+
+PLANET_PANEL_CAPACITY
+Capacité %1%
+
+FLEET_PANEL_ARMED
+armée
+
+FLEET_PANEL_COLONY
+colons
+
+FLEET_PANEL_TROOPS
+troupes
+
+FLEET_PANEL_STRUCTURE
+Résistance
+
+FLEET_STANCE_PASSIVE
+Passive
+
+FLEET_STANCE_DEFENSIVE
+Défendre
+
+FLEET_STANCE_OBSTRUCTIVE
+Bloquer
+
+FLEET_STANCE_AGGRESSIVE
+Attaquer
+
+MAP_ROUTE_ETA
+%1% tours
+
+MAP_ROUTE_ETA_ONE
+1 tour
+
+MAP_ROUTE_UNREACHABLE
+Inaccessible
+
+NOTIFICATIONS_FILTER
+Choisir les types de rapport à afficher
+
+NOTIFICATIONS_HIDDEN
+(%1% masqués)
+
+NOTIFICATIONS_COPY
+Copier le texte
+
+NOTIFICATIONS_HEADER
+Tour %1% · %2% événements
+
+NOTIFICATIONS_PREVIOUS_TURN
+Rapports du tour précédent
+
+NOTIFICATIONS_NEXT_TURN
+Rapports du tour suivant
+
+NOTIFICATIONS_HEADER_ONE
+Tour %1% · 1 événement
+
+PRODUCTION_POINTS
+%1% / %2% PP
+
+PRODUCTION_LOCATION
+Construire à
+
+PRODUCTION_FILTER_ALL
+Tout
+
+PRODUCTION_FILTER_BUILDING
+Structures
+
+PRODUCTION_FILTER_SHIP
+Astronefs
+
+PRODUCTION_SEARCH
+Chercher…
+
+PRODUCTION_ADD
+Ajouter
+
+PRODUCTION_WHERE
+Où peut-on le construire ? Ajoutez-le à plusieurs endroits à la fois.
+
+PRODUCTION_WHERE_MESSAGE
+Lieux où cela peut être construit maintenant : %1%. Cochez où l'ajouter.
+
+PRODUCTION_ADD_AT_TICKED
+Ajouter aux endroits cochés
+
+PRODUCTION_SHOW_ON_MAP
+Montrer sur la carte
+
+PRODUCTION_PLACE_HINT
+Construction de %1% : cliquez sur un système cerclé pour l'y ajouter à la file.
+
+PRODUCTION_PLACE_ADDED
+%1% ajouté à la file.
+
+PRODUCTION_PLACE_DONE
+Terminé
+
+FLEETS_SELECTED
+%1% flottes sélectionnées : clic droit sur un système pour les y envoyer toutes.
+
+SHIP_PANEL_RENAME
+Saisissez un nouveau nom et appuyez sur Entrée pour renommer l'astronef
+
+FLEET_PANEL_MENU
+Autres actions de la flotte
+
+FLEET_PANEL_NEW_FLEET_STANCE
+Posture des nouvelles flottes
+
+FLEETS_MERGE_ALL
+Fusionner en une seule
+
+FLEETS_CLEAR
+Effacer
+
+FLEETS_ORDERED
+%1% sur %2% en route.
+
+TOPBAR_WASTED_SHOW
+Cliquez pour voir où.
+
+MAP_MENU_CIRCLES
+Cercles autour des systèmes
+
+MAP_MENU_LANE_COLOURS
+Voies spatiales aux couleurs de l'approvisionnement
+
+MAP_MENU_SUPPLY
+Zones d'approvisionnement des flottes
+
+MAP_MENU_GAS
+Nébuleuses
+
+MAP_MENU_STARFIELDS
+Étoiles d'arrière-plan
+
+MAP_MENU_DETECTION
+Champs de détection
+
+MAP_MENU_SCALE_LINE
+Barre d'échelle
+
+MAP_MENU_SCALE_CIRCLE
+Cercle d'échelle
+
+MAP_MENU_ZOOM
+Curseur de zoom
+
+MAP_MENU_MINIMAP
+Mini-carte
+
+MAP_MENU_FLEET_PATHS
+Lignes de déplacement des flottes
+
+SYSTEM_PANEL_RENAME
+Saisissez un nouveau nom et appuyez sur Entrée pour renommer le système
+
+SYSTEM_PANEL_PICK
+Choisir un autre système
+
+SYSTEM_PANEL_PREV
+Système précédent
+
+SYSTEM_PANEL_NEXT
+Système suivant
+
+PLANET_PANEL_RENAME
+Saisissez un nouveau nom et appuyez sur Entrée pour renommer la planète
+
+PLANET_PANEL_MENU
+Autres actions de la planète
+
+PLANET_PANEL_NO_GIFT
+Aucun empire en paix ici à qui la donner
+
+FLEET_PANEL_BLOCKADED
+Sous blocus
+
+PLANET_PANEL_PRODUCING
+Construction : %1% · %2%
+
+PLANET_PANEL_SPECIAL_ADDED
+Ajouté au tour %1%
+
+TOPBAR_STOCKPILE_DETAIL
+Stock : %1% PP ; jusqu'à %2% PP par tour peuvent en être tirés ; %3% PP au prochain tour.
+
+TOPBAR_CENSUS_SPECIES
+Par espèce
+
+TOPBAR_CENSUS_TAGS
+Par attribut d'espèce
+
+SHIP_PANEL_HANGAR_LINE
+%1% chasseurs, %2% de dégâts chacun
+
+SHIP_PANEL_BAY_LINE
+en lance %1% par manche
+
+FLEET_PANEL_EXPLORING
+En exploration
+
+NOTIFICATIONS_LATEST
+Revenir au dernier tour
+
+NOTIFICATIONS_HIDE_ALL
+Masquer tous les types
+
+COMBAT_SUMMARY_BAR_HEIGHT
+Hauteur des barres selon la taille
+
+COMBAT_SUMMARY_BAR_WIDTH
+Largeur des barres selon la taille
+
+COMBAT_SUMMARY_SMOOTH
+Sans intervalles
+
+COMBAT_SUMMARY_GRAPH_HEIGHT
+Hauteur des lignes selon le camp
+
+COMBAT_INITIAL_FORCES_COUNT
+Forces initiales (%1%)
+
+COMBAT_LOSSES
+Pertes (%1%)
+
+OBJECTS_FIELDS
+Champs
+
+OBJECTS_COL_ENVIRONMENT
+Environnement (espèce de la capitale)
+
+OBJECTS_COL_SPECIALS
+Particularités
+
+OBJECTS_COL_LAST_ATTACKED
+Dernière attaque
+
+OBJECTS_COL_DISTANCE
+Distance à la sélection
+
+OBJECTS_COL_HULL
+Coque
+
+OBJECTS_COL_PARTS
+Équipements
+
+OBJECTS_COL_COST
+Coût
+
+OBJECTS_COL_NEAR
+Système le plus proche
+
+OBJECTS_COL_RADIUS
+Rayon
+
+OBJECTS_CONDITIONS
+Conditions
+
+OBJECTS_ADD_CONDITION
+Ajouter une condition
+
+OBJECTS_REMOVE_CONDITION
+Retirer cette condition
+
+OBJECTS_TRAIT_HOMEWORLD
+Est un monde natal
+
+OBJECTS_TRAIT_CAPITAL
+Est une capitale
+
+OBJECTS_TRAIT_ARMED
+Est armé
+
+OBJECTS_TRAIT_COLONIZE
+Peut coloniser
+
+OBJECTS_OP_AT_LEAST
+au moins
+
+OBJECTS_OP_AT_MOST
+au plus
+
+OBJECTS_OP_EQUAL
+égal à
+
+OBJECTS_OP_IS
+est
+
+OBJECTS_OP_CONTAINS
+contient
+
+OBJECTS_OP_NOT
+n'est pas
+
+OBJECTS_OP_TRUE
+oui
+
+OBJECTS_OP_FALSE
+non
+
+OBJECTS_VISIBILITY
+Visibilité
+
+OBJECTS_VIS_VISIBLE
+Visible maintenant
+
+OBJECTS_VIS_SEEN
+Déjà vu
+
+OBJECTS_VIS_DESTROYED
+Détruit
+
+OBJECTS_EXPAND_ALL
+Tout déplier
+
+OBJECTS_COLLAPSE_ALL
+Tout replier
+
+OBJECTS_NESTED_PLANETS
+Système › planète › structure
+
+OBJECTS_NESTED_FLEETS
+Flotte › astronef
+
+OBJECTS_SET_FOCUS
+Régler le focus des %1% sélectionnées
+
+OBJECTS_QUEUE_AT
+Ajouter à la file de %1% sélectionnées
+
+OBJECTS_QUEUED
+Ajouté à la file sur %1% planètes.
+
+OBJECTS_FOCUS_SOME
+Focus réglé sur %1% des %2% planètes ; les autres ne peuvent pas le prendre.
+
+FOCUS_UNAVAILABLE
+Ce focus n'est plus disponible ici. La planète le garde jusqu'à ce que vous en choisissiez un autre ; elle ne pourra alors plus y revenir.
+
+OBJECTS_QUEUED_ONE
+Ajouté à la file sur 1 planète.
+
+PRODUCTION_FILTER_UNAVAILABLE
+Indisponibles
+
+PRODUCTION_GROUP_POINTS
+Groupe d'approvisionnement : %1% PP, %2% PP dépensés
+
+PRODUCTION_TIP_COST
+Coût : %1% PP (%2% PP par tour)
+
+PRODUCTION_TIP_MIN_TURNS
+Prend au moins %1% tours
+
+PRODUCTION_TIP_MIN_TURNS_ONE
+Prend au moins 1 tour
+
+PRODUCTION_TIP_ALLOCATED
+Reçoit %1% PP ce tour
+
+PRODUCTION_TIP_UNAVAILABLE
+Ne peut pas être construit ici :
+
+RESEARCH_STATUS_COMPLETE
+Acquise
+
+RESEARCH_STATUS_RESEARCHABLE
+Peut être recherchée
+
+RESEARCH_STATUS_PARTIAL
+Une partie des prérequis acquise
+
+RESEARCH_STATUS_UNRESEARCHABLE
+Prérequis manquants
+
+RESEARCH_STATUS_FILTER
+Statut
+
+RESEARCH_MORE_CATEGORIES
+Afficher plus de catégories à la fois
+
+RESEARCH_SORT
+Trier les technologies
+
+RESEARCH_SORT_COST
+Les moins chères d'abord
+
+RESEARCH_SORT_NAME
+Par nom
+
+RESEARCH_SORT_TURNS
+Les plus rapides d'abord
+
+RESEARCH_SORT_CATEGORY
+Par catégorie
+
+RESEARCH_ZOOM_OUT
+Dézoomer
+
+RESEARCH_ZOOM_FIT
+Voir tout l'arbre
+
+RESEARCH_ZOOM_IN
+Zoomer
+
+RESEARCH_TIP_NEEDS
+Exige :
+
+RESEARCH_TIP_UNLOCKS
+Débloque :
+
+RESEARCH_TIP_KEYS
+Double-clic pour ajouter à la file ; Maj+clic ou Maj+double-clic pour ajouter en tête.
+
+DESIGNER_PP
+PP
+
+DESIGNER_CAPACITY
+capacité
+
+DESIGNER_MOUNTS
+Se place en : %1%
+
+DESIGNER_REDUNDANT_TIP
+Afficher les équipements qu'un autre disponible surpasse sans coûter plus
+
+DESIGNER_PART_CLASSES
+Classes
+
+DESIGNER_NO_PARTS
+Aucun équipement ne correspond aux filtres.
+
+DESIGNER_CANT_BUILD
+pas encore constructible
+
+DESIGNER_FILL_SLOTS
+Remplir toutes les niches libres possibles
+
+DESIGNER_UNMARK_OBSOLETE
+N'est plus obsolète
+
+DESIGNER_NAME_SPACES
+Un nom de modèle ne peut ni commencer ni finir par une espace.
+
+DESIGNER_NAME_CHARS
+Un nom de modèle ne peut pas contenir « %1% ».
+
+DESIGNER_DESCRIPTION_HINT
+À quoi sert ce modèle (facultatif)
+
+DESIGNER_NOT_YET_AVAILABLE
+Pas encore constructible : %1% indisponible.
+
+DESIGNER_UPDATED
+« %1% » mis à jour.
+
+DESIGNER_TOO_MANY_PARTS
+Plus d'équipements que de niches dans la coque.
+
+DESIGNER_WRONG_SLOT
+%1% ne va pas dans la niche où il est placé.
+
+PEDIA_SHOW_ON_MAP
+Montrer sur la carte
+
+PEDIA_REQUIREMENTS
+Où cela peut être construit
+
+PEDIA_IN_TEXT
+dans le texte
+
+PEDIA_LINKS_LEADS_TO
+Mène à
+
+PEDIA_LINKS_UNLOCKED_BY
+Débloqué par
+
+PEDIA_LINKS_EXCLUSIONS
+Exclut
+
+PEDIA_LINKS_HULL
+Coque
+
+PEDIA_LINKS_PARTS
+Équipements
+
+PEDIA_LINKS_LIKED_BY
+Aimé par
+
+PEDIA_LINKS_DISLIKED_BY
+Détesté par
+
+PEDIA_LINKS_POLICIES
+Politiques
+
+PEDIA_LINKS_PLANETS
+Planètes
+
+PEDIA_KIND_METERTYPE
+Indicateurs
+
+PEDIA_KIND_EMPIRE
+Empires
+
+PEDIA_KIND_SHIPDESIGN
+Modèles d'astronefs
+
+PEDIA_KIND_PLANET
+Planète
+
+PEDIA_KIND_SYSTEM
+Système
+
+PEDIA_KIND_FLEET
+Flotte
+
+PEDIA_KIND_SHIP
+Astronef
+
+PEDIA_KIND_BUILDING
+Structure
+
+PEDIA_FACT_PLANET_TYPE
+Type
+
+PEDIA_FACT_PLANET_SIZE
+Taille
+
+PEDIA_FACT_STAR
+Étoile
+
+PEDIA_FACT_ATTACK
+Attaque
+
+PEDIA_FACT_SHIELDS
+Boucliers
+
+PEDIA_FACT_DETECTION
+Détection
+
+PEDIA_FACT_STEALTH
+Furtivité
+
+PEDIA_FACT_AVAILABLE
+Constructible
+
+PEDIA_FACT_PLANETS
+Planètes
+
+PEDIA_FACT_TECHS
+Technologies acquises
+
+PEDIA_SPECIES
+Espèce
+
+PEDIA_DESIGN
+Modèle
+
+PEDIA_FLEET
+Flotte
+
+PEDIA_PLANET
+Planète
+
+PEDIA_SYSTEM
+Système
+
+PEDIA_OWNER
+Propriétaire
+
+PEDIA_PLAYER
+Joueur
+
+SAVES_SORT
+Trier les sauvegardes
+
+SAVES_SORT_NEWEST
+Les plus récentes d'abord
+
+SAVES_SORT_OLDEST
+Les plus anciennes d'abord
+
+SAVES_SORT_TURN
+Tour le plus avancé d'abord
+
+SAVES_SORT_EMPIRE
+Par empire
+
+SAVES_SORT_FILE
+Par nom de fichier
+
+SAVES_SORT_SYSTEMS
+Plus grande galaxie d'abord
+
+SAVES_GALAXY
+%1% systèmes · %2% · %3% empires (%4% humains)
+
+SAVES_PLAYER
+Joueur
+
+SAVES_VERSION
+Version
+
+EMPIRES_SUMMARY_SHIPS
+Astronefs connus
+
+EMPIRES_SUMMARY_PLANETS
+Planètes connues
+
+EMPIRES_SUMMARY_INDUSTRY
+Industrie des planètes connues
+
+EMPIRES_SUMMARY_RESEARCH
+Recherche des planètes connues
+
+EMPIRES_SUMMARY_INFLUENCE
+Influence des planètes connues
+
+EMPIRES_SUMMARY_DETECTION
+Capacité de détection : à portée, il voit les objets dont la furtivité ne la dépasse pas.
+
+EMPIRES_HUMAN_PLAYER
+Joueur humain
+
+EMPIRES_WON
+A gagné la partie
+
+EMPIRES_ELIMINATED
+Éliminé
+
+PRODUCTION_NEXT_AND_DONE
+prochain : %1%, tous : %2%
+
+PRODUCTION_DRAWN
+%1% PP tirés du stock ce tour
+
+PRODUCTION_WASTED
+%1% PP gaspillés
+
+RESEARCH_WASTED
+%1% PR inutilisés ce tour : ajoutez des recherches à la file
+
+PLANET_REFUSED_NO_COLONY_SHIP
+Aucun astronef ici ne peut coloniser cette planète.
+
+PLANET_REFUSED_COLONIZE
+Cette planète ne peut pas être colonisée maintenant.
+
+PLANET_REFUSED_NO_TROOPS
+Aucun transport de troupes ici ne peut débarquer.
+
+PLANET_INVADE_DETAIL
+Transports qui débarquent : %1%, avec %2% troupes contre %3% défenseurs. Les astronefs qui débarquent sont consommés.
+
+PLANET_INVADE_TOO_FEW
+Pas assez pour prendre la planète : il faut débarquer plus de troupes qu'il n'y en a en défense.
+
+PLANET_REFUSED_HIDDEN
+Votre empire ne détecte pas assez bien cette planète : sa furtivité dépasse votre capacité de détection, ou aucun de vos détecteurs n'est à portée.
+
+PLANET_BOMBARD_DETAIL
+Astronefs qui bombardent : %1%. Ils continuent à chaque tour jusqu'à annulation ou départ.
+
+PLANET_REFUSED_SHIELDED
+Ses boucliers sont actifs : abattez-les avant de débarquer.
+
+PLANET_REFUSED_INVADE
+Les troupes ne peuvent pas débarquer maintenant.
+
+PLANET_REFUSED_ANNEX_IP
+Pas assez d'influence pour l'annexer ce tour.
+
+PLANET_REFUSED_ANNEX
+Ses habitants ne veulent pas rejoindre votre empire maintenant.
+
+PLANET_REFUSED_NO_BOMBARD_SHIPS
+Aucun astronef ici ne peut bombarder cette planète.
+
+FLEET_SCRAP_PICK_SHIPS
+Cochez d'abord les astronefs à mettre au rebut.
+
+FLEET_SCRAP_NEEDS_SYSTEM
+Les astronefs sont mis au rebut dans un système, pas en route.
+
+PRODUCTION_ENQUEUE_REFUSED
+%1% ne peut pas être construit à %2% maintenant. Choisissez un autre lieu sous « Construire à », ou voyez sous Indisponibles ce qui manque.
+
+PRODUCTION_REFUSED
+Ce changement n'a pas été accepté ; la file reste inchangée.
+
+ORDER_REFUSED_RENAME
+Ce nom ne peut pas être utilisé.
+
+ORDER_REFUSED_STANCE
+La posture ne peut pas être changée maintenant.
+
+ORDER_REFUSED_SPLIT
+Ces astronefs ne peuvent pas former une nouvelle flotte ici.
+
+ORDER_REFUSED_MERGE
+Ces flottes ne sont pas au même endroit.
+
+ORDER_REFUSED_SCRAP
+Certains astronefs ne peuvent pas être mis au rebut ici.
+
+MAP_MOVE_NEEDS_OWN_FLEET
+Cette flotte n'est pas à vous : choisissez une de vos flottes pour la déplacer.
+
+MP_READY_RESET
+Vous n'êtes plus marqué prêt : les réglages ont changé. Vérifiez-les et appuyez de nouveau sur Prêt.
+
+MP_STARTING
+Démarrage…
+
+MP_NEEDS_HUMAN_PLAYER
+Il faut au moins un joueur avec un empire (observateurs et modérateurs ne comptent pas).
+
+PRODUCTION_LOCATION_SEARCH
+Planète…
+
+PRODUCTION_FILTER_STOCKPILE
+Projets
+
+RESEARCH_TIP_QUEUED
+Dans la file : %1%% accompli · %2% PR ce tour (au plus %3% par tour) · %4%
+
+FLEETS_STANCE_SET
+%1% flottes réglées sur %2%.
+
+FLEETS_EXPLORING
+En exploration.
+
+FLEETS_EXPLORE
+Explorer
+
+EMPIRES_NOT_KNOWN
+Inconnu : aucun de ses astronefs ni aucune de ses planètes n'a été vu.
+
+MODERATOR_FOLD
+Replier ou déplier les outils
+
+RESEARCH_ADD_TOP
+Ajouter en tête de la file
+
+PRODUCTION_ADD_ANYWAY
+Ajouter quand même
+
+PRODUCTION_ADD_ANYWAY_TIP
+Ne peut pas être construit ici maintenant ; il attend dans la file, sans recevoir de points, jusqu'à ce que ce soit possible.
+
+PRODUCTION_TIP_DESIGN
+'''Coque : %1%
+Équipements : %2%'''
+
+FLEET_PANEL_NEXT_SYSTEM
+prochain système : %1%
+
+MESSAGES_ZOOM_NOT_FOUND
+Rien de connu ne s'appelle %1%.
+
+PEDIA_KIND_MONSTERDESIGN
+Monstres
+
+CHAT_NO_MESSAGES
+Aucun message.
+
+OPTIONS_SECTION_GENERAL
+Général
+
+GAME_MENU_SAVE_WAIT
+La sauvegarde attend que le tour soit traité et que les joueurs IA aient fini le leur.
+
+MP_ALONE
+Vous êtes le seul empire : ajoutez des IA ou attendez d'autres joueurs, sinon la partie est gagnée dès le début.
+
+OPTIONS_LANGUAGE_NAME
+Langue
+
+OPTIONS_LANGUAGE_CHANGED
+Langue changée. Les écrans ouverts désormais l'utilisent ; redémarrez le jeu pour la voir partout.
+
+GSETUP_UNNAMED
+Empire sans nom
+
+GSETUP_NEEDS_NAMES
+Saisissez d'abord un nom de joueur et un nom d'empire (étape Empire).
+
+GSETUP_SEED_TIP
+La même graine et les mêmes réglages donnent la même galaxie. Laissez vide pour une graine au hasard.
+
+GSETUP_RANDOMIZE_SEED
+Tirer une nouvelle graine au hasard
+
+PRODUCTION_MOVE_TOP
+Mettre en tête
+
+PRODUCTION_MOVE_BOTTOM
+Mettre en queue
+
+PRODUCTION_DUPLICATE
+Dupliquer
+
+PRODUCTION_SPLIT_INCOMPLETE
+Séparer les lots non commencés
+
+PRODUCTION_RALLY
+Rallier les astronefs à %1%
+
+PRODUCTION_RALLY_CLEAR
+Ne plus rallier les astronefs
+
+PRODUCTION_RALLY_TO
+les astronefs se rallient à %1%
+
+PRODUCTION_SHOW_LOCATION
+Montrer le lieu de construction
+
+PRODUCTION_ITEM_MENU
+Autres actions pour cet élément
+
+PRODUCTION_BLOCKSIZE
+Astronefs par lot : chaque lot est construit ensemble et terminé au même tour
+
+PRODUCTION_REMOVED_THIS_TURN
+Retirés ce tour
+
+PRODUCTION_RESTORE
+Rétablir
+
+QUEUE_ADD_TOP_TIP
+Maj+clic pour ajouter en tête de la file
+
+RESEARCH_PAUSE
+Suspendre la recherche de cette technologie ; elle garde sa place dans la file
+
+RESEARCH_RESUME
+Reprendre la recherche de cette technologie
+
+PRODUCTION_NEVER
+Jamais
+
+PRODUCTION_EMPTY_QUEUE
+La file est vide. Ajoutez des éléments depuis la liste de droite.
+
+PRODUCTION_NOTHING_BUILDABLE
+Rien de correspondant ne peut être construit ici.
+
+PRODUCTION_NO_SHIPS_HERE
+Aucun astronef ne peut être construit ici : il faut un chantier spatial sur une planète peuplée.
+
+PRODUCTION_BUILD_AT
+Construire à %1%
+
+PRODUCTION_ITEM_COST
+%1% PP · %2%
+
+PRODUCTION_QUEUE_DETAIL
+À %1% · %2% PP ce tour
+
+PRODUCTION_QUANTITY
+Quantité
+
+PRODUCTION_PAUSE
+Suspendre : ne reçoit plus de PP jusqu'à la reprise
+
+PRODUCTION_RESUME
+Reprendre
+
+PRODUCTION_PAUSED
+suspendu
+
+PRODUCTION_STOCKPILE_USE
+Autoriser cet élément à puiser des PP dans le stock impérial
+
+PRODUCTION_STOCKPILE
+Stock impérial : %1% PP · jusqu'à %2% PP par tour · %3% au prochain tour
+
+PRODUCTION_STOCKPILE_TIP
+Les PP non dépensés vont au stock impérial ; les éléments autorisés y puisent jusqu'à la limite d'extraction de chaque tour.
+
+PRODUCTION_MOVE_UP
+Monter
+
+PRODUCTION_MOVE_DOWN
+Descendre
+
+PRODUCTION_REMOVE
+Retirer de la file
+
+RESEARCH_POINTS
+%1% / %2% PR
+
+RESEARCH_FILTER_RESEARCHABLE
+Disponibles
+
+RESEARCH_FILTER_OPEN
+Non acquises
+
+RESEARCH_FILTER_COMPLETE
+Acquises
+
+RESEARCH_EMPTY_QUEUE
+La file est vide. Ajoutez des technologies depuis la liste de droite.
+
+RESEARCH_ALL_DONE
+Toutes les technologies ont été découvertes.
+
+RESEARCH_NOTHING_MATCHES
+Aucune technologie ne correspond.
+
+RESEARCH_QUEUE_DETAIL
+%1% · %2% PR ce tour
+
+RESEARCH_VIEW_LIST
+Liste
+
+RESEARCH_VIEW_TREE
+Arbre
+
+RESEARCH_TREE_HINT
+Glissez pour déplacer, molette pour zoomer. Cliquez sur une technologie pour ses détails et sa chaîne ; double-cliquez pour l'ajouter à la file.
+
+RESEARCH_ITEM_COST
+%1% PR · %2% · %3%
+
+RESEARCH_CARD_COST
+%1% PR · %2%
+
+RESEARCH_DONE_ON_TURN
+Acquise au tour %1%
+
+RESEARCH_NEEDS_PREREQS
+ajoute les prérequis
+
+RESEARCH_ADD_WITH_PREREQS
+Ajouter avec les prérequis
+
+RESEARCH_ADD_WITH_PREREQS_TIP
+Ajoute d'abord les prérequis manquants, puis cette technologie.
+
+RESEARCH_QUEUED
+Dans la file
+
+GOVERNMENT_TAB
+Gouvernement
+
+GOVERNMENT_INFLUENCE
+%1% PI · les adoptions de ce tour coûtent %2% PI
+
+GOVERNMENT_NO_SLOTS
+Aucun emplacement de politique.
+
+GOVERNMENT_EMPTY_SLOT
+Emplacement libre
+
+GOVERNMENT_REVERT_NOTHING
+Aucun changement de politique à annuler ce tour.
+
+GOVERNMENT_REVERT_TIP
+Annuler les changements de politique de ce tour.
+
+SAVES_PICK_ONE
+Choisissez d'abord une partie sauvegardée dans la liste.
+
+SAVES_NEED_NAME
+Saisissez d'abord un nom pour la sauvegarde.
+
+GOVERNMENT_EMPTY_SLOT_TIP
+Glissez ici une politique de cette catégorie, ou utilisez son bouton Adopter.
+
+PRODUCTION_CONFIRM_DESTRUCTIVE
+%1% à %2% peut vider des planètes de leurs habitants, ou détruire astronefs et planètes. Lisez d'abord son article. L'ajouter à la file ?
+
+GOVERNMENT_UPKEEP
+%1% PI pour adopter
+
+GOVERNMENT_REVOKE
+Abandonner cette politique
+
+GOVERNMENT_POLICY_DETAIL
+%1% PI pour adopter · %2%
+
+GOVERNMENT_ADOPT
+Adopter
+
+GOVERNMENT_NO_FREE_SLOT
+aucun emplacement libre
+
+GOVERNMENT_BLOCKED
+prérequis manquants ou exclue
+
+GOVERNMENT_EXCLUDED_BY
+exclue par %1%
+
+GOVERNMENT_NEEDS
+exige d'abord %1%
+
+GOVERNMENT_NO_SLOT_YET
+pas encore d'emplacement pour elle
+
+GOVERNMENT_UNAFFORDABLE
+pas assez d'influence
+
+GOVERNMENT_NOTHING_MATCHES
+Aucune politique ne correspond.
+
+DESIGNER_TAB
+Conception
+
+DESIGNER_HULLS
+Coques
+
+DESIGNER_DESIGNS
+Vos modèles
+
+DESIGNER_KIND_EMPIRE
+Les vôtres
+
+DESIGNER_KIND_OBSOLETE
+Mis de côté
+
+DESIGNER_KIND_PREMADE
+Prédéfinis
+
+DESIGNER_KIND_MONSTER
+Monstres
+
+DESIGNER_KIND_SAVED
+Enregistrés
+
+DESIGNER_RENAME
+Renommer
+
+DESIGNER_ACTIONS
+Renommer, garder pour d'autres parties, mettre de côté ou supprimer
+
+DESIGNER_SAVE_TO_DISK
+Garder ce modèle pour d'autres parties
+
+DESIGNER_SAVED_TO_DISK
+%1% est gardé pour d'autres parties.
+
+DESIGNER_ADD_SAVED
+Ajouter ce modèle enregistré à votre empire
+
+DESIGNER_ADDED
+Fait déjà partie de vos modèles
+
+DESIGNER_NO_DESIGNS
+Aucun modèle ici.
+
+DESIGNER_OBSOLETE
+Mettre de côté : la production ne propose plus ce modèle
+
+DESIGNER_RESTORE
+Remettre en production
+
+DESIGNER_ADD_PREMADE
+Ajouter à vos modèles
+
+DESIGNER_DELETE
+Supprimer le modèle
+
+DESIGNER_DELETE_CONFIRM
+Supprimer le modèle %1% ? Les astronefs déjà construits le gardent.
+
+DESIGNER_COMPARED_WITH
+Changements par rapport à %1%
+
+DESIGNER_NAME
+Nom du modèle
+
+DESIGNER_CREATE
+Créer le modèle
+
+DESIGNER_INVALID
+Modèle pas encore valide : chaque équipement doit convenir à sa niche.
+
+DESIGNER_CREATED
+%1% créé. Il peut être construit depuis l'écran de production.
+
+DESIGNER_CREATED_LATER
+%1% créé. Il pourra être construit une fois sa coque et ses équipements découverts.
+
+DESIGNER_REFUSED
+Ce modèle n'a pas pu être créé. Le nom est-il déjà pris ?
+
+DESIGNER_NO_SLOT
+Aucune niche libre ne convient à cet équipement.
+
+DESIGNER_SLOT_HINT
+Choisissez une niche puis cliquez sur un équipement, ou cliquez sur un équipement pour remplir la première niche libre qui convient (Maj : toutes). Glissez les équipements sur les niches, de l'une à l'autre ou hors de la coque. Clic droit sur une niche, ou Suppr une fois choisie, pour la vider.
+
+DESIGNER_FITS
+Va dans la niche choisie
+
+DESIGNER_SLOT_EXTERNAL
+Externe
+
+DESIGNER_SLOT_INTERNAL
+Interne
+
+DESIGNER_SLOT_CORE
+Noyau
+
+DESIGNER_STAT_ATTACK
+Attaque
+
+DESIGNER_STAT_STRUCTURE
+Résistance
+
+DESIGNER_STAT_SHIELDS
+Boucliers
+
+DESIGNER_STAT_SPEED
+Vitesse
+
+DESIGNER_STAT_FUEL
+Carburant
+
+DESIGNER_STAT_DETECTION
+Détection
+
+DESIGNER_STAT_STEALTH
+Furtivité
+
+DESIGNER_STAT_COLONY
+Colons
+
+DESIGNER_STAT_TROOPS
+Troupes
+
+DESIGNER_STAT_COST
+Coût (PP)
+
+DESIGNER_STAT_TURNS
+Tours de construction
+
+PEDIA_SEARCH
+Chercher dans l'Encyclopédie…
+
+PEDIA_EMPTY
+Cherchez un sujet, ou suivez un lien depuis la carte, les événements du tour ou les écrans de recherche et de production.
+
+PEDIA_NO_RESULTS
+Aucun article trouvé.
+
+PEDIA_ALL_TOPICS
+Tous les sujets
+
+PEDIA_BACK
+Précédent
+
+PEDIA_FORWARD
+Suivant
+
+PEDIA_OPEN
+Ouvrir dans l'Encyclopédie
+
+PEDIA_LINKS_PREREQUISITES
+Exige
+
+PEDIA_LINKS_UNLOCKS
+Débloque
+
+PEDIA_LINKS_LIKES
+Aime
+
+PEDIA_LINKS_DISLIKES
+N'aime pas
+
+PEDIA_LINKS_HOMEWORLDS
+Mondes natals
+
+PEDIA_FACT_CATEGORY
+Catégorie
+
+PEDIA_FACT_COST
+Coût
+
+PEDIA_FACT_TIME
+Tours
+
+PEDIA_FACT_CAPACITY
+Capacité
+
+PEDIA_FACT_STRUCTURE
+Résistance
+
+PEDIA_FACT_SPEED
+Vitesse
+
+PEDIA_FACT_FUEL
+Carburant
+
+PEDIA_FACT_ADOPTION_COST
+Coût d'adoption
+
+PEDIA_KIND_TECH
+Technologie
+
+PEDIA_KIND_BUILDINGTYPE
+Structure
+
+PEDIA_KIND_SPECIES
+Espèce
+
+PEDIA_KIND_SPECIAL
+Particularité
+
+PEDIA_KIND_SHIPPART
+Équipement d'astronef
+
+PEDIA_KIND_SHIPHULL
+Coque d'astronef
+
+PEDIA_KIND_FIELDTYPE
+Champ
+
+PEDIA_KIND_POLICY
+Politique
+
+PEDIA_KIND_ENCYCLOPEDIA
+Article
+
 READINESS_REBELS_WINNING
 Les rebelles de %1% sont plus nombreux que sa garnison (%2% contre %3% troupes) : la planète sera perdue ce tour-ci.
 
 READINESS_REBELS
 Des rebelles combattent la garnison sur %1% de vos planètes (rebelles / troupes) : %2%.
+
+READINESS_INFLUENCE
+L'influence baisse de %1% par tour et sera épuisée dans %2% tours ; la stabilité de toutes les planètes baissera alors. Orientez une planète vers l'influence ou abandonnez une politique.
+
+READINESS_INFLUENCE_NEXT_TURN
+L'influence baisse de %1% par tour et sera épuisée au prochain tour ; la stabilité de toutes les planètes baissera alors. Orientez une planète vers l'influence ou abandonnez une politique.
+
+READINESS_INFLUENCE_GONE
+L'influence est épuisée et baisse encore de %1% par tour : la stabilité de toutes les planètes diminue. Orientez une planète vers l'influence ou abandonnez une politique.
+
+PANEL_CLOSE
+Fermer
+
+TITLE_NEW_GAME
+Nouvelle partie
+
+TITLE_NEW_GAME_HINT
+Choisissez votre empire et façonnez une galaxie, puis jouez.
+
+TITLE_QUICK_START_HINT
+Commencer aussitôt dans une nouvelle galaxie, avec vos derniers réglages.
+
+MAP_BTN_PEDIA_HINT
+Tout sur les espèces, les technologies, les structures, les astronefs et le fonctionnement du jeu.
+
+OPTIONS_TITLE_HINT
+Réglages d'interface, de son, de jeu et de clavier.
+
+TITLE_ABOUT_HINT
+Les auteurs de FreeOrion, sa vision et sa licence.
+
+TITLE_EXIT_HINT
+Fermer FreeOrion.
+
+TITLE_QUICK_START
+Départ rapide
+
+TITLE_EXIT
+Quitter
+
+TITLE_LOADING
+Chargement du contenu du jeu…
+
+TITLE_STARTING
+Démarrage de la partie…
+
+TITLE_BACK
+Retour
+
+TITLE_START_GAME
+Commencer la partie
+
+GSETUP_TAB_GALAXY
+Galaxie
+
+GSETUP_TAB_RULES
+Règles du jeu
+
+GSETUP_RULE_RESET
+Revenir à la valeur par défaut
+
+TITLE_LOADING_GAME
+Chargement de la partie…
+
+SAVES_EMPTY
+Aucune partie sauvegardée.
+
+SAVES_NAME
+Nom de la sauvegarde
+
+SAVES_SAVE
+Sauvegarder
+
+SAVES_LOAD
+Charger
+
+SAVES_SAVING
+Sauvegarde…
+
+SAVES_SAVED
+%1% sauvegardée.
+
+SAVES_FAILED
+La partie ne peut pas être sauvegardée maintenant.
+
+SAVES_LOAD_FAILED
+Cette sauvegarde n'a pas pu être chargée.
+
+SAVES_OVERWRITE
+Cette sauvegarde sera remplacée.
+
+SAVES_REPLACE
+Remplacer
+
+SAVES_REPLACE_CONFIRM
+Remplacer la sauvegarde %1% ? C'est irréversible.
+
+SAVES_TODAY
+aujourd'hui %1%
+
+SAVES_YESTERDAY
+hier %1%
+
+SAVES_AUTOSAVE
+Sauvegarde automatique
+
+SAVES_AUTOSAVES
+Sauvegardes automatiques
+
+SAVES_AUTOSAVES_TIP
+Afficher aussi les parties sauvegardées automatiquement à chaque tour
+
+SAVES_DELETE
+Supprimer
+
+SAVES_DELETE_CONFIRM
+Supprimer %1% ? C'est irréversible.
+
+SAVES_DELETED
+%1% supprimée.
+
+SAVES_DELETE_FAILED
+%1% n'a pas pu être supprimée.
+
+MENU_RESUME
+Reprendre
+
+MENU_QUIT_TO_TITLE
+Retour à l'écran titre
+
+MENU_CONFIRM_LEAVE
+Quitter cette partie ? Ce qui suit votre dernière sauvegarde sera perdu.
+
+MENU_LEAVING
+Sortie de la partie…
+
+GAME_ABORTED_TITLE
+La partie est terminée
+
+GAME_NOT_STARTED_TITLE
+La partie n'a pas pu démarrer
+
+SERVER_ERROR_TITLE
+Erreur du serveur
+
+GAME_OVER_VICTORY_TITLE
+Victoire
+
+GAME_OVER_VICTORY
+Votre empire a gagné la partie. Vous pouvez continuer à jouer.
+
+GAME_OVER_DEFEAT_TITLE
+Défaite
+
+GAME_OVER_DEFEAT
+Votre empire a été éliminé.
+
+GAME_OVER_SUMMARY
+Tour %1% · planètes : %2% · astronefs : %3% · population : %4%
+
+GAME_OVER_KEEP_PLAYING
+Continuer à jouer
+
+GAME_OVER_KEEP_WATCHING
+Continuer à regarder
+
+TOPBAR_MENU
+Menu (Échap)
+
+TOPBAR_INDUSTRY
+Industrie : %1% PP produits, %2% dépensés.
+
+TOPBAR_RESEARCH
+Recherche : %1% PR produits, %2% dépensés.
+
+TOPBAR_WASTED
+%1% ne sont pas dépensés ce tour.
+
+TOPBAR_INFLUENCE
+Influence : %1% PI en réserve, %2% au prochain tour.
+
+TOPBAR_INFLUENCE_DETAIL
+%1% PI de revenu ce tour, moins %2% PI pour adopter des politiques et annexer des planètes.
+
+TOPBAR_INFLUENCE_INCOME
+%1% PI de revenu ce tour.
+
+TOPBAR_STOCKPILE
+Stock impérial de PP.
+
+TOPBAR_POPULATION
+Population de vos planètes.
+
+TOPBAR_SHIPS
+Vos astronefs.
+
+TOPBAR_DETECTION
+Capacité de détection : à portée, vous voyez les objets dont la furtivité ne la dépasse pas.
+
+COMBAT_TAB
+Combat
+
+EMPIRES_TAB
+Empires
+
+EMPIRES_TITLE
+Empires et diplomatie
+
+EMPIRES_TAB_DIPLOMACY
+Diplomatie
+
+EMPIRES_TAB_STATISTICS
+Statistiques
+
+EMPIRES_NO_STATISTICS
+Aucune statistique enregistrée.
+
+CHART_TURN
+Tour %1%
+
+DIPLOMACY_YOU
+Votre empire
+
+DIPLOMACY_ELIMINATED
+Éliminé
+
+DIPLOMACY_STATUS_WAR
+En guerre
+
+DIPLOMACY_STATUS_PEACE
+En paix
+
+DIPLOMACY_STATUS_ALLIED
+Alliés
+
+DIPLOMACY_INCOMING_PEACE
+Propose la paix
+
+DIPLOMACY_INCOMING_ALLIES
+Propose une alliance
+
+DIPLOMACY_OUTGOING_PEACE
+Vous avez proposé la paix
+
+DIPLOMACY_OUTGOING_ALLIES
+Vous avez proposé une alliance
+
+DIPLOMACY_PROPOSE_PEACE
+Proposer la paix
+
+DIPLOMACY_ACCEPT_PEACE
+Accepter la paix
+
+DIPLOMACY_PROPOSE_ALLIANCE
+Proposer une alliance
+
+DIPLOMACY_ACCEPT_ALLIANCE
+Accepter l'alliance
+
+DIPLOMACY_REJECT
+Refuser
+
+DIPLOMACY_CANCEL
+Retirer la proposition
+
+DIPLOMACY_END_ALLIANCE
+Rompre l'alliance
+
+DIPLOMACY_DECLARE_WAR
+Déclarer la guerre
+
+DIPLOMACY_SENT
+Envoyé. Les autres empires répondent quand leur tour est traité.
+
+DIPLOMACY_REFUSED
+Les règles du jeu ne le permettent pas.
+
+DIPLOMACY_FORBIDDEN
+Les règles du jeu interdisent la diplomatie
+
+COMBAT_REPORTS_EMPTY
+Aucun combat à rapporter.
+
+COMBAT_REPORTS_FETCHING
+Récupération des rapports de combat…
+
+COMBAT_REPORT_AT
+Combat à %1%
+
+COMBAT_REPORT_LOSSES
+Vos pertes : %1%, celles des autres : %2%
+
+COMBAT_REPORT_LOST
+Pertes : %1% sur %2%
+
+COMBAT_REPORT_DAMAGE
+Dégâts infligés : %1%
+
+COMBAT_REPORT_DESTROYED
+Détruit
+
+COMBAT_REPORT_UNKNOWN_OBJECT
+Objet inconnu
+
+COMBAT_REPORT_SHOW_SHOTS
+Afficher chaque tir
+
+COMBAT_REPORT_NO_EVENTS
+Il ne s'est rien passé que votre empire ait pu voir.
+
+OBJECTS_PLANETS
+Planètes
+
+OBJECTS_FLEETS
+Flottes
+
+OBJECTS_SHIPS
+Astronefs
+
+OBJECTS_BUILDINGS
+Structures
+
+OBJECTS_SYSTEMS
+Systèmes
+
+OBJECTS_ONLY_MINE
+Les miens seulement
+
+OBJECTS_SEARCH
+Filtrer par nom…
+
+OBJECTS_COL_SIZE
+Taille
+
+OBJECTS_COL_COLONY_SHIPS
+Astronefs coloniaux
+
+OBJECTS_FILTER_TIP
+N'en montrer que certains
+
+OBJECTS_FILTER_ALL
+Tous
+
+OBJECTS_FILTER_POPULATED
+Peuplées
+
+OBJECTS_FILTER_OUTPOSTS
+Avant-postes
+
+OBJECTS_FILTER_MOVING
+En mouvement
+
+OBJECTS_FILTER_IDLE
+Inactives
+
+OBJECTS_FILTER_DAMAGED
+Endommagés
+
+OBJECTS_GROUP_TIP
+Groupe les lignes, avec des totaux par groupe. Clic droit sur un titre de colonne pour choisir les colonnes.
+
+OBJECTS_GROUP_NONE
+Sans groupes
+
+OBJECTS_GROUP_BY
+Par %1%
+
+OBJECTS_GROUP_UNKNOWN
+(aucun)
+
+OBJECTS_SHOW_ON_MAP
+Montrer sur la carte
+
+OBJECTS_PEDIA
+Encyclopédie : %1%
+
+OBJECTS_BUILD_HERE
+Construire ici
+
+OPTIONS_DB_UI_OBJECTS_COLUMNS
+Colonnes affichées dans la liste des objets, par rapport à celles par défaut
+
+OBJECTS_COUNT_ONE
+1 objet
+
+OBJECTS_COUNT
+%1% objets
+
+OBJECTS_EMPTY
+Rien à afficher.
+
+OBJECTS_ACTIVATE_HINT
+Double-cliquez sur une ligne pour la montrer sur la carte.
+
+OBJECTS_COL_LOCATION
+Lieu
+
+OBJECTS_COL_TYPE
+Type
+
+OBJECTS_COL_DESIGN
+Modèle
+
+OBJECTS_COL_FLEET
+Flotte
+
+OBJECTS_COL_SHIPS
+Astronefs
+
+OBJECTS_COL_DESTINATION
+Destination
+
+OBJECTS_COL_STANCE
+Posture
+
+OBJECTS_COL_ETA
+Arrivée
+
+OBJECTS_COL_PLANET
+Planète
+
+OBJECTS_COL_STAR
+Étoile
+
+OBJECTS_COL_PLANETS
+Planètes
+
+OBJECTS_COL_FLEETS
+Flottes
+
+SYSTEM_PANEL_PLANETS
+Planètes
+
+SYSTEM_PANEL_NO_PLANETS
+Aucune planète connue
+
+SYSTEM_PANEL_FLEETS
+%1% flottes ici, dont %2% à vous
+
+SYSTEM_PANEL_FLEETS_ONE
+1 flotte ici, dont %2% à vous
+
+SYSTEM_PANEL_FLEETS_UNSEEN
+Flottes détectées : %1%, à vous : %2%, invisibles : %3%
+
+SYSTEM_PANEL_FLEET_LINE
+%1% · %2% astronefs
+
+SYSTEM_PANEL_FLEET_LINE_ONE_SHIP
+%1% · 1 astronef
+
+SYSTEM_PANEL_FLEET_LAST_SEEN
+(tour %1%)
+
+SYSTEM_PANEL_FLEET_HIDDEN
+(non détectée)
+
+SYSTEM_PANEL_FLEET_HIDDEN_DESC
+Elle a combattu ici au début de ce tour, mais aucun de vos détecteurs ne la voit maintenant.
+
+SYSTEM_PANEL_FLEET_DESTINATION
+→ %1%
+
+SYSTEM_PANEL_MOVE_HINT
+Clic droit sur un système de la carte pour y envoyer la flotte sélectionnée.
+
+SYSTEM_PANEL_ORDER_REFUSED
+La flotte sélectionnée ne peut pas aller dans ce système.
+
+DESIGNER_EMPTY_SLOT
+1 niche est vide : le modèle peut tout de même être ajouté.
+
+DESIGNER_EMPTY_SLOTS
+%1% niches sont vides : le modèle peut tout de même être ajouté.
+
+EMPIRES_STRENGTH
+Force connue : %1%× la vôtre (industrie, astronefs et planètes vus)
+
+GSETUP_ROOM
+%1% systèmes · %2% empires · environ %3% systèmes chacun
+
+GSETUP_ROOM_ALONE
+%1% systèmes et aucun autre empire : la partie compte aussitôt comme gagnée, et la galaxie est à explorer librement.
+
+GSETUP_ROOM_CROWDED
+Serré : voisins proches, guerres précoces probables.
+
+GSETUP_ROOM_BALANCED
+Place équilibrée pour chaque empire.
+
+GSETUP_ROOM_SPACIOUS
+Spacieux : un début long et calme avant les premières rencontres.
+
+GSETUP_TAB_EMPIRE
+Empire
+
+GSETUP_NEXT
+Suivant
+
+COMBAT_OUTCOME_VICTORY
+Victoire
+
+COMBAT_OUTCOME_DEFEAT
+Défaite
+
+COMBAT_OUTCOME_BOTH
+Pertes des deux côtés
+
+COMBAT_OUTCOME_NONE
+Aucune perte
+
+EMPIRES_LOCATE
+Montrer sur la carte
+
+EMPIRES_LOCATE_CAPITAL
+Aller à la capitale de cet empire.
+
+EMPIRES_LOCATE_PLANET
+Aller à la planète de cet empire la plus proche de votre capitale (la sienne n'est pas connue).
+
+EMPIRES_LOCATE_FLEET
+Aller là où une flotte de cet empire a été vue pour la dernière fois (aucune de ses planètes n'est connue).
+
+EMPIRES_NOT_LOCATED
+Rien n'a encore été vu de cet empire : explorez plus loin ou étendez votre détection.
+
+SETTLE_TARGETS_TITLE
+Lieux où s'établir
+
+SETTLE_TARGETS_NONE
+Aucune planète libre connue n'est à portée de ces astronefs. Explorez plus loin ou recherchez des technologies de croissance.
+
+SETTLE_TARGETS_OUTPOST
+avant-poste
+
+SETTLE_TARGETS_POPULATION
+population %1%
+
+SETTLE_TARGETS_HERE
+ici
+
+SETTLE_TARGETS_SETTLE
+S'établir maintenant sur cette planète (l'ordre part avec la fin du tour).
+
+SETTLE_TARGETS_SEND
+Envoyer la flotte vers %1%. Une fois sur place, établissez-vous depuis le panneau du système.
+
+MOVE_PROBLEM_NO_ROUTE
+Aucune Voie spatiale connue n'y mène. Explorez d'abord les systèmes plus proches.
+
+MOVE_PROBLEM_IMMOBILE
+Cette flotte ne peut pas se déplacer : sa vitesse est de 0.
+
+MOVE_PROBLEM_FUEL
+Trop loin hors de l'approvisionnement pour le carburant de cette flotte : elle s'arrêtera là où il s'épuise.
+
+MOVE_PROBLEM_NO_ROUTE_SHORT
+Aucune route connue
+
+MOVE_PROBLEM_IMMOBILE_SHORT
+Ne peut pas bouger
+
+MOVE_PROBLEM_FUEL_SHORT
+Carburant insuffisant
+
+MOVE_PROBLEM_UNKNOWN
+Seules vos flottes peuvent être envoyées, et seulement vers des systèmes connus.
+
+AUTO_TURN_STOPPED
+Avance automatique des tours arrêtée : %1%
+
+AUTO_TURN_STOP_COMBAT
+vos forces ont livré bataille.
+
+AUTO_TURN_STOP_INVASION
+une bataille au sol a eu lieu sur une de vos planètes.
 
 SITREP_GROUND_BATTLE_ENEMY
 Sur %planet% : une bataille terrestre a eu lieu contre %empire%.
@@ -8117,6 +10796,9 @@ Flotte étrangère arrivée à destination
 
 SITREP_FLEET_BLOCKADED
 Dans %system% : la flotte %fleet% de %empire:blockaded% a été stoppée par un blocus de %empire:blockader%.
+
+SITREP_FLEET_BLOCKADED_BY_MONSTERS
+À %system% : la flotte %fleet% (%empire:blockaded%) a été arrêtée par des monstres.
 
 SITREP_FLEET_BLOCKADED_NEUTRAL
 Dans %system% : la flotte %fleet% a été stoppée par un blocus.
@@ -8648,13 +11330,13 @@ BEGINNER_HINT_09
 9: Un astronef [[predefinedshipdesign SD_COLONY_SHIP]] nécessite un délai de construction plus important qu'un astronef [[predefinedshipdesign SD_OUTPOST_SHIP]], mais ils rendent possible l'établissement de colonies sur des planètes au-delà de votre portée d'[[metertype METER_SUPPLY]].
 
 BEGINNER_HINT_10
-10: Lorsque qu'un système est sélectionné dans la [[encyclopedia MAP_WINDOW_ARTICLE_TITLE]], un clic-droit sur l'image d'une planète dans le panneau latéral donnera accès au rapport d'Habitabilité de la planète. Celui-ci vous indiquera quelle espèce au sein de votre empire sera en mesure de s'établir avec succès sur cette planète. Les nombres verts indiquent la [[metertype METER_POPULATION]] maximale atteignable si la planète est colonisée par cette espèce. Les nombres rouges signalent que l'espèce finirait par périr si elle tentait de coloniser cette planète.
+10: Sélectionnez une planète dans le panneau du système et ouvrez « Qui pourrait vivre ici ? ». Vous y verrez quelles espèces de votre empire peuvent s'établir avec succès sur cette planète. Les nombres verts indiquent la [[metertype METER_POPULATION]] maximale atteignable si la planète est colonisée par cette espèce. Les nombres rouges signalent que l'espèce finirait par périr si elle tentait de la coloniser.
 
 BEGINNER_HINT_11
 11: Les maximums de [[metertype METER_POPULATION]] atteignables sur une planète peuvent être augmentés via la recherche de diverses technologies de Croissance. Certaines Particularités peuvent également accroître la [[metertype METER_TARGET_POPULATION]] pour les espèces d'un métabolisme donné. Consultez l'article [[encyclopedia GROWTH_FOCUS_TITLE]] pour plus d'informations sur ces Particularités.
 
 BEGINNER_HINT_12
-12: Prêtez attention aux planètes dotées d'une [[encyclopedia ENC_SPECIAL]], ces dernières renferment parfois des ressources pouvant benéficier à l'ensemble de votre empire si celles-ci sont utilisées avec efficacité. Un clic-droit sur l'icône de la Particularité ouvrira l'article correspondant dans l'Encyclopédie.
+12: Prêtez attention aux planètes dotées d'une [[encyclopedia ENC_SPECIAL]], ces dernières renferment souvent des ressources pouvant bénéficier à l'ensemble de votre empire si celles-ci sont utilisées avec efficacité. Cliquez sur une Particularité dans les détails de la planète pour ouvrir son article dans l'Encyclopédie.
 
 BEGINNER_HINT_13
 13: Contrairement à la plupart des espèces, l'espèce [[species SP_EXOBOT]] est capable de coloniser les Ceintures d'Astéroïdes. Si de nombreuses Ceintures d'Astéroïdes se trouvent à proximité des planètes de votre empire, il serait judicieux de rechercher comment produire ces Exobots!
@@ -8678,10 +11360,10 @@ BEGINNER_HINT_19
 19: Une nouvelle colonie peut être établie sur un [[encyclopedia OUTPOSTS_TITLE]] en y construisant une structure 'Colonie' ou bien à l'aide d'un astronef [[predefinedshipdesign SD_COLONY_SHIP]]. La plupart des structures 'Colonie' requièrent une connection d'[[metertype METER_SUPPLY]] à une planète présentant un indicateur [[metertype METER_HAPPINESS]] d'au moins 5, et une [[metertype METER_POPULATION]] au moins égale à 3. Lorsqu'une nouvelle espèce est débloquée, par exemple via la recherche de la technologie [[tech PRO_EXOBOTS]], ce pré-requis ne s'applique pas pour leur structure 'Colonie'.
 
 BEGINNER_HINT_20
-20: Les Rapports de Situation spécifiques (tel celui-ci) peuvent être temporairement ignorés via un clic-droit sur leur icône, puis en sélectionnant une des options proposées. Les Rapports d'un certain type peuvent également être filtrés en utilisant le menu 'Filtres' de la Fenêtre 'Rapport de Situation'. Les astuces de jeu destinées aux débutants sont regroupées sous la dénomination [[encyclopedia BEGINNER_HINTS]] dans la liste de filtres.
+20: Un événement précis (tel celui-ci) peut être temporairement ignoré : faites un clic droit dessus et choisissez une des options. Les événements d'un certain type peuvent être masqués pour de bon avec le menu ☰ en haut de cette liste. Les astuces destinées aux débutants y sont regroupées sous le nom [[encyclopedia BEGINNER_HINTS]].
 
 BEGINNER_HINT_21
-21: Il est possible de définir une destination pour un astronef se trouvant encore dans la file d'attente de Production. Lorsque la Fenêtre Production est ouverte, cliquez sur le système de destination sur la carte galactique, puis effectuez un clic-droit sur l'astronef présent dans la file d'attente. Parmi la liste des options proposées, choisissez 'Rallier' suivi du nom du système sélectionné, vers lequel l'astronef se rendra automatiquement une fois sa construction terminée.
+21: Il est possible de définir une destination pour un astronef se trouvant encore dans la file de production. Sélectionnez le système de destination sur la carte, puis ouvrez Production et choisissez l'entrée de ralliement dans le menu ⋯ de l'astronef. Il s'y rendra de lui-même une fois construit.
 
 BEGINNER_HINT_22
 22: Lorsqu'un système est sélectionné, le raccourci clavier ALT-C permet d'afficher un cercle d'échelle de distance pour le système en question. Selon le niveau de zoom, le diamètre du cercle correspond à la distance indiquée par la barre d'échelle située en haut à gauche de la carte galactique.
@@ -10590,6 +13272,9 @@ Augmente la furtivité planétaire
 FOCUS_BIOTERROR
 Bioterrorisme
 
+FOCUS_BIOTERROR_DESC
+Réduit de 4 la population projetée des planètes ennemies à 4 sauts au plus, sauf si leur empire possède une Banque de génomes
+
 # Focus types
 FOCUS_STARGATE_SEND
 Envoi Stargate
@@ -10608,9 +13293,15 @@ Active le Stargate de réception d'astronefs envoyés depuis un autre système d
 FOCUS_PLANET_DRIVE
 Navigation Planétaire
 
+FOCUS_PLANET_DRIVE_DESC
+Déplace la planète vers le système adjacent doté d'une Balise planétaire, au prix de la moitié de sa population
+
 # Focus types
 FOCUS_DISTORTION
 Distortion Spatiale
+
+FOCUS_DISTORTION_DESC
+Repousse les astronefs ennemis en route vers ce système le long de la Voie spatiale par laquelle ils arrivent
 
 # Focus types
 FOCUS_PROTECTION  # translated
