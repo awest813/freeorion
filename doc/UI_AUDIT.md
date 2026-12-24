@@ -493,7 +493,7 @@ A third driver played in German and in Russian. On the title, setup, map, panels
 
 Checked and left:
 - **Longer German and Russian text** fits: the setup, readiness dialog, panels, screens and options pages show no overlap, and cut text ends in an ellipsis.
-- **Translations are missing.** Of the 1035 strings the client uses, 821 have no German entry, 677 no Russian, 692 no French and 843 no Spanish. They show in English, so these screens mix two languages. (French, Russian and Spanish done since: see the last section.)
+- **Translations are missing.** Of the 1035 strings the client uses, 821 have no German entry, 677 no Russian, 692 no French and 843 no Spanish. They show in English, so these screens mix two languages. (All four done since: see the last sections.)
 
 ## Designing, ordering and reloading
 
@@ -1305,7 +1305,8 @@ from parts. Now they are all there, except a few names that are the same in ever
   beginner hints (fr, ru, es), system blockade, stability and influence (fr, ru).
 - The translations were not written or reviewed by native speakers. Corrections are welcome.
 - Not translated: about 1580 texts of the game's content in Spanish (see the next section), 140 in
-  French and 90 in Russian, and German, where some 930 of this client's texts are missing.
+  French and 90 in Russian, and German, where some 930 of this client's texts were missing (done since: see the last
+  section).
 
 The longer words showed faults in the layout, seen at 1280x800:
 
@@ -1336,3 +1337,23 @@ text and tooltip that was in English, cut off or outside the 1280x800 window.
 Also translated: 56 more texts in French and 44 in Russian. In the last Spanish game, no English was
 left on the screens visited. What is still in English in Spanish are mostly long descriptions of species,
 technologies, buildings and hulls, encyclopedia articles, and names that stay as they are.
+
+## German
+
+About 960 of the texts that the client names directly were missing in German, more than in the other
+three languages. 2078 texts are added, long guides, policies, meter articles, turn events, hints and
+combat log included. A script compared each with the English, and `st-tool.py check` finds every
+reference. Two German games of 25 turns then visited every screen at the start and the end.
+
+| Found | Fix |
+|-------|-----|
+| Stability was called "Gesundheit" (health). | "Stabilität". |
+| Reports of an arriving fleet left out how many ships it has, and some the owner. | They have both, as in English. |
+| Eleven names of technologies and hulls, and one title, were in English or misspelt. | Translated. |
+| Production and Research share the button that adds to the queue, so a word for "build" would be wrong in Research. | "Einreihen" (queue). |
+| In every language, the names in the policy and production lists touched the top edge of their cards. | The policy text is centred, and the production name has a margin above it. |
+
+In the last game, no English was left on the screens visited, and nothing ran off the window. Long
+names in lists end in an ellipsis. About 1680 texts of the game's content are still in English: mostly
+long descriptions of species, technologies, buildings and hulls, and names that stay as they are. The
+translation was not reviewed by a native speaker.

@@ -376,6 +376,7 @@ func _policy_row(policy: Dictionary) -> Control:
 	var text := VBoxContainer.new()
 	text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	text.add_theme_constant_override("separation", 0)
+	text.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_child(text)
 	var title := ScreenKit.label(tr(policy_name))
 	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS

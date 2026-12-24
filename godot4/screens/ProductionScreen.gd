@@ -633,6 +633,12 @@ func _catalog_row(item: Dictionary) -> Control:
 	text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	text.add_theme_constant_override("separation", 0)
 	row.add_child(text)
+	# Off the card's top edge, as the buttons' own margin keeps the line below
+	# off the bottom one.
+	var headroom := Control.new()
+	headroom.custom_minimum_size.y = FOUi.tokens.space_1
+	headroom.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	text.add_child(headroom)
 	var item_name := ScreenKit.label(_display_name(item))
 	item_name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	text.add_child(item_name)
