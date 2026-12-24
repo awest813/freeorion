@@ -778,11 +778,12 @@ func open_row_menu(row: Dictionary) -> PopupMenu:
 	var foci: PackedStringArray = []
 	var items: Array = []
 	if not planets.is_empty():
-		foci = source.focus_options(planets[0])
+		foci = _focus_options(planets)
 		items = source.buildable(planets[0])
 		var foci_menu := PopupMenu.new()
 		for i in foci.size():
 			foci_menu.add_item(tr(foci[i]), FOCUS_MENU_BASE + i)
+			foci_menu.set_item_tooltip(i, SystemPanel.focus_effect(foci[i]))
 		foci_menu.id_pressed.connect(func(id): _menu_id(id, row, article, foci, items, planets))
 		if foci.size() > 0:
 			menu.add_submenu_node_item(
@@ -831,9 +832,17 @@ func _menu_id(
 		_info.text = tr(key).replace("%1%", str(planets.size()))
 		return
 	if id >= FOCUS_MENU_BASE:
+		var focus: String = foci[id - FOCUS_MENU_BASE]
+		var able := 0
 		for planet_id in planets:
-			source.set_focus(planet_id, foci[id - FOCUS_MENU_BASE])
+			if focus in source.focus_options(planet_id):
+				source.set_focus(planet_id, focus)
+				able += 1
 		refresh()
+		if able < planets.size():
+			_info.text = (tr("OBJECTS_FOCUS_SOME").replace("%1%", str(able)).replace(
+				"%2%", str(planets.size())
+			))
 		return
 	match id:
 		ACTION_MAP:
@@ -843,6 +852,16 @@ func _menu_id(
 			link_activated.emit(article[0], article[1])
 		ACTION_BUILD:
 			production_requested.emit(row["id"])
+
+
+# The foci that any of \a planets can take.
+func _focus_options(planets: PackedInt32Array) -> PackedStringArray:
+	var foci: PackedStringArray = []
+	for planet_id in planets:
+		for focus in source.focus_options(planet_id):
+			if focus not in foci:
+				foci.push_back(focus)
+	return foci
 
 
 func _item_name(item: Dictionary) -> String:

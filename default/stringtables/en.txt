@@ -3474,6 +3474,12 @@ Queue at %1% selected
 OBJECTS_QUEUED
 Queued at %1% planets.
 
+OBJECTS_FOCUS_SOME
+Focus set on %1% of %2% planets; the others can't take it.
+
+FOCUS_UNAVAILABLE
+This focus is no longer available here. The planet keeps it until you choose another; then it can't go back.
+
 OBJECTS_QUEUED_ONE
 Queued at 1 planet.
 
@@ -9532,7 +9538,7 @@ Focus
 FOCUS_TEXT
 '''Each planet has a focus setting, dictating what the inhabitants will put more effort toward, such as [[metertype METER_INDUSTRY]] or [[metertype METER_RESEARCH]]. Not all areas of focus are always available. They may be restricted because the species can not focus on that area, the technology is not yet known, or other factors such as the availability of a [[encyclopedia ENC_SPECIAL]].
 
-The focus of a planet may grant it bonuses or enable effects. A small penalty applies when changing a planets focus, which will diminish over time.
+The focus of a planet may grant it bonuses or enable effects. When the focus is changed, the output the planet no longer focuses on falls by 2 or more at once and then turn by turn, while the new one rises by at most 1 per turn: changing back and forth costs output.
 
 A planet will default to the inhabiting species' default focus if it has one, otherwise it will default to [[metertype METER_INDUSTRY]].'''
 

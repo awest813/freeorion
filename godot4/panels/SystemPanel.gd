@@ -740,19 +740,28 @@ func _focus_picker(planet_id: int, focus: Dictionary) -> OptionButton:
 		var icon: Texture2D = FOArt.icon(icons[i]) if i < icons.size() else null
 		if icon:
 			picker.set_item_icon(i, icon)
-		var does := _focus_effect(options[i])
+		var does := focus_effect(options[i])
 		picker.set_item_tooltip(i, does)
 		if options[i] == focus.get("current", ""):
 			picker.select(i)
 			if not does.is_empty():
 				picker.tooltip_text += "\n\n" + does
+	# Kept from before, but no longer on offer (a policy, a lost building):
+	# without its own entry, the first option would look chosen.
+	var current: String = focus.get("current", "")
+	if not current.is_empty() and current not in options:
+		picker.add_item(tr(current))
+		picker.set_item_disabled(options.size(), true)
+		picker.select(options.size())
+		picker.set_item_tooltip(options.size(), tr("FOCUS_UNAVAILABLE"))
+		picker.tooltip_text += "\n\n" + tr("FOCUS_UNAVAILABLE")
 	picker.add_theme_constant_override("icon_max_width", FOUi.tokens.icon_small)
 	picker.item_selected.connect(func(index: int): focus_requested.emit(planet_id, options[index]))
 	return picker
 
 
-# What a focus does, in a line; "" when the game's texts don't say.
-static func _focus_effect(focus: String) -> String:
+## What \a focus does, in a line; "" when the game's texts don't say.
+static func focus_effect(focus: String) -> String:
 	var key := focus + "_DESC"
 	var text := _tr(key)
 	return "" if text == key else FORichText.plain_text(text)

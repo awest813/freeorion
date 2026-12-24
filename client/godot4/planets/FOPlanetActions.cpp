@@ -466,7 +466,9 @@ namespace {
         }
         result["options"] = options;
         result["icons"] = icons;
-        result["state"] = options.size() > 1 ? "available" : "";
+        // The current focus may have become unavailable: then even one option is a choice.
+        const bool choice = options.size() > 1 || (options.size() == 1 && options[0] != ToGodot(planet.Focus()));
+        result["state"] = choice ? "available" : "";
         return result;
     }
 }

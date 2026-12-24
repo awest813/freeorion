@@ -106,6 +106,16 @@ func test_focus_and_queue_on_selected_planets():
 	)
 	assert_eq(fake.focus_calls.size(), own.size())
 	assert_eq(fake.focus_calls[0][1], "FOCUS_RESEARCH")
+	fake.no_research_id = own[0]
+	var foci := screen._focus_options(PackedInt32Array(own))
+	assert_has(Array(foci), "FOCUS_RESEARCH", "Offered when any of them can take it")
+	assert_has(Array(foci), "FOCUS_INFLUENCE")
+	fake.focus_calls.clear()
+	screen._menu_id(
+		ObjectsScreen.FOCUS_MENU_BASE, row, [], ["FOCUS_RESEARCH"], [], PackedInt32Array(own)
+	)
+	assert_eq(fake.focus_calls.size(), own.size() - 1, "Not asked of the one that can't")
+	assert_string_contains(screen._info.text, str(own.size()), "And says so")
 	screen._menu_id(
 		ObjectsScreen.QUEUE_MENU_BASE,
 		row,

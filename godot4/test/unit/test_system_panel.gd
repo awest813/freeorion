@@ -178,6 +178,16 @@ func test_focus_picker_for_own_planets():
 	assert_string_contains(picker.tooltip_text, tr("FOCUS_INDUSTRY_DESC"))
 
 
+func test_a_focus_no_longer_on_offer_still_shows():
+	var data := SAMPLE.duplicate(true)
+	data["planets"][0]["actions"]["focus"]["current"] = "FOCUS_INFLUENCE"
+	panel.show_data(data)
+	var picker: OptionButton = panel._planets.find_children("*", "OptionButton", true, false)[0]
+	assert_eq(picker.get_item_text(picker.selected), tr("FOCUS_INFLUENCE"), "Not the first option")
+	assert_true(picker.is_item_disabled(picker.selected), "It can't be chosen again")
+	assert_string_contains(picker.tooltip_text, tr("FOCUS_UNAVAILABLE"))
+
+
 func test_action_texts():
 	assert_eq(
 		SystemPanel.action_text(

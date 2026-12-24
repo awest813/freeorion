@@ -5,6 +5,7 @@ const BLUE := Color("#1193ff")
 const GREEN := Color("#00ff00")
 
 var calls: Array = []
+var no_research_id := -1
 var rows := {
 	"planets":
 	[
@@ -131,7 +132,9 @@ static func _planet(
 	}
 
 
-func focus_options(_planet_id: int) -> PackedStringArray:
+func focus_options(planet_id: int) -> PackedStringArray:
+	if planet_id == no_research_id:
+		return PackedStringArray(["FOCUS_INDUSTRY", "FOCUS_INFLUENCE"])
 	return PackedStringArray(["FOCUS_INDUSTRY", "FOCUS_RESEARCH"])
 
 

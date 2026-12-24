@@ -6792,7 +6792,7 @@ Focus
 FOCUS_TEXT
 '''Chaque planète dispose d'un réglage 'Focus', indiquant quel domaine sera privilégié par ses habitants, comme l'[[metertype METER_INDUSTRY]] ou la [[metertype METER_RESEARCH]]. Toutes les possibilités de Focus ne sont pas toujours disponibles, ces dernières dépendant parfois de l'espèce peuplant la planète, d'une technologie encore inconnue, ou bien d'autres facteurs tels que la présence d'une [[encyclopedia ENC_SPECIAL]].
 
-Le Focus d'une planète peut procurer un bonus ou engendrer certains effets sur celle-ci. Une faible pénalité est appliquée à chaque fois que le Focus d'une planète est modifié, sa valeur diminuant avec le temps.
+Le Focus d'une planète peut procurer un bonus ou engendrer certains effets sur celle-ci. Quand le Focus change, la production délaissée baisse aussitôt de 2 ou plus, puis tour après tour, tandis que la nouvelle n'augmente que de 1 par tour au maximum.
 
 Une planète sera réglée par défaut sur le Focus par défaut de l'espèce la peuplant (si cette dernière en possède un), ou sinon par défaut sur le Focus [[metertype METER_INDUSTRY]].'''
 

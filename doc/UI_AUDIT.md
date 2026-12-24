@@ -1240,3 +1240,20 @@ Egassem, Fulver and Abaddoni started to compare the numbers.
 
 Matching: the percentages of every skill, the planet types each prefers, starting techs and
 policies.
+
+## Planet focus
+
+Every focus's availability, effect and texts compared, then a capital moved through research,
+protection, stockpile, growth, influence, logistics and industry, with a second Human planet
+and a Scylior one beside it.
+
+| Found | Fix |
+|-------|-----|
+| A planet keeps a focus that is no longer on offer (another species' research under Racial Purity). The picker then showed the first option as chosen, and choosing that one did nothing. | The focus it has shows, greyed, and its tooltip says that it can't be chosen again. |
+| With a single option left, there was no picker at all. | There is one, unless that option is the current focus. |
+| "Set focus" on several planets in Objects offered only what the first could take, and planets that couldn't were passed over in silence. | It offers what any of them can take, says what each focus does, and how many took it. |
+| The Pedia called the cost of a change "a small penalty that diminishes over time". | The old output falls by 2 or more at once, then turn by turn; the new one rises by at most 1 per turn (en, fr, ru). |
+
+As described: protection doubles troops, defence and shields; stockpile distribution +3, and
+0.04 per population on other planets of the homeworld's species; logistics +3 supply; growth on
+the homeworld raises the target population of its species' other planets.
