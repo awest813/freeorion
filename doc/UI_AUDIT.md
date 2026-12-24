@@ -1257,3 +1257,21 @@ and a Scylior one beside it.
 As described: protection doubles troops, defence and shields; stockpile distribution +3, and
 0.04 per population on other planets of the homeworld's species; logistics +3 supply; growth on
 the homeworld raises the target population of its species' other planets.
+
+## The Pedia's articles
+
+The 128 articles read, and their figures and claims compared with the scripts and the engine.
+
+| Found | Fix |
+|-------|-----|
+| The guides described the original client: a Turn button at the top left, a red cogwheel, eye and fist symbols, filters at the bottom. That included Greetings and the Quick Start Guide, which every new player is sent to. | The Pedia shows this client's own versions: greetings, quick start, research, events, designer, fleets, settings, map, production and fields. They are the texts whose key ends in `_GODOT`; the originals stay as they were. Search looks in them too. In English only, so French and Russian show them in English. |
+| Four of the 22 hints did the same. | Reworded (English). |
+| Fleet Upkeep: costs also rise with ships being built, and colony costs only with populated planets, not outposts. | Said (en, de, fr, ru). |
+| Xenophobes two jumps away take 0.6 times the habitable size from the population, not 0.7. | Corrected (en, fr). |
+| System Blockade said that only aggressive fleets blockade; those set to block do too. | Corrected (English). |
+
+As described: policy slots, fuel efficiency, starlight for phototropes, self-sustaining species,
+drydock repairs, evacuation, gifts.
+
+Left: the Configuration Guide still names the original client's button for a persistent
+configuration file.

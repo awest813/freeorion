@@ -2291,6 +2291,111 @@ Remove this shortcut
 OPTIONS_HOTKEY_MOVED
 %1% was taken from "%2%", which now has no key.
 
+# The Godot client's own versions of the guides (key + "_GODOT"): the Pedia
+# shows these instead of the original client's.
+GREETINGS_GUIDE_TEXT_GODOT
+'''[[GREETINGS_INTRO]]
+
+[[GENERAL_PEDIA_REFERENCE]]  The Pedia opens from the bar at the top or with F1. Follow the links in any text, and use the arrows at the top of an article to go back and forth.
+[[GREETINGS_GUIDE_REFERENCE]]
+
+FreeOrion is a free, open source, turn-based space empire and galactic conquest (4X) computer game being designed and built by the FreeOrion project. FreeOrion is inspired by the tradition of the Master of Orion games, but is not a clone or remake of that series or any other game.
+
+Further information is available at freeorion.org'''
+
+QUICK_START_GUIDE_TEXT_GODOT
+'''At the start of a new game, four things deserve your attention:
+
+1. <b>Explore.</b> Your fleets wait at your home system. Click the marker beside the star, then right-click a system to send the fleet there; Shift adds a further stop. Send your scouts to different systems, or choose Explore in the ⋯ menu of the fleet panel and they find their own way. See [[encyclopedia FLEET_MOVEMENT_ARTICLE_TITLE]].
+
+2. <b>Produce.</b> Open Production (F2) and add something to the queue: another scout and an outpost ship are good first choices. See [[encyclopedia PRODUCTION_WINDOW_ARTICLE_TITLE]].
+
+3. <b>Research.</b> Open Research (F3) and queue several technologies. [[tech GRO_PLANET_ECOL]], [[tech GRO_GENETIC_ENG]] and [[tech PRO_ROBOTIC_PROD]] are good first choices. See [[encyclopedia RESEARCH_TECH_GUIDE_TITLE]].
+
+4. <b>Govern.</b> Open Government (F4) and adopt a policy; [[policy PLC_PROPAGANDA]] brings in influence, which pays for further policies and for your colonies.
+
+Then press End turn, at the top right (Ctrl+Enter). If points go unspent or ships wait for orders, you are told first. What happened during the turn is listed at the bottom left of the map.
+
+Hover over anything to learn more: a planet's meters show what adds to them, and any name in a text leads to its article.'''
+
+RESEARCH_TECH_GUIDE_TEXT_GODOT
+'''Research points go to the technologies in the research queue (F3), from the top down. Each takes a minimum number of turns, so queue several at once. Adding a technology also queues what it needs first. Double-click one to queue it; with Shift it goes to the top. The Tree view shows how technologies lead to each other.
+
+Completing [[metertype METER_RESEARCH]] on a technology that unlocks an item only gives an empire the knowledge of how to build it. Building it may have other requirements, such as a certain resource. In Production, the filter Unavailable lists what can't be built at the chosen planet, and hovering over an item says why.
+
+What technologies improve directly, such as planets' meters, needs no [[metertype METER_SUPPLY]] connection. But when a technology improves a ship part (a weapon, say), ships already built must be in supply range, stationary and not in combat to receive the upgrade.'''
+
+SITREP_IGNORE_BLOCK_TEXT_GODOT
+'''The list at the bottom left of the map holds the turn's events. Right-click one to see it less often:
+
+• Ignoring hides that one event, for example one ship's arrival at one system, for 5 turns, 10 turns or indefinitely. It lasts until you leave the game.
+
+• Blocking hides every event of the same type, for example all arrivals of your ships. It is kept for later games.
+
+The ☰ menu at the top of the list ticks the types that are shown. There you can also hide or show all types, and bring back the events you ignored.
+
+Ignoring suits an event that repeats, such as a reminder about a [[buildingtype BLD_GAS_GIANT_GEN]] at one planet. Blocking suits types you don't need, such as the [[encyclopedia BEGINNER_HINTS]] once you have read them.'''
+
+DESIGN_WINDOW_ARTICLE_TEXT_GODOT
+'''In the ship designer (F6) you combine a [[encyclopedia ENC_SHIP_HULL]] with [[encyclopedia ENC_SHIP_PART]]s into designs that can then be produced.
+
+1. Pick a hull on the left, or start from one of the designs listed below the hulls.
+
+2. Fill the hull's [[encyclopedia SLOT_TITLE]]s with parts from the right. Click a part to put it into the first free slot it fits (Shift: into every free one), or drag it. Drag a part off the hull, or right-click its slot, to remove it. The design's figures follow each change.
+
+3. Give the design a name and press Create design. If it can't be created, the reason is shown. A design may keep empty slots.
+
+<b>Your designs:</b> a design's menu renames it, moves it to the top or bottom of the list, or deletes it. "Put aside" makes production stop offering it. "Keep this design for later games" saves it, so that you find it under the saved designs of other games. Ships already queued or built are not affected by any of this.
+
+<b>Filters</b> above the hulls and parts show those available, not yet available, or marked obsolete. Right-click a hull or a part to mark it, or to read its article. Those you can't use yet need research, or belong to monsters.'''
+
+FLEET_MOVEMENT_ARTICLE_TEXT_GODOT
+'''Fleets show as markers beside a star, or on the starlane they travel. Click a marker, or a fleet in the system panel, to open its panel.
+
+<b>Moving:</b> with one of your fleets selected, right-click a system to send it there. With Shift, that system becomes a further stop. The route shows on the map with the turns each part takes. To cancel, right-click the system the fleet is in. Drag a box over empty space to select several fleets and send them together.
+
+<b>Range:</b> outside your [[metertype METER_SUPPLY]] range, every jump uses [[metertype METER_FUEL]]. You are told when a fleet can't reach its destination.
+
+<b>Stance:</b> Passive fleets try to stay hidden. Those set to Defend fire only when it comes to combat. Block also holds enemies up (see [[encyclopedia SYSTEM_BLOCKADE_TITLE]]). Attack also starts combat with monsters and with empires at war with you.
+
+<b>Ships:</b> tick ships and press Split to form a new fleet, or merge the fleet into another at the same system. The ⋯ menu lets the fleet explore by itself, splits off damaged or unfuelled ships, scraps ships, or gives the fleet to an empire at peace.'''
+
+HIDDEN_SETTINGS__ARTICLE_TEXT_GODOT
+Every setting of the game is listed under Options (F10), on the Advanced page, including those that no other page shows. Search for a word to find one, and point at its name to see what it is called in the configuration file. Most players never need them.
+
+MAP_WINDOW_ARTICLE_TEXT_GODOT
+'''The map shows the galaxy as your empire knows it. Everything else opens on top of it.
+
+<b>Looking around:</b> turn the mouse wheel to zoom. Move the map by dragging with the right or middle mouse button, or with W, A, S and D. Ctrl+H returns to your home system. Click the minimap (Ctrl+M) to jump anywhere.
+
+<b>Selecting:</b> click a system for its planets and fleets, and a planet there for its details. Double-click a system to produce something there. Click a fleet's marker to give it orders (see [[encyclopedia FLEET_MOVEMENT_ARTICLE_TITLE]]). Click a nebula, storm or other field for its article.
+
+<b>The bar at the top</b> opens the other screens. Below their names are your empire's industry, research, influence, [[encyclopedia STOCKPILE_TITLE]], population, ships and [[encyclopedia DETECTION_TITLE]]; hover over one for details. At the right are the current turn, a switch that ends each turn by itself, the messages, and the End turn button.
+
+<b>The turn's events</b> are at the bottom left. Links in them lead to the place or the article. See [[encyclopedia SITREP_IGNORE_BLOCK_TITLE]].
+
+<b>Map modes</b> (Ctrl+Tab for the next) colour the map by owner, supply, detection, resources or threat. Right-click empty space to choose what the map draws.
+
+These are the keys unless you change them, under Options.'''
+
+PRODUCTION_WINDOW_ARTICLE_TEXT_GODOT
+'''In Production (F2) you spend your empire's Production Points (PP) on ships, buildings and projects. The queue is on the left; what can be built is on the right.
+
+<b>Adding items:</b> choose the place under "Build at", then double-click an item or press its button to add it. With Shift, it goes to the top of the queue. The ⌖ button shows every place where an item can be built, to add it at several at once. The filter Unavailable lists what can't be built there; hover over an item for the reason.
+
+<b>How points are spent:</b> from the top of the queue down. Each item takes a minimum number of turns, so it can get no more than its cost divided by those turns each turn. An item that costs 30 PP and takes at least 3 turns gets up to 10 PP a turn. Points can only be spent at places connected by [[metertype METER_SUPPLY]] to the planets that make them.
+
+<b>The stockpile:</b> unspent PP go to the [[encyclopedia STOCKPILE_TITLE]]. Items that may use it can draw on it anywhere, up to a limit each turn. A button on each item allows or forbids it.
+
+<b>Changing the queue:</b> drag items to reorder them. Ships have a quantity and a batch size: the ships of a batch are built together and finish on one turn. An item's ⋯ menu moves it to the top or bottom, duplicates it, shows its place, or splits off the batches not yet started. For ships it can also set a system to go to once they are built: select that system on the map first.
+
+Removing an item loses the points already spent on it, but until the turn ends you can bring it back.
+
+Ship costs rise with the size of your fleet: see [[encyclopedia FLEET_UPKEEP_TITLE]].'''
+
+FIELDS_TEXT_GODOT
+There are several Field Types, each having a distinctive, somewhat diffuse, appearance. Point at one in the [[encyclopedia MAP_WINDOW_ARTICLE_TITLE]] to see its name, and click it to open its article.
+
 # First-time hints in the Godot client. HINT_END_TURN: %1% the End turn key.
 HINT_TITLE
 Tip
@@ -9146,7 +9251,7 @@ SYSTEM_BLOCKADE_TITLE
 System Blockade
 
 SYSTEM_BLOCKADE_TEXT
-'''When an armed fleet set to aggressive mode arrives at a system, it will establish a system blockade against all empires it is at [[encyclopedia WAR_TITLE]] with and that currently do not blockade the system. When a blockade is established, [[metertype METER_SUPPLY]] propagation is interrupted for the blockaded empire.
+'''When an armed fleet set to block or attack arrives at a system, it will establish a system blockade against all empires it is at [[encyclopedia WAR_TITLE]] with and that currently do not blockade the system. When a blockade is established, [[metertype METER_SUPPLY]] propagation is interrupted for the blockaded empire.
 
 After a system blockade has been set up, all starlane entries in the blockaded system will be guarded by the blockading force, so if hostile forces enter the system, they can exit only through the starlane entry from which they arrived. However, if more fleets from the blockaded empire arrive by different starlane entries than the first one, these entries will become available as an exit as well. If all armed fleets owned by the blockaded empire are destroyed or leave the system before new fleets from this empire arrive, the previously opened exits will become closed again.
 
@@ -9154,7 +9259,7 @@ Allied fleets do not have a direct impact on supply blocks and starlane availabi
 
 If fleets from two or more hostile empires arrive at an unblockaded system at the same time, neither such empire will establish a system blockade over each other, although they will establish a blockade against all other hostile empires that arrive at a later time.
 
-Space monsters can also establish blockades. However, if an empire fleet becomes blockaded by a space monster, the blockade will be lifted after combat has occurred, and the empire fleet will be able to leave the system by any starlane exit, or establish a blockade against the monster in turn. Furthermore, if the blockaded fleet is armed and set to aggressive mode, supply propagation will be restored. If a space monster and an empire fleet arrive at the same time, the empire fleet will be able to act first and establish a blockade against the monster.'''
+Space monsters can also establish blockades. However, if an empire fleet becomes blockaded by a space monster, the blockade will be lifted after combat has occurred, and the empire fleet will be able to leave the system by any starlane exit, or establish a blockade against the monster in turn. Furthermore, if the blockaded fleet is armed and set to block or attack, supply propagation will be restored. If a space monster and an empire fleet arrive at the same time, the empire fleet will be able to act first and establish a blockade against the monster.'''
 
 
 ##
@@ -9725,7 +9830,7 @@ XENOPHOBIC_SPECIES_TEXT
 A Xenophobic species of [[encyclopedia SELF_SUSTAINING_SPECIES_TITLE]] will also find the presence of fully conscious alien species nearby to be disruptive to its natural balances, reducing the self-sustaining species' [[metertype METER_TARGET_POPULATION]] bonus. The reduction depends on the [[HABITABLE_SIZE]] of the xenophobic colony is cumulative for each disruptive planet nearby, depending on jump distance (by [[value XENOPHOBIC_TARGET_POPULATION_PERJUMP]] per jump) similar to stability:
 • 4 jumps: -0.2  * [[HABITABLE_SIZE]]
 • 3 jumps: -0.4  * [[HABITABLE_SIZE]]
-• 2 jumps: -0.7  * [[HABITABLE_SIZE]]
+• 2 jumps: -0.6  * [[HABITABLE_SIZE]]
 • 1 jumps: -0.8  * [[HABITABLE_SIZE]]
 • In same system: -1.0  * [[HABITABLE_SIZE]]
 Note the reduction is never higher than the population bonus for [[encyclopedia SELF_SUSTAINING_SPECIES_TITLE]].
@@ -9774,7 +9879,7 @@ FLEET_UPKEEP_TITLE
 Fleet Upkeep
 
 FLEET_UPKEEP_TEXT
-The cost of a fleet is more than the sum of the cost of its ships due to the operational costs associated with managing multiple ships. When producing new ships, costs increase by 1% for each ship already owned by the empire. The cost of the [[shippart CO_COLONY_POD]], [[shippart CO_SUSPEND_ANIM_POD]] and [[shippart CO_OUTPOST_POD]] as well as all the colony buildings instead increase by 6% for each planet already owned by the empire.
+The cost of a fleet is more than the sum of the cost of its ships due to the operational costs associated with managing multiple ships. When producing new ships, costs increase by 1% for each ship the empire already owns or is building. The cost of the [[shippart CO_COLONY_POD]], [[shippart CO_SUSPEND_ANIM_POD]] and [[shippart CO_OUTPOST_POD]] as well as all the colony buildings instead increase by 6% for each populated planet the empire already owns; outposts don't count.
 
 EVACUATION_TITLE
 Evacuation Plan
@@ -11410,13 +11515,13 @@ BEGINNER_HINT_09
 9: [[predefinedshipdesign SD_COLONY_SHIP]]s take longer to build than [[predefinedshipdesign SD_OUTPOST_SHIP]]s, but they can settle planets outside of your [[metertype METER_SUPPLY]] range.
 
 BEGINNER_HINT_10
-10: With a system selected in the [[encyclopedia MAP_WINDOW_ARTICLE_TITLE]], right click on a planets picture in the system side panel to access the Planet Suitability report. This will tell you what species from your empire will be able to successfully settle that planet. Numbers in green show the maximum [[metertype METER_POPULATION]] that the planet could achieve if colonized by that species, red numbers indicate that the species would die out if they attempted to colonize.
+10: Select a planet in the system panel and open "Who could live here?". This will tell you what species from your empire will be able to successfully settle that planet. Numbers in green show the maximum [[metertype METER_POPULATION]] that the planet could achieve if colonized by that species, red numbers indicate that the species would die out if they attempted to colonize.
 
 BEGINNER_HINT_11
 11: Maximum [[metertype METER_POPULATION]]s that planets can achieve can be boosted by researching various growth techs. Rare specials can also increase the [[metertype METER_TARGET_POPULATION]] for species with certain metabolisms, see [[encyclopedia GROWTH_FOCUS_TITLE]] for more info on these specials.
 
 BEGINNER_HINT_12
-12: Be on the lookout for planets with [[encyclopedia ENC_SPECIAL]]s, they usually indicate some special resource on that planet that may benefit your entire empire if utilized properly. Right click on a special's icon to access its 'Pedia entry and find out more!
+12: Be on the lookout for planets with [[encyclopedia ENC_SPECIAL]]s, they usually indicate some special resource on that planet that may benefit your entire empire if utilized properly. Click a special in the planet's details to open its Pedia entry and find out more!
 
 BEGINNER_HINT_13
 13: Unlike most species, [[species SP_EXOBOT]] can settle asteroid belts. If there are many asteroids belts nearby, consider researching to unlock them!
@@ -11440,10 +11545,10 @@ BEGINNER_HINT_19
 19: A colony can be established on an [[encyclopedia OUTPOSTS_TITLE]] by constructing a colony building or by using a [[predefinedshipdesign SD_COLONY_SHIP]]. Most colony buildings require a [[metertype METER_SUPPLY]] connection to a planet with at least 5 [[metertype METER_HAPPINESS]], and 3 [[metertype METER_POPULATION]]. When a species is unlocked, such as when researching [[tech PRO_EXOBOTS]], this requirement for their colony building does not apply.
 
 BEGINNER_HINT_20
-20: Specific Situation Reports (like this one) can be temporarily ignored by right clicking on their icon and selecting one of the options. Reports of a certain type may be filtered out on a more permanent basis using the Filters menu at the bottom of this window. These beginner game hints are grouped as [[encyclopedia BEGINNER_HINTS]] in the filter list.
+20: Specific events (like this one) can be temporarily ignored by right clicking on them and selecting one of the options. Events of a certain type can be hidden for good with the ☰ menu at the top of this list. These beginner game hints are grouped as [[encyclopedia BEGINNER_HINTS]] in the filter list.
 
 BEGINNER_HINT_21
-21: You can set a destination for a ship that is still in the production queue. With the production screen open: click on the target system in the galaxy map, then right click on the ship in the production queue. When a menu of choices for that ship pops up choose 'Rally to ' and it should have the name of the selected system where you want the ship to automatically go once construction completes.
+21: You can set a destination for a ship that is still in the production queue. Select the target system on the map, then open Production and choose the rally entry in the ⋯ menu of the ship. It goes there by itself once it is built.
 
 BEGINNER_HINT_22
 22: Selecting a system and pressing ALT-C gives a range circle for the system, zoom in or out to compare the distance by looking at the size of the distance meter.

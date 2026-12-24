@@ -262,6 +262,9 @@ func _check_pedia_extras() -> void:
 	_test.assert_string_contains(capital.get("text", ""), "<empire ", "Owner linked")
 	var setup := FOPedia.get_article("encyclopedia", "ENC_GALAXY_SETUP")
 	_test.assert_false(setup.get("text", "").is_empty(), "Galaxy setup article")
+	# The guides tell of this client's screens, not the original client's.
+	var guide := FOPedia.get_article("encyclopedia", "QUICK_START_GUIDE_TITLE")
+	_test.assert_string_contains(guide.get("text", ""), "(F2)", "The client's own guide")
 	var rules := FOPedia.get_article("encyclopedia", "ENC_GAME_RULES")
 	_test.assert_string_contains(rules.get("text", ""), ":", "Game rules article")
 	var shipyard := FOPedia.get_article("buildingtype", "BLD_GAS_GIANT_GEN")

@@ -46,6 +46,15 @@ namespace {
     godot::String Text(const std::string& key)
     { return key.empty() ? godot::String() : ToGodot(UserString(key)); }
 
+    // The guides describe the original client's windows: where this client has
+    // its own version of a text ("..._GODOT"), that one.
+    std::string ArticleText(const std::string& key) {
+        if (key.empty())
+            return {};
+        const std::string own = key + "_GODOT";
+        return UserString(UserStringExists(own) ? own : key);
+    }
+
     void Fact(godot::Array& facts, const char* label_key, const godot::String& value) {
         godot::Array fact;
         fact.push_back(label_key);
@@ -324,7 +333,7 @@ namespace {
                 return {};
             a["title"] = ToGodot(article.name);
             a["icon"] = ToGodot(article.icon);
-            a["text"] = Text(article.description);
+            a["text"] = ToGodot(ArticleText(article.description));
             if (!article.category.empty())
                 Fact(facts, "PEDIA_FACT_CATEGORY", Text(article.category));
         } else if (!ExtraArticle(a, facts, links, kind, name)) {
@@ -791,7 +800,7 @@ godot::Array FOPedia::search(const godot::String& needle_text) {
                 Index(result, "policy", name, policy.Category());
         for (const auto& [category, articles] : GetEncyclopedia().Articles())
             for (const auto& article : articles)
-                if (matches(article.description))
+                if (contains(ArticleText(article.description)))
                     Index(result, "encyclopedia", article.name, category);
     } catch (const std::exception& e) {
         ErrorLogger() << "FOPedia::search: " << e.what();

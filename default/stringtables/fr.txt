@@ -6979,7 +6979,7 @@ XENOPHOBIC_SPECIES_TEXT
 Une espèce Xénophobe et à [[encyclopedia SELF_SUSTAINING_SPECIES_TITLE]] considère également la présence d'espèces étrangères pleinement conscientes à proximité comme une entrave à son équilibre naturel, diminuant le bonus de [[metertype METER_TARGET_POPULATION]] de l'espèce autosuffisante. La diminution dépend de la [[HABITABLE_SIZE]] de la colonie xénophobe et se cumule avec chaque planète perturbatrice à proximité, selon leur distance (de [[value XENOPHOBIC_TARGET_POPULATION_PERJUMP]] par Voie spatiale), de la même manière que la Stabilité:
 • Distance 4 Voies : -0.2  * [[HABITABLE_SIZE]]
 • Distance 3 Voies : -0.4  * [[HABITABLE_SIZE]]
-• Distance 2 Voies : -0.7  * [[HABITABLE_SIZE]]
+• Distance 2 Voies : -0.6  * [[HABITABLE_SIZE]]
 • Distance 1 Voie   : -0.8  * [[HABITABLE_SIZE]]
 • Dans le même système : -1.0  * [[HABITABLE_SIZE]]
 À noter que cette diminution ne peut jamais être supérieure au bonus de population pour l'espèce à [[encyclopedia SELF_SUSTAINING_SPECIES_TITLE]].
@@ -7028,7 +7028,7 @@ FLEET_UPKEEP_TITLE
 Entretien des Flottes
 
 FLEET_UPKEEP_TEXT
-Le coût d'une flotte est supérieure à la somme des coûts de tous ses astronefs réunis, en raison des coûts opérationnels et de gestion de l'ensemble des astronefs. Lorsqu'un nouvel astronef est produit, le coût de ce dernier augmente de 1% multiplié par le nombre d'astronefs dont l'empire est déjà propriétaire. Les coûts du [[shippart CO_COLONY_POD]], [[shippart CO_SUSPEND_ANIM_POD]], [[shippart CO_OUTPOST_POD]] et de toutes les structures de colonisation augmentent quant à eux de 6% multiplié par le nombre de planètes que l'empire possède.
+Le coût d'une flotte est supérieure à la somme des coûts de tous ses astronefs réunis, en raison des coûts opérationnels et de gestion de l'ensemble des astronefs. Lorsqu'un nouvel astronef est produit, le coût de ce dernier augmente de 1% multiplié par le nombre d'astronefs que l'empire possède ou construit déjà. Les coûts du [[shippart CO_COLONY_POD]], [[shippart CO_SUSPEND_ANIM_POD]], [[shippart CO_OUTPOST_POD]] et de toutes les structures de colonisation augmentent quant à eux de 6% multiplié par le nombre de planètes peuplées que l'empire possède (sans les avant-postes).
 
 EVACUATION_TITLE
 Plan d'Évacuation

@@ -3147,7 +3147,7 @@ FLEET_UPKEEP_TITLE
 Flotten Unterhalt
 
 FLEET_UPKEEP_TEXT
-Die Unterhaltskosten einer Flotte sind mehr als die Summe der Kosten aller Schiffe, da die Betriebs- und Verwaltungskosten von mehreren Schiffen dazu kommen. Wenn neue Schiffe produziert werden, steigen die Kosten um 1% für jedes Schiff im Besitz des Imperiums. Die Kosten von [[shippart CO_COLONY_POD]], [[shippart CO_SUSPEND_ANIM_POD]] und [[shippart CO_OUTPOST_POD]] im Gegensatz steigen um 6% für jeden Planeten im Besitz des Imperiums.
+Die Unterhaltskosten einer Flotte sind mehr als die Summe der Kosten aller Schiffe, da die Betriebs- und Verwaltungskosten von mehreren Schiffen dazu kommen. Wenn neue Schiffe produziert werden, steigen die Kosten um 1% für jedes Schiff, das das Imperium besitzt oder gerade baut. Die Kosten von [[shippart CO_COLONY_POD]], [[shippart CO_SUSPEND_ANIM_POD]] und [[shippart CO_OUTPOST_POD]] im Gegensatz steigen um 6% für jeden bevölkerten Planeten des Imperiums (Außenposten zählen nicht).
 
 EVACUATION_TITLE
 Evakuierung
