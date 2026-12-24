@@ -1690,7 +1690,7 @@ OPTIONS_DB_UI_PLANET_STATUS_CONQUERED
 %1% ha sido recién conquistado. La [[metertype METER_HAPPINESS]] será probablemente baja.
 
 OPTIONS_DB_UI_PLANET_STATUS_UNHAPPY
-La población en %1% está muy descontenta. No se trabajará ni en [[metertype METER_INDUSTRY]] ni en [[metertype METER_RESEARCH]]. Tampoco se podrá usar como fuente de colonos.
+La población en %1% está descontenta. [[metertype METER_INDUSTRY]] y [[metertype METER_RESEARCH]] aumentan despacio, o nada si la estabilidad es 0 o menos. Tampoco se podrá usar como fuente de colonos.
 
 OPTIONS_DB_UI_PLANET_STATUS_NO_SUPPLY
 %1% está desconectado del grupo de suministros. La industria generada aquí solo se podrá usar aquí.

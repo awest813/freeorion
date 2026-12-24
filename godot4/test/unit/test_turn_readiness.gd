@@ -190,6 +190,11 @@ func test_unhappy_planets_are_named():
 	assert_eq(issues[0]["text"], tr("READINESS_UNHAPPY_ONE").replace("%1%", "Hegira I"))
 	assert_eq(issues[0]["target"]["system_id"], 7, "Opens its system")
 	planets[1]["stability"] = 5.0
+	assert_eq(TurnReadiness.check({"planets": planets}).size(), 1)
+	assert_string_contains(
+		TurnReadiness.check({"planets": planets})[0]["text"], "Hegira I", "At 5 all is well"
+	)
+	planets[1]["stability"] = 4.9
 	issues = TurnReadiness.check({"planets": planets})
 	assert_eq(
 		issues[0]["text"],

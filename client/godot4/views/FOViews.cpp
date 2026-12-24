@@ -1231,7 +1231,7 @@ godot::Dictionary FOUniverse::get_planet_detail(int planet_id) {
         }
         const auto* happiness = planet->GetMeter(MeterType::METER_HAPPINESS);
         const auto* population = planet->GetMeter(MeterType::METER_POPULATION);
-        if (happiness && population && happiness->Current() <= 5 && population->Current() > 0) {
+        if (happiness && population && happiness->Current() < 5 && population->Current() > 0) {
             status.push_back(ToGodot(boost::io::str(FlexibleFormat(UserString("OPTIONS_DB_UI_PLANET_STATUS_UNHAPPY")) % name)));
             status_icon = "icons/planet_status_unhappy.png";
         }

@@ -2396,6 +2396,37 @@ Ship costs rise with the size of your fleet: see [[encyclopedia FLEET_UPKEEP_TIT
 FIELDS_TEXT_GODOT
 There are several Field Types, each having a distinctive, somewhat diffuse, appearance. Point at one in the [[encyclopedia MAP_WINDOW_ARTICLE_TITLE]] to see its name, and click it to open its article.
 
+METER_SUPPLY_VALUE_DESC_GODOT
+'''The supply meter on a planet represents the number of star-lanes supply can extend through. Smaller planets can supply greater distances, large planets reduced distances.
+
+Supply lines are shown by coloring star-lanes with an empire's color. Planets connected by supply lines form a 'Resource Group' and can share physical resources. Production Points (PP) created on one planet can be used on any connected planet to build ships or structures.
+
+If PP go unused in one Resource Group, click industry in the bar at the top to see where.
+
+Supply lines can also be used to refill the [[metertype METER_FUEL]] supply of ships.
+
+Empires in an [[encyclopedia ALLIANCE_TITLE]] use each other's supply lines.
+The extension of supply lines from source planets into a system can be obstructed by armed enemy ships that are in that system and that are in fleets set to [[FLEET_OBSTRUCTIVE]] or [[FLEET_AGGRESSIVE]]. Enemy ships are those owned by empires that are at [[encyclopedia WAR_TITLE]] with the supply line's empire and neutral / monster ships.
+
+If multiple empires compete for supply in a system (without any obstructions to either's supply propagation), the empire with the highest propagated supply range will supply that system. To break ties, a bonus per empire is calculated and added to the propagated supply before comparison.
+
+• Has a colony in the system: +0.5
+• Has an outpost (but no colony) in the system: +0.3
+* Has supply sources in the system: +(0.001 * SUM(own supply in the system))
+* Distance to the source of supply that reaches the system and that, before propagation, is the strongest. That is, a 4 strength source 4 jumps away is stronger than a 3 strength source 3 jumps away: +(0.0001 * distance to maximum supplying system)
+* Has supply sources in the system: +(0.00001 * SUM(own max supply in the system))
+* Total supply: +(0.00000001 * SUM(own supply in the empire))
+If there is still a tie, and all the tied empires are allied, one of the allied empires is randomly chosen. If at least one non-allied empire ties, no empire wins and the system will not be part of any supply group.'''
+
+METER_DETECTION_VALUE_DESC_GODOT
+'''The Detection Range represents the distance in uu that sensors can reach. An empire can only see objects that have a [[metertype METER_STEALTH]] value lower than or equal to its [[encyclopedia DETECTION_TITLE]] and are within Detection Range of a controlled space ship or planet.
+
+Space ships and planets have a Detection Range meter. The map can show the ranges as circles: right-click empty space and choose Detection ranges. To judge a distance, the same menu has a scale bar, and a scale circle of the same length around the selected system.
+
+Some content may allow vision outside of this range. This includes the species abilities of [[species SP_FULVER]], [[species SP_GEORGE]], [[SP_NIGHTSIDERS]] or [[species SP_TRITH]], the [[buildingtype BLD_SCRYING_SPHERE]], or finding a map in a derelict scout when exploring new systems.
+
+[[DETECTION_STAR_MODIFIERS]]'''
+
 # First-time hints in the Godot client. HINT_END_TURN: %1% the End turn key.
 HINT_TITLE
 Tip
@@ -2500,10 +2531,10 @@ READINESS_POLICY_SLOT
 A free %1% policy slot: there is enough influence to adopt a policy into it.
 
 READINESS_UNHAPPY_ONE
-%1% is very unhappy (stability 5 or less): its industry and research won't grow, and it can't send settlers.
+%1% is unhappy (stability below 5): its industry and research grow slowly, or not at all from 0 down, and it can't send settlers.
 
 READINESS_UNHAPPY_MANY
-%1% planets are very unhappy (stability 5 or less), among them %2%: their industry and research won't grow.
+%1% planets are unhappy (stability below 5), among them %2%: their industry and research grow slowly, or not at all from 0 down.
 
 READINESS_REBELS_WINNING
 Rebels on %1% outnumber its garrison (%2% against %3% troops): the planet will be lost this turn.
@@ -4609,7 +4640,7 @@ OPTIONS_DB_UI_PLANET_STATUS_CONQUERED
 %1% has just been conquered. Stability will probably be reduced.
 
 OPTIONS_DB_UI_PLANET_STATUS_UNHAPPY
-The population on %1% is very unhappy. Neither [[metertype METER_INDUSTRY]] nor [[metertype METER_RESEARCH]] will increase. It can not be used as a source for settlers.
+The population on %1% is unhappy. [[metertype METER_INDUSTRY]] and [[metertype METER_RESEARCH]] increase slowly, or not at all if stability is 0 or less. It can not be used as a source for settlers.
 
 OPTIONS_DB_UI_PLANET_STATUS_NO_SUPPLY
 %1% has been cut off from supply. Industry generated on this planet can only be used here.
@@ -9397,11 +9428,11 @@ METER_INFLUENCE_VALUE_LABEL
 Influence
 
 METER_INFLUENCE_VALUE_DESC
-'''The Influence (or IP "Influence Points") of all planets in the empire represents such things as diplomatic influence, back-room dealing, espionage, public relations, propaganda, and cultural influence. It can be used to adopt government [[encyclopedia ENC_POLICY]], and is consumed for the maintenance of populated colonies. When total IP cost of colony maintenance is greater than total IP output of the empire, the available influence stockpile will decrease. If influence continues being consumed faster than it is generated, the empire may go into influence debt, which can lead to reduced stability and rebel troops on an empire's colones. Influence generation can be increased by setting planets to [[encyclopedia INFLUENCE_FOCUS_TITLE]].
+'''The Influence (or IP "Influence Points") of all planets in the empire represents such things as diplomatic influence, back-room dealing, espionage, public relations, propaganda, and cultural influence. It can be used to adopt government [[encyclopedia ENC_POLICY]], and is consumed for the maintenance of populated colonies. When total IP cost of colony maintenance is greater than total IP output of the empire, the available influence stockpile will decrease. If influence continues being consumed faster than it is generated, the empire may go into influence debt, which can lead to reduced stability and rebel troops on an empire's colonies. Influence generation can be increased by setting planets to [[encyclopedia INFLUENCE_FOCUS_TITLE]].
 
 The Target Influence is the stable Influence output level a planet will approach, given the current factors influencing the Influence resources. Its value is connected to [[encyclopedia ENC_BUILDING_TYPE]]s built on the planet, [[encyclopedia ENC_TECH]] researched by the empire, [[encyclopedia ENC_SPECIAL]]s linked to the planet, [[encyclopedia ENC_POLICY]] adopted by the empire, and various other game effects. If these factors change, then the Target Influence value is likely to shift.
 
-Influence does not require [[metertype METER_SUPPLY]] line connections to be used, but  colonies may have consume more influence when when not connected to the capital, or when further from the [[buildingtype BLD_IMPERIAL_PALACE]] or a [[buildingtype BLD_REGIONAL_ADMIN]].'''
+Influence does not require [[metertype METER_SUPPLY]] line connections to be used, but colonies consume more influence when not connected to the capital. The more colonies an empire has, the more each of them consumes.'''
 
 METER_CONSTRUCTION_VALUE_LABEL
 Infrastructure
@@ -9415,7 +9446,7 @@ METER_HAPPINESS_VALUE_LABEL
 Stability
 
 METER_HAPPINESS_VALUE_DESC
-'''The Stability of a colony's population starts out between 1 and 5 after initial colonization depending on how suitable the planet's [[encyclopedia ENVIRONMENT_TITLE]] is for that species. Stability is reduced to 0 after invasion and may also be affected by other factors. A minimum Stability of 5 is necessary for a colony to act as a source of settlers for colonizing other planets. Also [[metertype METER_INDUSTRY]] and [[metertype METER_RESEARCH]] grows slowly if Stability is below 5. Below 0, [[metertype METER_REBEL_TROOPS]] rise against the garrison every turn.
+'''The Stability of a new colony's population starts at 0, as it does after an invasion, and moves towards the Target Stability by 1 each turn. A minimum Stability of 5 is necessary for a colony to act as a source of settlers for colonizing other planets. Also [[metertype METER_INDUSTRY]] and [[metertype METER_RESEARCH]] grow slowly if Stability is below 5, and not at all at 0 or less. Below 0, [[metertype METER_REBEL_TROOPS]] rise against the garrison every turn.
 
 The Target Stability is the stable Stability level a planet's population will approach, given the current factors influencing the planetary Stability. Its value is connected to [[encyclopedia ENC_BUILDING_TYPE]]s built on the planet, [[encyclopedia ENC_TECH]] researched by the empire, [[encyclopedia ENC_SPECIAL]]s linked to the planet, and various other game effects. If these factors change, then the Target Stability value is likely to shift.
 
@@ -9424,16 +9455,17 @@ Common stability modifiers:
 '''
 
 STABILITY_MODIFIERS
-'''• -/+ 5 Capital Supply Connection - Based on distance in jumps from Capital or Regional Administration Building. Does not affect [[encyclopedia INDEPENDENT]] species and empires that have adopted [[policy PLC_CONFEDERATION]] policy.
+'''• -/+ 5 Capital Supply Connection - Based on distance in jumps from Capital or Regional Administration Building. Does not affect [[encyclopedia INDEPENDENT]] species. With the [[policy PLC_CONFEDERATION]] policy there is no penalty.
 • -10 No Capital Supply Connection - Not supply-connected to the Capital or any Regional Administration Building, or no Capital left. The same exceptions apply.
 • +5 Homeworld Species - species on their own homeworld are more stable
 • +5 Capital Species - Colonies with the same species as the capital are more stable. Does not apply on the Capital itself.
 • +10 Capital - Colony contains [[buildingtype BLD_IMPERIAL_PALACE]].
-• Environment - Bonus or Penalty based on environmental preference of species. Set at gamestart in game rules via the MISC: Stability tab.
-• Planet Size - Bonus or Penalty based on planet size. Set at gamestart in game rules via the MISC: Stability tab.
+• +[[value PROTECION_FOCUS_STABILITY_BONUS]] Protection Focus - The amount is a game rule.
+• Environment - Bonus or Penalty based on environmental preference of species. The amounts are game rules.
+• Planet Size - Bonus on small planets, Penalty on large ones. The amounts are game rules.
 • +1 Artisan Appreciation - 2 or more Artistic Species in same system.
-• -2/+2 Liked/Disliked Focus - Modified by policies: [[policy PLC_LIBERTY]] and [[policy PLC_CONFORMANCE]].
-• -2/+2 Liked/Disliked Policies -  - Modified by policies: [[policy PLC_LIBERTY]] and [[policy PLC_CONFORMANCE]].
+• +2/-2 Liked/Disliked Focus - Dislike modified by policies: [[policy PLC_LIBERTY]] and [[policy PLC_CONFORMANCE]].
+• +2/-2 Liked/Disliked Policies - Dislike modified by policies: [[policy PLC_LIBERTY]] and [[policy PLC_CONFORMANCE]].
 • Liked/Disliked Buildings (On Planet) - Modified by policies: [[policy PLC_LIBERTY]] and [[policy PLC_CONFORMANCE]].
 • Liked/Disliked Buildings (In-system) - Modified by policies: [[policy PLC_LIBERTY]] and [[policy PLC_CONFORMANCE]].
 • Liked/Disliked Buildings (Off-system) - Modified by policies: [[policy PLC_LIBERTY]] and [[policy PLC_CONFORMANCE]].
@@ -9485,7 +9517,7 @@ METER_STRUCTURE_VALUE_LABEL
 Structure
 
 METER_STRUCTURE_VALUE_DESC
-Structure is amount of [[encyclopedia DAMAGE_TITLE]] that ship can take until it is destroyed. Structure can be restored by repairing, and its max value increased with [[encyclopedia ARMOR_TITLE]].
+Structure is the amount of [[encyclopedia DAMAGE_TITLE]] that a ship can take until it is destroyed. Structure can be restored by repairing, and its max value increased with [[encyclopedia ARMOR_TITLE]].
 
 METER_DEFENSE_VALUE_LABEL
 Defense
@@ -9536,7 +9568,7 @@ The Troop meter on a planet represents the power of the defending ground forces.
 
 Ships must be built with [[encyclopedia PC_TROOPS]] parts for carrying troops to use for invasion.
 
-Ships cannot invade a planets if it has active [[metertype METER_SHIELD]].'''
+Ships cannot invade a planet if it has active [[metertype METER_SHIELD]].'''
 
 METER_REBEL_TROOPS_VALUE_LABEL
 Rebel Troops

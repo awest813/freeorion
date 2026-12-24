@@ -2023,7 +2023,7 @@ OPTIONS_DB_UI_PLANET_STATUS_CONQUERED
 La planète %1% vient d'être conquise. La Stabilité sera probablement réduite.
 
 OPTIONS_DB_UI_PLANET_STATUS_UNHAPPY
-La Population sur la planète %1% est très mécontente. Ni l'[[metertype METER_INDUSTRY]] ni la [[metertype METER_RESEARCH]] n'augmenteront. Cette population ne peut entreprendre aucune colonisation.
+La Population sur la planète %1% est mécontente. L'[[metertype METER_INDUSTRY]] et la [[metertype METER_RESEARCH]] augmentent lentement, ou pas du tout si la Stabilité est de 0 ou moins. Cette population ne peut entreprendre aucune colonisation.
 
 OPTIONS_DB_UI_PLANET_STATUS_NO_SUPPLY
 La planète %1% est déconnectée des lignes d'Approvisionnement. L'Industrie générée sur cette planète ne peut être utilisée que localement.
@@ -6569,7 +6569,7 @@ METER_HAPPINESS_VALUE_LABEL
 Stabilité
 
 METER_HAPPINESS_VALUE_DESC
-'''La Stabilité de la [[metertype METER_POPULATION]] d'une colonie débute entre 1 et 5 suite à la colonisation initiale, et dépend de l'adaptation de l'[[encyclopedia ENC_SPECIES]] à l'[[encyclopedia ENVIRONMENT_TITLE]] de la planète. La Stabilité est réduite à 0 suite à une invasion, et peut également dépendre d'autres facteurs. Une Stabilité minimum de 5 est requise pour qu'une colonie puisse entreprendre la colonisation d'autres planètes. L'[[metertype METER_INDUSTRY]] et la [[metertype METER_RESEARCH]] augmentent lentement si la Stabilité est inférieure à 5. En dessous de 0, des [[metertype METER_REBEL_TROOPS]] se soulèvent à chaque tour contre la garnison.
+'''La Stabilité de la [[metertype METER_POPULATION]] d'une colonie débute à 0 suite à la colonisation initiale, comme suite à une invasion, puis se rapproche de 1 par tour de la Projection Stabilité. Une Stabilité minimum de 5 est requise pour qu'une colonie puisse entreprendre la colonisation d'autres planètes. L'[[metertype METER_INDUSTRY]] et la [[metertype METER_RESEARCH]] augmentent lentement si la Stabilité est inférieure à 5, et pas du tout si elle est de 0 ou moins. En dessous de 0, des [[metertype METER_REBEL_TROOPS]] se soulèvent à chaque tour contre la garnison.
 
 La Projection Stabilité est le niveau optimal de Stabilité que la Population d'une planète tend à approcher, compte tenu des différents facteurs influençant la Stabilité planétaire. Sa valeur est liée aux <encyclopedia ENC_BUILDING_TYPE>Types de Structures</encyclopedia> bâtis sur la planète, aux [[encyclopedia ENC_TECH]] recherchées par l'empire, aux <encyclopedia ENC_SPECIAL>Particularités</encyclopedia> liées à la planète, ainsi que divers effets de jeu. Si ces facteurs changent, alors la valeur de Projection Stabilité est susceptible de fluctuer à son tour.
 
@@ -6579,6 +6579,8 @@ Modificateurs de base de la Stabilité:
 
 STABILITY_MODIFIERS
 '''• -/+ 5 Connexion par lignes d'[[metertype METER_SUPPLY]] à la Capitale - Dépend de la distance en nombre de Voies Spatiales à la Capitale ou à une structure [[buildingtype BLD_REGIONAL_ADMIN]]. Ne concerne pas les espèces de type [[encyclopedia INDEPENDENT]] et les empires ayant adopté la Politique [[policy PLC_CONFEDERATION]].
+• -10 Sans connexion par lignes d'[[metertype METER_SUPPLY]] à la Capitale ni à une [[buildingtype BLD_REGIONAL_ADMIN]]. Mêmes exceptions.
+• +[[value PROTECION_FOCUS_STABILITY_BONUS]] Focus Protection - Défini par les règles de la partie.
 • +5 Monde Natal - les espèces vivant sur leur propre planète natale sont plus stables.
 • +5 Espèce de la Capitale - Les colonies abritant la même espèce que celle de la Capitale sont plus stables. Ne s'applique pas à la Capitale elle-même.
 • +10 Capitale - La colonie abrite une structure [[buildingtype BLD_IMPERIAL_PALACE]].

@@ -4,7 +4,7 @@ extends RefCounted
 ## points, colony ships without orders, newly built fleets without orders,
 ## unarmed fleets (scouts) idle and not exploring, a free policy slot
 ## while a policy could be adopted into it, planets too unhappy to grow
-## (stability 5 or less: their industry and research stop increasing),
+## fast (stability below 5: industry and research increase slowly or not),
 ## planets where rebels fight the garrison, and
 ## influence about to run out (then every planet's stability falls).
 ## An issue the player ended a turn anyway on isn't raised again for
@@ -17,7 +17,7 @@ extends RefCounted
 const OPTION := "ui.turn.readiness.check"
 ## Unspent PP or RP above this is worth a warning.
 const EPSILON := 0.05
-## Stability at or below which a populated planet's output stops growing
+## Stability below which a populated planet's output grows more slowly
 ## (the game's own planet status, OPTIONS_DB_UI_PLANET_STATUS_UNHAPPY).
 const UNHAPPY_STABILITY := 5.0
 ## Influence running out within this many turns is worth a warning.
@@ -150,7 +150,7 @@ static func rebel_issues(planets: Array) -> Array:
 
 
 ## The warning for own \a planets (FOObjects' planet rows) too unhappy to
-## grow, naming the first few; it opens the first one's system. {} if none.
+## grow fast, naming the first few; it opens the first one's system. {} if none.
 ## Those with rebels have their own warning (rebel_issues()).
 static func unhappy_issue(planets: Array) -> Dictionary:
 	var unhappy := planets.filter(
@@ -158,7 +158,7 @@ static func unhappy_issue(planets: Array) -> Dictionary:
 			return (
 				p.get("population", 0.0) > 0.0
 				and p.get("rebels", 0.0) <= 0.0
-				and p.get("stability", UNHAPPY_STABILITY + 1.0) <= UNHAPPY_STABILITY
+				and p.get("stability", UNHAPPY_STABILITY) < UNHAPPY_STABILITY
 			)
 	)
 	if unhappy.is_empty():

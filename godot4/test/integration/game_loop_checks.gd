@@ -265,6 +265,10 @@ func _check_pedia_extras() -> void:
 	# The guides tell of this client's screens, not the original client's.
 	var guide := FOPedia.get_article("encyclopedia", "QUICK_START_GUIDE_TITLE")
 	_test.assert_string_contains(guide.get("text", ""), "(F2)", "The client's own guide")
+	var ranges := FOPedia.get_article("metertype", "METER_DETECTION")
+	_test.assert_string_contains(ranges.get("text", ""), "right-click", "A meter's own text")
+	var supply := FOPedia.get_article("metertype", "METER_MAX_SUPPLY")
+	_test.assert_string_contains(supply.get("text", ""), "click industry", "Shared by its maximum")
 	var rules := FOPedia.get_article("encyclopedia", "ENC_GAME_RULES")
 	_test.assert_string_contains(rules.get("text", ""), ":", "Game rules article")
 	var shipyard := FOPedia.get_article("buildingtype", "BLD_GAS_GIANT_GEN")

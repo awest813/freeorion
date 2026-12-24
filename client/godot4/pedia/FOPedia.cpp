@@ -616,8 +616,13 @@ namespace {
             const std::string label_key = name + "_VALUE_LABEL";
             a["title"] = ToGodot(UserStringExists(label_key) ? UserString(label_key) : UserString(name));
             a["icon"] = godot::String();
-            const std::string desc_key = name + "_VALUE_DESC";
-            a["text"] = ToGodot(UserStringExists(desc_key) ? UserString(desc_key) : UserString(name));
+            // Target and maximum meters share the text of the meter itself.
+            std::string base = name;
+            for (const std::string_view prefix : {"METER_TARGET_", "METER_MAX_"})
+                if (base.starts_with(prefix) && UserStringExists("METER_" + base.substr(prefix.size()) + "_VALUE_DESC"))
+                    base = "METER_" + base.substr(prefix.size());
+            const std::string desc_key = base + "_VALUE_DESC";
+            a["text"] = ToGodot(UserStringExists(desc_key) ? ArticleText(desc_key) : UserString(name));
             return true;
         }
         if (kind == "shipdesign" || kind == "monsterdesign") {

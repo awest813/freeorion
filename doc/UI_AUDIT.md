@@ -420,7 +420,7 @@ Each notes what it can't do or finds awkward. Every note was then checked on its
 | Found | Fix |
 |-------|-----|
 | The newcomer ended 40 turns with empty production and research queues and heard about it twice: once a player ended a turn past a reminder, it stayed silent until the problem was solved, however long that took. | A reminder ended past comes back after five turns (`TurnReadiness.REMIND_TURNS`) if the problem still stands. The top bar's unspent-points warning was already there all along. |
-| A planet too unhappy to grow (stability 5 or less: no industry or research growth, no settlers) said so only in its own planet panel. One of these was the capital of a 40-turn game. | The end-of-turn check names it ("Saurak γ I is very unhappy …", or "3 planets are very unhappy, among them …") and opens its system. |
+| A planet too unhappy to grow (stability 5 or less: no industry or research growth, no settlers) said so only in its own planet panel. (The limit and the effect were wrong: see "The meters' articles".) One of these was the capital of a 40-turn game. | The end-of-turn check names it ("Saurak γ I is very unhappy …", or "3 planets are very unhappy, among them …") and opens its system. |
 | Influence could fall towards zero, where every planet's stability drops, with nothing but the top bar's figure to show it. | When it will run out within ten turns: "Influence falls by 3.0 a turn and runs out in 4 turns; then every planet's stability drops. Put a planet on influence focus or drop a policy." It opens Government. |
 | A bright empire colour washed the whole map: orange or yellow territory at the same opacity as a dark blue one, so near home everything sat in a brown-orange haze. | The territory fill is scaled by the colour's brightness (the border is not), so every empire's range reads about as strongly. |
 
@@ -1275,3 +1275,19 @@ drydock repairs, evacuation, gifts.
 
 Left: the Configuration Guide still names the original client's button for a persistent
 configuration file.
+
+## The meters' articles
+
+The 35 articles on meters, compared with the scripts and the engine.
+
+| Found | Fix |
+|-------|-----|
+| The end-of-turn check and the planet status called planets of stability 5 or less very unhappy, and said their industry and research won't grow. By the rules growth is at full speed and settlers can leave at 5; below 5 it slows in proportion, and it stops at 0. | Both speak up below 5 only, and say what happens (en, fr, ru, es). |
+| New colonies were said to start at a stability of 1 to 5, depending on the environment. | They start at 0 and move towards the target by 1 a turn (en, fr, ru). |
+| The list of what affects stability left out the protection focus, the largest bonus of all; in French and Russian also the penalty for a colony that is cut off. | Added (en, fr, ru). |
+| Confederation was said to cancel the effect of the distance to the capital; it cancels only the penalty. | Corrected (English). |
+| Influence was said to depend on the distance to the palace. It depends on the connection, and on the number of colonies. | Corrected (English). |
+| Supply and Detection Range described the original client's map and options. | This client's own versions (English). |
+
+As described: the order in which supply is contested, ranges by star colour, unspent research,
+fuel and refuelling, planets' shields and defence, invasions.

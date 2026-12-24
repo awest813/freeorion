@@ -2310,7 +2310,7 @@ void SidePanel::PlanetPanel::Refresh(ScriptingContext& context_in, int empire_id
         }
 
         // status: very unhappy
-        if ((planet->GetMeter(MeterType::METER_HAPPINESS)->Current() <= 5) && (planet->GetMeter(MeterType::METER_POPULATION)->Current() > 0)) {
+        if ((planet->GetMeter(MeterType::METER_HAPPINESS)->Current() < 5) && (planet->GetMeter(MeterType::METER_POPULATION)->Current() > 0)) {
             planet_status_messages.emplace_back(boost::io::str(FlexibleFormat(
                 UserString("OPTIONS_DB_UI_PLANET_STATUS_UNHAPPY")) % planet->Name()));
             planet_status_texture = GetApp().GetUI().GetTexture(ClientUI::ArtDir() / "icons" / "planet_status_unhappy.png", true);
