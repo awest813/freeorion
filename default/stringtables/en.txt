@@ -1148,7 +1148,7 @@ RULE_AGGRESSIVE_SHIPS_COMBAT_VISIBLE
 Aggressive Ships Combat Visible
 
 RULE_AGGRESSIVE_SHIPS_COMBAT_VISIBLE_DESC
-Ships in fleets that are set to control their system start combat visible to all empires, regardless of their stealth and detection levels.
+Ships in fleets that are set to [[FLEET_AGGRESSIVE]] start combat visible to all empires, regardless of their stealth and detection levels.
 
 RULE_RESEED_PRNG_SERVER
 Random Reseeding
@@ -1220,13 +1220,13 @@ RULE_EXPERIMENTORS_SPAWN_BASE_TURN
 Experimentors spawn base turn
 
 RULE_EXPERIMENTORS_SPAWN_BASE_TURN_DESC
-Minimum turn Experimentors spawn. Modified by galaxy size and AI Aggression.
+Turn from which Experimentors send out monsters, against [[GSETUP_MANIACAL]] AIs in a galaxy of medium planet density and up to 200 systems. Lower AI aggression and more systems make it later (against AIs of [[GSETUP_CAUTIOUS]] aggression or below by more than 1000 turns); low planet density makes it a tenth later, high a tenth earlier.
 
 RULE_NESTS_ALWAYS_SPAWN_WILD
 Nests always spawn wild monsters
 
 RULE_NESTS_ALWAYS_SPAWN_WILD_DESC
-Monster nests will always spawn wild monsters, even when outposted
+Monster nests only ever spawn wild monsters, even on planets of an empire that knows [[tech SHP_DOMESTIC_MONSTER]].
 
 RULE_WANDERING_MONSTERS_CAN_STOP_INSYSTEM
 Wandering monsters occasionally stop in-system
@@ -1286,7 +1286,7 @@ RULE_STARLANES_EVERYWHERE
 Starlanes Everywhere
 
 RULE_STARLANES_EVERYWHERE_DESC
-Starlanes are generated between every pair of systems, regardless of geometry. Lanes may still be removed during a game, however. Lanes are also not rendered on the galaxy map.
+Starlanes are generated between every pair of systems that are near enough to each other, regardless of geometry and of the chosen starlane frequency. Lanes may still be removed during a game, however.
 
 RULE_ALL_OBJECTS_VISIBLE
 All Objects Visible
@@ -1492,7 +1492,7 @@ RULE_CONCEDE_DESTROY_COLONIES
 Depopulate Conceded Colonies
 
 RULE_CONCEDE_DESTROY_COLONIES_DESC
-If true, colonies owned by empires that concede are depopulated. If false, ships are set to unowned.
+If true, colonies owned by empires that concede are depopulated. If false, colonies are set to unowned.
 
 RULE_CONCEDE_DESTROY_BUILDINGS
 Destroy Conceded Buildings
@@ -2698,6 +2698,9 @@ Sent. Other empires answer as their turn is processed.
 
 DIPLOMACY_REFUSED
 The game rules don't allow that.
+
+DIPLOMACY_FORBIDDEN
+The game rules forbid diplomacy
 
 COMBAT_REPORTS_EMPTY
 No combats to report yet.
@@ -17242,7 +17245,7 @@ Industrial Centers
 PRO_INDUSTRY_CENTER_I_DESC
 '''Coordinating industrial activity between planets and star systems can be effectively accomplished at large centralized complexes.
 
-Facility's large cost and build time, as well as significant future range growth potential, require strong planning to produce in location with ideal future utility. Industrial Centers come with large up-front cost, in both production resources and time, but with great opportunity for possible expansion. This makes them ideal for long-term strategies, but unattractive for empires planning on a quick victory.'''
+The facility's large cost and build time, as well as its significant potential for future growth in range, call for careful planning, so that it is built where it will be of most use later. Industrial Centers come with a large up-front cost, in both production resources and time, but with great opportunity for possible expansion. This makes them ideal for long-term strategies, but unattractive for empires planning on a quick victory.'''
 
 PRO_INDUSTRY_MOD
 Industry Modifier
@@ -18770,7 +18773,7 @@ BLD_EXPERIMENTOR_OUTPOST
 Experimentor Outpost
 
 BLD_EXPERIMENTOR_OUTPOST_DESC
-The outpost of the Experimentors, used for carrying out highly advanced experiments. This structure also acts as a cloak to prevent anyone from interfering with their work.
+The outpost of the Experimentors, used for carrying out highly advanced experiments. This structure also acts as a cloak to prevent anyone from interfering with their work. An empire that captures the outpost wins the game.
 
 BLD_NOVA_BOMB_ACTIVATOR
 Nova Bomb Activator

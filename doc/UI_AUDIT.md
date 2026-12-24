@@ -1197,3 +1197,29 @@ Works as described: losing the capital keeps the policies; the palace can then b
 other populated planet, which becomes the capital; a Regional Admin turns the -10 of a
 cut-off colony into +5. Of several queued within its 6 jumps only the first is built, the
 others wait in the queue.
+
+## The game rules
+
+Each group of rules was changed and the same 30-system galaxy started again (90 systems for
+the Experimentors), then costs, meters, designs, lanes, monsters and what is known were
+compared with a game on default rules. Rules that need many turns, a combat or several human
+players were compared with the code only.
+
+| Found | Fix |
+|-------|-----|
+| With diplomacy forbidden, the Empires screen still offered "Propose peace", which was then refused. | No such buttons; the empire's line says that the game rules forbid diplomacy. |
+| "Aggressive ships combat visible" named the wrong stance. | It names "Initiate Combat", the only stance it applies to. |
+| "Nests always spawn wild monsters" read as if nests were otherwise safe once outposted. | It says what the rule does: no tame monsters. |
+| "Starlanes everywhere" promised lanes between all systems and a map without lanes. | Only between systems near enough, and the map does draw them. |
+| The Experimentors' turn left out planet density, and that AIs of Cautious aggression or below delay it by over 1000 turns. | Both said; the outpost's text adds that capturing it wins. |
+| Conceding: "if false, ships are set to unowned" stood under colonies (en, fr). | Colonies. |
+
+Seen to work: the cost and strength factors, stability, opinion and habitable size, the CHEAP
+rules, visibility of objects and systems, part-based upkeep, the stockpile limit, monster
+distance, Experimentors on and off, repeated species, production overcommitment, hidden
+policies (a rival's vanish from its Pedia article). Experimentors
+switched on may still be missing from a galaxy (in two of three with 90 systems): the
+generator picks one kind of monster per system at random.
+
+Compared with the code only: annexation costs, nest rates, wandering monsters, detection
+between systems, close combat range, conceding, shared victory, reseeding, hidden techs.

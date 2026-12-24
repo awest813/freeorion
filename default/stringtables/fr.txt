@@ -1489,7 +1489,7 @@ RULE_CONCEDE_DESTROY_COLONIES
 Dépopulation des colonies après capitulation
 
 RULE_CONCEDE_DESTROY_COLONIES_DESC
-Si activé, les colonies appartenant aux empires ayant capitulé perdent leur population. Si désactivé, les astronefs deviennent libres (sans propriétaire).
+Si activé, les colonies appartenant aux empires ayant capitulé perdent leur population. Si désactivé, les colonies deviennent libres (sans propriétaire).
 
 RULE_CONCEDE_DESTROY_BUILDINGS
 Destruction des structures après capitulation

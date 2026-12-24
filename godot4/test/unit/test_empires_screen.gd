@@ -46,6 +46,13 @@ func test_status_lines():
 	assert_eq(EmpiresScreen.status_text(fake.empires[3]), tr("DIPLOMACY_ELIMINATED"))
 
 
+func test_forbidden_diplomacy_is_said():
+	assert_eq(
+		EmpiresScreen.status_text({"status": "war", "forbidden": true}),
+		"%s · %s" % [tr("DIPLOMACY_STATUS_WAR"), tr("DIPLOMACY_FORBIDDEN")]
+	)
+
+
 func test_actions_are_offered_and_sent():
 	var buttons := _buttons(screen._list.get_child(1))
 	assert_eq(

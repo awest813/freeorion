@@ -49,6 +49,8 @@ namespace {
     // and the proposals pending each way.
     godot::PackedStringArray Actions(const EmpireManager& empires, int self, int other) {
         godot::PackedStringArray actions;
+        if (!DiplomaticMessage{}.IsAllowed())
+            return actions; // forbidden by the game rules: the server would refuse any
         const auto status = empires.GetDiplomaticStatus(self, other);
         const auto incoming = PendingType(empires, other, self);
         const auto outgoing = PendingType(empires, self, other);
@@ -163,6 +165,8 @@ godot::Array FODiplomacy::get_empires() {
         entry["outgoing"] = other ? ToGodot(ProposalName(PendingType(empires, self, id))) : godot::String();
         entry["actions"] = other && !empire->Eliminated() && !self_out
             ? Actions(empires, self, id) : godot::PackedStringArray();
+        // The game rules forbid any diplomacy (so there are no actions).
+        entry["forbidden"] = other && !DiplomaticMessage{}.IsAllowed();
         entry["won"] = empire->Won();
         // Its status with every other empire, so the log can tell wars and
         // treaties between others too, as GG's messages window does.

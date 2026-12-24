@@ -207,6 +207,8 @@ static func status_text(empire: Dictionary) -> String:
 	var outgoing: String = empire.get("outgoing", "")
 	if not outgoing.is_empty():
 		parts.push_back(_tr("DIPLOMACY_OUTGOING_" + outgoing.to_upper()))
+	if empire.get("forbidden", false):
+		parts.push_back(_tr("DIPLOMACY_FORBIDDEN"))
 	# Other human players: whether they have ended the turn.
 	if empire.get("client_type", "") == "player":
 		parts.push_back(_tr("MP_TURN_DONE" if empire.get("ready", false) else "MP_TURN_PLAYING"))
