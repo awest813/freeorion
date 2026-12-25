@@ -12687,8 +12687,21 @@ Un arbre gigantesque s'est développé à tel point que sa cime surplombe l'atmo
 EQUATORIAL_MODONS_SPECIAL
 Modons équatoriaux
 
+EQUATORIAL_MODONS_SPECIAL_DESC
+'''Le régime des vents de cette planète crée régulièrement, dans la zone équatoriale, de grands cyclones jumeaux et cohérents. Le lent déplacement de ces modons équatoriaux offre des conditions parfaites pour la vie.
+
+Cette particularité accorde un bonus de [[value EQUATORIAL_MODONS_POPULATION_BONUS]] à la population de la planète.
+'''
+
 POLAR_VORTEX_SPECIAL
 Vortex polaire
+
+POLAR_VORTEX_SPECIAL_DESC
+'''Cette planète possède à ses pôles des cristaux de vortex, des réseaux géométriques très stables de vortex de même sens.
+Ils en font un lieu idéal pour un générateur de géante gazeuse.
+
+Si un tel générateur est construit sur cette planète, il accorde un bonus supplémentaire de [[value POLAR_VORTEX_INDUSTRY_BONUS]] à l'industrie des planètes alliées du système dont le focus est l'industrie.
+'''
 
 ANCIENT_RUINS_DEPLETED_SPECIAL
 Ruines Ancestrales (Exhumées)
@@ -12710,6 +12723,16 @@ Cette planète abrite les ruines d'une puissante civilisation ancestrale et oubl
 
 GLYPHS_SPECIAL
 Glyphes à l'échelle planétaire
+
+GLYPHS_SPECIAL_DESC
+'''Augmente de [[value GLYPHS_TARGET_RESEARCH_FLAT]] la valeur [[metertype METER_TARGET_RESEARCH]] d'un astronef non dérangé au-dessus de la planète non approvisionnée.
+
+Cette planète porte à sa surface d'immenses motifs mystérieux, visibles seulement depuis l'espace.
+Ils apparaissent comme des canyons de taille moyenne sur les planètes rocheuses, comme des lignes brisées sur les astéroïdes, ou comme de faibles signatures infrarouges sous les nuages des géantes gazeuses.
+L'étude de ces motifs apportera de précieuses informations scientifiques sur les Précurseurs.
+Un astronef ne doit pas être dérangé pour pouvoir les étudier sous différents angles : tout astronef ennemi armé à deux voies spatiales ou moins réduit le bonus de recherche à zéro.
+De plus, les motifs sont fragiles et doivent être protégés de toute interférence extérieure : la recherche n'est possible que si la planète est hors de toute zone d'approvisionnement.
+'''
 
 EXTINCT_BANFORO_SPECIAL
 Restes Banforo
@@ -16664,6 +16687,10 @@ Même lorsque les dimensions spatiales sont déformées par les effets relativis
 SHP_TRANSSPACE_HULL
 Coque Trans-Spatiale
 
+SHP_TRANSSPACE_HULL_DESC
+'''La [[shiphull SH_TRANSSPATIAL]] est un sous-produit des efforts de développement de la technologie [[tech SHP_TRANSSPACE_DRIVE]].
+Pour expérimenter la courbure de l'espace-temps ou d'autres technologies de pointe, il est indispensable de disposer d'un vaisseau bon marché et sacrifiable pour essayer un prototype après l'autre.'''
+
 SHP_MIDCOMB_LOG
 Logistique de Combat
 
@@ -17425,6 +17452,9 @@ Améliore les équipements [[shippart SR_ARC_DISRUPTOR]] et [[shippart SR_ARC_CO
 SHP_WEAPON_ARC_DISRUPTOR_4
 Perturbateurs Électro-Conducteurs 4
 
+SHP_WEAPON_ARC_DISRUPTOR_4_DESC
+Améliore les équipements [[shippart SR_ARC_DISRUPTOR]] et [[shippart SR_ARC_CONCENTRATOR]] de tous les astronefs situés en zone d'[[metertype METER_SUPPLY]] (ou s'ils s'y rendent ultérieurement). Tirs supplémentaires de l'équipement amélioré : [[value SHP_WEAPON_ARC_DISRUPTOR_4_UPGRADE_SHOTS]].
+
 SHP_ION_CANNON
 Canon Ionique
 
@@ -17892,8 +17922,39 @@ Manque de furtivité de la flotte (voie spatiale)
 FLEET_UNSTEALTHINESS_TITLE
 Manque de furtivité de la flotte (concept de jeu)
 
+FLEET_UNSTEALTHINESS_TEXT
+'''Les astronefs d'un empire subissent un malus de [[metertype METER_STEALTH]] selon le nombre de ces astronefs dans le même système ou sur la même voie spatiale. Cet effet s'appelle le manque de furtivité de la flotte.
+
+
+Il réduit la furtivité d'un astronef d'une valeur égale à un nombre d'astronefs :
+
+• Seuls comptent les astronefs du même empire. Ceux des autres empires, même alliés, sont ignorés.
+
+• Le compte se fait séparément pour chaque voie spatiale et chaque système. Dans un système, tous les astronefs du même propriétaire comptent, quelle que soit leur flotte. Sur une voie spatiale, tous comptent aussi, quels que soient leur sens de déplacement et leur position.
+
+• Seuls comptent les astronefs de furtivité inférieure ou égale. La raison tient au jeu : sans cette restriction, un observateur connaîtrait le nombre d'astronefs invisibles. Ainsi, des astronefs plus furtifs peuvent se cacher entièrement dans une flotte mixte.
+
+• Si cet effet donnait à un astronef une furtivité plus faible qu'à un autre qui était moins furtif au départ, la furtivité des deux est ramenée à la valeur la plus basse. C'est une question de cohérence : il serait déroutant qu'un astronef moins furtif finisse plus furtif.
+
+• L'astronef lui-même compte aussi. Un astronef seul dans un système a donc un malus de -1 [[metertype METER_STEALTH]].
+
+Les astronefs de faible furtivité sont plus faciles à détecter, voir [[encyclopedia DETECTION_TITLE]].
+'''
+
 FLEET_UNSTEALTHY_SHIPS_THRESHOLD
 Nombre d'astronefs dans un même système et appartenant au même empire, au-dessus duquel les astronefs subissent une pénalité de Furtivité.
+
+LOWER_STEALTH_COUNT_SPECIAL
+Nombre d'astronefs moins furtifs avant malus
+
+LOWER_STEALTH_COUNT_SPECIAL_DESC
+Nombre d'astronefs du même empire au même endroit avant l'application du malus de flotte. Valeur auxiliaire de [[encyclopedia FLEET_UNSTEALTHINESS_TITLE]].
+
+BASE_STEALTH_SPECIAL
+Furtivité avant malus
+
+BASE_STEALTH_SPECIAL_DESC
+Furtivité avant l'application du malus de flotte. Valeur auxiliaire de [[encyclopedia FLEET_UNSTEALTHINESS_TITLE]].
 
 
 ##
@@ -18381,6 +18442,9 @@ BLD_NEST_ERADICATOR_DESC
 
 BLD_NEST_RESERVE
 Sanctuaire de mégafaune
+
+BLD_NEST_RESERVE_DESC
+Un lieu qui empêche la plupart des créatures spatiales indigènes de quitter la planète. Celles qui viennent de [[encyclopedia KRAKEN_NEST_SPECIAL]], [[encyclopedia SNOWFLAKE_NEST_SPECIAL]] ou [[encyclopedia JUGGERNAUT_NEST_SPECIAL]] sur la planète éclosent moins souvent dans l'espace (x[[value BLD_NEST_RESERVE_WILD_SPAWN_FACTOR]]). [[BUILDING_AVAILABLE_ON_OUTPOSTS]].
 
 BLD_NEUTRONIUM_EXTRACTOR
 Extracteur Neutronium
@@ -19493,6 +19557,9 @@ Génère un [[predefinedshipdesign SM_KRILL_1]] dans les systèmes abritant une 
 
 SP_GRAVITIC_RESONATOR
 Résonateur gravitique
+
+SP_GRAVITIC_RESONATOR_DESC
+Révèle les objets cachés en activant la résonance gravitationnelle des planètes minuscules et, en second lieu, des petites planètes du système actuel. S'il y a au moins une planète minuscule dans le système, la résonance réduit de [[value SP_GRAVITIC_RESONATOR_TINY_PLANET_MALUS]] la valeur [[metertype METER_STEALTH]] de tous les objets. S'il y a aussi au moins une petite planète, elle la réduit encore de [[value SP_GRAVITIC_RESONATOR_SMALL_PLANET_MALUS]].
 
 SP_SOLAR_CONCENTRATOR
 Concentrateur Solaire
@@ -21492,6 +21559,56 @@ Invincible'''
 
 AI_SHIPDESIGN_NAME_INVALID
 Modèle Invalide
+
+AI_SHIPDESIGN_NAME_MILITARY
+'''Harpie
+Gorgone
+Centaure
+Cerbère
+Griffon
+Manticore
+Hydre
+Python
+Pégase
+Phénix
+Hercule
+Atlas
+Hélios
+Prométhée
+Poséidon
+Hadès
+Némésis
+Zeus'''
+
+AI_SHIPDESIGN_NAME_TROOPER_ORBITAL
+Envahisseurs de l'espace
+
+AI_SHIPDESIGN_NAME_TROOPER_STANDARD
+'''Vaisseau d'assaut
+Troupes d'assaut
+Troupes lourdes'''
+
+AI_SHIPDESIGN_NAME_COLONISATION_ORBITAL
+Semeur orbital
+
+AI_SHIPDESIGN_NAME_COLONISATION_STANDARD
+Semeur
+
+AI_SHIPDESIGN_NAME_OUTPOSTER_ORBITAL
+Avant-poste orbital
+
+AI_SHIPDESIGN_NAME_OUTPOSTER_STANDARD
+Avant-poste
+
+AI_SHIPDESIGN_NAME_ORBITAL_DEFENSE
+'''Satellite
+Base stellaire'''
+
+AI_SHIPDESIGN_NAME_SCOUT
+Éclaireur
+
+AI_SHIPDESIGN_NAME_KRILLSPAWNER
+Éleveur de krill
 
 # Newline separated list of military ship names owned by AIs. {
 # The usage is determined by a rating defined inside the AI scripts. The names

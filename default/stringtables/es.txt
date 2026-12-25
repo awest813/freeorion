@@ -695,8 +695,8 @@ SM_KRAKEN_1_DESC
 
 [[SM_KRAKEN_ENVIRONMENT]]'''
 
-#*SM_KRAKEN_2
-#* <not translated 1970-01-01 01:00:00>
+SM_KRAKEN_2
+Kraken
 
 SM_KRAKEN_2_DESC
 '''Un formidable monstruo de tamaño medio. Su presa natural es el Krill. Bien alimentado puede crecer aún más y volverse más peligroso.
@@ -9597,32 +9597,32 @@ EVACUATION_TEXT
 
 Durante la evacuación, la producción cae a cero. Cuando la colonia queda vacía, se convierte en un [[encyclopedia OUTPOSTS_TITLE]]. Sigue siendo del mismo imperio y se puede volver a colonizar cuando desaparece el edificio [[buildingtype BLD_EVACUATION]].'''
 
-#*AI_LEVELS_TITLE
-#* <not translated 1970-01-01 01:00:00>
+AI_LEVELS_TITLE
+Niveles de agresividad de la IA
 
-#*AI_LEVELS_TEXT
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+AI_LEVELS_TEXT
+'''Los niveles de agresividad de la IA equivalen más o menos a niveles de dificultad, pero no exactamente: se distinguen sobre todo en cuánto se arriesgan y cuánto atacan, y solo los más bajos tienen algunas limitaciones reales. Todas las IA juegan bastante bien, pero las menos agresivas pueden ser algo más fáciles de manejar, aunque no necesariamente más fáciles de conquistar. Las más agresivas rinden algo mejor a lo largo de una partida.
+
+Las IA cambian el nombre de su capital en el turno 1 y le añaden un prefijo. Cuando se descubre su sistema natal, se puede adivinar su personalidad.
+Los prefijos actuales son:
+
+Principiante:
+[[AI_CAPITOL_NAMES_BEGINNER]]
+
+Tortuga:
+[[AI_CAPITOL_NAMES_TURTLE]]
+
+Cauta:
+[[AI_CAPITOL_NAMES_CAUTIOUS]]
+
+Moderada:
+[[AI_CAPITOL_NAMES_TYPICAL]]
+
+Agresiva:
+[[AI_CAPITOL_NAMES_AGGRESSIVE]]
+
+Maníaca:
+[[AI_CAPITOL_NAMES_MANIACAL]]'''
 
 DAMAGE_TITLE
 Daño
@@ -9802,8 +9802,8 @@ Si algo está desbloqueado pero no se puede construir, los demás requisitos se 
 
 En general, lo que desbloquea una [[encyclopedia ENC_TECH]] no necesita conexión por [[metertype METER_SUPPLY]] para estar disponible o activo (por ejemplo, un edificio o una mejora de un valor de los planetas). Sin embargo, si se investiga una tecnología que mejora una pieza de nave (por ejemplo, un arma), las naves que ya existen deben estar dentro del suministro, paradas y sin combatir para recibir la mejora, en cualquier momento.'''
 
-#*AI_ERROR_MSG
-#* <not translated 1970-01-01 01:00:00>
+AI_ERROR_MSG
+AI_Error: error en el script de la IA
 
 SERVER_MESSAGE_NOT_UNDERSTOOD
 El servidor envió un mensaje que no se pudo entender.
@@ -10710,80 +10710,80 @@ Los astrónomos han observado una nueva supernova que lo ha destruido todo en el
 SITREP_NOVA_DETECTED_LABEL
 Supernova detectada
 
-#*EFFECT_EXPERIMENT_MONSTERS_LAUNCH
-#* <not translated 1970-01-01 01:00:00>
+EFFECT_EXPERIMENT_MONSTERS_LAUNCH
+AVISO: ¡Se han avistado %rawtext% %predefinedshipdesign% cerca del puesto avanzado (%species%) de %system%!
 
 EFFECT_EXPERIMENT_MONSTERS_LAUNCH_LABEL
 Monstruos de los Experimentadores
 
-#*EFFECT_ANCIENT_SHIP
-#* <not translated 1970-01-01 01:00:00>
+EFFECT_ANCIENT_SHIP
+En %planet%: ¡las ruinas antiguas ocultaban una nave: %predefinedshipdesign%!
 
 EFFECT_ANCIENT_SHIP_LABEL
 Ruinas antiguas: nave
 
-#*EFFECT_ANCIENT_SHIP_RUMORS
-#* <not translated 1970-01-01 01:00:00>
+EFFECT_ANCIENT_SHIP_RUMORS
+Corre por la galaxia el rumor de que una expedición xenoarqueológica ha encontrado una nave en unas ruinas antiguas: ¡%predefinedshipdesign%!
 
 EFFECT_ANCIENT_SHIP_RUMORS_LABEL
 Ruinas antiguas: rumores de una nave
 
-#*EFFECT_ANCIENT_BUILDING
-#* <not translated 1970-01-01 01:00:00>
+EFFECT_ANCIENT_BUILDING
+En %planet%: ¡las ruinas antiguas ocultaban un edificio: %buildingtype%!
 
 EFFECT_ANCIENT_BUILDING_LABEL
 Ruinas antiguas: edificio
 
-#*EFFECT_ANCIENT_BUILDING_RUMORS
-#* <not translated 1970-01-01 01:00:00>
+EFFECT_ANCIENT_BUILDING_RUMORS
+Corre por la galaxia el rumor de que una expedición xenoarqueológica ha encontrado un edificio en unas ruinas antiguas: ¡%buildingtype%!
 
 EFFECT_ANCIENT_BUILDING_RUMORS_LABEL
 Ruinas antiguas: rumores de un edificio
 
-#*EFFECT_ANCIENT_TECH
-#* <not translated 1970-01-01 01:00:00>
+EFFECT_ANCIENT_TECH
+En %planet%: ¡las ruinas antiguas ocultaban una tecnología: %tech%!
 
 EFFECT_ANCIENT_TECH_LABEL
 Ruinas antiguas: tecnología
 
-#*EFFECT_ANCIENT_TECH_RUMORS
-#* <not translated 1970-01-01 01:00:00>
+EFFECT_ANCIENT_TECH_RUMORS
+Corre por la galaxia el rumor de que una expedición xenoarqueológica ha encontrado una tecnología en unas ruinas antiguas: ¡%tech%!
 
 EFFECT_ANCIENT_TECH_RUMORS_LABEL
 Ruinas antiguas: rumores de una tecnología
 
-#*EFFECT_ANCIENT_EXTINCT_SPECIES
-#* <not translated 1970-01-01 01:00:00>
+EFFECT_ANCIENT_EXTINCT_SPECIES
+En %planet%: ¡en las ruinas antiguas se han hallado cuerpos bien conservados de una especie extinta: %species%!
 
 EFFECT_ANCIENT_EXTINCT_SPECIES_LABEL
 Ruinas antiguas: especie extinta
 
-#*EFFECT_ANCIENT_EXTINCT_SPECIES_RUMORS
-#* <not translated 1970-01-01 01:00:00>
+EFFECT_ANCIENT_EXTINCT_SPECIES_RUMORS
+Corre por la galaxia el rumor de que en unas ruinas antiguas se han hallado cuerpos bien conservados de una especie extinta: ¡%species%!
 
 EFFECT_ANCIENT_EXTINCT_SPECIES_RUMORS_LABEL
 Ruinas antiguas: rumores de una especie extinta
 
-#*EFFECT_ANCIENT_RUINS_EMPTY
-#* <not translated 1970-01-01 01:00:00>
+EFFECT_ANCIENT_RUINS_EMPTY
+En %planet%: se han excavado las ruinas antiguas, pero solo se han hallado indicios tentadores de tecnología antigua.
 
 EFFECT_ANCIENT_RUINS_EMPTY_LABEL
 Ruinas antiguas: excavación vacía
 
-#*EFFECT_NATIVES_TECH
-#* <not translated 1970-01-01 01:00:00>
+EFFECT_NATIVES_TECH
+En %planet%: ¡hemos aprendido la tecnología %tech% de la especie nativa: %species%!
 
 EFFECT_NATIVES_TECH_LABEL
 Tecnología nativa
 
-#*EFFECT_ANCIENT_GUARDIANS_CAPTURED
-#* <not translated 1970-01-01 01:00:00>
+EFFECT_ANCIENT_GUARDIANS_CAPTURED
+En %planet%: ¡la especie [[species SP_ANCIENT_GUARDIANS]] se autodestruyó al ser capturado el planeta! Ahora es un puesto avanzado bajo tu control.
 
 EFFECT_ANCIENT_GUARDIANS_CAPTURED_LABEL
 Los Guardianes Ancestrales se autodestruyen
 
-#*EFFECT_CONC_CAMP_COMLETE
-#* <not translated 1970-01-01 01:00:00>
+EFFECT_CONC_CAMP_COMLETE
+En %planet%: la despoblación ha terminado.
 
 EFFECT_CONC_CAMP_COMLETE_LABEL
 Limpieza étnica
@@ -10800,71 +10800,86 @@ Reparaciones en dique seco orbital: parciales
 SITREP_SHIP_REPAIR_DOCK_COMPLETE
 Reparaciones en dique seco orbital: completas
 
-#*EFFECT_DRYDOCK_SHIP_REPAIR_NONE
-#* <not translated 1970-01-01 01:00:00>
+EFFECT_DRYDOCK_SHIP_REPAIR_NONE
+En %planet%: %building% no pudo empezar a reparar la nave %ship%, porque es demasiado baja la [[metertype METER_HAPPINESS]].
 
-#*EFFECT_DRYDOCK_SHIP_REPAIR_NOPOP
-#* <not translated 1970-01-01 01:00:00>
+EFFECT_DRYDOCK_SHIP_REPAIR_NOPOP
+En %planet%: %building% está abandonado; no queda nadie que ayude a reparar la nave %ship%.
 
-#*EFFECT_DRYDOCK_SHIP_REPAIR_PARTIAL
-#* <not translated 1970-01-01 01:00:00>
+EFFECT_DRYDOCK_SHIP_REPAIR_PARTIAL
+En %planet%: %building% ha reparado en parte la nave %ship%.
 
-#*EFFECT_DRYDOCK_SHIP_REPAIR_COMPLETE
-#* <not translated 1970-01-01 01:00:00>
+EFFECT_DRYDOCK_SHIP_REPAIR_COMPLETE
+En %planet%: %building% ha terminado de reparar la nave %ship%.
+
+EFFECT_THENIAN_NATURAL_DIEOFF
+En %planet%: una mortandad natural de la especie [[species SP_THENIAN]] ha reducido la población a la mitad.
 
 EFFECT_THENIAN_NATURAL_DIEOFF_LABEL
 Mortandad natural
 
-#*EFFECT_MONSTER_SPAWNING
-#* <not translated 1970-01-01 01:00:00>
+EFFECT_MONSTER_SPAWNING
+En %system%: ha aparecido un monstruo: %predefinedshipdesign%.
 
 EFFECT_MONSTER_SPAWNING_LABEL
 Aparición de monstruos
 
-#*EFFECT_GAIAN_TERRAFORM
-#* <not translated 1970-01-01 01:00:00>
+EFFECT_GAIAN_TERRAFORM
+En %planet%: el planeta Gaia se ha terraformado a sí mismo para acoger mejor a sus habitantes.
 
 EFFECT_GAIAN_TERRAFORM_LABEL
 Terraformación Gaia
 
-#*EFFECT_GAIA
-#* <not translated 1970-01-01 01:00:00>
+EFFECT_GAIA
+En %planet%: los ciudadanos celebran que su mundo es ahora un paraíso [[special GAIA_SPECIAL]].
 
 EFFECT_GAIA_LABEL
 Paraíso Gaia
 
+EFFECT_TERRAFORM_BEST
+%planet% se ha terraformado; nuevo tipo: %planettype% (%environment%).
+
 EFFECT_TERRAFORM_BEST_LABEL
 Terraformación
 
-#*EFFECT_TERRAFORM
-#* <not translated 1970-01-01 01:00:00>
+EFFECT_TERRAFORM
+%planet% se ha terraformado; nuevo tipo: %planettype% (%environment%).
 
 EFFECT_TERRAFORM_LABEL
 Terraformación
 
-#*EFFECT_NEST_REMOVAL
-#* <not translated 1970-01-01 01:00:00>
+EFFECT_NEST_REMOVAL
+En %planet%: se ha erradicado un nido de monstruos.
 
 EFFECT_NEST_REMOVAL_LABEL
 Erradicación de nidos
 
-#*EFFECT_STARLANE_BORE
-#* <not translated 1970-01-01 01:00:00>
+EFFECT_STARLANE_BORE
+En %system%: se ha abierto una nueva vía estelar hacia un sistema cercano.
+
+EFFECT_STARLANE_BORE_FAILED
+En %system%: un perforador de vías estelares no logró abrir una nueva vía.
 
 EFFECT_STARLANE_BORE_LABEL
 Perforador de vías estelares
 
+EFFECT_STARLANE_NEXUS
+En %system%: se han abierto nuevas vías estelares hacia sistemas cercanos.
+
+EFFECT_STARLANE_NEXUS_FAILED
+En %system%: un nexo de vías estelares no logró abrir nuevas vías.
+
 EFFECT_STARLANE_NEXUS_LABEL
 Nexo de vías estelares
 
-#*EFFECT_BLACKHOLE
-#* <not translated 1970-01-01 01:00:00>
+EFFECT_BLACKHOLE
+%system% se ha colapsado y se ha convertido en un agujero negro.
 
 EFFECT_BLACKHOLE_LABEL
 Agujero negro
 
-#*EFFECT_ART_PLANET
-#* <not translated 1970-01-01 01:00:00>
+EFFECT_ART_PLANET
+%planet% se ha convertido en un planeta artificial.
 
 EFFECT_ART_PLANET_LABEL
 Planeta artificial
@@ -10875,47 +10890,50 @@ Academia de interdiseño de especies
 CONDITION_INTERSPECIES_ACADEMY_SPECIES_ALREADY_EXISTS
 El imperio ya tiene academias de la especie de este planeta
 
-#*EFFECT_INTERSPECIES_ACADEMY
-#* <not translated 1970-01-01 01:00:00>
+EFFECT_INTERSPECIES_ACADEMY
+Efecto adicional: la especie %species% de %planet% se une a la academia de interdiseño. Cada academia añade 0.05 a %rawtext%.
 
 EFFECT_INTERSPECIES_ACADEMY_LABEL
 Nueva academia de interdiseño
 
-#*EFFECT_INTERSPECIES_ACADEMY_DESTROY
-#* <not translated 1970-01-01 01:00:00>
+EFFECT_INTERSPECIES_ACADEMY_DESTROY
+Se destruye una academia de interdiseño duplicada: %planet%.
 
 EFFECT_INTERSPECIES_ACADEMY_DESTROY_LABEL
 Academia duplicada destruida
 
-#*EFFECT_TAME_MONSTER_HATCHED
-#* <not translated 1970-01-01 01:00:00>
+EFFECT_TAME_MONSTER_HATCHED
+En %planet%: un monstruo domado está listo para el servicio: %predefinedshipdesign%.
 
 EFFECT_TAME_MONSTER_HATCHED_LABEL
 Nace un monstruo
 
-#*EFFECT_TAME_MONSTER_MATURED
-#* <not translated 1970-01-01 01:00:00>
+EFFECT_TAME_MONSTER_MATURED
+En %system%: un monstruo domado ha madurado a una forma más poderosa: %predefinedshipdesign%.
 
 EFFECT_TAME_MONSTER_MATURED_LABEL
 Un monstruo madura
 
-#*EFFECT_SENTRY_CREATED
-#* <not translated 1970-01-01 01:00:00>
+EFFECT_SENTRY_CREATED
+En %planet%: listo para el servicio: %predefinedshipdesign%.
 
 EFFECT_SENTRY_CREATED_LABEL
 Centinela creado
 
-#*EFFECT_WHITE_KRAKEN_RESURRECTED
-#* <not translated 1970-01-01 01:00:00>
+EFFECT_WHITE_KRAKEN_RESURRECTED
+En %planet%: un [[predefinedshipdesign SM_WHITE_KRAKEN]] ha resucitado y está listo para el servicio.
 
 EFFECT_WHITE_KRAKEN_RESURRECTED_LABEL
 Monstruo resucitado
 
-#*EFFECT_GATEWAY_VOID_DESTROY
-#* <not translated 1970-01-01 01:00:00>
+EFFECT_GATEWAY_VOID_DESTROY
+En %planet%: %buildingtype% ha destruido la flota %fleet%.
 
 EFFECT_GATEWAY_VOID_DESTROY_LABEL
 Destrucción por el portal al vacío
+
+EFFECT_PSIONIC_CONTROL
+Un monstruo (%predefinedshipdesign%) se ha apoderado de la mente de la tripulación de %ship% '%rawtext%', que ha abandonado el imperio.
 
 SITREP_UNEXPLORED_SYSTEM
 un sistema sin explorar
@@ -10923,29 +10941,32 @@ un sistema sin explorar
 EFFECT_PSIONIC_CONTROL_LABEL
 Tripulación bajo control mental
 
-#*EFFECT_DAMP_CLOUD
-#* <not translated 1970-01-01 01:00:00>
+EFFECT_DAMP_CLOUD
+En %system%: la tripulación de %ship% informa de que pierde combustible por culpa de un monstruo: %predefinedshipdesign%.
 
 EFFECT_DAMP_CLOUD_LABEL
 Nube amortiguadora
 
-#*EFFECT_NEBULA
-#* <not translated 1970-01-01 01:00:00>
+EFFECT_NEBULA
+En %system%: los astrónomos informan de que han visto nacer una estrella de una nebulosa.
 
 EFFECT_NEBULA_LABEL
 Nebulosa
 
-#*EFFECT_TREE
-#* <not translated 1970-01-01 01:00:00>
+EFFECT_TREE
+En %system%: un nuevo [[predefinedshipdesign SM_TREE]] ha empezado a crecer alrededor de la estrella.
 
 EFFECT_TREE_LABEL
 [[SM_TREE]]
 
+EFFECT_DERELICT_TROOPS
+En %system%: se ha encontrado y recuperado un [[predefinedshipdesign SD_SMALL_TROOP_SHIP]] (%species%).
+
 EFFECT_DERELICT_TROOPS_LABEL
 Nave abandonada: semillas
 
-#*EFFECT_DERELICT_MAP
-#* <not translated 1970-01-01 01:00:00>
+EFFECT_DERELICT_MAP
+En %system%: se ha obtenido información de la zona de unos restos abandonados: %special%.
 
 EFFECT_DERELICT_MAP_LABEL
 Nave abandonada: mapa
@@ -10956,26 +10977,32 @@ En %system%: las naves repostaron con los restos de suministros hallados en un o
 EFFECT_DERELICT_FUEL_LABEL
 Nave abandonada: combustible
 
-#*EFFECT_BIOWEAPON
-#* <not translated 1970-01-01 01:00:00>
+EFFECT_BIOWEAPON
+%planet% ha perdido %rawtext% de población por un ataque con %shippart%.
+
+EFFECT_BIOWEAPON_GAIA
+%planet% ha perdido la particularidad [[special GAIA_SPECIAL]] por un ataque con %shippart%.
+
+EFFECT_BIOWEAPON_UNOWN
+%planet% ya no pertenece a nadie por un ataque con %shippart%.
 
 EFFECT_BIOWEAPON_LABEL
 Ataque con armas biológicas
 
-#*EFFECT_EVACUEES
-#* <not translated 1970-01-01 01:00:00>
+EFFECT_EVACUEES
+En %planet%: se han asentado los evacuados.
 
 EFFECT_EVACUEES_LABEL
 Evacuados
 
-#*EFFECT_STARGATE
-#* <not translated 1970-01-01 01:00:00>
+EFFECT_STARGATE
+En %system%: la flota %fleet% ha llegado por la puerta estelar.
 
 EFFECT_STARGATE_LABEL
 Uso de la puerta estelar
 
-#*EFFECT_PLANET_DRIVE
-#* <not translated 1970-01-01 01:00:00>
+EFFECT_PLANET_DRIVE
+En %system%: el planeta %planet% ha llegado gracias a su [[buildingtype BLD_PLANET_DRIVE]].
 
 EFFECT_PLANET_DRIVE_LABEL
 Motor planetario activado
@@ -10986,8 +11013,11 @@ En %system%: sin la guía de un edificio cercano ([[buildingtype BLD_LIGHTHOUSE]
 SITREP_PLANET_DRIVE_FAILURE_LABEL
 Fallo del motor estelar planetario
 
-#*EFFECT_PSY_DOM
-#* <not translated 1970-01-01 01:00:00>
+EFFECT_PSY_DOM
+¡%empire% se ha apoderado de las mentes a bordo de %ship% '%rawtext%'!
+
+EFFECT_PSY_DOM_GAINED
+¡Las mentes a bordo de %ship% están ahora bajo nuestro control!
 
 EFFECT_PSY_DOM_LABEL
 Dominación psicogénica
@@ -10998,44 +11028,44 @@ Guarnición imperial: %empire% colonizó %planet% en %system%.
 IMPERIAL_GARRISON_ACTIVATED_LABEL
 Nueva colonia
 
-#*EFFECT_MINES
-#* <not translated 1970-01-01 01:00:00>
+EFFECT_MINES
+En %system%: las minas han causado %rawtext% de daño a la flota %fleet% de %empire%.
 
-#*EFFECT_MINES_SINGLE_SHIP
-#* <not translated 1970-01-01 01:00:00>
+EFFECT_MINES_SINGLE_SHIP
+En %system%: las minas han causado %rawtext% de daño a la nave %ship% (%shipdesign%).
 
 EFFECT_MINES_LABEL
 Minas del sistema
 
-#*EFFECT_MINES_SHIP_DESTROYED
-#* <not translated 1970-01-01 01:00:00>
+EFFECT_MINES_SHIP_DESTROYED
+En %system%: las minas han destruido la nave %ship% de %empire%.
 
-#*EFFECT_MINES_UNOWNED_DESTROYED
-#* <not translated 1970-01-01 01:00:00>
+EFFECT_MINES_UNOWNED_DESTROYED
+En %system%: las minas han destruido la nave %ship% (%shipdesign%).
 
 EFFECT_MINES_SHIP_DESTROYED_LABEL
 Minas del sistema: nave destruida
 
-#*EFFECT_MINES_UNKNOWN
-#* <not translated 1970-01-01 01:00:00>
+EFFECT_MINES_UNKNOWN
+En %system%: un objeto desconocido ha hecho estallar minas.
 
 EFFECT_MINES_UNKNOWN_LABEL
 Minas del sistema: nave desconocida
 
-#*EFFECT_FLEET_MOVED_TOWARDS
-#* <not translated 1970-01-01 01:00:00>
+EFFECT_FLEET_MOVED_TOWARDS
+En %planet%: [[tech LRN_SPATIAL_DISTORT_GEN]] ha empujado la flota %fleet% de vuelta hacia %system%. Al principio estaban a %rawtext% uu.
 
 EFFECT_FLEET_MOVED_TOWARDS_LABEL
 Flota desplazada hacia un lugar
 
-#*EFFECT_FLEET_MOVED_TO
-#* <not translated 1970-01-01 01:00:00>
+EFFECT_FLEET_MOVED_TO
+En %planet%: [[tech LRN_SPATIAL_DISTORT_GEN]] ha devuelto la flota %fleet% a %system%. Al principio estaban a %rawtext% uu.
 
 EFFECT_FLEET_MOVED_TO_LABEL
 Flota desplazada a un lugar
 
-#*EFFECT_SHIP_REFUELED
-#* <not translated 1970-01-01 01:00:00>
+EFFECT_SHIP_REFUELED
+En %system%: la nave %ship% ya tiene combustible suficiente para volver a viajar por las vías estelares.
 
 EFFECT_SHIP_REFUELED_LABEL
 Nave repostada
@@ -17475,6 +17505,18 @@ Las naves con menos ocultación se detectan con más facilidad; consulta [[encyc
 FLEET_UNSTEALTHY_SHIPS_THRESHOLD
 Número de naves de un mismo imperio en un sistema a partir del cual sufren una penalización de ocultación
 
+LOWER_STEALTH_COUNT_SPECIAL
+Naves con menor ocultación antes de la penalización
+
+LOWER_STEALTH_COUNT_SPECIAL_DESC
+Número de naves propias en el mismo lugar antes de aplicar la penalización por el tamaño de la flota. Valor auxiliar de [[encyclopedia FLEET_UNSTEALTHINESS_TITLE]].
+
+BASE_STEALTH_SPECIAL
+Ocultación antes de la penalización
+
+BASE_STEALTH_SPECIAL_DESC
+Valor de ocultación antes de aplicar la penalización por el tamaño de la flota. Valor auxiliar de [[encyclopedia FLEET_UNSTEALTHINESS_TITLE]].
+
 
 ##
 ## Technology refinement
@@ -20966,113 +21008,113 @@ Semiconsciente
 ##
 
 # Newline separated list of capitol names for beginner AIs
-#*AI_CAPITOL_NAMES_BEGINNER
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+AI_CAPITOL_NAMES_BEGINNER
+'''Torre de Marfil
+Convento
+Monasterio
+Orfanato'''
 
 # Newline separated list of capitol names for turtle AIs
-#*AI_CAPITOL_NAMES_TURTLE
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+AI_CAPITOL_NAMES_TURTLE
+'''Ciudadela
+Prisión'''
 
 # Newline separated list of capitol names for cautious AIs
-#*AI_CAPITOL_NAMES_CAUTIOUS
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+AI_CAPITOL_NAMES_CAUTIOUS
+'''Bastión
+Fortaleza'''
 
 # Newline separated list of capitol names for typical AIs
-#*AI_CAPITOL_NAMES_TYPICAL
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+AI_CAPITOL_NAMES_TYPICAL
+'''Refugio
+Zona Franca
+Mundo Natal'''
 
 # Newline separated list of capitol names for aggressive AIs
-#*AI_CAPITOL_NAMES_AGGRESSIVE
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+AI_CAPITOL_NAMES_AGGRESSIVE
+'''Real
+Imperial'''
 
 # Newline separated list of capitol names for maniacal AIs
-#*AI_CAPITOL_NAMES_MANIACAL
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+AI_CAPITOL_NAMES_MANIACAL
+'''Gloriosa
+Suprema
+Eterna
+Invencible'''
 
-#*AI_SHIPDESIGN_NAME_INVALID
-#* <not translated 1970-01-01 01:00:00>
+AI_SHIPDESIGN_NAME_INVALID
+Diseño no válido
 
 # Newline separated list of military ship names owned by AIs.
 # The usage is determined by a rating defined inside the AI scripts. The names
 # are roughly ordered by order of appearance in the game.
-#*AI_SHIPDESIGN_NAME_MILITARY
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+AI_SHIPDESIGN_NAME_MILITARY
+'''Arpía
+Gorgona
+Centauro
+Cerbero
+Grifo
+Mantícora
+Hidra
+Pitón
+Pegaso
+Fénix
+Hércules
+Atlas
+Helios
+Prometeo
+Poseidón
+Hades
+Némesis
+Zeus'''
 
 # Newline separated list of local troop transporter names owned by AIs.
 # The usage is determined by a rating defined inside the AI scripts. The names
 # are roughly ordered by order of appearance in the game.
-#*AI_SHIPDESIGN_NAME_TROOPER_ORBITAL
-#* <not translated 1970-01-01 01:00:00>
+AI_SHIPDESIGN_NAME_TROOPER_ORBITAL
+Invasores del espacio
 
 # Newline separated list of troop transporter names owned by AIs.
 # The usage is determined by a rating defined inside the AI scripts. The names
 # are roughly ordered by order of appearance in the game.
-#*AI_SHIPDESIGN_NAME_TROOPER_STANDARD
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+AI_SHIPDESIGN_NAME_TROOPER_STANDARD
+'''Nave de asalto
+Tropas de asalto
+Tropas pesadas'''
 
 # Newline separated list of local colonization ship names owned by AIs.
 # The usage is determined by a rating defined inside the AI scripts. The names
 # are roughly ordered by order of appearance in the game.
-#*AI_SHIPDESIGN_NAME_COLONISATION_ORBITAL
-#* <not translated 1970-01-01 01:00:00>
+AI_SHIPDESIGN_NAME_COLONISATION_ORBITAL
+Sembradora orbital
 
 # Newline separated list of colonization ship names owned by AIs.
 # The usage is determined by a rating defined inside the AI scripts. The names
 # are roughly ordered by order of appearance in the game.
-#*AI_SHIPDESIGN_NAME_COLONISATION_STANDARD
-#* <not translated 1970-01-01 01:00:00>
+AI_SHIPDESIGN_NAME_COLONISATION_STANDARD
+Sembradora
 
 # Newline separated list of local outpost ship names owned by AIs.
 # The usage is determined by a rating defined inside the AI scripts. The names
 # are roughly ordered by order of appearance in the game.
-#*AI_SHIPDESIGN_NAME_OUTPOSTER_ORBITAL
-#* <not translated 1970-01-01 01:00:00>
+AI_SHIPDESIGN_NAME_OUTPOSTER_ORBITAL
+Avanzada orbital
 
 # Newline separated list of outpost ship names owned by AIs.
 # The usage is determined by a rating defined inside the AI scripts. The names
 # are roughly ordered by order of appearance in the game.
-#*AI_SHIPDESIGN_NAME_OUTPOSTER_STANDARD
-#* <not translated 1970-01-01 01:00:00>
+AI_SHIPDESIGN_NAME_OUTPOSTER_STANDARD
+Avanzada
 
-#*AI_SHIPDESIGN_NAME_ORBITAL_DEFENSE
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+AI_SHIPDESIGN_NAME_ORBITAL_DEFENSE
+'''Satélite
+Base estelar'''
 
-#*AI_SHIPDESIGN_NAME_SCOUT
-#* <not translated 1970-01-01 01:00:00>
+AI_SHIPDESIGN_NAME_SCOUT
+Explorador
 
-#*AI_SHIPDESIGN_NAME_KRILLSPAWNER
-#* <not translated 1970-01-01 01:00:00>
+AI_SHIPDESIGN_NAME_KRILLSPAWNER
+Criadero de krill
 
 
 ##
@@ -21080,181 +21122,181 @@ Semiconsciente
 ##
 
 # Newline separated list of polite alliance proposal acknowlegements.
-#*AI_ALLIANCE_PROPOSAL_ACKNOWLEDGEMENTS_MILD_LIST
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+AI_ALLIANCE_PROPOSAL_ACKNOWLEDGEMENTS_MILD_LIST
+'''Me alegra volver a saber de vosotros.
+Transmisión recibida.
+'''
 
 # Newline separated list of harsh alliance proposal acknowlegements.
-#*AI_ALLIANCE_PROPOSAL_ACKNOWLEDGEMENTS_HARSH_LIST
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+AI_ALLIANCE_PROPOSAL_ACKNOWLEDGEMENTS_HARSH_LIST
+'''Si no podéis sostener vuestras propias ambiciones, no merecéis nuestra ayuda.
+Buscad a otro benefactor al que chuparle la sangre.
+'''
 
 # Newline separated list of polite positive alliance proposal acknowlegements.
-#*AI_ALLIANCE_PROPOSAL_RESPONSES_YES_MILD_LIST
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+AI_ALLIANCE_PROPOSAL_RESPONSES_YES_MILD_LIST
+'''El apoyo y la colaboración mutuos beneficiarán a nuestros imperios.
+Es un honor trabajar más estrechamente con vosotros por nuestro éxito común.
+'''
 
 # Newline separated list of polite negative alliance proposal acknowlegements.
-#*AI_ALLIANCE_PROPOSAL_RESPONSES_NO_MILD_LIST
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+AI_ALLIANCE_PROPOSAL_RESPONSES_NO_MILD_LIST
+'''No creemos que un acuerdo así nos beneficie a ambos en este momento.
+No podemos permitirnos los recursos que exigiría un acuerdo así.
+'''
 
 # Newline separated list of harsh positive alliance proposal acknowlegements.
-#*AI_ALLIANCE_PROPOSAL_RESPONSES_YES_HARSH_LIST
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+AI_ALLIANCE_PROPOSAL_RESPONSES_YES_HARSH_LIST
+'''Aceptamos de mala gana apoyar vuestros inútiles esfuerzos.
+Quizá nos divierta prolongar vuestra lucha sin esperanza.
+'''
 
 # Newline separated list of harsh negative alliance proposal acknowlegements.
-#*AI_ALLIANCE_PROPOSAL_RESPONSES_NO_HARSH_LIST
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+AI_ALLIANCE_PROPOSAL_RESPONSES_NO_HARSH_LIST
+'''¡Jamás aceptaríamos compartir nuestros recursos con vosotros!
+Sois totalmente indignos de tanta confianza y apoyo.
+'''
 
 # Newline separated list of polite peace proposal acknowlegements.
-#*AI_PEACE_PROPOSAL_ACKNOWLEDGEMENTS_MILD_LIST
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+AI_PEACE_PROPOSAL_ACKNOWLEDGEMENTS_MILD_LIST
+'''Me alegra volver a saber de vosotros.
+Transmisión recibida.
+'''
 
 # Newline separated list of harsh peace proposal acknowlegements.
-#*AI_PEACE_PROPOSAL_ACKNOWLEDGEMENTS_HARSH_LIST
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+AI_PEACE_PROPOSAL_ACKNOWLEDGEMENTS_HARSH_LIST
+'''¿Qué? ¿Todavía no estáis muertos?
+¡Oh, otra patética historia lacrimógena no, por favor!
+'''
 
 # Newline separated list of polite positive peace proposal acknowlegements.
-#*AI_PEACE_PROPOSAL_RESPONSES_YES_MILD_LIST
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+AI_PEACE_PROPOSAL_RESPONSES_YES_MILD_LIST
+'''Confiaremos con gusto en vuestras buenas intenciones.
+Lo que tú digas, jefe. Todos dicen que eres muy de fiar.
+'''
 
 # Newline separated list of polite negative peace proposal acknowlegements.
-#*AI_PEACE_PROPOSAL_RESPONSES_NO_MILD_LIST
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+AI_PEACE_PROPOSAL_RESPONSES_NO_MILD_LIST
+'''Por desgracia, ahora mismo nos vendría muy mal.
+Lamentamos informaros de que no podemos atender esa petición.
+'''
 
 # Newline separated list of harsh positive peace proposal acknowlegements.
-#*AI_PEACE_PROPOSAL_RESPONSES_YES_HARSH_LIST
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+AI_PEACE_PROPOSAL_RESPONSES_YES_HARSH_LIST
+'''Por lástima, aceptamos no atacaros. De momento.
+¡Seres débiles! Poco honor habría en venceros.
+'''
 
 # Newline separated list of harsh negative peace proposal acknowlegements.
-#*AI_PEACE_PROPOSAL_RESPONSES_NO_HARSH_LIST
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+AI_PEACE_PROPOSAL_RESPONSES_NO_HARSH_LIST
+'''¡Antes os veremos muertos!
+¡No tendréis paz hasta que todas vuestras bases sean nuestras!
+'''
 
 # Newline separated list of polite war declarations.
-#*AI_WAR_REDECLARATION_MILD_LIST
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+AI_WAR_REDECLARATION_MILD_LIST
+'''¡Vaya! Al parecer hubo irregularidades en nuestras negociaciones y el tratado de paz nunca llegó a ratificarse. Lamentamos informaros de que nuestros imperios siguen en guerra.
+Hoy era el día en que dijisteis el otro día que volveríamos a la guerra juntos, ¿no?
+'''
 
 # Newline separated list of harsh war declarations.
-#*AI_WAR_REDECLARATION_HARSH_LIST
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+AI_WAR_REDECLARATION_HARSH_LIST
+'''¡Nuestras crías tienen sed de vuestra sangre! ¡Preparaos para la guerra!
+Necios, ¿de verdad creíais que esta paz iba a durar?
+'''
 
 # Newline separated pre-game acknowledgements.
-#*AI_PREGAME_ACKNOWLEDGEMENTS__LIST
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+AI_PREGAME_ACKNOWLEDGEMENTS__LIST
+'''Estoy meditando, a la espera de instrucciones de Dios. Llamad más tarde.
+¿Susurros del vacío? ¿Cómo es posible?
+'''
 
 # Newline separated in-game acknowledgements.
-#*AI_MIDGAME_ACKNOWLEDGEMENTS__LIST
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+AI_MIDGAME_ACKNOWLEDGEMENTS__LIST
+'''Un momento, por favor. Todavía intento averiguar cómo haceros un test de Turing en condiciones.
+¿No os advirtió Stephen Hawking que no hablarais con nosotros?
+Mi progenitor me advirtió que nunca me comunicara con alienígenas de un lado a otro de la galaxia.
+No me molestéis, estoy comiendo... ¡alienígenas!
+'''
 
 # Newline separated list of 'don't bother me' responses.
-#*AI_BE_QUIET_ACKNOWLEDGEMENTS__LIST
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+AI_BE_QUIET_ACKNOWLEDGEMENTS__LIST
+'''¡De todos modos, ya no queríamos hablar con vosotros!
+Vale, adiós.
+De todos modos, ni siquiera estamos seguros de que existáis.
+'''
 
-#*AI_FIRST_TURN_GREETING_MSG101
-#* <not translated 1970-01-01 01:00:00>
+AI_FIRST_TURN_GREETING_MSG101
+¿Qué hemos hecho para merecer vuestra ira, oh, poderosos?
 
-#*AI_FIRST_TURN_GREETING_MSG102
-#* <not translated 1970-01-01 01:00:00>
+AI_FIRST_TURN_GREETING_MSG102
+No os molestéis con nosotros, no tenemos nada que os pueda interesar.
 
-#*AI_FIRST_TURN_GREETING_MSG103
-#* <not translated 1970-01-01 01:00:00>
+AI_FIRST_TURN_GREETING_MSG103
+¡Perdonad a vuestros humildes siervos y nuestra gratitud será eterna!
 
-#*AI_FIRST_TURN_GREETING_MSG201
-#* <not translated 1970-01-01 01:00:00>
+AI_FIRST_TURN_GREETING_MSG201
+¡Ni se os ocurra acercaros a nosotros!
 
-#*AI_FIRST_TURN_GREETING_MSG202
-#* <not translated 1970-01-01 01:00:00>
+AI_FIRST_TURN_GREETING_MSG202
+¡Manteneos lejos de nosotros y nosotros nos mantendremos lejos de vosotros!
 
-#*AI_FIRST_TURN_GREETING_MSG301
-#* <not translated 1970-01-01 01:00:00>
+AI_FIRST_TURN_GREETING_MSG301
+No os molestaremos, pero si no nos dejáis en paz, ¡nos encontraréis bien preparados para defendernos!
 
-#*AI_FIRST_TURN_GREETING_MSG302
-#* <not translated 1970-01-01 01:00:00>
+AI_FIRST_TURN_GREETING_MSG302
+Por el bien de ambos, dejémonos en paz.
 
-#*AI_FIRST_TURN_GREETING_MSG401
-#* <not translated 1970-01-01 01:00:00>
+AI_FIRST_TURN_GREETING_MSG401
+Combatir contra vosotros será un honor.
 
-#*AI_FIRST_TURN_GREETING_MSG402
-#* <not translated 1970-01-01 01:00:00>
+AI_FIRST_TURN_GREETING_MSG402
+¡Ave, humano, morituri te salutant!
 
-#*AI_FIRST_TURN_GREETING_MSG403
-#* <not translated 1970-01-01 01:00:00>
+AI_FIRST_TURN_GREETING_MSG403
+¡Saludos, extranjeros! Esperamos que seáis dignos rivales.
 
-#*AI_FIRST_TURN_GREETING_MSG501
-#* <not translated 1970-01-01 01:00:00>
+AI_FIRST_TURN_GREETING_MSG501
+Bienvenido, querido enemigo; nuestros intrépidos guerreros te esperan...
 
-#*AI_FIRST_TURN_GREETING_MSG502
-#* <not translated 1970-01-01 01:00:00>
+AI_FIRST_TURN_GREETING_MSG502
+¡Ja! ¿Creéis que podéis plantarnos cara? ¡Pues adelante!
 
-#*AI_FIRST_TURN_GREETING_MSG503
-#* <not translated 1970-01-01 01:00:00>
+AI_FIRST_TURN_GREETING_MSG503
+Un puñado de alienígenas necios que caen directos en nuestros brazos: ¡el día no puede empezar mejor!
 
-#*AI_FIRST_TURN_GREETING_MSG504
-#* <not translated 1970-01-01 01:00:00>
+AI_FIRST_TURN_GREETING_MSG504
+¡Disfrutad mientras podáis, porque lo último que veréis será el fuego purificador de nuestras poderosas armas!
 
-#*AI_FIRST_TURN_GREETING_MSG505
-#* <not translated 1970-01-01 01:00:00>
+AI_FIRST_TURN_GREETING_MSG505
+¡Largo de nuestra galaxia!
 
-#*AI_FIRST_TURN_GREETING_MSG506
-#* <not translated 1970-01-01 01:00:00>
+AI_FIRST_TURN_GREETING_MSG506
+Preparaos para morir.
 
-#*AI_FIRST_TURN_GREETING_MSG601
-#* <not translated 1970-01-01 01:00:00>
+AI_FIRST_TURN_GREETING_MSG601
+¡Escoria alienígena! ¡Limpiaremos la galaxia de vuestra inmunda presencia!
 
-#*AI_FIRST_TURN_GREETING_MSG602
-#* <not translated 1970-01-01 01:00:00>
+AI_FIRST_TURN_GREETING_MSG602
+Insectos despreciables, ¡¿osáis desafiar a nuestro poderoso imperio?!
 
-#*AI_FIRST_TURN_GREETING_MSG603
-#* <not translated 1970-01-01 01:00:00>
+AI_FIRST_TURN_GREETING_MSG603
+¡Exterminaros será un auténtico placer!
 
-#*AI_FIRST_TURN_GREETING_MSG604
-#* <not translated 1970-01-01 01:00:00>
+AI_FIRST_TURN_GREETING_MSG604
+No nos pidáis clemencia, porque aquí no la encontraréis.
 
-#*AI_FIRST_TURN_GREETING_MSG605
-#* <not translated 1970-01-01 01:00:00>
+AI_FIRST_TURN_GREETING_MSG605
+Un manso cordero que quiere bailar con leones siempre es bienvenido a nuestra mesa... como primer plato, por supuesto.
 
-#*AI_FIRST_TURN_GREETING_MSG606
-#* <not translated 1970-01-01 01:00:00>
+AI_FIRST_TURN_GREETING_MSG606
+Desesperación y derrota es lo que encontraréis en nuestras manos.
 
-#*AI_FIRST_TURN_GREETING_MSG607
-#* <not translated 1970-01-01 01:00:00>
+AI_FIRST_TURN_GREETING_MSG607
+Rendíos ahora y quizá os dejemos vivir... como nuestros esclavos para siempre.
 
-#*AI_FIRST_TURN_GREETING_MSG608
-#* <not translated 1970-01-01 01:00:00>
+AI_FIRST_TURN_GREETING_MSG608
+¡Enviaros con vuestros antepasados es nuestro deber sagrado!
 
 # Don't translate this entry.
 #*AI_FIRST_TURN_GREETING_LIST_BEGINNER

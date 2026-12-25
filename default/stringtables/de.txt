@@ -700,7 +700,7 @@ SM_KRAKEN_1_DESC
 [[SM_KRAKEN_ENVIRONMENT]]'''
 
 SM_KRAKEN_2
-Krake
+Kraken
 
 SM_KRAKEN_2_DESC
 '''Ein mächtiges, mittelschweres Weltraummonster, dass sich von Krillschwärmen ernährt. Ein gut genährter Kraken zu einer noch größeren, gefährlicheren Form heranwachsen.
@@ -999,6 +999,12 @@ Ohne Speichern zum Hauptmenü zurückkehren.
 ABORT_SAVE_AND_EXIT
 FreeOrion ohne Speichern beenden.
 
+WRONG_CLIENT_TYPE_AUTOTURN
+Nur menschliche Spieler können automatische Runden einstellen.
+
+WRONG_CLIENT_TYPE_REVERT_ORDERS
+Befehle können nur von Spielern zurückgenommen werden.
+
 EMPIRE_NOT_FOUND_CANT_HANDLE_ORDERS
 Du bist nicht Herrscher eines Imperiums und kannst keine Befehle erlassen.
 
@@ -1014,11 +1020,56 @@ Dieser Server konnte kein neues Spiel bereitstellen.
 SERVER_FOUND_NO_ACTIVE_PLAYERS
 Kann kein Spiel ohne aktive Spieler erstellen.
 
+SERVER_UNIVERSE_GENERATION_ERRORS
+Beim Erzeugen des Universums sind Fehler aufgetreten. Einzelheiten stehen in den Protokolldateien. Das Spiel kann beginnen, wird aber wahrscheinlich beeinträchtigt sein.
+
+SERVER_TURN_EVENTS_ERRORS
+Bei den Python-Skripten für Rundenereignisse sind Fehler aufgetreten. Einzelheiten stehen in den Protokolldateien. Das Spiel kann weitergehen, wird aber wahrscheinlich beeinträchtigt sein.
+
+SERVER_ALREADY_PLAYING_GAME
+Der Server nimmt gerade keine Spieler auf, weil ein Spiel läuft.
+
 ERROR_PYTHON_AI_CRASHED
 Python KI für %1% abgestürzt.
 
+ERROR_PLAYER_NAME_ALREADY_USED
+Der Spielername %1% wird bereits verwendet.
+
+ERROR_WRONG_PASSWORD
+Falsches Passwort für den Spielernamen %1%.
+
+ERROR_CLIENT_TYPE_NOT_ALLOWED
+Diese Art von Client ist nicht erlaubt.
+
+ERROR_NOT_ENOUGH_AI_PLAYERS
+Nicht genug KI-Spieler.
+
+ERROR_TOO_MANY_AI_PLAYERS
+Zu viele KI-Spieler.
+
+ERROR_NOT_ENOUGH_HUMAN_PLAYERS
+Nicht genug menschliche Spieler.
+
+ERROR_TOO_MANY_HUMAN_PLAYERS
+Zu viele menschliche Spieler.
+
+ERROR_NOT_ENOUGH_CONNECTED_HUMAN_PLAYERS
+Es sind nicht genug menschliche Spieler verbunden.
+
+ERROR_TOO_MANY_UNCONNECTED_HUMAN_PLAYERS
+Es sind zu viele menschliche Spieler nicht verbunden.
+
+ERROR_CONNECTION_WAS_REPLACED
+Die Verbindung wurde durch eine andere ersetzt.
+
 ERROR_CONCEDE_DISABLED
 Aufgeben ist nicht erlaubt.
+
+ERROR_CONCEDE_LAST_HUMAN_PLAYER
+In einem Spiel mit nur einem menschlichen Spieler kannst du nicht aufgeben.
+
+ERROR_INCOMPATIBLE_VERSION
+Der Server kann die Nachrichten deines Clients nicht richtig lesen, wahrscheinlich weil die Spielversionen nicht zusammenpassen.
 
 ERROR_CHECKSUM_MISMATCH
 Die Prüfsummen der Spielinhalte von Server und Client sind verschieden.
@@ -3480,6 +3531,9 @@ Ausführliche Protokollierung zur Fehlersuche
 OPTIONS_VERBOSE_SITREP_DESC
 Statusberichte mit Fehlermeldungen
 
+OPTIONS_CREATE_PERSISTENT_CONFIG
+Dauerhafte Konfigurationsdatei schreiben
+
 
 ##
 ## Main map window
@@ -4628,6 +4682,9 @@ durch den neuen Entwurf
 „%2%“
 unter den gespeicherten Entwürfen.'''
 
+ERROR_UNABLE_TO_WRITE_FILE
+Datei kann nicht geschrieben werden:\n"%1%"
+
 GOVERNMENT_WND_REVERT
 Zurücknehmen
 
@@ -4794,6 +4851,33 @@ Verbesserungen oder besondere Wirkungen, die Imperien einführen können.
 
 ENC_POLICY_SLOTS
 Steckplatz für Richtlinien
+
+ENC_POLICY_SLOTS_DESC
+'''Steckplätze für Richtlinien dienen dazu, auf der Seite der Regierung Richtlinien einzuführen. Steckplätze und Richtlinien gehören zu Kategorien (Wirtschaft, Militär und Soziales), und in einen Steckplatz passt nur eine Richtlinie derselben Kategorie.
+
+Die Zahl der Steckplätze ist begrenzt. Weitere zu öffnen ist wichtig für die Entwicklung eines Imperiums, denn nur so lassen sich mehr Richtlinien einführen als am Anfang. Neue Steckplätze erhält man durch Gebäude, Technologien, Schiffe mit bestimmten Rümpfen und durch Richtlinien. In der Regel zählt jeder dieser Wege nur einmal pro Imperium: Ein zweites gleiches Gebäude oder ein zweiter gleicher Rumpf bringt keinen weiteren Steckplatz.
+
+Steckplätze für Wirtschaft:
+[[buildingtype BLD_IMPERIAL_PALACE]]
+[[policy PLC_INTERSTELLAR_INFRA]]
+[[policy PLC_PLANETARY_INFRA]]
+[[policy PLC_SYSTEM_INFRA]]
+[[tech PRO_SENTIENT_AUTOMATION]]
+
+Steckplätze für Militär:
+[[buildingtype BLD_MILITARY_COMMAND]]
+[[shiphull SH_SENTIENT]]
+[[tech LRN_DISTRIB_THOUGHT]]
+[[tech LRN_TIME_MECH]]
+
+Steckplätze für Soziales:
+[[buildingtype BLD_CULTURE_ARCHIVES]]
+[[buildingtype BLD_SCRYING_SPHERE]]
+[[buildingtype BLD_TRANSLATOR]]
+[[tech CON_ARCH_PSYCH]]
+[[tech CON_TRANS_ARCH]]
+[[tech LRN_MIND_VOID]]
+'''
 
 ENC_POICY_EXCLUSIONS
 '''Nicht zusammen einführbar mit: '''
@@ -5692,6 +5776,13 @@ Heimatwelten sind die Planeten, auf denen Spezies zu Beginn des Spiels leben (ei
 FOCUS_TITLE
 Planetarer Fokus
 
+FOCUS_TEXT
+'''Jeder Planet hat einen Fokus. Er bestimmt, wofür sich die Bewohner stärker einsetzen, etwa [[metertype METER_INDUSTRY]] oder [[metertype METER_RESEARCH]]. Nicht jeder Fokus ist immer verfügbar: Vielleicht beherrscht die Spezies das Gebiet nicht, die Technologie ist noch nicht bekannt, oder es fehlt etwas anderes, zum Beispiel: [[encyclopedia ENC_SPECIAL]].
+
+Der Fokus kann einem Planeten Boni geben oder Effekte ermöglichen. Wechselt man den Fokus, sinkt der Ertrag des alten sofort um 2 oder mehr und dann Runde für Runde weiter, während der des neuen höchstens um 1 pro Runde steigt: Hin und her zu wechseln kostet Ertrag.
+
+Am Anfang hat ein Planet den bevorzugten Fokus seiner Spezies. Hat sie keinen, gilt: [[metertype METER_INDUSTRY]].'''
+
 DISTORTION_FOCUS_TITLE
 Fokus Weltraumverzerrung
 
@@ -5776,6 +5867,9 @@ Erhöht die höchste [[metertype METER_STRUCTURE]] eines Schiffs um die Stärke 
 SLOT_TITLE
 Steckplatz
 
+SLOT_TEXT
+Ein Steckplatz ist eine Halterung an einem Schiffsrumpf ([[encyclopedia ENC_SHIP_HULL]]), die bestimmte Arten von Schiffsteilen ([[encyclopedia ENC_SHIP_PART]]) aufnimmt, etwa Waffen, Schilde, Panzerung, Antriebe und andere Geräte. Es gibt drei Arten: externe Steckplätze, interne Steckplätze und Kernsteckplätze. In der Beschreibung jedes Teils ([[encyclopedia ENC_SHIP_PART]]) steht, in welche es passt; manche passen in mehrere Arten. Auch in der Ansicht „[[encyclopedia DESIGN_WINDOW_ARTICLE_TITLE]]“ ist das zu sehen: Jede Art von Steckplatz hat dort eine eigene Form. Auch die Teile ([[encyclopedia ENC_SHIP_PART]]) haben dort Formen, die zeigen, in welche Steckplätze sie passen. Meist entspricht die Form eines Teils eindeutig einer Art von Steckplatz. Teile, die in mehrere Arten passen, haben Formen, die sichtbar zu all diesen Steckplätzen passen. Größere (und teurere) Rümpfe haben oft mehr Steckplätze.
+
 DETECTION_TITLE
 Aufklärungsstärke
 
@@ -5786,6 +5880,21 @@ Jedes Imperium hat einen Wert für die Aufklärungsstärke.'''
 
 ENVIRONMENT_TITLE
 Umwelt
+
+ENVIRONMENT_TEXT
+'''Beim Erkunden der Planetensysteme auf der Galaxiekarte trifft man auf verschiedene Umwelten: [[PT_INFERNO]], [[PT_RADIATED]], [[PT_TOXIC]], [[PT_BARREN]], [[PT_DESERT]], [[PT_TUNDRA]], [[PT_SWAMP]], [[PT_TERRAN]], [[PT_OCEAN]], [[PT_ASTEROIDS]] und [[PT_GASGIANT]].
+
+Jede Spezies ([[encyclopedia ENC_SPECIES]]) hat eigene Vorlieben. Danach richtet sich, wie gut sich jeder Planetentyp für sie eignet, in dieser Reihenfolge (von der schlechtesten zur besten Eignung):
+
+[[PE_UNINHABITABLE]] < [[PE_HOSTILE]] < [[PE_POOR]] < [[PE_ADEQUATE]] < [[PE_GOOD]]
+
+Den Bericht über die Eignung eines Planeten öffnet ein Rechtsklick auf den Planeten im Systemfenster. Eine grüne Zahl hinter der Eignung nennt den höchsten Wert, den der Planet nach einer Besiedlung durch diese Spezies erreichen könnte: [[metertype METER_POPULATION]]. Eine rote Zahl bedeutet, dass die Kolonie nicht lebensfähig ist: Die Bevölkerung nimmt über mehrere Runden ab, bis alle Siedler gestorben sind und die Kolonie verloren ist.
+
+Wird ein Planet terraformt (durch [[metertype METER_RESEARCH]] oder wenn er die Besonderheit [[special GAIA_SPECIAL]] hat), um besser zu einer Spezies zu passen, ändert sich seine ursprüngliche Umwelt in Stufen, bis die Eignung für die Spezies schließlich diese Stufe erreicht: [[PE_GOOD]]. Terraforming wird freigeschaltet durch: [[tech GRO_TERRAFORM]]. Die Stufen zeigt das Rad weiter unten.
+
+Im Uhrzeigersinn von oben: [[PT_TERRAN]], [[PT_OCEAN]], [[PT_SWAMP]], [[PT_TOXIC]], [[PT_INFERNO]], [[PT_RADIATED]], [[PT_BARREN]], [[PT_TUNDRA]], [[PT_DESERT]]
+
+<img src="encyclopedia/EP_wheel.png"></img>'''
 
 ORGANIC_SPECIES_TITLE
 Organischer Stoffwechsel
@@ -5807,6 +5916,21 @@ Roboterspezies sind intelligente Maschinen. Die maximale Bevölkerung dieser Spe
 
 PHOTOTROPHIC_SPECIES_TITLE
 Phototropher Stoffwechsel
+
+PHOTOTROPHIC_SPECIES_TEXT
+'''Spezies der Art „[[encyclopedia PHOTOTROPHIC_SPECIES_CLASS]]“ leben hauptsächlich oder ganz vom Sonnenlicht. Der Wert [[metertype METER_TARGET_POPULATION]] dieser Spezies hängt stark von der Helligkeit des Sterns und der Größe des Planeten ab: je heller oder größer, desto besser. Besonderheiten für Wachstum nützen ihnen nichts.
+
+Änderungen der Bevölkerung:
+
+• Stern: [[STAR_BLUE]]: ([[SZ_TINY]] +3) ([[SZ_SMALL]] +6) ([[SZ_MEDIUM]] +9) ([[SZ_LARGE]] +12) ([[SZ_HUGE]] +15)
+
+• Stern: [[STAR_WHITE]]: ([[SZ_TINY]] +1.5) ([[SZ_SMALL]] +3) ([[SZ_MEDIUM]] +4.5) ([[SZ_LARGE]] +6) ([[SZ_HUGE]] +7.5)
+
+• Stern: [[STAR_YELLOW]], [[STAR_ORANGE]]: (keine Änderung)
+
+• Stern: [[STAR_RED]], [[STAR_NEUTRON]]: ([[SZ_TINY]] -1) ([[SZ_SMALL]] -2) ([[SZ_MEDIUM]] -3) ([[SZ_LARGE]] -4) ([[SZ_HUGE]] -5)
+
+• [[STAR_BLACK]], [[STAR_NONE]]: ([[SZ_TINY]] -10) ([[SZ_SMALL]] -20) ([[SZ_MEDIUM]] -30) ([[SZ_LARGE]] -40) ([[SZ_HUGE]] -50)'''
 
 SELF_SUSTAINING_SPECIES_TITLE
 Autarker Stoffwechsel
@@ -5899,8 +6023,37 @@ Während der Evakuierung fällt die Produktion auf Null. Wenn die Kolonie leer i
 AI_LEVELS_TITLE
 KI-Aggressionsniveau
 
+AI_LEVELS_TEXT
+'''Die Aggressionsstufen der KI entsprechen ungefähr Schwierigkeitsgraden, aber nicht genau: Sie unterscheiden sich vor allem darin, wie viel die KI wagt und wie gern sie angreift. Nur für die niedrigen Stufen gelten einige echte Einschränkungen. Alle spielen recht gut, doch mit den weniger aggressiven kommt man wohl etwas leichter zurecht, auch wenn sie nicht unbedingt leichter zu erobern sind. Die aggressiveren schneiden im Lauf eines Spiels etwas besser ab.
+
+In Runde 1 gibt jede KI ihrer Hauptstadt einen neuen Namen mit einem Zusatz. Ist ihr Heimatsystem entdeckt, lässt sich daran ihre Persönlichkeit erkennen.
+Die Zusätze sind zurzeit:
+
+Anfänger:
+[[AI_CAPITOL_NAMES_BEGINNER]]
+
+Schildkröte:
+[[AI_CAPITOL_NAMES_TURTLE]]
+
+Vorsichtig:
+[[AI_CAPITOL_NAMES_CAUTIOUS]]
+
+Gemäßigt:
+[[AI_CAPITOL_NAMES_TYPICAL]]
+
+Aggressiv:
+[[AI_CAPITOL_NAMES_AGGRESSIVE]]
+
+Wahnsinnig:
+[[AI_CAPITOL_NAMES_MANIACAL]]'''
+
 DAMAGE_TITLE
 Schaden
+
+DAMAGE_TEXT
+'''Gibt an, um wie viel eine Waffe [[metertype METER_STRUCTURE]] eines anderen Schiffs (oder [[metertype METER_SHIELD]], [[metertype METER_DEFENSE]] und [[metertype METER_CONSTRUCTION]] eines Planeten) in einer Kampfrunde grundsätzlich verringert. Kampfrunden pro Kampf: [[value NUM_COMBAT_ROUNDS]]. Hat das Ziel Schilde ([[metertype METER_SHIELD]]), wird der Schaden jedes Treffers um deren Stärke verringert: [[metertype METER_SHIELD]].
+
+Hinweis: Jäger ([[encyclopedia FIGHTER_TECHS]]) feuern von innerhalb der feindlichen Schilde und umgehen deshalb bei Schiffen: [[metertype METER_SHIELD]]. Jäger brauchen eine Runde zum Starten; die Schadensschätzung berücksichtigt das.'''
 
 MAP_WINDOW_ARTICLE_TITLE
 Kartenfenster
@@ -5919,6 +6072,9 @@ Interstellare Felder
 
 GENERAL_PEDIA_REFERENCE
 Hinweise wie dieser stehen in der Enzyklopädie: [[encyclopedia ENC_INDEX]].
+
+DETAILED_PEDIA_REFERENCE
+[[GENERAL_PEDIA_REFERENCE]] Die Enzyklopädie wird über das violette Symbol mit dem Fragezeichen oben rechts in der Hauptansicht geöffnet und geschlossen: [[encyclopedia MAP_WINDOW_ARTICLE_TITLE]]. In ihr bewegst du dich über Links und mit den Pfeilen unten rechts im Fenster der Enzyklopädie.
 
 GREETINGS_GUIDE_TITLE
 **Willkommen**
@@ -5944,6 +6100,9 @@ Technologien erforschen
 RESEARCH_TECH_GUIDE_SHORT_DESC
 Neues erforschen und freischalten
 
+AI_ERROR_MSG
+AI_Error: Fehler im KI-Skript
+
 SERVER_MESSAGE_NOT_UNDERSTOOD
 Der Server hat eine Nachricht geschickt, die nicht verstanden wurde.
 
@@ -5961,6 +6120,48 @@ Jeder Kampf im System verhindert die Reparatur in dieser Runde.'''
 
 CONFIG_GUIDE_TITLE
 Anleitung zur Konfiguration
+
+CONFIG_GUIDE_TEXT
+'''Die meisten Einstellungen des Spiels werden in einer einzigen XML-Datei namens config.xml gespeichert. Sie sollte hier liegen: [[browsepath PATH_CONFIG]].
+
+Gibt es diese Datei nicht (oder gehört sie zu einer anderen Version), wird sie beim Start des Clients (neu) angelegt.
+Gewöhnlich wird sie aktualisiert, sobald eine gespeicherte Einstellung geändert wird, manchmal aber erst bei einer späteren Aktion (etwa einem Klick auf „Fertig“ oder „Anwenden“).
+Einige dieser Einstellungen lassen sich im Hauptmenü unter „[[OPTIONS_TITLE]]“ ändern.
+
+Eine Einstellung in der dauerhaften Konfigurationsdatei (falls vorhanden) hat Vorrang vor dem Wert aus config.xml.
+Eine Einstellung über die Kommandozeile hat Vorrang vor beiden Dateien.
+Solche vorrangigen Werte werden in config.xml übernommen.
+
+
+Dauerhafte Konfigurationsdatei:
+
+Die dauerhafte Konfigurationsdatei ist eine freiwillige XML-Datei namens persistent_config.xml.
+Gibt es sie, haben ihre Einstellungen Vorrang vor denen der Hauptdatei.
+Das kann nützlich sein, wenn eine andere Fassung des Spiels gestartet wird, etwa nach einem Update. Damit alles zusammenpasst, sollten in dieser Datei nur so viele Einstellungen stehen wie nötig.
+
+Eine dauerhafte Konfigurationsdatei lässt sich im Menü „[[OPTIONS_TITLE]]“ auf der Seite „[[OPTIONS_PAGE_MISC]]“ mit diesem Knopf anlegen oder aktualisieren: [[OPTIONS_CREATE_PERSISTENT_CONFIG]].
+Dabei sind einige Probleme bekannt:
+Einige Einstellungen können enthalten sein, obwohl du sie nicht geändert hast, weil sie nachträglich angepasst wurden. Nach einem Update muss man sie vielleicht von Hand aus der Datei entfernen, damit der neue Standardwert gilt.
+Bei Fenstern, die in dieser Sitzung nicht offen waren, gehen früher geänderte Einstellungen womöglich verloren. Am besten startest du vorher ein Spiel und öffnest alle gewünschten Fenster mindestens einmal.
+
+Die dauerhafte Konfigurationsdatei kann auch von Hand angelegt werden, sollte aber niemals die Einstellung "version.string" enthalten.
+
+
+Ort der Konfigurationsdateien:
+
+Der Ort im Dateisystem hängt davon ab, wie das Betriebssystem eine Umgebungsvariable festlegt.
+Unter Windows steht die Variable zwischen zwei % - ( %var% ).
+Unter MacOSX und Linux beginnt die Variable mit ${ und endet mit } - ( ${var} ).
+
+Windows: %APPDATA%\Roaming\FreeOrion
+    (z. B. C:\Users\username\AppData\Roaming\FreeOrion)
+
+MacOSX: ${HOME}/Library/Application Support/FreeOrion
+    (z. B. /Users/username/Library/Application Support/FreeOrion)
+
+Linux: ${XDG_CONFIG_HOME}/freeorion oder, falls $XDG_CONFIG_HOME nicht gesetzt ist: ${HOME}/.config/freeorion
+    (z. B. /home/username/.config/freeorion)
+'''
 
 
 ##
@@ -6301,7 +6502,7 @@ SITREP_GAS_GIANT_GENERATION_PRIME_REMINDER
 %planet% ist ein hervorragender Ort für %buildingtype%, aber dort wird keiner gebaut.
 
 SITREP_SHIP_BUILT
-In %system%: Es wurde die '%ship% (%shipdesign%), fertiggestellt.
+In %system%: %ship% (%shipdesign%) wurde fertiggestellt.
 
 SITREP_SHIP_BUILT_LABEL
 Schiff fertiggestellt
@@ -8599,6 +8800,84 @@ Astronomen haben eine neue Supernova beobachtet, die alles im Sternsystem zerst�
 SITREP_NOVA_DETECTED_LABEL
 Supernova entdeckt
 
+EFFECT_EXPERIMENT_MONSTERS_LAUNCH
+WARNUNG: Um den Außenposten (%species%) bei %system% wurden %rawtext% %predefinedshipdesign% gesichtet!
+
+EFFECT_EXPERIMENT_MONSTERS_LAUNCH_LABEL
+Monster der Experimentoren
+
+EFFECT_ANCIENT_SHIP
+Auf %planet%: In den uralten Ruinen wurde ein Schiff entdeckt: %predefinedshipdesign%!
+
+EFFECT_ANCIENT_SHIP_LABEL
+Uralte Ruinen: Schiff
+
+EFFECT_ANCIENT_SHIP_RUMORS
+In der Galaxie geht das Gerücht um, eine xenoarchäologische Expedition habe in uralten Ruinen ein Schiff entdeckt: %predefinedshipdesign%!
+
+EFFECT_ANCIENT_SHIP_RUMORS_LABEL
+Uralte Ruinen: Gerücht über ein Schiff
+
+EFFECT_ANCIENT_BUILDING
+Auf %planet%: In den uralten Ruinen wurde ein Gebäude entdeckt: %buildingtype%!
+
+EFFECT_ANCIENT_BUILDING_LABEL
+Uralte Ruinen: Gebäude
+
+EFFECT_ANCIENT_BUILDING_RUMORS
+In der Galaxie geht das Gerücht um, eine xenoarchäologische Expedition habe in uralten Ruinen ein Gebäude entdeckt: %buildingtype%!
+
+EFFECT_ANCIENT_BUILDING_RUMORS_LABEL
+Uralte Ruinen: Gerücht über ein Gebäude
+
+EFFECT_ANCIENT_TECH
+Auf %planet%: In den uralten Ruinen wurde eine Technologie entdeckt: %tech%!
+
+EFFECT_ANCIENT_TECH_LABEL
+Uralte Ruinen: Technologie
+
+EFFECT_ANCIENT_TECH_RUMORS
+In der Galaxie geht das Gerücht um, eine xenoarchäologische Expedition habe in uralten Ruinen eine Technologie entdeckt: %tech%!
+
+EFFECT_ANCIENT_TECH_RUMORS_LABEL
+Uralte Ruinen: Gerücht über eine Technologie
+
+EFFECT_ANCIENT_EXTINCT_SPECIES
+Auf %planet%: In den uralten Ruinen wurden gut erhaltene Körper einer ausgestorbenen Spezies gefunden: %species%!
+
+EFFECT_ANCIENT_EXTINCT_SPECIES_LABEL
+Uralte Ruinen: ausgestorbene Spezies
+
+EFFECT_ANCIENT_EXTINCT_SPECIES_RUMORS
+In der Galaxie geht das Gerücht um, in uralten Ruinen seien gut erhaltene Körper einer ausgestorbenen Spezies gefunden worden: %species%!
+
+EFFECT_ANCIENT_EXTINCT_SPECIES_RUMORS_LABEL
+Uralte Ruinen: Gerücht über eine ausgestorbene Spezies
+
+EFFECT_ANCIENT_RUINS_EMPTY
+Auf %planet%: Die uralten Ruinen wurden ausgegraben, aber es fanden sich nur verlockende Hinweise auf uralte Technologie.
+
+EFFECT_ANCIENT_RUINS_EMPTY_LABEL
+Uralte Ruinen: nichts gefunden
+
+EFFECT_NATIVES_TECH
+Auf %planet%: Von den Einheimischen (%species%) wurde eine Technologie gelernt: %tech%!
+
+EFFECT_NATIVES_TECH_LABEL
+Technologie von Einheimischen
+
+EFFECT_ANCIENT_GUARDIANS_CAPTURED
+Auf %planet%: Als der Planet erobert wurde, haben sie sich selbst zerstört: [[species SP_ANCIENT_GUARDIANS]]! Der Planet ist jetzt ein Außenposten unter deiner Kontrolle.
+
+EFFECT_ANCIENT_GUARDIANS_CAPTURED_LABEL
+Selbstzerstörung der Uralten Wächter
+
+EFFECT_CONC_CAMP_COMLETE
+Auf %planet%: Die Entvölkerung ist abgeschlossen.
+
+EFFECT_CONC_CAMP_COMLETE_LABEL
+Ethnische Säuberung
+
 SITREP_SHIP_REPAIR_DOCK_NONE
 Reparatur im Trockendock - Keine
 
@@ -8611,6 +8890,15 @@ Reparatur im Trockendock - Teilweise
 SITREP_SHIP_REPAIR_DOCK_COMPLETE
 Reparatur im Trockendock - Vollständig
 
+EFFECT_DRYDOCK_SHIP_REPAIR_NONE
+Auf %planet%: %building% konnte die Reparatur von %ship% nicht beginnen. Zu niedrig: [[metertype METER_HAPPINESS]].
+
+EFFECT_DRYDOCK_SHIP_REPAIR_NOPOP
+Auf %planet%: %building% ist verlassen, niemand ist mehr da, um bei der Reparatur von %ship% zu helfen.
+
+EFFECT_DRYDOCK_SHIP_REPAIR_PARTIAL
+Auf %planet%: %building% hat %ship% teilweise repariert.
+
 EFFECT_PSIONIC_CONTROL
 Ein %predefinedshipdesign% hat die Besatzung des Schiffs '%rawtext%' (%ship%) unter seine geistige Kontrolle gebracht. Sie hat das Reich verlassen.
 
@@ -8620,8 +8908,29 @@ einem unerforschten System
 EFFECT_PSIONIC_CONTROL_LABEL
 Besatzung unter fremder Kontrolle
 
+EFFECT_DAMP_CLOUD
+Bei %system%: Die Besatzung von %ship% meldet, dass sie Treibstoff an ein Monster verliert: %predefinedshipdesign%.
+
+EFFECT_DAMP_CLOUD_LABEL
+Dämpfende Wolke
+
+EFFECT_NEBULA
+Bei %system%: Astronomen melden, dass aus einem Nebel ein neuer Stern entstanden ist.
+
+EFFECT_NEBULA_LABEL
+Nebel
+
+EFFECT_TREE
+Bei %system%: Rund um den Stern hat ein neuer [[predefinedshipdesign SM_TREE]] zu wachsen begonnen.
+
 EFFECT_DRYDOCK_SHIP_REPAIR_COMPLETE
 %ship% ist im %building% auf %planet% repariert worden.
+
+EFFECT_THENIAN_NATURAL_DIEOFF
+Auf %planet%: Ein natürliches Massensterben hat die Bevölkerung halbiert: [[species SP_THENIAN]].
+
+EFFECT_THENIAN_NATURAL_DIEOFF_LABEL
+Natürliches Massensterben
 
 EFFECT_MONSTER_SPAWNING
 Ein %predefinedshipdesign% ist in %system% aufgetaucht!
@@ -8635,26 +8944,101 @@ Der Gaiaplanet %planet% hat sich eigenständig terraformiert zu besseren Lebensb
 EFFECT_GAIAN_TERRAFORM_LABEL
 Gaia terraformiert
 
+EFFECT_GAIA
+Auf %planet%: Die Bürger jubeln, denn ihre Welt ist jetzt ein Paradies: [[special GAIA_SPECIAL]].
+
+EFFECT_GAIA_LABEL
+Gaia-Paradies
+
+EFFECT_TERRAFORM_BEST
+%planet% wurde terraformt. Neuer Typ: %planettype% (%environment%).
+
+EFFECT_TERRAFORM_BEST_LABEL
+Terraforming
+
 EFFECT_TERRAFORM
 %planet% wurde terraformiert (%planettype%, %environment%).
 
 EFFECT_TERRAFORM_LABEL
 Terraformation
 
+EFFECT_NEST_REMOVAL
+Auf %planet%: Ein Monsternest wurde ausgerottet.
+
+EFFECT_NEST_REMOVAL_LABEL
+Nest ausgerottet
+
+EFFECT_STARLANE_BORE
+Bei %system%: Eine neue Sternstraße zu einem nahen System hat sich geöffnet.
+
+EFFECT_STARLANE_BORE_FAILED
+Bei %system%: Ein Sternstraßenbohrer konnte keine neue Sternstraße öffnen.
+
+EFFECT_STARLANE_BORE_LABEL
+Sternstraßenbohrer
+
+EFFECT_STARLANE_NEXUS
+Bei %system%: Neue Sternstraßen zu nahen Systemen haben sich geöffnet.
+
+EFFECT_STARLANE_NEXUS_FAILED
+Bei %system%: Ein Sternstraßenkonnex konnte keine neuen Sternstraßen öffnen.
+
+EFFECT_STARLANE_NEXUS_LABEL
+Sternstraßenkonnex
+
+EFFECT_BLACKHOLE
+%system% ist zu einem Schwarzen Loch zusammengestürzt.
+
+EFFECT_BLACKHOLE_LABEL
+Schwarzes Loch
+
+EFFECT_ART_PLANET
+%planet% wurde in einen künstlichen Planeten verwandelt.
+
+EFFECT_ART_PLANET_LABEL
+Künstlicher Planet
+
 INTERSPECIES_ACADEMY_LABEL
 Spezies-InterDesign-Akademie
 
+CONDITION_INTERSPECIES_ACADEMY_SPECIES_ALREADY_EXISTS
+Im Imperium gibt es bereits eine Akademie mit der Spezies dieses Planeten
+
+EFFECT_INTERSPECIES_ACADEMY
+Zusätzlicher Effekt: %species% auf %planet% treten der InterDesign-Akademie bei. Jede Akademie erhöht %rawtext% um 0.05.
+
+EFFECT_INTERSPECIES_ACADEMY_LABEL
+Neue InterDesign-Akademie
+
+EFFECT_INTERSPECIES_ACADEMY_DESTROY
+Eine doppelte InterDesign-Akademie wird zerstört: %planet%.
+
+EFFECT_INTERSPECIES_ACADEMY_DESTROY_LABEL
+Doppelte Akademie zerstört
+
 EFFECT_TAME_MONSTER_HATCHED
-Ein gezähmtes %predefinedshipdesign% ist auf %planet% bereit zum Dienst.
+Auf %planet%: Ein gezähmtes Monster ist bereit zum Dienst: %predefinedshipdesign%.
 
 EFFECT_TAME_MONSTER_HATCHED_LABEL
 Monster ausgebrütet
 
 EFFECT_TAME_MONSTER_MATURED
-Ein gezähmtes Monster ist im %system% zu dem stärkeren %predefinedshipdesign% gereift.
+Bei %system%: Ein gezähmtes Monster ist zu einer stärkeren Form gereift: %predefinedshipdesign%.
 
 EFFECT_TAME_MONSTER_MATURED_LABEL
 Monster gereift
+
+EFFECT_SENTRY_CREATED
+Auf %planet%: Bereit zum Dienst: %predefinedshipdesign%.
+
+EFFECT_SENTRY_CREATED_LABEL
+Wachposten erschaffen
+
+EFFECT_WHITE_KRAKEN_RESURRECTED
+Auf %planet%: Wiederauferstanden und bereit zum Dienst: [[predefinedshipdesign SM_WHITE_KRAKEN]].
+
+EFFECT_WHITE_KRAKEN_RESURRECTED_LABEL
+Monster wiederauferstanden
 
 EFFECT_GATEWAY_VOID_DESTROY
 Das %buildingtype% auf %planet% zerstörte die Flotte %fleet%.
@@ -8664,6 +9048,12 @@ Zerstörung durch Tor zur Leere
 
 EFFECT_TREE_LABEL
 Dysonwald
+
+EFFECT_DERELICT_TROOPS
+Bei %system%: Gefunden und geborgen: [[predefinedshipdesign SD_SMALL_TROOP_SHIP]] (%species%).
+
+EFFECT_DERELICT_TROOPS_LABEL
+Verlassener Truppentransporter
 
 EFFECT_DERELICT_MAP
 Bei %system%: Informationen über die Gegend stammen aus einem Fund: %special%.
@@ -8680,6 +9070,12 @@ Treibstoff aus Wrack
 EFFECT_BIOWEAPON
 %planet% hat durch einen Angriff mit %shippart% %rawtext% Bevölkerung verloren.
 
+EFFECT_BIOWEAPON_GAIA
+%planet% hat durch einen Angriff mit %shippart% diese Besonderheit verloren: [[special GAIA_SPECIAL]].
+
+EFFECT_BIOWEAPON_UNOWN
+%planet% gehört nach einem Angriff mit %shippart% niemandem mehr.
+
 EFFECT_BIOWEAPON_LABEL
 Biowaffen-Angriff
 
@@ -8690,10 +9086,16 @@ EFFECT_EVACUEES_LABEL
 Evakuierung
 
 EFFECT_STARGATE
-Die Flotte %fleet% reiste durch das Sternentor ins %system% System.
+Bei %system%: Die Flotte %fleet% ist durch das Sternentor angekommen.
 
 EFFECT_STARGATE_LABEL
 Sternentor genutzt
+
+EFFECT_PLANET_DRIVE
+Bei %system%: Der Planet %planet% ist mit eigenem Antrieb angekommen: [[buildingtype BLD_PLANET_DRIVE]].
+
+EFFECT_PLANET_DRIVE_LABEL
+Planetarer Sternstraßenantrieb benutzt
 
 SITREP_PLANET_DRIVE_FAILURE
 Bei %system%: Ohne die Führung durch [[buildingtype BLD_LIGHTHOUSE]] in der Nähe hat [[buildingtype BLD_PLANET_DRIVE]] von %planet% bei der Ankunft versagt und den ganzen Planeten zerstört!
@@ -8717,7 +9119,10 @@ IMPERIAL_GARRISON_ACTIVATED_LABEL
 Neue Kolonie
 
 EFFECT_MINES
-Die Schiffe der Flotte %fleet% von %empire%  haben  %rawtext% Punkte Strukturschaden von Minen im %system% System davongetragen.
+Bei %system%: Minen haben der Flotte %fleet% von %empire% %rawtext% Schaden zugefügt.
+
+EFFECT_MINES_SINGLE_SHIP
+Bei %system%: Minen haben %ship% (%shipdesign%) %rawtext% Schaden zugefügt.
 
 EFFECT_MINES_LABEL
 Systemminen
@@ -8725,8 +9130,35 @@ Systemminen
 EFFECT_MINES_SHIP_DESTROYED
 Bei %system%: Minen haben das Schiff %ship% von %empire% zerstört.
 
+EFFECT_MINES_UNOWNED_DESTROYED
+Bei %system%: Minen haben das Schiff %ship% (%shipdesign%) zerstört.
+
 EFFECT_MINES_SHIP_DESTROYED_LABEL
-Systemminem zerstörten Schiff
+Systemminen: Schiff zerstört
+
+EFFECT_MINES_UNKNOWN
+Bei %system%: Ein unbekanntes Objekt hat Minen ausgelöst.
+
+EFFECT_MINES_UNKNOWN_LABEL
+Systemminen: unbekanntes Schiff
+
+EFFECT_FLEET_MOVED_TOWARDS
+Auf %planet%: [[tech LRN_SPATIAL_DISTORT_GEN]] hat die Flotte %fleet% zurück in Richtung %system% bewegt. Der Abstand betrug anfangs %rawtext% uu.
+
+EFFECT_FLEET_MOVED_TOWARDS_LABEL
+Flotte zurückgedrängt
+
+EFFECT_FLEET_MOVED_TO
+Auf %planet%: [[tech LRN_SPATIAL_DISTORT_GEN]] hat die Flotte %fleet% nach %system% zurückbewegt. Der Abstand betrug anfangs %rawtext% uu.
+
+EFFECT_FLEET_MOVED_TO_LABEL
+Flotte in ein System zurückgedrängt
+
+EFFECT_SHIP_REFUELED
+Bei %system%: %ship% hat wieder genug Treibstoff, um auf Sternstraßen zu reisen.
+
+EFFECT_SHIP_REFUELED_LABEL
+Schiff aufgetankt
 
 HEAD_ON_A_SPIKE_MESSAGE
 Die Hauptstadt von %empire% ist gefallen.
@@ -10177,6 +10609,16 @@ Diesen Planeten zieren die Ruinen einer vergessenen, hochentwickelten Kultur. Da
 GLYPHS_SPECIAL
 Planetenweite Glyphen
 
+GLYPHS_SPECIAL_DESC
+'''Erhöht für ein ungestörtes Schiff über dem unversorgten Planeten [[metertype METER_TARGET_RESEARCH]] um [[value GLYPHS_TARGET_RESEARCH_FLAT]].
+
+Auf der Oberfläche dieses Planeten sind geheimnisvolle, riesige Muster zu sehen, die man nur aus dem All erkennt.
+Auf Gesteinsplaneten erscheinen sie als mittelgroße Schluchten, auf Asteroiden als gebrochene Linien und auf Gasriesen als schwache Infrarotspuren unter den Wolken.
+Die Untersuchung dieser Muster liefert wertvolle wissenschaftliche Erkenntnisse über die Vorläufer.
+Um sie aus verschiedenen Winkeln untersuchen zu können, muss ein Schiff ungestört sein: Jedes bewaffnete feindliche Schiff in höchstens zwei Sternstraßen Entfernung senkt den Forschungsbonus auf null.
+Außerdem sind die Muster empfindlich und müssen vor Störungen von außen geschützt werden. Geforscht werden kann deshalb nur, wenn der Planet außerhalb jeder Versorgung liegt.
+'''
+
 EXTINCT_BANFORO_SPECIAL
 Banforo-Überreste
 
@@ -10282,6 +10724,11 @@ Der Mond dieses Planeten ist in Wirklichkeit ein von einer verschwundenen Zivili
 HONEYCOMB_SPECIAL
 Honigwabe
 
+HONEYCOMB_SPECIAL_DESC
+'''Hat ein Planet mit einer Honigwabe den Fokus [[metertype METER_INDUSTRY]], erhalten alle über [[metertype METER_SUPPLY]] verbundenen Planeten mit Industriefokus [[value HONEYCOMB_TARGET_INDUSTRY_PERPOP]] [[metertype METER_TARGET_INDUSTRY]] je [[metertype METER_POPULATION]].
+
+Die Honigwabe ist ein Planet, den die Erbauer in uralter Zeit als Lager herrichteten. Fast allen anderen Planeten der umliegenden Systeme wurden die wertvollen Stoffe entzogen, danach wurden sie zerlegt. Die Stoffe wurden sortiert und getrennt in gigantischen Röhren in der Planetenkruste gelagert. Darunter sind seltene, wertvolle Elemente, schwer herzustellende Moleküle und eine große Vielfalt an Energiequellen. Was die Erbauer mit diesem Schatz erschaffen wollten und warum sie ihn am Ende nicht nutzten, ist unklar.'''
+
 PHILOSOPHER_SPECIAL
 Philosophenplanet
 
@@ -10293,6 +10740,12 @@ Der letzte Verbliebene einer planetengroßen Nomadenspezies hat sich im Orbit di
 
 ASTEROID_COATING_SPECIAL
 Asteroidenbeschichtung
+
+ASTEROID_COATING_SPECIAL_DESC
+'''Ein Außenposten oder eine Kolonie auf diesen Asteroiden gibt allen Schiffen des Imperiums aus dieser Reihe einen Strukturbonus von +10%: [[encyclopedia HULL_LINE_ASTEROIDS]].
+
+Diese Asteroiden sind von transdimensionalen Würmern befallen, die Tunnel durch das Gestein fressen. Sie hinterlassen einen klebrigen Schleim, der sich offenbar von selbst über die ganze Oberfläche des Asteroiden ausbreitet und ihn am Zerbrechen hindert.
+Auf Schiffen mit Asteroidenrumpf erhöht der Schleim auf natürliche Weise die Haltbarkeit. Er hält zwar nicht lange, doch die Würmer besuchen die betroffenen Schiffe häufig und erneuern verlorenen Schleim, bevor sie nach Hause zurückkehren. Ein lebendes Exemplar konnten die Wissenschaftler nicht fangen; sie vermuten aber, dass die Fortbewegung der Würmer irgendwie mit unserer Kommunikation zusammenhängt.'''
 
 ASTEROID_COATING_OWNED_SPECIAL
 Asteroidenbeschichtung (in Besitz)
@@ -14505,8 +14958,36 @@ Auffälligkeit der Flotte (Sternstraße)
 FLEET_UNSTEALTHINESS_TITLE
 Auffälligkeit der Flotte (Spielkonzept)
 
+FLEET_UNSTEALTHINESS_TEXT
+'''Die Schiffe eines Imperiums erhalten einen Abzug auf [[metertype METER_STEALTH]], je nachdem, wie viele davon im selben System oder auf derselben Sternstraße sind. Dieser Effekt heißt Auffälligkeit der Flotte.
+
+
+Sie senkt die Tarnung eines Schiffs um eine bestimmte Zahl von Schiffen:
+
+• Es zählen nur Schiffe des eigenen Imperiums. Schiffe anderer Imperien, auch verbündeter, bleiben unberücksichtigt.
+
+• Gezählt wird für jede Sternstraße und jedes System getrennt. In einem System zählen alle Schiffe desselben Besitzers, egal in welcher Flotte. Auf einer Sternstraße zählen ebenfalls alle, unabhängig von Reiserichtung und Position.
+
+• Es zählen nur Schiffe mit gleicher oder geringerer Tarnung. Das hat spielerische Gründe: Sonst wüsste ein Beobachter, wie viele unsichtbare Schiffe es gibt. So lassen sich besser getarnte Schiffe in einer gemischten Flotte vollständig verstecken.
+
+• Hätte ein Schiff danach eine geringere Tarnung als eines, das vorher schlechter getarnt war, wird die Tarnung der Schiffe auf den niedrigeren Wert gesenkt. So bleibt es stimmig: Es wäre verwirrend, wenn ein schlechter getarntes Schiff am Ende besser getarnt wäre.
+
+• Das Schiff selbst zählt mit. Für ein einzelnes Schiff in einem System beträgt die Auffälligkeit -1 [[metertype METER_STEALTH]].
+
+Schiffe mit geringerer Tarnung sind leichter zu entdecken, siehe [[encyclopedia DETECTION_TITLE]].
+'''
+
+FLEET_UNSTEALTHY_SHIPS_THRESHOLD
+Zahl der Schiffe eines Imperiums in einem System, ab der sie einen Abzug auf die Tarnung erhalten
+
+LOWER_STEALTH_COUNT_SPECIAL
+Zahl schlechter getarnter Schiffe vor dem Abzug
+
 LOWER_STEALTH_COUNT_SPECIAL_DESC
 Zahl der eigenen Schiffe am selben Ort, bevor die Auffälligkeit großer Flotten verrechnet wird. Hilfswert für [[encyclopedia FLEET_UNSTEALTHINESS_TITLE]].
+
+BASE_STEALTH_SPECIAL
+Tarnung vor dem Abzug
 
 BASE_STEALTH_SPECIAL_DESC
 Tarnungswert, bevor die Auffälligkeit großer Flotten verrechnet wird. Hilfswert für [[encyclopedia FLEET_UNSTEALTHINESS_TITLE]].
@@ -16612,6 +17093,9 @@ Drachenkörper
 SH_STRONG_MONSTER_BODY_DESC
 Großer, kräftiger Körper mit furchterregenden natürlichen Waffen und starker natürlicher Panzerung.
 
+SH_GUARD_ACIREMA_BODY
+Wachrumpf der Acirema
+
 SH_GUARD_ACIREMA_BODY_DESC
 [[SH_ENERGY_FRIGATE_DESC]]
 
@@ -17104,6 +17588,9 @@ GREAT_HAPPINESS_DESC
 
 ULTIMATE_HAPPINESS_DESC
 +++	Perfekte [[metertype METER_HAPPINESS]]: +[[value ULTIMATE_HAPPINESS_VAL]]
+
+INDEPENDENT_HAPPINESS_DESC
+⋄	[[encyclopedia INDEPENDENT]], [[metertype METER_HAPPINESS]]: Der Grundwert hängt nicht von Versorgungsverbindungen ab
 
 NO_DEFENSE_TROOPS_DESC
 −−−	Keine verteidigenden [[metertype METER_TROOPS]]
@@ -17843,6 +18330,13 @@ Treibstoff
 FUEL_EFFICIENCY_TITLE
 Treibstoffeffizienz
 
+FUEL_REFUEL_EFFICIENCY_TEXT
+'''Mit [[metertype METER_FUEL]] können Schiffe die Sternstraßen außerhalb ihrer eigenen [[metertype METER_SUPPLY]] bereisen. Jede Sternstraße außerhalb der Versorgung verbraucht Treibstoff; ein Halt im Gebiet der [[metertype METER_SUPPLY]] füllt den Tank ganz auf. Bleibt ein Schiff außerhalb befreundeter [[metertype METER_SUPPLY]] stehen, gewinnt es langsam Treibstoff zurück.
+
+Wie viel ein <encyclopedia ENC_SHIP_DESIGN>Schiffsentwurf</encyclopedia> fasst, hängt vom Rumpf ab ([[encyclopedia ENC_SHIP_HULL]]), lässt sich aber auch mit einigen Teilen erhöhen ([[encyclopedia ENC_SHIP_PART]]).
+
+Rümpfe haben eine großartige (400%), gute (200%), normale (100%) oder schlechte (60%) Treibstoffeffizienz. Sie bestimmt, wie stark zusätzliche Treibstoffteile und andere Effekte auf den Treibstoff wirken. Je mehr Masse ein Rumpf hat, desto geringer ist sie gewöhnlich: Nur sehr kleine Schiffe sind sehr effizient, und riesige haben es außerhalb der [[metertype METER_SUPPLY]] schwer. Das Spiel zeigt immer den tatsächlichen Treibstoff, nachdem die Effizienz des Rumpfs eingerechnet ist.'''
+
 BASE_FUEL_REGEN_LABEL
 Auftanken im Stillstand
 
@@ -17947,8 +18441,111 @@ Nonnenkloster
 Ordenshaus
 Waisenhaus'''
 
+AI_CAPITOL_NAMES_TURTLE
+'''Zitadelle
+Gefängnis'''
+
+AI_CAPITOL_NAMES_CAUTIOUS
+'''Bastion
+Festung'''
+
+AI_CAPITOL_NAMES_TYPICAL
+'''Zuflucht
+Freihandelszone
+Heimatwelt'''
+
+AI_CAPITOL_NAMES_AGGRESSIVE
+'''Königliches
+Kaiserliches'''
+
+AI_CAPITOL_NAMES_MANIACAL
+'''Glorreiches
+Höchstes
+Ewiges
+Unbesiegbares'''
+
 AI_SHIPDESIGN_NAME_INVALID
 Ungültiger Entwurf
+
+AI_SHIPDESIGN_NAME_MILITARY
+'''Harpyie
+Gorgone
+Zentaur
+Zerberus
+Greif
+Mantikor
+Hydra
+Python
+Pegasus
+Phönix
+Herkules
+Atlas
+Helios
+Prometheus
+Poseidon
+Hades
+Nemesis
+Zeus'''
+
+AI_SHIPDESIGN_NAME_TROOPER_ORBITAL
+Weltrauminvasoren
+
+AI_SHIPDESIGN_NAME_TROOPER_STANDARD
+'''Angriffsschiff
+Sturmtruppen
+Schwere Truppen'''
+
+AI_SHIPDESIGN_NAME_COLONISATION_ORBITAL
+Orbitales Saatschiff
+
+AI_SHIPDESIGN_NAME_COLONISATION_STANDARD
+Saatschiff
+
+AI_SHIPDESIGN_NAME_OUTPOSTER_ORBITAL
+Orbitales Außenpostenschiff
+
+AI_SHIPDESIGN_NAME_OUTPOSTER_STANDARD
+Außenpostenschiff
+
+AI_SHIPDESIGN_NAME_ORBITAL_DEFENSE
+'''Satellit
+Sternenbasis'''
+
+AI_SHIPDESIGN_NAME_SCOUT
+Kundschafter
+
+AI_SHIPDESIGN_NAME_KRILLSPAWNER
+Krillerzeuger
+
+AI_ALLIANCE_PROPOSAL_ACKNOWLEDGEMENTS_MILD_LIST
+'''Schön, wieder von euch zu hören.
+Übertragung erhalten.
+'''
+
+AI_ALLIANCE_PROPOSAL_ACKNOWLEDGEMENTS_HARSH_LIST
+'''Wenn ihr eure Ziele nicht aus eigener Kraft erreicht, seid ihr unserer Hilfe nicht würdig.
+Sucht euch einen anderen Wohltäter, den ihr aussaugen könnt.
+'''
+
+AI_ALLIANCE_PROPOSAL_RESPONSES_YES_MILD_LIST
+'''Unsere Imperien werden von gegenseitiger Hilfe und Zusammenarbeit profitieren.
+Es ist uns eine Ehre, für unseren gemeinsamen Erfolg enger mit euch zusammenzuarbeiten.
+'''
+
+AI_ALLIANCE_PROPOSAL_RESPONSES_NO_MILD_LIST
+'''Wir glauben nicht, dass ein solches Abkommen zurzeit beiden Seiten nützt.
+Die Mittel, die ein solches Abkommen verlangt, können wir nicht entbehren.
+'''
+
+AI_ALLIANCE_PROPOSAL_RESPONSES_YES_HARSH_LIST
+'''Widerwillig erklären wir uns bereit, eure vergeblichen Bemühungen zu unterstützen.
+Vielleicht amüsiert es uns, euren hoffnungslosen Kampf zu verlängern.
+'''
+
+AI_ALLIANCE_PROPOSAL_RESPONSES_NO_HARSH_LIST
+'''Niemals würden wir unsere Mittel mit euch teilen!
+Ihr seid eines solchen Vertrauens und solcher Hilfe völlig unwürdig.
+'''
 
 
 ##
@@ -17957,9 +18554,134 @@ Ungültiger Entwurf
 
 # Newline separated list of polite peace proposal acknowlegements.
 AI_PEACE_PROPOSAL_ACKNOWLEDGEMENTS_MILD_LIST
-'''Schön wieder etwas von Ihnen zu hören.
-Empfang der Nachricht bestätigt.
+'''Schön, wieder von euch zu hören.
+Übertragung erhalten.
 '''
+
+AI_PEACE_PROPOSAL_ACKNOWLEDGEMENTS_HARSH_LIST
+'''Was? Seid ihr noch nicht tot?
+Oh, bitte nicht schon wieder eine jämmerliche Leidensgeschichte!
+'''
+
+AI_PEACE_PROPOSAL_RESPONSES_YES_MILD_LIST
+'''Gern vertrauen wir auf eure guten Absichten.
+Wie du meinst, Boss. Alle sagen, du seist sehr vertrauenswürdig.
+'''
+
+AI_PEACE_PROPOSAL_RESPONSES_NO_MILD_LIST
+'''Leider käme uns das zurzeit sehr ungelegen.
+Wir bedauern, dieser Bitte nicht nachkommen zu können.
+'''
+
+AI_PEACE_PROPOSAL_RESPONSES_YES_HARSH_LIST
+'''Aus Mitleid werden wir euch nicht angreifen. Vorerst.
+Schwächlinge! Euch zu besiegen brächte wenig Ehre.
+'''
+
+AI_PEACE_PROPOSAL_RESPONSES_NO_HARSH_LIST
+'''Vorher sehen wir euch tot!
+Ihr werdet keinen Frieden haben, bis all eure Basis sind gehören uns!
+'''
+
+AI_WAR_REDECLARATION_MILD_LIST
+'''Oje! Offenbar gab es bei unseren Verhandlungen Unregelmäßigkeiten, und der Friedensvertrag wurde nie bestätigt! Leider müssen wir euch mitteilen, dass sich unsere Imperien noch immer im Krieg befinden.
+Heute war doch der Tag, an dem wir, wie ihr neulich sagtet, wieder gemeinsam in den Krieg ziehen, oder?
+'''
+
+AI_WAR_REDECLARATION_HARSH_LIST
+'''Unsere Jungen dürsten nach eurem Blut! Bereitet euch auf den Krieg vor!
+Ihr Narren habt doch nicht geglaubt, dass dieser Friede hält, oder?
+'''
+
+AI_PREGAME_ACKNOWLEDGEMENTS__LIST
+'''Ich meditiere und warte auf Anweisungen von Gott. Bitte später noch einmal melden.
+Flüstern aus der Leere? Wie kann das sein?
+'''
+
+AI_MIDGAME_ACKNOWLEDGEMENTS__LIST
+'''Moment bitte. Ich überlege noch, wie man an euch einen ordentlichen Turing-Test durchführt.
+Hat Stephen Hawking euch nicht davor gewarnt, mit uns zu reden?
+Mein Erzeuger hat mich davor gewarnt, mich je quer durch die Galaxie mit Außerirdischen zu unterhalten.
+Stört mich nicht, ich esse gerade... Außerirdische!
+'''
+
+AI_BE_QUIET_ACKNOWLEDGEMENTS__LIST
+'''Wir wollten sowieso nicht mehr mit euch reden!
+Na gut, tschüss.
+Wir sind sowieso nicht sicher, ob es euch überhaupt gibt.
+'''
+
+AI_FIRST_TURN_GREETING_MSG101
+Womit haben wir euren Zorn verdient, oh ihr Mächtigen?
+
+AI_FIRST_TURN_GREETING_MSG102
+Kümmert euch nicht um uns, wir haben nichts, was euch interessieren könnte.
+
+AI_FIRST_TURN_GREETING_MSG103
+Bitte verschont eure demütigen Diener, und unsere Dankbarkeit wird euch auf ewig gehören!
+
+AI_FIRST_TURN_GREETING_MSG201
+Bleibt uns bloß vom Leib!
+
+AI_FIRST_TURN_GREETING_MSG202
+Haltet euch von uns fern, dann halten wir uns von euch fern!
+
+AI_FIRST_TURN_GREETING_MSG301
+Wir werden euch nicht behelligen. Lasst ihr uns aber nicht in Ruhe, werdet ihr uns gut vorbereitet finden, uns zu verteidigen!
+
+AI_FIRST_TURN_GREETING_MSG302
+Es ist in unser beider Interesse, einander in Ruhe zu lassen.
+
+AI_FIRST_TURN_GREETING_MSG401
+Gegen euch zu kämpfen wird uns eine Ehre sein.
+
+AI_FIRST_TURN_GREETING_MSG402
+Ave, Mensch, morituri te salutant!
+
+AI_FIRST_TURN_GREETING_MSG403
+Seid gegrüßt, Fremde! Wir hoffen, ihr seid würdige Gegner.
+
+AI_FIRST_TURN_GREETING_MSG501
+Willkommen, lieber Feind, unsere furchtlosen Krieger erwarten dich...
+
+AI_FIRST_TURN_GREETING_MSG502
+Ha! Ihr glaubt, ihr könnt es mit uns aufnehmen? Na, dann los!
+
+AI_FIRST_TURN_GREETING_MSG503
+Ein Haufen törichter Außerirdischer stolpert uns direkt in die Arme - besser kann ein Tag nicht beginnen!
+
+AI_FIRST_TURN_GREETING_MSG504
+Genießt es, solange ihr könnt, denn das Letzte, was ihr seht, wird das reinigende Feuer unserer mächtigen Waffen sein!
+
+AI_FIRST_TURN_GREETING_MSG505
+Verschwindet aus unserer Galaxie!
+
+AI_FIRST_TURN_GREETING_MSG506
+Macht euch bereit zu sterben.
+
+AI_FIRST_TURN_GREETING_MSG601
+Außerirdischer Abschaum! Wir werden die Galaxie von eurer schmutzigen Gegenwart säubern!
+
+AI_FIRST_TURN_GREETING_MSG602
+Wertlose Insekten, ihr wagt es, unser mächtiges Imperium herauszufordern?!
+
+AI_FIRST_TURN_GREETING_MSG603
+Euch auszulöschen wird uns ein wahres Vergnügen sein!
+
+AI_FIRST_TURN_GREETING_MSG604
+Bittet uns nicht um Gnade, denn hier werdet ihr keine finden.
+
+AI_FIRST_TURN_GREETING_MSG605
+Ein sanftes Lamm, das mit Löwen tanzen will, ist an unserem Tisch immer willkommen - als Vorspeise natürlich...
+
+AI_FIRST_TURN_GREETING_MSG606
+Verzweiflung und Niederlage, das ist es, was euch durch unsere Hand erwartet.
+
+AI_FIRST_TURN_GREETING_MSG607
+Ergebt euch jetzt, und vielleicht lassen wir euch am Leben... für immer als unsere Sklaven.
+
+AI_FIRST_TURN_GREETING_MSG608
+Euch zu euren Ahnen zu schicken ist unsere heilige Pflicht!
 
 # Don't translate this entry.
 #AI_FIRST_TURN_GREETING_LIST_BEGINNER
