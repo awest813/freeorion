@@ -714,6 +714,9 @@ Kolonizuj (%1% / %2%)
 TT_CHANGE
 Zmień
 
+ENC_POLICY_SLOTS
+Miejsce na politykę
+
 
 ##
 ## Fleet window
@@ -883,13 +886,17 @@ LRN_FORCE_FIELD
 Harmoniczność pól siłowych
 
 LRN_MIND_VOID_DESC
-Nie jesteśmy sami w kosmosie... ale dlaczego nasze poszukiwania są tak ograniczone? Wiele kultur w mitach, legendach lub poprzez gorącą wiarę wskazuje na swego rodzaju wyższą świadomość. Można kochać lub walczyć z ideą Boga czy innego obserwatora, jest jednak oczywiste, że coś - być może wszechświat na pewnym poziomie - jest żywe, świadome, obserwujące.
+'''Daje 1 społeczne: [[encyclopedia ENC_POLICY_SLOTS]].
+
+Nie jesteśmy sami w kosmosie... ale dlaczego nasze poszukiwania są tak ograniczone? Wiele kultur w mitach, legendach lub poprzez gorącą wiarę wskazuje na swego rodzaju wyższą świadomość. Można kochać lub walczyć z ideą Boga czy innego obserwatora, jest jednak oczywiste, że coś - być może wszechświat na pewnym poziomie - jest żywe, świadome, obserwujące.'''
 
 LRN_TIME_MECH
 Mechanika czasu
 
 LRN_TIME_MECH_DESC
-Czym jest "teraz", "przyszłość", "przeszłość"? Paradoks bliźniąt w szczególnej teorii względności, teorii lub tunele czasoprzestrzenne sugerują wczesną formę "podróży w czasie". Bezpośrednie manipulowanie strumienia czasoprzestrzeni może być w pewnych warunkach wykorzystane i zwielokrotnione dając poczucie manipulacji strumieniem czasu. Co prawda nie można zmieniać przeszłości wszechświata który postrzegamy. Można jednak skrócić wieki lub wydłużyć chwilę na dowolną długość, będąc ograniczonym tylko przez dostęp do surowców, lub naszą cierpliwość ...
+'''Daje 1 dodatkowe wojskowe: [[encyclopedia ENC_POLICY_SLOTS]].
+
+Czym jest "teraz", "przyszłość", "przeszłość"? Paradoks bliźniąt w szczególnej teorii względności, teorii lub tunele czasoprzestrzenne sugerują wczesną formę "podróży w czasie". Bezpośrednie manipulowanie strumienia czasoprzestrzeni może być w pewnych warunkach wykorzystane i zwielokrotnione dając poczucie manipulacji strumieniem czasu. Co prawda nie można zmieniać przeszłości wszechświata który postrzegamy. Można jednak skrócić wieki lub wydłużyć chwilę na dowolną długość, będąc ograniczonym tylko przez dostęp do surowców, lub naszą cierpliwość ...'''
 
 
 ##

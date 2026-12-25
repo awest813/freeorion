@@ -774,7 +774,7 @@ Flocon de Neige Psionique
 SM_PSIONIC_SNOWFLAKE_DESC
 '''Un monstre capable de neutraliser l'esprit des êtres organiques.
 
-Les Flocons de Neige Psioniques sont des monstres spatiaux issues de la bio-ingénierie, munis d'armes dangereuses, ayant la capacité de prendre le contrôle des astronefs abritant un équipage à [[encyclopedia ORGANIC_SPECIES_TITLE]]. Une flotte puissante sera nécessaire pour les combattre. Chassant et attaquant les vaisseaux spatiaux ennemis, les Flocons de Neige Psioniques forcent les équipages vulnérables à leurs attaques psychiques à abandonner leur empire, et sont également capables d'attaquer directement la [[metertype METER_POPULATION]] d'une planète.'''
+Les Flocons de Neige Psioniques sont des monstres spatiaux issues de la bio-ingénierie, munis d'armes dangereuses, ayant la capacité de prendre le contrôle des astronefs abritant un équipage à [[encyclopedia ORGANIC_SPECIES_TITLE]]. Une flotte puissante sera nécessaire pour les combattre. Chassant et attaquant les vaisseaux spatiaux ennemis, les Flocons de Neige Psioniques forcent les équipages vulnérables à leurs attaques psychiques à abandonner leur empire, jusqu'à un saut de distance. Les équipages dotés de [[encyclopedia TELEPATHIC_TITLE]] et les empires disposant de [[tech LRN_PSY_DOM]] sont en grande partie protégés. Ils sont également capables d'attaquer directement la [[metertype METER_POPULATION]] d'une planète.'''
 
 SM_JUGGERNAUT_1
 Mastodonte Juvénile
@@ -887,7 +887,7 @@ FLD_NEBULA_1
 Nébuleuse
 
 FLD_NEBULA_1_DESC
-Nuage de gaz d'hydrogène qui, en s'effondrant sur lui-même, peut donner naissance à une nouvelle étoile. La [[metertype METER_SPEED]] des astronefs diminue de [[value FLD_NEBULA_SPEED_MALUS]], leur [[metertype METER_DETECTION]] diminue de [[value FLD_NEBULA_DETECTION_MALUS]], mais leur [[metertype METER_STEALTH]] augmente de [[value FLD_NEBULA_STEALTH_BONUS]].
+Nuage de gaz d'hydrogène qui, en s'effondrant sur lui-même, peut donner naissance à une nouvelle étoile, en laissant un [[fieldtype FLD_ACCRETION_DISC]] dans son système. La [[metertype METER_SPEED]] des astronefs diminue de [[value FLD_NEBULA_SPEED_MALUS]], leur [[metertype METER_DETECTION]] diminue de [[value FLD_NEBULA_DETECTION_MALUS]], mais leur [[metertype METER_STEALTH]] augmente de [[value FLD_NEBULA_STEALTH_BONUS]].
 
 FLD_NEBULA_2  # translated
 [[FLD_NEBULA_1]]
@@ -1154,7 +1154,7 @@ RULE_AGGRESSIVE_SHIPS_COMBAT_VISIBLE
 Visibilité astronefs en mode Agression
 
 RULE_AGGRESSIVE_SHIPS_COMBAT_VISIBLE_DESC
-Les astronefs au sein d'une flotte en mode Agression débutent les combats en étant visibles pour tous les empires, indépendamment des niveaux de Furtivité et de Capacité de Détection.
+Les astronefs au sein d'une flotte en mode « [[FLEET_AGGRESSIVE]] » débutent les combats en étant visibles pour tous les empires, indépendamment des niveaux de Furtivité et de Capacité de Détection.
 
 RULE_RESEED_PRNG_SERVER
 Regénération aléatoire
@@ -1232,7 +1232,7 @@ RULE_NESTS_ALWAYS_SPAWN_WILD
 Monstres sauvages éclosent toujours des nids
 
 RULE_NESTS_ALWAYS_SPAWN_WILD_DESC
-Les nids de monstres feront toujours apparaître des monstres sauvages, même si exilés
+Les nids de monstres ne font apparaître que des monstres sauvages, même sur les planètes d'un empire qui connaît [[tech SHP_DOMESTIC_MONSTER]].
 
 RULE_WANDERING_MONSTERS_CAN_STOP_INSYSTEM
 Arrêt occasionnel des monstres errants dans système
@@ -12677,7 +12677,7 @@ WORLDTREE_SPECIAL
 Arbre Planétaire
 
 WORLDTREE_SPECIAL_DESC
-'''Augmente l'[[metertype METER_SUPPLY]] de +1, le [[metertype METER_DETECTION]] de +10, la [[metertype METER_TARGET_POPULATION]] de +1, et la [[metertype METER_TARGET_HAPPINESS]] de +5 sur la planète présentant cette Particularité. Augmente la [[metertype METER_TARGET_HAPPINESS]] de +1 sur toutes les autres planètes appartenant au même empire.
+'''Augmente l'[[metertype METER_SUPPLY]] de +1, le [[metertype METER_DETECTION]] de +10, la [[metertype METER_TARGET_POPULATION]] de +1, et la [[metertype METER_TARGET_HAPPINESS]] de +5 sur la planète présentant cette Particularité. Augmente la [[metertype METER_TARGET_HAPPINESS]] de +1 sur toutes les autres planètes appartenant au même empire. Les planètes de l'espèce [[species SP_KHAKTURIAN]] n'en bénéficient pas.
 
 Un arbre gigantesque s'est développé à tel point que sa cime surplombe l'atmosphère de la planète. Les scientifiques pensent que cet arbre fut planté par les Soigneurs dans les temps ancestraux.'''
 
@@ -15799,7 +15799,7 @@ PLC_CAPITAL_MARKETS_DESC
 '''• Les planètes disposant d'une Particularité de ressources de luxe et réglées sur le [[encyclopedia INFLUENCE_FOCUS_TITLE]], exporteront cette ressource vers les planètes reliées par lignes d'[[metertype METER_SUPPLY]]. Cela améliore de [[value SPECIAL_CAPITAL_MARKETS_STABILITY_FOCUS_BONUS]] la [[metertype METER_HAPPINESS]] des planètes peuplées d'espèces aimant cette ressource.
 • Augmente la [[metertype METER_TARGET_INFLUENCE]] des planètes en Focus Influence ayant une [[metertype METER_HAPPINESS]] au moins égale à [[value CAPITAL_MARKETS_INFLUENCE_MIN_STABILITY]], de [[value CAPITAL_MARKETS_INFLUENCE_BONUS_SCALING]] par la valeur la plus faible entre l'[[metertype METER_CONSTRUCTION]] et la [[metertype METER_POPULATION]].
 • Augmente le taux de progression ou de régression de l'[[metertype METER_INFLUENCE]] et de la [[metertype METER_HAPPINESS]] de [[value PLC_CAPITAL_MARKETS_INFLUENCE_RATE]] / tour pour atteindre la valeur de la [[metertype METER_TARGET_INFLUENCE]] ou de la [[metertype METER_TARGET_HAPPINESS]].
-• Réduit la [[metertype METER_TARGET_HAPPINESS]] sur les planètes habitées appartenant à l'empire de [[value CAPITAL_MARKETS_DEBT_INSTABILITY]] fois la valeur de la dette d'Influence de l'empire.'''
+• Réduit la [[metertype METER_TARGET_HAPPINESS]] sur les planètes habitées appartenant à l'empire, sauf celles de l'espèce [[species SP_EXOBOT]], de [[value CAPITAL_MARKETS_DEBT_INSTABILITY]] fois la valeur de la dette d'Influence de l'empire.'''
 
 PLC_CAPITAL_MARKETS_SHORT_DESC
 Améliore la Stabilité via l'export de ressources
@@ -15905,7 +15905,7 @@ PLC_FLANKING_DESC
 
 D'autre part, les astronefs effectuant une attaque en tenaille infligeront également des dommages additionnels. Une attaque en tenaille est déclenchée lorsque les astronefs de l'empire ayant adopté cette Politique sont en vol et arrivent au tour suivant dans un système via des Voies spatiales différentes.
 
-• Les dommages pour les armements d'astronef sont augmentés de [[value PLC_FLANKING_DAMAGE_BOOST]] (c-à-d. pour les équipements [[shippart SR_WEAPON_1_1]], [[shippart SR_WEAPON_2_1]], [[shippart SR_WEAPON_3_1]], ou [[shippart SR_WEAPON_4_1]])
+• Les dommages pour les armements d'astronef sont augmentés de [[value PLC_FLANKING_DAMAGE_BOOST]] (c-à-d. pour les équipements [[shippart SR_WEAPON_1_1]], [[shippart SR_WEAPON_2_1]], [[shippart SR_WEAPON_3_1]], [[shippart SR_WEAPON_4_1]], ou [[shippart SR_ARC_CONCENTRATOR]])
 • Les dommages pour les chasseurs, les bombardiers et les bombardiers lourds sont augmentés de [[value PLC_FLANKING_FIGHTER_DAMAGE_BOOST]] (c-à-d. pour les équipements [[shippart FT_HANGAR_2]], [[shippart FT_HANGAR_3]], ou [[shippart FT_HANGAR_4]])
 • Le nombre d'intercepteurs lancés par [[FT_BAY_1]] est augmenté de [[value PLC_FLANKING_BAY_LAUNCH_BONUS]] (voir [[shippart FT_HANGAR_1]])
 • Le nombre de tirs pour l'équipement [[shippart SR_ARC_DISRUPTOR]] est augmenté de [[value PLC_FLANKING_ARC_DISRUPTOR_SHOT_BONUS]].'''
@@ -15918,7 +15918,7 @@ Charge
 
 PLC_CHARGE_DESC
 '''Pour les astronefs armés ayant une [[metertype METER_SPEED]] au moins égale à [[value PLC_CHARGE_MINIMUM_SPEED]] :
-• Les [[encyclopedia DAMAGE_TITLE]] pour les armements d'astronef sont augmentés de [[value PLC_CHARGE_DAMAGE_BOOST]] (c-à-d. pour les équipements [[shippart SR_WEAPON_1_1]], [[shippart SR_WEAPON_2_1]], [[shippart SR_WEAPON_3_1]], ou [[shippart SR_WEAPON_4_1]])
+• Les [[encyclopedia DAMAGE_TITLE]] pour les armements d'astronef sont augmentés de [[value PLC_CHARGE_DAMAGE_BOOST]] (c-à-d. pour les équipements [[shippart SR_WEAPON_1_1]], [[shippart SR_WEAPON_2_1]], [[shippart SR_WEAPON_3_1]], [[shippart SR_WEAPON_4_1]], ou [[shippart SR_ARC_CONCENTRATOR]])
 • Le nombre de chasseurs lancés par [[FT_BAY_1]] est augmenté de [[value PLC_CHARGE_BAY_LAUNCH_BONUS]]
 • Le nombre de tirs pour l'équipement [[shippart SR_ARC_DISRUPTOR]] est augmenté de [[value PLC_CHARGE_ARC_DISRUPTOR_SHOT_BONUS]]
 • Une [[shippart SR_FLUX_LANCE]] en charge peut attaquer les astronefs une passe de combat plus tôt
@@ -18199,7 +18199,7 @@ BLD_GENOME_BANK
 Banque du Génome
 
 BLD_GENOME_BANK_DESC
-'''Immunise l'empire contre le Bioterrorisme.
+'''Immunise l'empire contre : [[buildingtype BLD_BIOTERROR_PROJECTOR]].
 
 La plus grande base de données jamais conçue. La Banque du Génome comprend les cartographies des génomes de tous les organismes connus de l'empire. Cette base de données est d'une valeur inestimable dans le traitement des maladies.'''
 
@@ -18256,7 +18256,7 @@ BLD_BLACK_HOLE_COLLAPSER
 Inverseur de Trou Noir
 
 BLD_BLACK_HOLE_COLLAPSER_DESC
-Génère une [[fieldtype FLD_SUBSPACE_RIFT]] d'un rayon de 100 uu dont l'origine se situe à l'emplacement de la structure.
+Génère une [[fieldtype FLD_SUBSPACE_RIFT]] d'un rayon de 100 uu dont l'origine se situe à l'emplacement de la structure. Ne peut être construite que dans un système de type « [[STAR_BLACK]] », et est consommée lors du processus. La faille attire les systèmes proches et détruit tout ce qui s'approche de son centre, à commencer par le système où elle a été construite.
 
 BLD_FIELD_REPELLOR
 Répulseur de Milieux Interstellaires
@@ -18488,13 +18488,13 @@ Transformeur
 BLD_TRANSFORMER_DESC
 '''Une structure très coûteuse mais d'une polyvalence à toute épreuve permettant d'obtenir les mêmes effets qu'un bon nombre d'autres structures. Le Transformeur s'active en réglant sur le Focus approprié la planète sur laquelle il est construit, et à condition que l'empire ait déjà débloqué la structure que le Transformeur doit imiter.
 
-Cette structure peut reproduire les effets d'une [[buildingtype BLD_BIOTERROR_PROJECTOR]], d'un [[buildingtype BLD_STARGATE]], d'un [[buildingtype BLD_PLANET_DRIVE]], ou d'un [[buildingtype BLD_SPATIAL_DISTORT_GEN]], à condition que l'empire ait déjà assimilé la technologie appropriée.'''
+Cette structure peut reproduire les effets d'une [[buildingtype BLD_BIOTERROR_PROJECTOR]], d'un [[buildingtype BLD_STARGATE]], d'un [[buildingtype BLD_PLANET_DRIVE]], d'un [[buildingtype BLD_PLANET_CLOAK]], ou d'un [[buildingtype BLD_SPATIAL_DISTORT_GEN]], à condition que l'empire ait déjà assimilé la technologie appropriée.'''
 
 BLD_PLANET_CLOAK
 Dispositif de Camouflage Planétaire
 
 BLD_PLANET_CLOAK_DESC
-'''Donne accès au Focus [[FOCUS_STEALTH]] à la planète sur laquelle le dispositif est construit, ce qui augmente de 15 sa [[metertype METER_STEALTH]].
+'''Donne accès au Focus [[FOCUS_STEALTH]] à la planète sur laquelle le dispositif est construit, ce qui augmente de 15 sa [[metertype METER_STEALTH]]. [[BUILDING_AVAILABLE_ON_OUTPOSTS]], mais reste inutilisable tant que la planète n'est pas colonisée.
 
 Un puissant dispositif de camouflage capable d'envelopper un monde entier.'''
 
@@ -18541,7 +18541,7 @@ BLD_XENORESURRECTION_LAB
 Laboratoire de Xénorésurrection
 
 BLD_XENORESURRECTION_LAB_DESC
-Répare et recompose les échantillons organiques d'une espèce éteinte, permettant ainsi la colonisation de planètes reliées par lignes d'[[metertype METER_SUPPLY]] par une espèce éteinte découverte au sein de [[special ANCIENT_RUINS_SPECIAL]]. Le laboratoire ne peut être construit que sur les planètes où les fouilles de [[special ANCIENT_RUINS_SPECIAL]] ont révélé les corps parfaitement conservés d'une espèce éteinte.
+Répare et recompose les échantillons organiques d'une espèce éteinte, permettant ainsi la colonisation de planètes reliées par lignes d'[[metertype METER_SUPPLY]] par une espèce éteinte découverte au sein de [[special ANCIENT_RUINS_SPECIAL]]. Le laboratoire ne peut être construit que sur les planètes où les fouilles de [[special ANCIENT_RUINS_SPECIAL]] ont révélé les corps parfaitement conservés d'une espèce éteinte, ou sur une planète présentant un [[special KRAKEN_IN_THE_ICE_SPECIAL]], où il ranime le kraken en tant qu'astronef de l'empire dès que [[tech SHP_DOMESTIC_MONSTER]] est connue.
 
 BLD_TRANSLATOR
 Traducteur Quasi-Universel

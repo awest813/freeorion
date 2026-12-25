@@ -1354,7 +1354,7 @@ reference. Two German games of 25 turns then visited every screen at the start a
 | In every language, the names in the policy and production lists touched the top edge of their cards. | The policy text is centred, and the production name has a margin above it. |
 
 In the last game, no English was left on the screens visited, and nothing ran off the window. Long
-names in lists end in an ellipsis. About 1520 texts of the game's content are still in English: mostly
+names in lists end in an ellipsis. At that point about 1520 texts of the game's content were still in English: mostly
 long descriptions of species and options, and names that stay as they are. The
 translation was not reviewed by a native speaker.
 
@@ -1375,3 +1375,23 @@ now match the English in all six languages, apart from an example word in Russia
 compared in German, French, Russian and Spanish only, and rules told in words alone were not compared.
 A game of 20 to 25 turns in German, Spanish, French, Russian and Italian showed no broken reference.
 Most of the client is still in English in Italian and Polish. No native speaker has reviewed this.
+
+## Spanish descriptions, and rules told in words
+
+About 660 long Spanish texts are new: policies, technologies, buildings, hulls, parts, specials,
+articles and the design window. About 750 are still in English, mostly species lore, client options,
+game rules and AI texts.
+
+Rules told in words were compared next, by the technologies, buildings and other content each text
+links to, in all six languages.
+
+| Found | Fix |
+|-------|-----|
+| 46 older Spanish descriptions gave wrong numbers or named content that is gone, and one described another building. | Rewritten. |
+| Three Spanish condition texts lacked their "not", so they said the opposite. | Corrected. The other five languages were checked for the same fault, and have none. |
+| Spanish used several names for one thing: outposts, carriers, specials, hulls, and the short form of research points. | One name each. |
+| Italian ship repair promised 1 structure and 25% per turn instead of 10%, and a troop ship one brigade instead of three. | Corrected, with 24 more changes in Italian and 14 missing names that those texts link to. |
+| Several rules were missing: policy slots in Italian and Polish, who is safe from the Psionic Snowflake, the Kraken in the Ice at the Xenoresurrection Lab, and what the Black Hole Collapser destroys. | 28 changes in German, 13 in French, 24 in Russian and 2 in Polish. |
+
+A game of about 23 turns in Spanish, German and Italian showed no broken reference. A rule that a text
+tells without any link or number can still be out of date. No native speaker has reviewed this.

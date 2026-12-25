@@ -468,7 +468,7 @@ SD_ROBOTIC3
 Robokreuzer Lzv
 
 SD_ROBOTIC3_DESC
-Robotisches Kriegsschiff, das für unabhängige Einsätze ausgerüstet wurde. [[BLD_SHIPYARD_BASE_REQUIRED]]
+Robotisches Kriegsschiff, das für unabhängige Einsätze ausgerüstet wurde. [[BLD_SHIPYARD_BASE_ORBITAL_DRYDOCK_REQUIRED]]
 
 SD_ROBOTIC_CARRIER1
 Flottenträger MBs
@@ -747,7 +747,7 @@ Psionische Schneeflocke
 SM_PSIONIC_SNOWFLAKE_DESC
 '''Ein Monster, welches die Kraft besitzt, den Verstand von organischen Wesen zu neutralisieren.
 
-Psionische Schneeflocken sind biotechnisch hergestellte, stark bewaffnete Monster, die die Kontrolle über Schiffe mit [[encyclopedia ORGANIC_SPECIES_TITLE]]-Besatzung an sich reißen können. Eine mächtige Flotte ist nötig, um sie zu bekämpfen. Psionische Schneeflocken jagen nach feindlichen Raumschiffen, um sie anzugreifen oder zu übernehmen, können aber auch die [[metertype METER_POPULATION]] von Planeten direkt angreifen.'''
+Psionische Schneeflocken sind biotechnisch hergestellte, stark bewaffnete Monster, die die Kontrolle über Schiffe mit [[encyclopedia ORGANIC_SPECIES_TITLE]]-Besatzung an sich reißen können. Eine mächtige Flotte ist nötig, um sie zu bekämpfen. Psionische Schneeflocken jagen nach feindlichen Raumschiffen, um sie anzugreifen oder bis zu einen Sprung weit zu übernehmen. Besatzungen mit [[encyclopedia TELEPATHIC_TITLE]] und Imperien mit [[tech LRN_PSY_DOM]] sind weitgehend geschützt. Sie können auch die [[metertype METER_POPULATION]] von Planeten direkt angreifen.'''
 
 SM_JUGGERNAUT_1
 Kleiner Koloss
@@ -5019,7 +5019,7 @@ METER_DEFENSE_VALUE_LABEL
 Verteidigung
 
 METER_DEFENSE_VALUE_DESC
-Der Verteidigungswert eines Planeten stellt die Feuerkraft der installierten Boden-All-Waffen da. Er ist mit dem Angriffswert eines Schiffes vergleichbar.
+Der Verteidigungswert eines Planeten stellt die Feuerkraft der installierten Boden-All-Waffen dar. Er ist mit dem Wert „[[encyclopedia DAMAGE_TITLE]]“ eines Schiffes vergleichbar.
 
 METER_SUPPLY_VALUE_LABEL
 Versorgung
@@ -5038,7 +5038,11 @@ Truppen
 METER_TROOPS_VALUE_DESC
 '''Der Begriff Truppen umschreibt alle Formen militärischer Einsatzkräfte, denen es möglich ist, auf einer Planetenoberfläche zu operieren.
 
-Die Truppenstärke auf einem Planeten spiegelt die Schlagkraft der dort stationierten Einheiten wieder. Ein Angreifer muss mit einem höheren Truppenwert angreifen, wenn er einen Planeten erfolgreich erobern will.'''
+Die Truppenstärke auf einem Planeten spiegelt die Schlagkraft der dort stationierten Einheiten wider. Ein Angreifer muss mit einem höheren Truppenwert angreifen, wenn er einen Planeten erfolgreich erobern will.
+
+Um Truppen für eine Invasion zu befördern, brauchen Schiffe Teile der Art [[encyclopedia PC_TROOPS]].
+
+Schiffe können keinen Planeten mit aktivem [[metertype METER_SHIELD]] einnehmen.'''
 
 METER_REBEL_TROOPS_VALUE_LABEL
 Rebellentruppen
@@ -5082,7 +5086,7 @@ PEACE_TITLE
 Frieden
 
 PEACE_TEXT
-Frieden ist der diplomatische Zustand zwischen Imperien, in welchem beide Parteien sich darauf einigen die Schiffe und Planeten des anderen nicht anzugreifen, nicht die [[metertype METER_SUPPLY]]strecken zu behindern sowie die Besiedlung zu erschweren.
+Frieden ist der diplomatische Zustand zwischen Imperien, in welchem beide Parteien sich darauf einigen die Schiffe und Planeten des anderen nicht anzugreifen, keine [[encyclopedia SYSTEM_BLOCKADE_TITLE]] gegen Schiffe des anderen zu errichten, nicht die [[metertype METER_SUPPLY]]strecken zu behindern sowie die Besiedlung zu erschweren. Frieden ist die niedrigste Stufe der Diplomatie, auf der [[encyclopedia GIFTING_TITLE]] zwischen Imperien erlaubt ist.
 
 ALLIANCE_TITLE
 Bündnis
@@ -5100,7 +5104,7 @@ OUTPOSTS_TITLE
 Außenposten
 
 OUTPOSTS_TEXT
-Außenposten sind unbemannte Raumstation, welche an Standorten gefunden werden können, die zu lebensfeindlich für eine Siedlung wären. Sie haben keine Bevölkerung und produzieren üblicherweise keine Ressourcen. Dafür erzeugen sie aber [[metertype METER_SUPPLY]] (mit der geeigneten Technologie) und stellen Ortungskapazitäten bereit. Siedlungen können auf Planeten mit einem bereits existierenden Außenposten gegründet werden. Um einen Außenposten zu erstellen musst du eine [[shippart CO_OUTPOST_POD]] zu einem Schiff hinzufügen. Außenposten entstehen auch, wenn die Bevölkerung einer Siedlung aus irgendeinem Grund auf null fällt.
+Außenposten sind unbemannte Stationen, welche an Standorten gegründet werden können, die zu lebensfeindlich für eine Siedlung wären. Sie haben keine Bevölkerung und produzieren üblicherweise keine Ressourcen. Dafür erzeugen sie aber [[metertype METER_SUPPLY]] (mit der geeigneten Technologie) und liefern Treibstoff und Sicht. Siedlungen können auf Planeten mit einem bereits existierenden Außenposten gegründet werden. Um einen Außenposten zu erstellen musst du eine [[shippart CO_OUTPOST_POD]] zu einem Schiff hinzufügen. Außenposten entstehen auch, wenn die Bevölkerung einer Siedlung aus irgendeinem Grund auf null fällt. Mit dem Gebäude [[buildingtype BLD_ABANDON_OUTPOST]] kannst du einen Außenposten aufgeben.
 
 HOMEWORLDS_TITLE
 Heimatwelt
@@ -8394,13 +8398,13 @@ Menschen
 SP_HUMAN_GAMEPLAY_DESC
 '''Meistens harmlos. Testet gerne alle Planeten von mittlerem Aussehen.
 Bevorzugt erdähnliche Planeten.
-[[encyclopedia ORGANIC_SPECIES_TITLE]]
+[[encyclopedia ORGANIC_SPECIES_TITLE]], [[encyclopedia ARTISTIC]]
 '''
 
 SP_OURBOOLS_GAMEPLAY_DESC
 '''Riesige Blinde Schwimmer die, die Schwerkraft "sehen" können.
 Bevorzugt ozeanische Planeten.
-[[encyclopedia ORGANIC_SPECIES_TITLE]]
+[[encyclopedia ORGANIC_SPECIES_TITLE]], [[encyclopedia ARTISTIC]]
 '''
 
 SP_VOLP
@@ -8613,7 +8617,7 @@ WORLDTREE_SPECIAL
 Weltenbaum
 
 WORLDTREE_SPECIAL_DESC
-'''Erhöht [[metertype METER_SUPPLY]] um 1, [[metertype METER_DETECTION]] um 10, [[metertype METER_TARGET_POPULATION]] um 1 und [[metertype METER_TARGET_HAPPINESS]] um 5. Erhöht [[metertype METER_TARGET_HAPPINESS]] auf allen anderen Planeten im selben Imperium um 1.
+'''Erhöht [[metertype METER_SUPPLY]] um 1, [[metertype METER_DETECTION]] um 10, [[metertype METER_TARGET_POPULATION]] um 1 und [[metertype METER_TARGET_HAPPINESS]] um 5. Erhöht [[metertype METER_TARGET_HAPPINESS]] auf allen anderen Planeten im selben Imperium um 1. Planeten der Spezies [[species SP_KHAKTURIAN]] erhalten nichts davon.
 
 Ein riesiger Baum, dessen Krone aus der Atmosphäre des Planeten herausragt. Wissenschaftler vermuten, dass er vor langer Zeit von den Weltenplegern gepflanzt wurde.'''
 
@@ -11048,7 +11052,7 @@ LRN_PSIONICS
 Psionik
 
 LRN_PSIONICS_DESC
-'''Die Forschungskosten für diese Technologie werden stark reduziert, wenn die eigene Spezies telepathisch veranlagt ist.
+'''Die Forschungskosten für diese Technologie werden stark reduziert, wenn zum Imperium eine Spezies mit [[encyclopedia TELEPATHIC_TITLE]] gehört.
 
 Durch tiefe Einsicht oder künstliche Erweiterungen kann das Gehirn Fähigkeiten entwickeln, mit deren Hilfe es ohne Einschränkungen durch den physischen Körpers direkt mit dem umliegenden Universum interagieren kann. Kräfte wie z. B. Telepathie, Empathie, Hellsicht, Prescience, Psychokinese und Psychoenergese ersetzen banale biologische oder technische Alternativen. Die Anwendungen dieser Kräfte, u. a. Gedankenkontrolle, Persönlichkeitsveränderung und Besessen, haben eine tiefgreifende Bedeutung für die Beziehung zwischen begabten und unbegabten Wesen.'''
 
@@ -11346,7 +11350,7 @@ Exobots
 #Exobots
 
 PRO_EXOBOTS_DESC
-Allows the construction of Exobots optimized for industry on hostile planets.
+Ermöglicht den Bau von Kolonien der Spezies [[species SP_EXOBOT]], die für Industrie auf Planeten mit der Umwelt „[[PE_HOSTILE]]“ optimiert sind.
 
 PRO_FUSION_GEN
 Kernfusion
@@ -11830,7 +11834,7 @@ EXOBOT_SHORT_DESC
 Baut Exobots als Bürger
 
 STARLANE_SPEED_SHORT_DESC
-Steigert die Sternstraßegeschwindigkeit
+Schaltet frei: [[encyclopedia LOGISTICS_FOCUS_TITLE]]
 
 CON_ORBITAL_CON
 Orbitale Konstruktion
@@ -11899,7 +11903,9 @@ GRO_TERRAFORM
 Terraforming
 
 GRO_TERRAFORM_DESC
-Die Umwelt eines Planeten zu verändern is eine gewaltige Aufgabe, die Herausforderung ist zu einem großen Teil logistischer Natur. Die exakte Methode hängt sehr stark von der Art des Planeten ab, der verändert werden soll und was das erwünschte Resultat ist. Auf jeden Fall muss ein großer Teil der Oberfläche des gesamten Planeten und seiner Atmosphäre, in andere Moleküle umgewandelt, ins Weltall entsorgt oder unter der Kruste vergraben werden. Für diesen Prozess muss ein Großteil des Planeten für die Terraformer erreichbar sein und er kann nicht auf Welten mit einer maximalen Bevölkerung von weniger als eins durchgeführt werden.
+'''Die Umwelt eines Planeten zu verändern ist eine gewaltige Aufgabe, die Herausforderung ist zu einem großen Teil logistischer Natur. Die exakte Methode hängt sehr stark von der Art des Planeten ab, der verändert werden soll und was das erwünschte Resultat ist. Auf jeden Fall muss ein großer Teil der Oberfläche des gesamten Planeten und seiner Atmosphäre, in andere Moleküle umgewandelt, ins Weltall entsorgt oder unter der Kruste vergraben werden. Für diesen Prozess muss ein Großteil des Planeten für die Terraformer erreichbar sein und er kann nicht auf Welten mit einer maximalen Bevölkerung von weniger als eins durchgeführt werden.
+
+[[ALL_BLD_TERRAFORM_DESC]]'''
 
 GRO_TERRAFORM_SHORT_DESC
 Ermöglicht Terraforming
@@ -12258,7 +12264,7 @@ SHP_WEAPON_2_1
 Laserwaffen
 
 SHP_WEAPON_2_1_DESC
-Schaltet den Laser frei, eine leistungsfähigere Schiffswaffe als das Massenkatapult.
+Schaltet [[shippart SR_WEAPON_2_1]] frei, eine leistungsfähigere Schiffswaffe als [[shippart SR_WEAPON_1_1]].
 
 SHP_WEAPON_2_2
 Laser 2
@@ -12293,7 +12299,7 @@ SHP_WEAPON_3_1
 Plasmakanonen
 
 SHP_WEAPON_3_1_DESC
-Schaltet die Plasmakanone frei, eine leistungsfähigere Schiffswaffe als der Laser.
+Schaltet [[shippart SR_WEAPON_3_1]] frei, eine leistungsfähigere Schiffswaffe als [[shippart SR_WEAPON_2_1]].
 
 SHP_WEAPON_3_2
 Plasmakanone 2
@@ -12319,7 +12325,7 @@ SHP_WEAPON_4_1
 Todesstrahlen
 
 SHP_WEAPON_4_1_DESC
-Schaltet den Todesstrahl frei, die ultimative Schiffswaffe.
+Schaltet [[shippart SR_WEAPON_4_1]] frei, eine leistungsfähigere Schiffswaffe als [[shippart SR_WEAPON_3_1]].
 
 SHP_WEAPON_4_2
 Todesstrahl 2
@@ -13128,7 +13134,7 @@ BLD_GENOME_BANK
 Genombank
 
 BLD_GENOME_BANK_DESC
-'''Verleiht dem Imperium Imunität gegen Bioterror.
+'''Verleiht dem Imperium Immunität gegen: [[buildingtype BLD_BIOTERROR_PROJECTOR]].
 
 Die größte jemals erfasste Datenbank. Die Genombank beinhaltet Genkarten der Genome eines jeden dem Imperium bekannten Organismus. Diese Datenbank ist von unschätzbarem Wert bei der Behandlung von Krankheiten.'''
 
@@ -13185,7 +13191,7 @@ BLD_BLACK_HOLE_COLLAPSER
 Schwarzes-Loch-Kollabierer
 
 BLD_BLACK_HOLE_COLLAPSER_DESC
-Erschafft einen [[fieldtype FLD_SUBSPACE_RIFT]] mit 100uu Radius um das Gebäude herum.
+Erschafft einen [[fieldtype FLD_SUBSPACE_RIFT]] mit 100uu Radius um das Gebäude herum. Kann nur in einem System vom Typ „[[STAR_BLACK]]“ gebaut werden und wird dabei verbraucht. Der Riss zieht nahe Systeme an und zerstört alles, was seinem Mittelpunkt nahe kommt, zuerst das System, in dem er gebaut wurde.
 
 BLD_FIELD_REPELLOR
 Feldabweiser
@@ -13426,7 +13432,7 @@ BLD_PLANET_CLOAK
 Planetares Tarngerät
 
 BLD_PLANET_CLOAK_DESC
-'''Verleiht der Kolonie den [[FOCUS_STEALTH]]-Fokus, welcher die [[metertype METER_STEALTH]] des Planeten um 15 erhöht.
+'''Verleiht der Kolonie den [[FOCUS_STEALTH]]-Fokus, welcher die [[metertype METER_STEALTH]] des Planeten um 15 erhöht. [[BUILDING_AVAILABLE_ON_OUTPOSTS]], wirkt aber erst, wenn der Planet besiedelt ist.
 
 Eine Tarnvorrichtung, die stark genug ist, ganze Welten zu verbergen.'''
 
@@ -13472,7 +13478,7 @@ BLD_XENORESURRECTION_LAB
 Xeno-Reanimierungslabor
 
 BLD_XENORESURRECTION_LAB_DESC
-Sammelt Proben ausgestorbener Spezies, die in [[special ANCIENT_RUINS_SPECIAL]] gefunden wurden. Ermöglicht die Kolonisierung von via [[metertype METER_SUPPLY]] verbundener Planeten mit ausgestorbenen Spezies. Kann nur auf Planeten gebaut werden, in denen in Ruinen gut erhaltene Leichen ausgestorbener Spezies ausgegraben wurden.
+Sammelt Proben ausgestorbener Spezies, die in [[special ANCIENT_RUINS_SPECIAL]] gefunden wurden. Ermöglicht die Kolonisierung von via [[metertype METER_SUPPLY]] verbundener Planeten mit ausgestorbenen Spezies. Kann nur auf Planeten gebaut werden, in denen in Ruinen gut erhaltene Leichen ausgestorbener Spezies ausgegraben wurden, oder auf einem Planeten mit [[special KRAKEN_IN_THE_ICE_SPECIAL]]; dort belebt es den Kraken als Schiff des Imperiums wieder, sobald [[tech SHP_DOMESTIC_MONSTER]] bekannt ist.
 
 BLD_TRANSLATOR
 Fast universeller Übersetzer
@@ -13757,7 +13763,7 @@ FT_BAY_1
 Startrampe
 
 FT_BAY_1_DESC
-Ein Dock, aus dem Jagdflieger abheben können. 
+Startsystem für Jäger. Startet [[FT_HANGAR_1_FIGHTER]] schneller: Kann alle Jäger aus einem [[shippart FT_HANGAR_1]] auf einmal starten.
 
 FT_HANGAR_0
 Lockvogelhangar
@@ -13775,7 +13781,7 @@ FT_HANGAR_1_FIGHTER
 Abfangjäger
 
 FT_HANGAR_1_DESC
-Lagersystem für minimal bewaffnete Kampfflieger.
+Lagersystem für minimal bewaffnete Jäger. Können nur feindliche Jäger angreifen. Startet schneller: Eine [[shippart FT_BAY_1]] kann alle Jäger aus einem [[shippart FT_HANGAR_1]] auf einmal starten.
 
 FT_HANGAR_2
 Jagdfliegerhangar

@@ -768,7 +768,7 @@ SM_PSIONIC_SNOWFLAKE
 SM_PSIONIC_SNOWFLAKE_DESC
 '''Монстр, способный подавлять разум органических существ.
 
-Псионная снежинка — биоинженерный космический монстр с опасным оружием, умеющий брать под контроль судна с экипажем [[encyclopedia ORGANIC_SPECIES_TITLE]] на борту. Для борьбы с ней понадобится мощный флот. Псионные снежинки блуждают в космосе и атакуют космические корабли противников, заставляя экипажи, уязвимые для их психических атак, покидать свою империю. Они также могут напрямую атаковать [[metertype METER_POPULATION]] планеты.'''
+Псионная снежинка — биоинженерный космический монстр с опасным оружием, умеющий брать под контроль судна с экипажем [[encyclopedia ORGANIC_SPECIES_TITLE]] на борту. Для борьбы с ней понадобится мощный флот. Псионные снежинки блуждают в космосе и атакуют космические корабли противников, заставляя экипажи, уязвимые для их психических атак, покидать свою империю, на расстоянии до одного прыжка. Экипажи с особенностью [[encyclopedia TELEPATHIC_TITLE]] и империи с технологией [[tech LRN_PSY_DOM]] в основном защищены. Они также могут напрямую атаковать [[metertype METER_POPULATION]] планеты.'''
 
 SM_JUGGERNAUT_1
 Маленький джаггернаут
@@ -881,7 +881,7 @@ FLD_NEBULA_1
 Туманность
 
 FLD_NEBULA_1_DESC
-Облако водорода, которое может сжаться, сформировав новую звезду. Корабли уменьшают [[metertype METER_SPEED]] на [[value FLD_NEBULA_SPEED_MALUS]], [[metertype METER_DETECTION]] уменьшается на [[value FLD_NEBULA_DETECTION_MALUS]], [[metertype METER_STEALTH]] увеличивается на [[value FLD_NEBULA_STEALTH_BONUS]].
+Облако водорода, которое может сжаться, сформировав новую звезду и оставив в её системе [[fieldtype FLD_ACCRETION_DISC]]. Корабли уменьшают [[metertype METER_SPEED]] на [[value FLD_NEBULA_SPEED_MALUS]], [[metertype METER_DETECTION]] уменьшается на [[value FLD_NEBULA_DETECTION_MALUS]], [[metertype METER_STEALTH]] увеличивается на [[value FLD_NEBULA_STEALTH_BONUS]].
 
 FLD_NEBULA_2
 [[FLD_NEBULA_1]]
@@ -1148,7 +1148,7 @@ RULE_AGGRESSIVE_SHIPS_COMBAT_VISIBLE
 Наступательные корабли видимы
 
 RULE_AGGRESSIVE_SHIPS_COMBAT_VISIBLE_DESC
-Корабли во флотах с приказом удерживать свою систему начинают сражение видимыми для всех империй, независимо от уровней скрытности и обнаружения.
+Корабли во флотах с приказом «[[FLEET_AGGRESSIVE]]» начинают сражение видимыми для всех империй, независимо от уровней скрытности и обнаружения.
 
 RULE_RESEED_PRNG_SERVER
 Сбрасывать ГСЧ
@@ -1226,7 +1226,7 @@ RULE_NESTS_ALWAYS_SPAWN_WILD
 Гнёзда всегда дают диких монстров
 
 RULE_NESTS_ALWAYS_SPAWN_WILD_DESC
-Гнёзда монстров будут всегда давать диких монстров, даже у стен форпоста.
+Из гнёзд монстров появляются только дикие монстры, даже на планетах империи, которой известна технология [[tech SHP_DOMESTIC_MONSTER]].
 
 RULE_WANDERING_MONSTERS_CAN_STOP_INSYSTEM
 Странствующие монстры случайно останавливаются в системах
@@ -11666,7 +11666,7 @@ SP_TRITH_DESC
 Трит — это смесь материи и огромного количества психической энергии. Формой они смутно напоминают гуманоидов. Все Триты обладают телепатией, и это является причиной их ярости: до тех пор, пока молодой Трит не научится держать свои мысли при себе, он неспособен и заглушить фон из чужих мыслей. Для взрослого Трита это просто небольшой дискомфорт, но для маленького может стать фатально. Иногда Триты обретают свои телепатические способности раньше, чем способны выдержать шум от объединённых умов всех существ во вселенной, что становится причиной того, что эти существа погибают или сходят с ума.
 
 Социальный строй:
-Общественный строй Тритов — это теократия, возглавляемая священниками Каран-Дора (Бога Разума). Все они объединены общей единственной целью — уничтожить все прочие мыслящие расы, чтобы заставить замолчать их шумящие во Вселенной мысли.
+Общественный строй Тритов — это теократия, возглавляемая священниками Каран-Дора (Бога Разума). Все они объединены общей единственной целью — уничтожить все прочие мыслящие расы, чтобы заставить замолчать их шумящие во Вселенной мысли. Единственные виды, которых они могут терпеть, — это [[LOW_BRAINPOWER]], такие как [[SP_EXOBOT]] или [[SP_ANCIENT_GUARDIANS]].
 <img src="species/trith.png"></img>
 '''
 
@@ -12675,7 +12675,7 @@ WORLDTREE_SPECIAL
 Древо Мира
 
 WORLDTREE_SPECIAL_DESC
-'''Увеличивает [[metertype METER_SUPPLY]] на +1, [[metertype METER_DETECTION]] на +10, [[metertype METER_TARGET_POPULATION]] на +1 и [[metertype METER_TARGET_HAPPINESS]] на планете с данной особенностью на +5. Увеличивает [[metertype METER_TARGET_HAPPINESS]] на всех других планетах, принадлежащих данной империи на +1.
+'''Увеличивает [[metertype METER_SUPPLY]] на +1, [[metertype METER_DETECTION]] на +10, [[metertype METER_TARGET_POPULATION]] на +1 и [[metertype METER_TARGET_HAPPINESS]] на планете с данной особенностью на +5. Увеличивает [[metertype METER_TARGET_HAPPINESS]] на всех других планетах, принадлежащих данной империи на +1. Планеты вида [[species SP_KHAKTURIAN]] ничего из этого не получают.
 
 Гигантское дерево выросло настолько высоким, что его крона возвышается над атмосферой планеты. Ученые подозревают, что оно было посажено Хранителями в древние времена.'''
 
@@ -12879,7 +12879,7 @@ HEAD_ON_A_SPIKE_SPECIAL
 HEAD_ON_A_SPIKE_SPECIAL_DESC
 '''Голова бывшего императора, насаженная на кол и выставленная на всеобщее обозрение, вселяя страх в сердца недругов нынешней империи.
  
-Не-имперские корабли, будь то враги или союзники, в пределах 100 а.е. теряют часть [[metertype METER_SHIELD]], [[metertype METER_STRUCTURE]] и оружия.
+Не-имперские корабли, будь то враги или союзники, в пределах 100 а.е. теряют часть [[metertype METER_SHIELD]], [[metertype METER_STRUCTURE]] и оружия. Сама планета получает +1 к максимуму [[metertype METER_SHIELD]] и [[metertype METER_DEFENSE]].
 '''
 
 HEAD_ON_A_SPIKE_SPECIAL_EFFECT
@@ -15678,8 +15678,9 @@ PLC_INDOCTRINATION
 Воспитание
 
 PLC_INDOCTRINATION_DESC
-'''• Увеличивает [[metertype METER_TARGET_HAPPINESS]] планет с течением времени. Премия увеличивается на [[value PLC_INDOCTRINATION_PER_TURN]] за ход, до значения [[value PLC_INDOCTRINATION_STRENGTH_MAX]]. Завоёванные планеты начинают с нуля, заселённые планеты получают текущий максимум.
-• Снижает [[metertype METER_TARGET_INFLUENCE]] на [[value PLC_INDOCTRINATION_INFLUENCE_COST_FLAT]] на планетах, получающих премию к [[metertype METER_TARGET_HAPPINESS]].
+'''Увеличивает [[metertype METER_TARGET_HAPPINESS]] столицы и всех колоний империи ценой некоторого [[metertype METER_TARGET_INFLUENCE]]. Административные планеты могут получать дополнительное [[metertype METER_TARGET_INFLUENCE]].
+• Увеличивает [[metertype METER_TARGET_HAPPINESS]] всех планет, населённых подданными империи. Премия увеличивается на [[value PLC_INDOCTRINATION_PER_TURN]] за ход, до значения [[value PLC_INDOCTRINATION_STRENGTH_MAX]]. Завоёванные планеты начинают с нуля, заселённые планеты получают текущий максимум.
+• Снижает [[metertype METER_TARGET_INFLUENCE]] на [[value PLC_INDOCTRINATION_INFLUENCE_COST_FLAT]] на всех планетах, населённых подданными империи.
 • Увеличивает [[metertype METER_TARGET_INFLUENCE]] столицы или планет с [[buildingtype BLD_REGIONAL_ADMIN]] которые имеют [[encyclopedia INFLUENCE_FOCUS_TITLE]] на [[value PLC_INDOCTRINATION_INFLUENCE_FLAT]].'''
 
 PLC_INDOCTRINATION_SHORT_DESC
@@ -15797,7 +15798,7 @@ PLC_CAPITAL_MARKETS_DESC
 '''• Планеты, имеющие особенность-роскошь и цель — [[encyclopedia INFLUENCE_FOCUS_TITLE]], будут экспортировать роскошь на планеты, связанные сетью снабжения. Это увеличивает устойчивость планет, населённых видами, которым нравится данный ресурс, на [[value SPECIAL_CAPITAL_MARKETS_STABILITY_FOCUS_BONUS]].
 • Увеличивает [[metertype METER_TARGET_INFLUENCE]] планет с соответствующим фокусом и [[metertype METER_HAPPINESS]] не менее [[value CAPITAL_MARKETS_INFLUENCE_MIN_STABILITY]] на [[value CAPITAL_MARKETS_INFLUENCE_BONUS_SCALING]] за единицу наименьшей величины из [[metertype METER_CONSTRUCTION]] или [[metertype METER_POPULATION]].
 • Увеличивает скорости роста и спада [[metertype METER_INFLUENCE]] и [[metertype METER_HAPPINESS]] на [[value PLC_CAPITAL_MARKETS_INFLUENCE_RATE]] за ход, к [[metertype METER_TARGET_INFLUENCE]] или [[metertype METER_TARGET_HAPPINESS]].
-• Уменьшает [[metertype METER_TARGET_HAPPINESS]] на населённых планетах империи на [[value CAPITAL_MARKETS_DEBT_INSTABILITY]] умноженное на размер долга влияния империи.'''
+• Уменьшает [[metertype METER_TARGET_HAPPINESS]] на населённых планетах империи, кроме планет вида [[species SP_EXOBOT]], на [[value CAPITAL_MARKETS_DEBT_INSTABILITY]] умноженное на размер долга влияния империи.'''
 
 PLC_CAPITAL_MARKETS_SHORT_DESC
 Повышает устойчивость путём экспорта ресурсов
@@ -15903,7 +15904,7 @@ PLC_FLANKING_DESC
 
 Кроме того, корабли, атакующие с помощью "клещей", наносят дополнительный урон. Атака с помощью "клещей" происходит, когда корабли первой империи находятся в полете и прибывают в систему следующим ходом по различным звёздным путям.
 
-• Урон, наносимый корабельными орудиями увеличивается на [[value PLC_FLANKING_DAMAGE_BOOST]] (т.е. для [[shippart SR_WEAPON_1_1]], [[shippart SR_WEAPON_2_1]], [[shippart SR_WEAPON_3_1]], и [[shippart SR_WEAPON_4_1]])
+• Урон, наносимый корабельными орудиями увеличивается на [[value PLC_FLANKING_DAMAGE_BOOST]] (т.е. для [[shippart SR_WEAPON_1_1]], [[shippart SR_WEAPON_2_1]], [[shippart SR_WEAPON_3_1]], [[shippart SR_WEAPON_4_1]] и [[shippart SR_ARC_CONCENTRATOR]])
 • Оружейный урон от штурмовиков, бомбардировщиков и тяжёлых бомбардировщиков увеличивается на [[value PLC_FLANKING_FIGHTER_DAMAGE_BOOST]] (т.е. для [[shippart FT_HANGAR_2]], [[shippart FT_HANGAR_3]], и [[shippart FT_HANGAR_4]])
 • Количество перехватчиков,выпускаемых [[FT_BAY_1]] увеличивается на [[value PLC_FLANKING_BAY_LAUNCH_BONUS]] (смотри [[shippart FT_HANGAR_1]])
 • Количество выстрелов [[shippart SR_ARC_DISRUPTOR]] увеличивается на [[value PLC_FLANKING_ARC_DISRUPTOR_SHOT_BONUS]].'''
@@ -15916,8 +15917,8 @@ PLC_CHARGE
 
 PLC_CHARGE_DESC
 '''Вооружённым кораблям со [[metertype METER_SPEED]] не менее [[value PLC_CHARGE_MINIMUM_SPEED]]:
-• Урон от корабельных орудий увеличивается на [[value PLC_CHARGE_DAMAGE_BOOST]] (т.е. для [[shippart SR_WEAPON_1_1]], [[shippart SR_WEAPON_2_1]], [[shippart SR_WEAPON_3_1]] или [[shippart SR_WEAPON_4_1]]);
-• Количество выпускаемых каждой [[FT_BAY_1]] увеличиваетя на [[value PLC_CHARGE_BAY_LAUNCH_BONUS]];
+• Урон от корабельных орудий увеличивается на [[value PLC_CHARGE_DAMAGE_BOOST]] (т.е. для [[shippart SR_WEAPON_1_1]], [[shippart SR_WEAPON_2_1]], [[shippart SR_WEAPON_3_1]], [[shippart SR_WEAPON_4_1]] или [[shippart SR_ARC_CONCENTRATOR]]);
+• Количество истребителей, выпускаемых каждой [[FT_BAY_1]], увеличивается на [[value PLC_CHARGE_BAY_LAUNCH_BONUS]];
 • Количество выстрелов [[shippart SR_ARC_DISRUPTOR]] увеличивается на [[value PLC_CHARGE_ARC_DISRUPTOR_SHOT_BONUS]];
 • Заряженный [[shippart SR_FLUX_LANCE]] может начинать атаковать корабли на один раунд раньше;
 • Количество выстрелов [[shippart SR_WEAPON_0_1]] уменьшается на [[value PLC_CHARGE_FLAK_SHOT_REDUCTION]];
@@ -16377,7 +16378,7 @@ PRO_VOID_PREDICTION_DESC
 '''В то время, как классические методы предсказания всегда опираются на статистические знания прошлого, изучение мудрости хаоса и пустоты приводит к ясным представлениям появления первичного, странного, случайного.
 Для имперской службы распределения ресурсов прогнозирование пустоты — это квинтэссенциальный инструмент для доставки правильных товаров ещё до того, как в них возникнет необходимость.
 
-Это технология, улучшающая имперские резервы. [[metertype METER_STOCKPILE]] повышается на планетах на 0,2 за единицу  [[metertype METER_POPULATION]].
+Это технология, улучшающая [[encyclopedia STOCKPILE_TITLE]]. [[metertype METER_STOCKPILE]] повышается на планетах на 0,2 за единицу  [[metertype METER_POPULATION]].
 Эти улучшения складываются вместе с теми, которые предоставляются исследованиями [[tech PRO_PREDICTIVE_STOCKPILING]], [[tech PRO_GENERIC_SUPPLIES]] и [[tech PRO_INTERSTELLAR_ENTANGLEMENT_FACTORY]].'''
 
 PRO_MICROGRAV_MAN
@@ -16566,7 +16567,7 @@ CON_NDIM_STRC
 N-мерные строения
 
 CON_NDIM_STRC_DESC
-'''Увеличивает численность населения на всех пригодных для жизни планетах в зависимости от размера: ([[SZ_TINY]] +2) ([[SZ_SMALL]] +4) ([[SZ_MEDIUM]] +6) ([[SZ_LARGE]] +8) ([[SZ_HUGE]] +10)
+'''Увеличивает [[metertype METER_TARGET_POPULATION]] на всех пригодных для жизни планетах в зависимости от размера: ([[SZ_TINY]] +2) ([[SZ_SMALL]] +4) ([[SZ_MEDIUM]] +6) ([[SZ_LARGE]] +8) ([[SZ_HUGE]] +10)
 
 Также увеличивает значение [[metertype METER_TARGET_CONSTRUCTION]] на 10 на населённых планетах.
 
@@ -17425,7 +17426,7 @@ SHP_WEAPON_ARC_DISRUPTOR_4
 Дуговой разрушитель 4
 
 SHP_WEAPON_ARC_DISRUPTOR_4_DESC
-Улучшает [[shippart SR_ARC_DISRUPTOR]] на всех кораблях в пределах [[metertype METER_SUPPLY]] (или при следующем заходе в него). Улучшенное оружие делает на [[value SHP_WEAPON_ARC_DISRUPTOR_4_UPGRADE_SHOTS]] выстрелов больше.
+Улучшает [[shippart SR_ARC_DISRUPTOR]] и [[shippart SR_ARC_CONCENTRATOR]] на всех кораблях в пределах [[metertype METER_SUPPLY]] (или при следующем заходе в него). Улучшенное оружие делает на [[value SHP_WEAPON_ARC_DISRUPTOR_4_UPGRADE_SHOTS]] выстрелов больше.
 
 SHP_ION_CANNON
 Ионное орудие
@@ -18111,7 +18112,7 @@ BLD_SHIPYARD_CON_ADV_ENGINE
 Развитый инженерный ангар
 
 BLD_SHIPYARD_CON_ADV_ENGINE_DESC
-'''Улучшение [[buildingtype BLD_SHIPYARD_ORBITAL_DRYDOCK]], позволяет изготавливать [[shiphull SH_TRANSSPATIAL]] и [[shippart FU_TRANSPATIAL_DRIVE]] и, с другими строениями, [[shiphull SH_LOGISTICS_FACILITATOR]].
+'''Улучшение [[buildingtype BLD_SHIPYARD_ORBITAL_DRYDOCK]], позволяет изготавливать [[shippart FU_TRANSPATIAL_DRIVE]] и, с другими строениями, [[shiphull SH_LOGISTICS_FACILITATOR]].
 
 Чрезвычайно широко развитой инженерный объект, который специализируется на производстве транс-пространственного двигателя.'''
 
@@ -18277,9 +18278,9 @@ BLD_COLLECTIVE_NET
 Коллективный сетевой разум
 
 BLD_COLLECTIVE_NET_DESC
-'''• Увеличивает [[metertype METER_INDUSTRY]] на планетах с [[encyclopedia INDUSTRY_FOCUS_TITLE]] на [[value BLD_COLLECTIVE_NET_TARGET_INDUSTRY_PERPOP]] на единицу [[metertype METER_POPULATION]] и [[metertype METER_TARGET_RESEARCH]] на планетах с [[encyclopedia RESEARCH_FOCUS_TITLE]] на [[value BLD_COLLECTIVE_NET_TARGET_RESEARCH_PERPOP]] на единицу [[metertype METER_POPULATION]]. Межзвёздное путешествие в пределах 200 а.е. нарушает эффективность этого здания и ликвидирует эти премии.
+'''• Увеличивает [[metertype METER_TARGET_INDUSTRY]] на планетах с [[encyclopedia INDUSTRY_FOCUS_TITLE]] на [[value BLD_COLLECTIVE_NET_TARGET_INDUSTRY_PERPOP]] на единицу [[metertype METER_POPULATION]] и [[metertype METER_TARGET_RESEARCH]] на планетах с [[encyclopedia RESEARCH_FOCUS_TITLE]] на [[value BLD_COLLECTIVE_NET_TARGET_RESEARCH_PERPOP]] на единицу [[metertype METER_POPULATION]]. Межзвёздное путешествие в пределах 200 а.е. нарушает эффективность этого здания и ликвидирует эти премии.
 Для эффекта необходима устойчивость [[value BLD_COLLECTIVE_NET_MIN_STABILITY]].
-[[NO_STACK_SUPPLY_CONNECTION_TEXT]]
+Действует на все планеты империи. Несколько таких зданий не складываются.
 • Увеличивает наибольшую устойчивость достижимую с помощью [[policy PLC_DREAM_RECURSION]] на [[value PLC_INDOCTRINATION_STRENGTH_PER_COLLECTIVE_NET]].
 
 Трансформируя разум в киберпространство, тысячи умов могут действовать как один, решать проблемы и совершать открытия, которые не смог бы совершить ни один обычный разум.'''
@@ -18312,7 +18313,7 @@ BLD_BLACK_HOLE_COLLAPSER
 Разрушитель чёрной дыры
 
 BLD_BLACK_HOLE_COLLAPSER_DESC
-Создает [[fieldtype FLD_SUBSPACE_RIFT]] с радиусом 100 а.е., с центром в месте расположения сооружения
+Создаёт [[fieldtype FLD_SUBSPACE_RIFT]] радиусом 100 а.е. с центром в месте расположения сооружения. Можно построить только в системе типа [[STAR_BLACK]]; сооружение при этом расходуется. Разрыв притягивает соседние системы и уничтожает всё, что приближается к его центру, начиная с системы, в которой оно построено.
 
 BLD_FIELD_REPELLOR
 Отталкиватель полей
@@ -18470,7 +18471,7 @@ BLD_CONC_CAMP_DESC
 
 После удаления оставляет [[buildingtype BLD_CONC_CAMP_REMNANT]] на несколько ходов.
 
-Избавление планеты от нежелательных видов позволит внедрить более подходящие виды. Создав сеть концентрационных лагерей для всей планеты, предназначенную для работы граждан до смерти, эта цель может быть быстро и эффективно достигнута. Это здание может быть построено на [[encyclopedia OUTPOSTS_TITLE]].'''
+Избавление планеты от нежелательных видов позволит внедрить более подходящие виды. Создав сеть концентрационных лагерей для всей планеты, предназначенную для работы граждан до смерти, эта цель может быть быстро и эффективно достигнута.'''
 
 BLD_CONC_CAMP_REMNANT
 Остатки концентрационного лагеря
@@ -18547,7 +18548,7 @@ BLD_TRANSFORMER
 BLD_TRANSFORMER_DESC
 '''Универсальное и очень дорогое здание имеющие эффекты многих других зданий, в настоящее время включается с помощью настройки фокуса планеты, на которой оно построено, при условии, что владелец разблокировал здание, которое Трансформатор имитирует
 
-Это здание может открывать [[buildingtype BLD_BIOTERROR_PROJECTOR]], [[buildingtype BLD_STARGATE]], [[buildingtype BLD_PLANET_DRIVE]] или [[buildingtype BLD_SPATIAL_DISTORT_GEN]], если у владельца есть соответствующая технология.'''
+Это здание может открывать [[buildingtype BLD_BIOTERROR_PROJECTOR]], [[buildingtype BLD_STARGATE]], [[buildingtype BLD_PLANET_DRIVE]], [[buildingtype BLD_PLANET_CLOAK]] или [[buildingtype BLD_SPATIAL_DISTORT_GEN]], если у владельца есть соответствующая технология.'''
 
 BLD_PLANET_CLOAK
 Планетарное маскирующее устройство
@@ -18600,7 +18601,7 @@ BLD_XENORESURRECTION_LAB
 Лаборатории ксеновоскрешения
 
 BLD_XENORESURRECTION_LAB_DESC
-Лаборатория Ксеновоскрешения восстанавливает живые образцы вымерших видов, что позволяет колонизировать связанные [[metertype METER_SUPPLY]]м планеты с вымершими видами, найденными в [[special ANCIENT_RUINS_SPECIAL]]. Лабораторию можно строить только на планетах, где раскопки [[special ANCIENT_RUINS_SPECIAL]] нашли хорошо сохранившиеся тела вымерших видов.
+Лаборатория Ксеновоскрешения восстанавливает живые образцы вымерших видов, что позволяет колонизировать связанные [[metertype METER_SUPPLY]]м планеты с вымершими видами, найденными в [[special ANCIENT_RUINS_SPECIAL]]. Лабораторию можно строить только на планетах, где раскопки [[special ANCIENT_RUINS_SPECIAL]] нашли хорошо сохранившиеся тела вымерших видов, или на планете с особенностью [[special KRAKEN_IN_THE_ICE_SPECIAL]], где она оживляет кракена как корабль империи, если известна технология [[tech SHP_DOMESTIC_MONSTER]].
 
 BLD_TRANSLATOR
 Почти-универсальный переводчик
@@ -19985,7 +19986,7 @@ SH_SOLAR
 Корпус солнечной энергии
 
 SH_SOLAR_DESC
-'''Этот могучий флагман по существу — миниатюрное солнце и поэтому является отличным источником [[metertype METER_FUEL]] и [[metertype METER_DETECTION]]. Все сопровождающие дружеские корабли полностью восстанавливают топливо между боями, а все вражеские корабли в непосредственной близости получают штраф на [[metertype METER_STEALTH]]. В этом корпусе 16 внешних, 4 внутренних места и 1 центральное, это наибольшая среди всех корпусов вместимость внутренних отсеков.
+'''Этот могучий флагман по существу — миниатюрное солнце и поэтому является отличным источником [[metertype METER_FUEL]] и при этом виден издалека. Все сопровождающие дружеские корабли полностью восстанавливают топливо между боями, а все вражеские корабли в непосредственной близости получают штраф на [[metertype METER_STEALTH]]. В этом корпусе 16 внешних, 4 внутренних места и 1 центральное, это наибольшая среди всех корпусов вместимость внутренних отсеков.
 
 [[metertype METER_STRUCTURE]] высокая, [[metertype METER_STEALTH]] очень низкая, [[metertype METER_DETECTION]] среднее и [[metertype METER_SPEED]] очень высокая. Этот корабль имеет возможность входить в звезду и скрываться, получая совершенную [[metertype METER_STEALTH]] на карте галактики, когда он находится в системе со звездой любого типа кроие [[STAR_BLACK]] и [[STAR_NEUTRON]]. Скрыться таким образом можно и во время боя.
 

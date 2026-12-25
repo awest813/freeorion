@@ -152,49 +152,49 @@ SD_SCOUT
 Esploratore
 
 SD_SCOUT_DESC
-Nave piccola ed economica progettata per la ricognizione e l'esplorazione.
+Nave piccola ed economica progettata per la ricognizione e l'esplorazione. Può essere costruita solo dove si trova un [[buildingtype BLD_SHIPYARD_BASE]].
 
 SD_MARK_1
 Mark I
 
 SD_MARK1_DESC
-Fregata da pattugliamento base armata di cannone a rotaia.
+Fregata base armata di cannone a rotaia. Può essere costruita solo dove si trova un [[buildingtype BLD_SHIPYARD_BASE]].
 
 SD_GRAVITATING1_DESC
-Massiccia nave da guerra armata e protetta con gli ultimi ritrovati tecnologici. Fissato il prezzo di conseguenza.
+Corazzata autogravitante equipaggiata per grandi azioni di flotta. Può essere costruita solo dove si trovano [[buildingtype BLD_SHIPYARD_BASE]], [[buildingtype BLD_SHIPYARD_ORBITAL_DRYDOCK]] e [[buildingtype BLD_SHIPYARD_CON_GEOINT]].
 
 SD_COLONY_SHIP
 Nave Colonizzatrice
 
 SD_COLONY_SHIP_DESC
-Vascello disarmato capace di trasportare in sicurezza milioni di cittadini su nuovi siti per colonia.
+Vascello disarmato capace di trasportare in sicurezza milioni di cittadini su nuovi siti per colonia. Può essere costruito solo con [[metertype METER_POPULATION]] di almeno [[value MIN_COLONY_SIZE]] e un [[buildingtype BLD_SHIPYARD_BASE]].
 
 SD_OUTPOST_SHIP
 Nave Avamposto
 
 SD_OUTPOST_SHIP_DESC
-Vascello disarmato capace di creare un avamposto su un mondo inabitabile.
+Vascello disarmato capace di creare un avamposto su un mondo inabitabile. Può essere costruito solo dove si trova un [[buildingtype BLD_SHIPYARD_BASE]].
 
 SD_COLONY_BASE
 Base Colonia
 
 SD_COLONY_BASE_DESC
-Vascello disarmato capace di creare una colonia nel sistema dove viene prodotta.
+Vascello disarmato capace di creare una colonia nel sistema dove viene prodotta. Può essere costruito solo con [[metertype METER_POPULATION]] di almeno [[value MIN_COLONY_SIZE]]. Non può viaggiare tra le stelle.
 
 SD_OUTPOST_BASE
 Base Avamposto
 
 SD_OUTPOST_BASE_DESC
-Nave disarmata capace di creare un avamposto nel sistema in cui viene prodotta.
+Nave disarmata capace di creare un avamposto nel sistema in cui viene prodotta. Non può viaggiare tra le stelle.
 
 SD_TROOP_SHIP
 Nave Truppa
 
 SD_TROOP_SHIP_DESC
-Trasporta una brigata di terra [[metertype METER_TROOPS]] ed attrezzature che possono essere utilizzate per invadere un pianeta.
+Trasporta 3 brigate di terra: [[metertype METER_TROOPS]] ed attrezzature che possono essere utilizzate per invadere un pianeta. Può essere costruita solo dove si trova un [[buildingtype BLD_SHIPYARD_BASE]].
 
 SD_DRAGON_TOOTH_DESC
-Progetto antico di nave con armi avanzate e sistemi difensivi.
+Progetto antico di nave con armi avanzate e sistemi difensivi. Può essere costruito solo dove si trova un [[buildingtype BLD_SHIPYARD_BASE]].
 
 
 ##
@@ -238,6 +238,9 @@ Armatura
 
 INDUSTRY_FOCUS_TITLE
 Focus industriale
+
+LOGISTICS_FOCUS_TITLE
+Focus logistico
 
 ENC_POLICY_SLOTS
 Slot politica
@@ -2016,6 +2019,9 @@ Misuratori
 POPULATION_TITLE_SHORT_DESC
 Popolazione
 
+SYSTEM_BLOCKADE_TITLE
+Blocco di Sistema
+
 
 ##
 ## Encyclopedia articles
@@ -2046,7 +2052,7 @@ METER_DEFENSE_VALUE_LABEL
 Difesa
 
 METER_DEFENSE_VALUE_DESC
-Il misuratore difesa di un pianeta rappresenta il potere delle armi installate sulla terra rivolte verso lo spazio. E' paragonabile al valore di danno di una nave spaziale.
+Il misuratore difesa di un pianeta rappresenta il potere delle armi installate sulla terra rivolte verso lo spazio. E' paragonabile al valore di [[encyclopedia DAMAGE_TITLE]] di una nave spaziale.
 
 METER_SUPPLY_VALUE_LABEL
 Rifornimenti
@@ -2057,7 +2063,11 @@ Truppe
 METER_TROOPS_VALUE_DESC
 '''Il termine Truppe combina tutti i tipi di forze militari in grado di operare sulla superficie dei pianeti.
 
-Il misuratore delle truppe su un pianeta rappresenta il potere delle forze di terra che lo difendono. La forza d'invasione deve inviare una forza più potente (cioè un numero complessivamente superiore) per conquistare un pianeta.'''
+Il misuratore delle truppe su un pianeta rappresenta il potere delle forze di terra che lo difendono. La forza d'invasione deve inviare una forza più potente (cioè un numero complessivamente superiore) per conquistare un pianeta.
+
+Per trasportare truppe da invasione, le navi devono avere componenti [[encyclopedia PC_TROOPS]].
+
+Le navi non possono invadere un pianeta che ha [[metertype METER_SHIELD]] attivi.'''
 
 METER_DETECTION_VALUE_LABEL
 Raggio di Rilevamento
@@ -2066,7 +2076,7 @@ METER_STEALTH_VALUE_LABEL
 Occultamento
 
 METER_STEALTH_VALUE_DESC
-'''Il termine Occultamento rappresenta la capacità di un oggetto di non essere rilevato da tutti i tipi di sensori. Solo gli imperi con un'alta [[encyclopedia DETECTION_TITLE]] di o uguale al valore di occultamento dell'oggetto che si vuole rilevare.
+'''Il termine Occultamento rappresenta la capacità di un oggetto di non essere rilevato da tutti i tipi di sensori. Solo gli imperi con [[encyclopedia DETECTION_TITLE]] maggiore o uguale al valore di Occultamento possono vedere l'oggetto.
 
 Navi spaziali, strutture, speciali, sistemi e pianeti hanno un misuratore di Occultamento.'''
 
@@ -2074,13 +2084,16 @@ PEACE_TITLE
 Pace
 
 PEACE_TEXT
-La pace è lo stato diplomatico tra imperi in cui reciprocamente si impegnano a non attaccare le rispettive navi o pianeti, non ostacolare le rispettive linee di [[metertype METER_SUPPLY]], e di non ostacolare la colonizzazione.
+La pace è lo stato diplomatico tra imperi in cui reciprocamente si impegnano a non attaccare le rispettive navi o pianeti, non imporre un [[encyclopedia SYSTEM_BLOCKADE_TITLE]] alle rispettive navi, non ostacolare le rispettive linee di [[metertype METER_SUPPLY]], e di non ostacolare la colonizzazione. La pace è il livello minimo di diplomazia che permette [[encyclopedia GIFTING_TITLE]] tra imperi.
+
+GIFTING_TITLE
+Donazione
 
 OUTPOSTS_TITLE
 Avamposti
 
 OUTPOSTS_TEXT
-Gli avamposti sono stazioni non presidiate che possono essere fondate in luoghi troppo ostili per la sopravvivenza di una colonia. Non hanno popolazione e di norma non producono risorse. Ma creano [[metertype METER_SUPPLY]] (con la giusta tecnologia) e forniscono la visione. Le colonie possono essere fondate su pianeti che hanno già un avamposto. Per costruire un avamposto, è necessario mettere un [[shippart CO_OUTPOST_POD]] su una nave. Gli avamposti si possono creare anche quando la popolazione di una colonia scende a zero per qualsiasi motivo.
+Gli avamposti sono stazioni non presidiate che possono essere fondate in luoghi troppo ostili per la sopravvivenza di una colonia. Non hanno [[metertype METER_POPULATION]] e di norma non producono risorse. Ma creano [[metertype METER_SUPPLY]] (con la giusta tecnologia) e forniscono carburante e visione. Le colonie possono essere fondate su pianeti che hanno già un avamposto. Per costruire un avamposto, è necessario mettere un [[shippart CO_OUTPOST_POD]] su una nave. Gli avamposti si possono creare anche quando la popolazione di una colonia scende a zero per qualsiasi motivo. Per abbandonare un avamposto, costruisci [[buildingtype BLD_ABANDON_OUTPOST]].
 
 GROWTH_FOCUS_TITLE
 Focus sulla Crescita
@@ -2095,7 +2108,7 @@ ORGANIC_SPECIES_TITLE
 Metabolismo Organico
 
 ORGANIC_SPECIES_TEXT
-Le specie organiche sono, 'la vita come noi la conosciamo', più o meno. Queste popolazioni possono essere aumentate al massimo quando il loro mondo connesso è impostato a [[encyclopedia GROWTH_FOCUS_TITLE]], oppure quando è colonizzata una crescita organica speciale, e si è concentrati sulla crescita. Le specialità di crescita biologica sono contrassegnate con un po 'di verde 'O' all'angolo.
+Le specie di tipo [[encyclopedia ORGANIC_SPECIES_CLASS]] sono, più o meno, 'la vita come la conosciamo'. [[metertype METER_TARGET_POPULATION]] di queste specie aumenta quando il loro pianeta natale connesso è impostato su [[encyclopedia GROWTH_FOCUS_TITLE]], oppure quando si colonizza un pianeta con uno speciale di crescita organica e lo si concentra sulla crescita. Gli speciali di crescita organica sono contrassegnati con una piccola 'O' verde nell'angolo.
 
 LITHIC_SPECIES_TITLE
 Metabolismo Litico
@@ -2117,6 +2130,9 @@ Mantenimento della Flotta
 
 EVACUATION_TITLE
 Evacuazione
+
+DAMAGE_TITLE
+Danno
 
 
 ##
@@ -2485,8 +2501,14 @@ Impero Eliminato
 ENVIRONMENTAL_PREFERENCES
 Preferenze Ambientali:
 
+ORGANIC_SPECIES_CLASS
+Organico
+
 SP_HUMAN
 Umano
+
+SP_EXOBOT
+Exobot
 
 
 ##
@@ -2677,6 +2699,9 @@ industria
 # Focus types
 FOCUS_RESEARCH
 ricerca
+
+METER_TARGET_POPULATION
+Popolazione obiettivo
 
 # Meter types
 METER_DETECTION
@@ -3016,13 +3041,17 @@ LRN_MIND_VOID
 Percezione del Vuoto
 
 LRN_MIND_VOID_DESC
-Non siamo soli nell'universo ... perché allora la ricerca dovrebbe essere così limitata? Molte culture hanno miti, leggende o credenze in una più alta coscienza. Che sia un dio amoroso o ostile, oppure un osservatore distaccato, è chiaro che qualcosa, forse l'universo stesso ad un certo livello, è vivo, attento e osserva.
+'''Concede 1 slot sociale: [[encyclopedia ENC_POLICY_SLOTS]].
+
+Non siamo soli nell'universo ... perché allora la ricerca dovrebbe essere così limitata? Molte culture hanno miti, leggende o credenze in una più alta coscienza. Che sia un dio amoroso o ostile, oppure un osservatore distaccato, è chiaro che qualcosa, forse l'universo stesso ad un certo livello, è vivo, attento e osserva.'''
 
 LRN_TIME_MECH
 Meccanica del Tempo
 
 LRN_TIME_MECH_DESC
-Che cosa sono "presente", "futuro" e "passato"? Il paradosso dei gemelli nella relatività speciale, oppure la teoria dei "wormhole" suggeriscono primitive forme di "viaggi nel tempo". La diretta manipolazione dello spazio-tempo e del flusso temporale permette di sfruttarne e potenziarne gli effetti. Le incursioni temporali non possono alterare la percezione del passato dell'universo che conosciamo. Possono, tuttavia, comprimere i tempi oppure estendere quei momenti fino a durate arbitrarie, con un limitato uso dei materiali presenti e della nostra pazienza.
+'''Concede 1 slot militare in più: [[encyclopedia ENC_POLICY_SLOTS]].
+
+Che cosa sono "presente", "futuro" e "passato"? Il paradosso dei gemelli nella relatività speciale, oppure la teoria dei "wormhole" suggeriscono primitive forme di "viaggi nel tempo". La diretta manipolazione dello spazio-tempo e del flusso temporale permette di sfruttarne e potenziarne gli effetti. Le incursioni temporali non possono alterare la percezione del passato dell'universo che conosciamo. Possono, tuttavia, comprimere i tempi oppure estendere quei momenti fino a durate arbitrarie, con un limitato uso dei materiali presenti e della nostra pazienza.'''
 
 LRN_NDIM_SUBSPACE
 Subspazio N-Dimensionale
@@ -3093,7 +3122,7 @@ PRO_EXOBOTS
 Exobot
 
 PRO_EXOBOTS_DESC
-Permette la costruzione Exobots ottimizzati per l'industria su pianeti ostili.
+Permette la costruzione di colonie di [[species SP_EXOBOT]] ottimizzate per l'industria su pianeti di tipo [[PE_HOSTILE]].
 
 PRO_FUSION_GEN
 Generatore di Fusione
@@ -3132,7 +3161,9 @@ CON_ARCH_PSYCH
 Psicologia architettonica
 
 CON_ARCH_PSYCH_DESC
-La forma di una struttura o di uno spazio disabitato non è solo guidata dai limiti fisici dei materiali da cui è costruita. Gli effetti psicologici sugli abitanti all'interno o sugli osservatori all'esterno possono avere un'influenza molto maggiore sul successo di un progetto rispetto alla resistenza di un muro od alla robustezza di una fondazione.
+'''La forma di una struttura o di uno spazio abitato non è solo guidata dai limiti fisici dei materiali da cui è costruita. Gli effetti psicologici sugli abitanti all'interno o sugli osservatori all'esterno possono avere un'influenza molto maggiore sul successo di un progetto rispetto alla resistenza di un muro od alla robustezza di una fondazione.
+
+Concede 1 slot sociale in più: [[encyclopedia ENC_POLICY_SLOTS]].'''
 
 CON_ORGANIC_STRC
 Strutture Organiche
@@ -3218,7 +3249,7 @@ EXOBOT_SHORT_DESC
 Produce Cittadini Exobot
 
 STARLANE_SPEED_SHORT_DESC
-Incrementa la Velocità Stellare
+Sblocca [[encyclopedia LOGISTICS_FOCUS_TITLE]]
 
 CON_ORBITAL_CON
 Costruzione Orbitale
@@ -3366,14 +3397,20 @@ Presidio Planetario 4
 DEF_GARRISON_4_DESC
 Aumenta il massimo di [[metertype METER_TROOPS]] su tutti i pianeti di [[value GARRISON_4_MAX_TROOPS_PERPOP]] per ogni punto di [[metertype METER_POPULATION]] (modificato dal tratto difensivo della specie) e rigenera [[value GARRISON_4_TROOPREGEN_FLAT]] truppe in più per turno, oltre a quelle di [[DEF_GARRISON_3]] e [[DEF_GARRISON_2]].
 
+SHP_FLEET_REPAIR
+Riparazione della Flotta
+
 SHP_FLEET_REPAIR_DESC
-Permette le navi all'interno [[metertype METER_SUPPLY]] Linee per riparare i danni ad una velocità di 1 per turno. Non funziona immediatamente dopo le battaglie.
+Ripara le navi danneggiate del 10% di [[metertype METER_STRUCTURE]] per turno se si trovano entro [[metertype METER_SUPPLY]], sono ferme e non hanno combattuto in quel turno. Si somma a [[tech SHP_BASIC_DAM_CONT]].
+
+SHP_BASIC_DAM_CONT
+Controllo Danni di Base
 
 SHP_ADV_DAM_CONT
 Controllo Avanzato dei Danni
 
 SHP_ADV_DAM_CONT_DESC
-Riparazione del 25% per turno della struttura delle navi danneggiate -- non durante le battaglie.
+Ripara le navi danneggiate del 10% di [[metertype METER_STRUCTURE]] per turno se sono ferme e non hanno combattuto in quel turno. Si somma a [[tech SHP_BASIC_DAM_CONT]] e [[tech SHP_FLEET_REPAIR]] e funziona anche fuori da [[metertype METER_SUPPLY]].
 
 SHP_ROOT_AGGRESSION
 Aggressione
@@ -3466,6 +3503,9 @@ Biobombardieri
 BUILDING_REFINE_SHORT_DESC
 Raffineria
 
+BLD_ABANDON_OUTPOST
+Abbandona Avamposto
+
 
 ##
 ## Buildings
@@ -3485,6 +3525,12 @@ Impianto orbitale per la produzione e l'assemblaggio di navi militari interstell
 
 BLD_SHIPYARD_ORBITAL_DRYDOCK
 Bacino di Carenaggio Orbitale
+
+BLD_SHIPYARD_CON_GEOINT
+Stabilimento di Integrazione Geologica
+
+BLD_BIOTERROR_PROJECTOR
+Proiettore di Bioterrorismo
 
 BLD_SCANNING_FACILITY
 Impianto di Scansione
@@ -3527,16 +3573,22 @@ Acceleratore Solare
 BLD_CLONING_CENTER
 Centro di Clonazione
 
+BLD_PLANET_DRIVE
+Motore Planetario
+
 BLD_TRANSFORMER
 Trasformatore
 
 BLD_TRANSFORMER_DESC
 '''Un edificio versatile ed estremamente costoso in grado di avere gli effetti di molti altri edifici, attualmente attivato utilizzando le impostazioni di focus del pianeta su cui è costruito, a condizione che il proprietario abbia sbloccato l'edificio che il Transformer sta replicando.
 
-A questo edificio possono essere dati gli effetti di un Replicatore, un Dispositivo di Occultamento Planetario, di un Proiettore di Bioterrorismo, un Portale Spaziale, un QUALCOSA DI INDEFINITO, oppure un Generatore di Distorsione Spaziale, a condizione che il proprietario possiede la tecnologia appropriata.'''
+A questo edificio possono essere dati gli effetti di [[buildingtype BLD_BIOTERROR_PROJECTOR]], [[buildingtype BLD_STARGATE]], [[buildingtype BLD_PLANET_DRIVE]], [[buildingtype BLD_PLANET_CLOAK]] oppure [[buildingtype BLD_SPATIAL_DISTORT_GEN]], a condizione che il proprietario possieda la tecnologia appropriata.'''
 
 BLD_PLANET_CLOAK
 Dispositivo di Occultamento Planetario
+
+BLD_SPATIAL_DISTORT_GEN
+Generatore di Distorsione Spaziale
 
 BLD_STARGATE
 Portale Spaziale
