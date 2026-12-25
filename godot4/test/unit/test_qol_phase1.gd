@@ -65,6 +65,12 @@ func test_annex_tooltip_says_why_first():
 	var tip := SystemPanel.annex_tooltip({"state": "unaffordable", "tooltip": "<i>Opinions</i>: 3"})
 	assert_true(tip.begins_with(tr("PLANET_REFUSED_ANNEX_IP")))
 	assert_string_contains(tip, "Opinions: 3", "Markup stripped")
+	tip = SystemPanel.annex_tooltip({"state": "restricted", "tooltip": "Cost: 3"})
+	assert_true(tip.begins_with(tr("PLANET_REFUSED_ANNEX")))
+	tip = SystemPanel.annex_tooltip(
+		{"state": "restricted", "reasons": ["Not seen.", "Not supplied."], "tooltip": "Cost: 3"}
+	)
+	assert_eq(tip, "Not seen.\nNot supplied.\n\nCost: 3", "What is missing, a line each")
 
 
 func test_production_catalogue_follows_orders():

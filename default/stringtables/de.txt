@@ -7687,6 +7687,24 @@ Nicht genug Einfluss, um ihn diese Runde anzugliedern.
 PLANET_REFUSED_ANNEX
 Seine Bewohner wollen deinem Imperium jetzt nicht beitreten.
 
+ANNEX_REASON_NEVER
+Seine Bewohner treten niemals einem Imperium bei.
+
+ANNEX_REASON_NOT_AT_WAR
+Er gehört einem Imperium, mit dem du nicht im Krieg bist.
+
+ANNEX_REASON_RECENT
+Er wurde gerade erst besiedelt, erobert oder angegliedert.
+
+ANNEX_REASON_UNSEEN
+Du kannst ihn zurzeit nicht sehen.
+
+ANNEX_REASON_SUPPLY
+Dein Versorgungsnetz verbindet ihn mit keinem deiner Planeten. (Planeten, die du gerade erst bekommen hast, zählen nicht.)
+
+ANNEX_REASON_REBELS
+Dort kämpfen Rebellen.
+
 PLANET_REFUSED_NO_BOMBARD_SHIPS
 Kein Schiff hier kann diesen Planeten bombardieren.
 

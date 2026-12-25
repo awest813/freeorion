@@ -3959,6 +3959,24 @@ Not enough influence to annex it this turn.
 PLANET_REFUSED_ANNEX
 Its people won't join your empire now.
 
+ANNEX_REASON_NEVER
+Its people never join an empire.
+
+ANNEX_REASON_NOT_AT_WAR
+It belongs to an empire you are not at war with.
+
+ANNEX_REASON_RECENT
+It was settled, conquered or annexed only just now.
+
+ANNEX_REASON_UNSEEN
+You can't see it at the moment.
+
+ANNEX_REASON_SUPPLY
+Your supply network doesn't connect it to one of your planets. (Planets you got only just now don't count.)
+
+ANNEX_REASON_REBELS
+Rebels are fighting there.
+
 PLANET_REFUSED_NO_BOMBARD_SHIPS
 No ship here can bombard this planet.
 

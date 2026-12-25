@@ -6,6 +6,7 @@
 #include <godot_cpp/core/class_db.hpp>
 #include <godot_cpp/variant/packed_string_array.hpp>
 
+#include <algorithm>
 #include <map>
 #include <numeric>
 
@@ -385,9 +386,59 @@ namespace {
         return result;
     }
 
-    // GG's annex button tooltip: the species' opinions of the player and of
-    // the owner, stability, population, the buildings' worth, the cost, and
-    // the conditions for annexing, each marked met or not.
+    void CollectFailed(const Condition::Condition& condition, const ScriptingContext& source_context,
+                       const Planet& planet, std::vector<const Condition::Condition*>& failed)
+    {
+        if (const auto* all = dynamic_cast<const Condition::And*>(&condition)) {
+            for (const auto* operand : all->OperandsRaw())
+                if (operand)
+                    CollectFailed(*operand, source_context, planet, failed);
+        } else if (!condition.EvalOne(source_context, &planet)) {
+            failed.push_back(&condition);
+        }
+    }
+
+    // What keeps the player from annexing the planet, a line each: the usual
+    // conditions (Species.cpp, DefaultAnnexationCondition) in plain words, any
+    // other as the game describes it.
+    godot::PackedStringArray AnnexReasons(const Planet& planet, const Condition::Condition* condition,
+                                          const ScriptingContext& source_context)
+    {
+        godot::PackedStringArray reasons;
+        if (!condition || !source_context.source)
+            return reasons;
+        try {
+            std::vector<const Condition::Condition*> failed;
+            CollectFailed(*condition, source_context, planet, failed);
+            for (const auto* why : failed) {
+                std::string text;
+                if (dynamic_cast<const Condition::None*>(why))
+                    text = UserString("ANNEX_REASON_NEVER");
+                else if (dynamic_cast<const Condition::Or*>(why))
+                    text = UserString("ANNEX_REASON_NOT_AT_WAR");
+                else if (dynamic_cast<const Condition::ValueTest*>(why))
+                    text = UserString("ANNEX_REASON_RECENT");
+                else if (dynamic_cast<const Condition::VisibleToEmpire*>(why))
+                    text = UserString("ANNEX_REASON_UNSEEN");
+                else if (dynamic_cast<const Condition::ResourceSupplyConnectedByEmpire*>(why))
+                    text = UserString("ANNEX_REASON_SUPPLY");
+                else if (dynamic_cast<const Condition::MeterValue*>(why) &&
+                         Initial(planet, MeterType::METER_REBEL_TROOPS) > 0.0f)
+                    text = UserString("ANNEX_REASON_REBELS");
+                else
+                    text = boost::trim_copy(ConditionText::Readable(why->Description()));
+                if (const auto line = ToGodot(text); !reasons.has(line))
+                    reasons.push_back(line);
+            }
+        } catch (const std::exception& e) {
+            ErrorLogger() << "FOPlanetActions: annex reasons: " << e.what();
+        }
+        return reasons;
+    }
+
+    // GG's annex button tooltip without its list of conditions (AnnexReasons
+    // says which aren't met): the species' opinions of the player and of the
+    // owner, if any, stability, population, the buildings' worth and the cost.
     godot::String AnnexTooltip(const Planet& planet, const Empire* empire, int empire_id, double cost,
                                const Species& species, const ScriptingContext& source_context)
     {
@@ -399,18 +450,24 @@ namespace {
             for (const auto* building : source_context.ContextObjects().findRaw<Building>(planet.BuildingIDs()))
                 if (const auto* type = building ? GetBuildingType(building->BuildingTypeName()) : nullptr)
                     buildings += type->ProductionCost(empire_id, planet.ID(), source_context);
-            std::string conditions;
-            if (const auto* condition = species.AnnexationCondition(); condition && source_context.source)
-                conditions = ConditionText::Readable(
-                    ConditionDescription(std::vector{condition}, source_context, &planet));
-            const auto text = boost::io::str(FlexibleFormat(UserString("ANNEX_BUTTON_TOOLTIP"))
+            // The conditions are the last paragraph; without an owner there is
+            // no opinion of them.
+            std::string details = UserString("ANNEX_BUTTON_TOOLTIP");
+            details.erase(std::min(details.rfind("\n\n"), details.size()));
+            if (!owner) {
+                std::vector<std::string> lines;
+                boost::split(lines, details, [](char c) { return c == '\n'; });
+                std::erase_if(lines, [](const auto& line) { return line.find("%4%") != std::string::npos; });
+                details = boost::join(lines, "\n");
+            }
+            const auto text = boost::io::str(FlexibleFormat(details)
                 % UserString(name) % (empire ? empire->Name() : UserString("UNOWNED"))
                 % DoubleToString(sm.SpeciesEmpireOpinion(name, empire_id, false, true), 3, false)
                 % (owner ? owner->Name() : UserString("UNOWNED"))
                 % DoubleToString(sm.SpeciesEmpireOpinion(name, planet.Owner(), false, true), 3, false)
                 % DoubleToString(Initial(planet, MeterType::METER_HAPPINESS), 3, false)
                 % DoubleToString(Initial(planet, MeterType::METER_POPULATION), 3, false)
-                % DoubleToString(buildings, 3, false) % DoubleToString(cost, 3, false) % conditions);
+                % DoubleToString(buildings, 3, false) % DoubleToString(cost, 3, false));
             return godot::String::utf8(text.c_str());
         } catch (const std::exception& e) {
             ErrorLogger() << "FOPlanetActions: annex tooltip: " << e.what();
@@ -442,6 +499,7 @@ namespace {
         const auto* condition = species->AnnexationCondition();
         if (!condition || !source_context.source || !condition->EvalOne(source_context, &planet)) {
             result["state"] = "restricted";
+            result["reasons"] = AnnexReasons(planet, condition, source_context);
             return result;
         }
         // Other annexations and this turn's policy adoptions draw on the same IP.

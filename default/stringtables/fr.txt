@@ -9580,6 +9580,24 @@ Pas assez d'influence pour l'annexer ce tour.
 PLANET_REFUSED_ANNEX
 Ses habitants ne veulent pas rejoindre votre empire maintenant.
 
+ANNEX_REASON_NEVER
+Ses habitants ne rejoignent jamais un empire.
+
+ANNEX_REASON_NOT_AT_WAR
+Elle appartient à un empire avec lequel vous n'êtes pas en guerre.
+
+ANNEX_REASON_RECENT
+Elle vient d'être colonisée, conquise ou annexée.
+
+ANNEX_REASON_UNSEEN
+Vous ne pouvez pas la voir en ce moment.
+
+ANNEX_REASON_SUPPLY
+Votre réseau d'approvisionnement ne la relie à aucune de vos planètes. (Celles que vous venez d'obtenir ne comptent pas.)
+
+ANNEX_REASON_REBELS
+Des rebelles y combattent.
+
 PLANET_REFUSED_NO_BOMBARD_SHIPS
 Aucun astronef ici ne peut bombarder cette planète.
 

@@ -715,14 +715,17 @@ static func _defenders_text(defenders: float) -> String:
 
 
 ## The annex button's tooltip: why it can't be pressed (if so), then GG's
-## details (opinions, stability, costs, conditions).
+## details (opinions, stability, costs).
 static func annex_tooltip(entry: Dictionary) -> String:
 	var lines: PackedStringArray = []
 	match entry.get("state", ""):
 		"unaffordable":
 			lines.push_back(TranslationServer.translate("PLANET_REFUSED_ANNEX_IP"))
 		"restricted":
-			lines.push_back(TranslationServer.translate("PLANET_REFUSED_ANNEX"))
+			var reasons: PackedStringArray = entry.get("reasons", PackedStringArray())
+			if reasons.is_empty():
+				reasons = [TranslationServer.translate("PLANET_REFUSED_ANNEX")]
+			lines.push_back("\n".join(reasons))
 	var details: String = entry.get("tooltip", "")
 	if not details.is_empty():
 		lines.push_back(FORichText.plain_text(details))

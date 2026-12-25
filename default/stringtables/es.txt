@@ -3833,6 +3833,24 @@ No hay influencia suficiente para anexionarlo este turno.
 PLANET_REFUSED_ANNEX
 Sus habitantes no quieren unirse a tu imperio ahora.
 
+ANNEX_REASON_NEVER
+Sus habitantes nunca se unen a un imperio.
+
+ANNEX_REASON_NOT_AT_WAR
+Pertenece a un imperio con el que no estás en guerra.
+
+ANNEX_REASON_RECENT
+Acaba de ser colonizado, conquistado o anexionado.
+
+ANNEX_REASON_UNSEEN
+Ahora mismo no puedes verlo.
+
+ANNEX_REASON_SUPPLY
+Tu red de suministros no lo conecta con ninguno de tus planetas. (Los que acabas de conseguir no cuentan.)
+
+ANNEX_REASON_REBELS
+Allí luchan rebeldes.
+
 PLANET_REFUSED_NO_BOMBARD_SHIPS
 Ninguna nave de aquí puede bombardear este planeta.
 
