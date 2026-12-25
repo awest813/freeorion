@@ -5128,6 +5128,9 @@ Metrik:
 UNKNOWN_SPECIES
 Unbekannte Spezies
 
+UNKNOWN
+Unbekannt
+
 UNKNOWN_EMPIRE
 Unbekanntes Imperium (%1%)
 
@@ -8921,6 +8924,9 @@ Das Schiff %ship% konnte auf %planet% keine Kolonie und keinen Außenposten erri
 SITREP_PLANET_ESTABLISH_FAILED_ARMED_NEUTRAL_LABEL
 Besiedlung gescheitert
 
+SITREP_PLANET_ESTABLISH_FAILED_NEUTRAL_ARMED_LABEL
+Besiedlung gescheitert
+
 SITREP_OUTPOST_ABANDONED_PREPARATION
 Der Außenposten auf %planet% wird in Runde %rawtext% aufgegeben.
 
@@ -9024,6 +9030,12 @@ SITREP_FLEET_BLOCKADED_NEUTRAL
 Bei %system%: Die Flotte %fleet% wurde durch eine Blockade angehalten.
 
 SITREP_FLEET_BLOCKADED_LABEL
+Flotte blockiert
+
+SITREP_FLEET_BLOCKADED_BY_MONSTERS_LABEL
+Flotte blockiert
+
+SITREP_FLEET_BLOCKADED_NEUTRAL_LABEL
 Flotte blockiert
 
 SITREP_FLEET_BLOCKADED_NO_EMPIRE
@@ -9271,6 +9283,15 @@ Bei %system%: Ein gezähmtes Monster ist zu einer stärkeren Form gereift: %pred
 
 EFFECT_TAME_MONSTER_MATURED_LABEL
 Monster gereift
+
+ADD_NEST_SPECIAL_EFFECT_1
+Nest entstanden
+
+SNOWFLAKE_GROWTH_LABEL
+Schneeflockenwachstum
+
+MONSTER_MOVE_ALWAYS_LABEL
+Umherwandern
 
 EFFECT_SENTRY_CREATED
 Auf %planet%: Bereit zum Dienst: %predefinedshipdesign%.

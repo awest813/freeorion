@@ -6388,6 +6388,9 @@ EMPIRE_METERS
 UNKNOWN_SPECIES
 Неизвестные виды
 
+UNKNOWN
+Неизвестно
+
 UNKNOWN_EMPIRE
 Неизвестная империя (%1%)
 
@@ -10814,6 +10817,9 @@ SITREP_PLANET_ESTABLISH_FAILED_NEUTRAL_ARMED
 SITREP_PLANET_ESTABLISH_FAILED_ARMED_NEUTRAL_LABEL
 Неудачная высадка на планету
 
+SITREP_PLANET_ESTABLISH_FAILED_NEUTRAL_ARMED_LABEL
+Неудачная высадка на планету
+
 SITREP_OUTPOST_ABANDONED_PREPARATION
 Форпост на %planet% готовится к покиданию на %rawtext% ходе.
 
@@ -10917,6 +10923,12 @@ SITREP_FLEET_BLOCKADED_NEUTRAL
 В %system%: флот %fleet% был принужден к остановке блокадой.
 
 SITREP_FLEET_BLOCKADED_LABEL
+Флот блокирован
+
+SITREP_FLEET_BLOCKADED_BY_MONSTERS_LABEL
+Флот блокирован
+
+SITREP_FLEET_BLOCKADED_NEUTRAL_LABEL
 Флот блокирован
 
 SITREP_FLEET_BLOCKADED_NO_EMPIRE
@@ -11140,6 +11152,15 @@ EFFECT_TAME_MONSTER_MATURED
 
 EFFECT_TAME_MONSTER_MATURED_LABEL
 Зрелый монстр
+
+ADD_NEST_SPECIAL_EFFECT_1
+Появление гнезда
+
+SNOWFLAKE_GROWTH_LABEL
+Рост снежинки
+
+MONSTER_MOVE_ALWAYS_LABEL
+Странствие
 
 EFFECT_SENTRY_CREATED
 На %planet%: %predefinedshipdesign% готов к службе.

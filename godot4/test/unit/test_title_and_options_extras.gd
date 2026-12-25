@@ -103,4 +103,5 @@ func test_every_loading_tip_is_plain_text():
 			continue
 		shown[tip] = true
 		assert_false(tip.contains("<") or tip.contains("[["), "Markup left in: " + tip.left(80))
+		assert_false(tip.contains("ERROR"), "A tip that doesn't exist: " + tip.left(80))
 	assert_gt(shown.size(), 5, "Several tips")

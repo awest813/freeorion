@@ -20,7 +20,8 @@ namespace {
         // before it joins a parent that turns auto-translation off. Leave such
         // text as it is (an empty result means "untranslated") rather than
         // logging it as a missing key. Missing keys still show as "ERROR: KEY".
-        if (!LooksLikeKey(source) && !UserStringExists(source))
+        // Key names ("F2", "W") look like keys but have no underscore.
+        if ((!LooksLikeKey(source) || source.find('_') == std::string::npos) && !UserStringExists(source))
             return {};
         const std::string& text = UserString(source);
         // Stringtables are UTF-8; godot::StringName(const char*) would read Latin-1.

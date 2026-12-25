@@ -122,7 +122,8 @@ static func loading_tip(pick: int) -> String:
 	var keys := []
 	for i in range(1, 100):
 		var key := "BEGINNER_HINT_%02d" % i
-		if TranslationServer.translate(key) == key:
+		# A text the stringtable lacks reads "ERROR: KEY".
+		if TranslationServer.translate(key) in [key, "ERROR: " + key]:
 			break
 		keys.push_back(key)
 	if keys.is_empty():

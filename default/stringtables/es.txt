@@ -8173,6 +8173,9 @@ Indicadores:
 UNKNOWN_SPECIES
 Especie desconocida
 
+UNKNOWN
+Desconocido
+
 UNKNOWN_EMPIRE
 Imperio desconocido (%1%)
 
@@ -10617,6 +10620,9 @@ La nave %ship% no pudo establecer una colonia o un puesto avanzado en %planet% p
 SITREP_PLANET_ESTABLISH_FAILED_ARMED_NEUTRAL_LABEL
 La nave no pudo asentarse
 
+SITREP_PLANET_ESTABLISH_FAILED_NEUTRAL_ARMED_LABEL
+La nave no pudo asentarse
+
 SITREP_OUTPOST_ABANDONED_PREPARATION
 El puesto avanzado de %planet% se prepara para ser abandonado en el turno %rawtext%.
 
@@ -10720,6 +10726,12 @@ SITREP_FLEET_BLOCKADED_NEUTRAL
 En %system%: un bloqueo detuvo la flota %fleet%.
 
 SITREP_FLEET_BLOCKADED_LABEL
+Flota bloqueada
+
+SITREP_FLEET_BLOCKADED_BY_MONSTERS_LABEL
+Flota bloqueada
+
+SITREP_FLEET_BLOCKADED_NEUTRAL_LABEL
 Flota bloqueada
 
 SITREP_FLEET_BLOCKADED_NO_EMPIRE
@@ -10943,6 +10955,15 @@ En %system%: un monstruo domado ha madurado a una forma más poderosa: %predefin
 
 EFFECT_TAME_MONSTER_MATURED_LABEL
 Un monstruo madura
+
+ADD_NEST_SPECIAL_EFFECT_1
+Nido formado
+
+SNOWFLAKE_GROWTH_LABEL
+Crecimiento de copo de nieve
+
+MONSTER_MOVE_ALWAYS_LABEL
+Deambular
 
 EFFECT_SENTRY_CREATED
 En %planet%: listo para el servicio: %predefinedshipdesign%.

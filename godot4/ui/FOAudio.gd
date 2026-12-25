@@ -313,6 +313,10 @@ func set_window_focused(focused: bool) -> void:
 # Buttons click when pressed and tick when hovered, unless they say otherwise;
 # lists, panels and the map have their sounds (see the class description).
 func _on_node_added(node: Node) -> void:
+	# A node moved to another parent is added again: once is enough.
+	if node.has_meta("has_sounds"):
+		return
+	node.set_meta("has_sounds", true)
 	if node is ItemList:
 		node.item_selected.connect(func(_i): play("list_select"))
 	elif node is Tree:

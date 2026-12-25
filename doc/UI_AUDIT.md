@@ -1442,6 +1442,11 @@ language lacks:
 | The Pedia's game rules read "1", "6.000000", "VIS_PARTIAL_VISIBILITY". | "Yes", "6", "Partial". |
 | Build requirements named a rule "RULE_ENABLE_SUPER_TESTER" and had stray spaces. | The rule's title, single spaces. |
 | A special's Pedia article said "ERROR: UNSTEALTHED_STEALTH_SPECIAL_DESC"; German and Russian texts ended with two full stops. | Text written in five languages; one full stop. |
+| Three of four loading screens had "ERROR: BEGINNER_HINT_57" for a tip: the picker didn't notice where the hints end. | Only hints that exist; the test looks for errors too. |
+| Lists, trees and planet panels moved to another parent played their sounds once more for each move, and logged an error. | Hooked up once. |
+| Tab bars gone before their deferred fitting logged "Lambda capture … was freed". | Looked up by id. |
+| Titles missing: reports of blockades by monsters or nobody's ships and of settling stopped by them, three causes in monsters' breakdowns, and "Unknown". | Written in five languages. |
+| Key names ("F2", "W") were logged as missing texts at every start. | Left as they are. |
 
 The Pedia articles and the AI's replies to a greeting and to a peace offer were read in a game. All 74
 reports sent by the game rules were then shown in the client in German, Spanish, French and Russian, with a

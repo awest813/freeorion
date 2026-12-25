@@ -8447,6 +8447,9 @@ Meters:
 UNKNOWN_SPECIES
 Unknown Species
 
+UNKNOWN
+Unknown
+
 UNKNOWN_EMPIRE
 Unknown Empire (%1%)
 
@@ -10945,6 +10948,9 @@ Ship %ship% failed to establish a colony or outpost on %planet% because there ar
 SITREP_PLANET_ESTABLISH_FAILED_ARMED_NEUTRAL_LABEL
 Ship Failed to Establish on Planet
 
+SITREP_PLANET_ESTABLISH_FAILED_NEUTRAL_ARMED_LABEL
+Ship Failed to Establish on Planet
+
 SITREP_OUTPOST_ABANDONED_PREPARATION
 Outpost on %planet% prepares to be abandoned in turn %rawtext%.
 
@@ -11048,6 +11054,12 @@ SITREP_FLEET_BLOCKADED_NEUTRAL
 At %system%: the fleet %fleet% was forced to halt by a blockade.
 
 SITREP_FLEET_BLOCKADED_LABEL
+Fleet Blockaded
+
+SITREP_FLEET_BLOCKADED_BY_MONSTERS_LABEL
+Fleet Blockaded
+
+SITREP_FLEET_BLOCKADED_NEUTRAL_LABEL
 Fleet Blockaded
 
 SITREP_FLEET_BLOCKADED_NO_EMPIRE
@@ -11271,6 +11283,15 @@ At %system%: a more powerful tame %predefinedshipdesign% has matured from a less
 
 EFFECT_TAME_MONSTER_MATURED_LABEL
 Monster Matured
+
+ADD_NEST_SPECIAL_EFFECT_1
+Nest Formed
+
+SNOWFLAKE_GROWTH_LABEL
+Snowflake Growth
+
+MONSTER_MOVE_ALWAYS_LABEL
+Wandering
 
 EFFECT_SENTRY_CREATED
 At %planet%: a %predefinedshipdesign% is ready for service.
