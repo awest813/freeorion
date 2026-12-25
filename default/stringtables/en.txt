@@ -11014,6 +11014,12 @@ At %system%: the %empire% fleet '%fleet%' (%rawtext% ships) has arrived.
 SITREP_FOREIGN_FLEET_ARRIVED_AT_DESTINATION_LABEL
 Foreign Fleet Arrived
 
+SITREP_FLEET_ARRIVED_AT_SYSTEM
+At %system%: a fleet has arrived.
+
+SITREP_FLEET_ARRIVED_AT_SYSTEM_LABEL
+Unknown Fleet Arrived
+
 SITREP_FLEET_BLOCKADED
 At %system%: the %empire:blockaded% fleet %fleet% was forced to halt by a %empire:blockader% blockade.
 

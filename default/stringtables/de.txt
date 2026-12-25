@@ -8711,7 +8711,7 @@ SITREP_COLONY_INDEPENDENT_LABEL
 Unabhängigkeit einer Kolonie
 
 SITREP_NEW_COLONY_ESTABLISHED
-Auf %planet%: Es wurde eine neue %species% Kolonie errichtet.
+Auf %planet%: Es wurde eine neue Kolonie errichtet (%species%).
 
 SITREP_NEW_COLONY_ESTABLISHED_LABEL
 Neue Kolonie errichtet
@@ -8769,6 +8769,12 @@ Bei %system%: Die Flotte „%fleet%“ von %empire% (%rawtext% Schiffe) ist ange
 
 SITREP_FOREIGN_FLEET_ARRIVED_AT_DESTINATION_LABEL
 Fremde Flotte ist angekommen
+
+SITREP_FLEET_ARRIVED_AT_SYSTEM
+Bei %system%: Eine Flotte ist angekommen.
+
+SITREP_FLEET_ARRIVED_AT_SYSTEM_LABEL
+Unbekannte Flotte angekommen
 
 SITREP_FLEET_BLOCKADED
 Bei %system%: Die Flotte %fleet% von %empire:blockaded% wurde durch eine Blockade von %empire:blockader% angehalten.
@@ -8900,7 +8906,7 @@ EFFECT_DRYDOCK_SHIP_REPAIR_PARTIAL
 Auf %planet%: %building% hat %ship% teilweise repariert.
 
 EFFECT_PSIONIC_CONTROL
-Ein %predefinedshipdesign% hat die Besatzung des Schiffs '%rawtext%' (%ship%) unter seine geistige Kontrolle gebracht. Sie hat das Reich verlassen.
+Ein %predefinedshipdesign% hat die Besatzung des Schiffs „%rawtext%“ (%ship%) unter seine geistige Kontrolle gebracht. Sie hat das Reich verlassen.
 
 SITREP_UNEXPLORED_SYSTEM
 einem unerforschten System
@@ -9098,13 +9104,13 @@ EFFECT_PLANET_DRIVE_LABEL
 Planetarer Sternstraßenantrieb benutzt
 
 SITREP_PLANET_DRIVE_FAILURE
-Bei %system%: Ohne die Führung durch [[buildingtype BLD_LIGHTHOUSE]] in der Nähe hat [[buildingtype BLD_PLANET_DRIVE]] von %planet% bei der Ankunft versagt und den ganzen Planeten zerstört!
+Bei %system%: Es gab keinen Leuchtturm in der Nähe, der den Weg weist ([[buildingtype BLD_LIGHTHOUSE]]). Deshalb hat der Antrieb von %planet% ([[buildingtype BLD_PLANET_DRIVE]]) bei der Ankunft versagt und den ganzen Planeten zerstört!
 
 SITREP_PLANET_DRIVE_FAILURE_LABEL
 Versagen des Planetenantriebs
 
 EFFECT_PSY_DOM
-%empire%: Die Besatzung des Schiffs '%rawtext%' (%ship%) steht nun unter geistiger Kontrolle dieses Reichs!
+%empire%: Die Besatzung des Schiffs „%rawtext%“ (%ship%) steht nun unter geistiger Kontrolle dieses Reichs!
 
 EFFECT_PSY_DOM_GAINED
 Die Besatzung von %ship% steht nun unter unserer geistigen Kontrolle!

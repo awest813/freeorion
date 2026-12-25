@@ -1422,9 +1422,14 @@ language lacks:
 | French lacked 22 texts and Russian 4, among them three planet specials. | Translated. |
 | The German report of a finished ship had a stray quotation mark. | Corrected. |
 | In every language, the Configuration Guide left out the folder that holds the settings file. | It names the folder. |
+| In Russian, two reports said the opposite: a fleet destroyed the Gateway to the Void, and sightings reported an outpost. | The gateway destroys the fleet; monsters are sighted near the outpost. |
+| In French and Russian, the Gas Giant Generator reminder said none was being built there. | It says the planet is inhabited, as in English. |
+| Links to the Interstellar Lighthouse (French report) and to two focus articles (Russian specials) led nowhere. | They open their articles. |
+| The report of an arriving fleet the server no longer knows had no text in any language. | It has one. |
 
-The Pedia articles and the AI's replies to a greeting and to a peace offer were read in a game. The turn
-reports did not come up in games of about 20 turns, so they were only checked as texts.
+The Pedia articles and the AI's replies to a greeting and to a peace offer were read in a game. All 74
+reports sent by the game rules were then shown in the client in German, Spanish, French and Russian, with a
+scratch copy of the rules that sends them all on turn 2; that turned up the next faults.
 
 Client options and texts that only the original client shows are still in English in both languages.
 

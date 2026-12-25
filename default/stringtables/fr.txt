@@ -8603,7 +8603,7 @@ SITREP_SYSTEM_GOT_INCOMING_WARNING_LABEL
 Ennemis en approche
 
 SITREP_GAS_GIANT_GENERATION_REMINDER
-La planète %planet% est un emplacement favorable pour la structure %buildingtype%, mais aucune n'y est construite à ce jour.
+%planet% pourrait être un bon emplacement pour : %buildingtype%, mais la géante gazeuse est habitée. Pour ne plus voir ce type de rapport, consultez [[encyclopedia SITREP_IGNORE_BLOCK_TITLE]].
 
 SITREP_GAS_GIANT_GENERATION_REMINDER_LABEL
 Rappel : générateur de géante gazeuse
@@ -10883,6 +10883,12 @@ La flotte '%fleet%' de %empire% (%rawtext% astronefs) a atteint le système %sys
 SITREP_FOREIGN_FLEET_ARRIVED_AT_DESTINATION_LABEL
 Flotte étrangère arrivée à destination
 
+SITREP_FLEET_ARRIVED_AT_SYSTEM
+Dans %system% : une flotte est arrivée.
+
+SITREP_FLEET_ARRIVED_AT_SYSTEM_LABEL
+Arrivée d'une flotte inconnue
+
 SITREP_FLEET_BLOCKADED
 Dans %system% : la flotte %fleet% de %empire:blockaded% a été stoppée par un blocus de %empire:blockader%.
 
@@ -11211,7 +11217,7 @@ EFFECT_PLANET_DRIVE_LABEL
 Réussite Navigation Planétaire
 
 SITREP_PLANET_DRIVE_FAILURE
-Dans %system% : en raison de l'absence d'un [[buildingtype SPY_LIGHTHOUSE]] à proximité, le [[buildingtype BLD_PLANET_DRIVE]] de la planète %planet% a été l'objet d'un dysfonctionnement fatal lors de la phase d'arrivée, causant la destruction de la planète entière!
+Dans %system% : en raison de l'absence d'un [[buildingtype BLD_LIGHTHOUSE]] à proximité, le [[buildingtype BLD_PLANET_DRIVE]] de la planète %planet% a été l'objet d'un dysfonctionnement fatal lors de la phase d'arrivée, causant la destruction de la planète entière!
 
 SITREP_PLANET_DRIVE_FAILURE_LABEL
 Échec Navigation Planétaire

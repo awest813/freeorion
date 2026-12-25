@@ -8603,7 +8603,7 @@ SITREP_SYSTEM_GOT_INCOMING_WARNING_LABEL
 Приближаются враги
 
 SITREP_GAS_GIANT_GENERATION_REMINDER
-%planet% является отличным местом для %buildingtype%, но там ещё ничего не строится.
+%planet% могла бы хорошо подойти для постройки: %buildingtype%, но этот газовый гигант населён. О том, как отключить такие сообщения, читайте в статье «[[encyclopedia SITREP_IGNORE_BLOCK_TITLE]]».
 
 SITREP_GAS_GIANT_GENERATION_REMINDER_LABEL
 Напоминание о генераторе на газовом гиганте
@@ -8672,13 +8672,13 @@ SITREP_BUILDING_TYPE_UNLOCKED_LABEL
 Доступно новое здание
 
 SITREP_WEAPONS_UPGRADED
-Все %shippart% на снабжаемых кораблях были улучшены до %tech%. Выстрелы новое оружия наносят на %rawtext:dam% больше урона.
+Оружие «%shippart%» на снабжаемых кораблях улучшено: %tech%. Каждый выстрел наносит на %rawtext:dam% больше урона.
 
 SITREP_WEAPONS_UPGRADED_LABEL
 Улучшение оружия
 
 SITREP_WEAPON_SHOTS_UPGRADED
-Все %shippart% на снабжаемых кораблях были улучшены с открытием %tech%. Новое оружие производит на %rawtext:shots% выстрелов больше каждый залп (%rawtext:shotsum%)
+Оружие «%shippart%» на снабжаемых кораблях улучшено: %tech%. Дополнительных выстрелов за раунд боя: %rawtext:shots% (всего %rawtext:shotsum%).
 
 SITREP_WEAPON_SHOTS_UPGRADED_LABEL
 Улучшение оружия
@@ -10883,6 +10883,12 @@ SITREP_FOREIGN_FLEET_ARRIVED_AT_DESTINATION
 SITREP_FOREIGN_FLEET_ARRIVED_AT_DESTINATION_LABEL
 Инопланетный флот прибыл
 
+SITREP_FLEET_ARRIVED_AT_SYSTEM
+В %system%: прибыл флот.
+
+SITREP_FLEET_ARRIVED_AT_SYSTEM_LABEL
+Прибыл неизвестный флот
+
 SITREP_FLEET_BLOCKADED
 В %system%: флот %empire:blockaded% %fleet% принужден остановиться блокадой %empire:blockader%.
 
@@ -10908,13 +10914,13 @@ SITREP_POP_THRESHOLD_LABEL
 Порог колонизации
 
 SITREP_NOVA_DETECTED
-Астрономы наблюдают рождение сверхновой, уничтожившее всё в звёздной системе %system%!
+Астрономы наблюдали вспышку сверхновой, уничтожившую всё в звёздной системе. Осталась только %system%!
 
 SITREP_NOVA_DETECTED_LABEL
 Обнаружена сверхновая
 
 EFFECT_EXPERIMENT_MONSTERS_LAUNCH
-ВНИМАНИЕ: Наблюдения за %rawtext% %predefinedshipdesign% сообщают о форпосте %species% в %system%!
+ВНИМАНИЕ: возле форпоста (%species%) в %system% замечены монстры: %predefinedshipdesign%, %rawtext%!
 
 EFFECT_EXPERIMENT_MONSTERS_LAUNCH_LABEL
 Появился экспериментальный монстр!
@@ -11010,7 +11016,7 @@ EFFECT_DRYDOCK_SHIP_REPAIR_NOPOP
 На %planet%: комплекс %building% заброшен и некому починить корабль %ship%.
 
 EFFECT_DRYDOCK_SHIP_REPAIR_PARTIAL
-На %planet%: %building% выполнено частичное восстановление %ship%.
+На %planet%: %building% частично восстановил %ship%.
 
 EFFECT_DRYDOCK_SHIP_REPAIR_COMPLETE
 На %planet%: %building% полностью восстановил %ship%.
@@ -11130,10 +11136,10 @@ EFFECT_WHITE_KRAKEN_RESURRECTED_LABEL
 Монстр воскрешён
 
 EFFECT_GATEWAY_VOID_DESTROY
-%buildingtype% на %planet% уничтожено флотом %fleet%.
+На %planet%: %buildingtype%. Уничтожен флот: %fleet%.
 
 EFFECT_GATEWAY_VOID_DESTROY_LABEL
-Врата вакуума уничтожены
+Флот уничтожен вратами вакуума
 
 EFFECT_PSIONIC_CONTROL
 %predefinedshipdesign% подчиняет себе разум экипажа корабля '%rawtext%' (%ship%). Экипаж покинул империю.
@@ -11145,7 +11151,7 @@ EFFECT_PSIONIC_CONTROL_LABEL
 Экипаж под чужим контролем
 
 EFFECT_DAMP_CLOUD
-В %system%: команда %ship% сообщает, что они теряют топливо на %predefinedshipdesign%.
+В %system%: команда %ship% сообщает, что теряет топливо из-за монстра: %predefinedshipdesign%.
 
 EFFECT_DAMP_CLOUD_LABEL
 Разряжающее облако
@@ -11169,13 +11175,13 @@ EFFECT_DERELICT_TROOPS_LABEL
 Брошенные саженцы
 
 EFFECT_DERELICT_MAP
-В %system%: информация об этой области была получена из заброшенного %special%.
+В %system%: сведения об этой области получены из заброшенного объекта: %special%.
 
 EFFECT_DERELICT_MAP_LABEL
 Заброшенная карта
 
 EFFECT_DERELICT_FUEL
-В %system%: корабли были дозаправлены остатками найденными в заброшенном %special%.
+В %system%: корабли дозаправлены остатками топлива, найденными в заброшенном объекте: %special%.
 
 EFFECT_DERELICT_FUEL_LABEL
 Заброшенное топливо
@@ -11205,7 +11211,7 @@ EFFECT_STARGATE_LABEL
 Использование Звёздных Врат
 
 EFFECT_PLANET_DRIVE
-В %system%: прибыла планета %planet% использовав [[buildingtype BLD_PLANET_DRIVE]].
+В %system%: прибыла планета %planet%, использовав [[buildingtype BLD_PLANET_DRIVE]].
 
 EFFECT_PLANET_DRIVE_LABEL
 Планетарный привод задействован
@@ -11232,10 +11238,10 @@ IMPERIAL_GARRISON_ACTIVATED_LABEL
 Новая колония
 
 EFFECT_MINES
-В %system%: мины вызвали повреждение %rawtext% флота %fleet% %empire%.
+В %system%: мины нанесли %rawtext% урона флоту %fleet% (%empire%).
 
 EFFECT_MINES_SINGLE_SHIP
-В %system%: мины вызвали повреждение %rawtext% %ship%, %shipdesign%.
+В %system%: мины нанесли %rawtext% урона кораблю %ship% (%shipdesign%).
 
 EFFECT_MINES_LABEL
 Корабль подорвался на минах
@@ -11256,13 +11262,13 @@ EFFECT_MINES_UNKNOWN_LABEL
 Срабатывание мин
 
 EFFECT_FLEET_MOVED_TOWARDS
-На %planet%: [[tech LRN_SPATIAL_DISTORT_GEN]] переместил %fleet% назад к %system%. До этого они были на расстоянии %rawtext% а.е.
+На %planet%: [[tech LRN_SPATIAL_DISTORT_GEN]] отбросили %fleet% назад к %system%. До этого расстояние составляло %rawtext% а.е.
 
 EFFECT_FLEET_MOVED_TOWARDS_LABEL
 Флот перемещён
 
 EFFECT_FLEET_MOVED_TO
-На %planet%: [[tech LRN_SPATIAL_DISTORT_GEN]] переместил %fleet% обратно в %system%. До этого они были на расстоянии %rawtext% а.е.
+На %planet%: [[tech LRN_SPATIAL_DISTORT_GEN]] вернули %fleet% обратно в %system%. До этого расстояние составляло %rawtext% а.е.
 
 EFFECT_FLEET_MOVED_TO_LABEL
 Флот перемещён
@@ -12800,7 +12806,7 @@ TIDAL_LOCK_SPECIAL
 Привязанное к приливам вращение
 
 TIDAL_LOCK_SPECIAL_DESC
-'''Увеличивает [[metertype METER_TARGET_INDUSTRY]] на этой планете на [[value TIDAL_LOCK_TARGET_INDUSTRY_PERPOP]] за единицу [[metertype METER_POPULATION]], при условии, что выбран фокус [[metertype INDUSTRY_FOCUS_TITLE]]. Уменьшает [[metertype METER_TARGET_POPULATION]] (независимо от фокуса) на [[value TIDAL_LOCK_TARGET_POPULATION_PERSIZE]] в зависимости от размера планеты ([[SZ_TINY]] −1, [[SZ_SMALL]] −2, [[SZ_MEDIUM]] −3, [[SZ_LARGE]] −4, [[SZ_HUGE]] −5).
+'''Увеличивает [[metertype METER_TARGET_INDUSTRY]] на этой планете на [[value TIDAL_LOCK_TARGET_INDUSTRY_PERPOP]] за единицу [[metertype METER_POPULATION]], при условии, что выбран фокус [[encyclopedia INDUSTRY_FOCUS_TITLE]]. Уменьшает [[metertype METER_TARGET_POPULATION]] (независимо от фокуса) на [[value TIDAL_LOCK_TARGET_POPULATION_PERSIZE]] в зависимости от размера планеты ([[SZ_TINY]] −1, [[SZ_SMALL]] −2, [[SZ_MEDIUM]] −3, [[SZ_LARGE]] −4, [[SZ_HUGE]] −5).
 
 Планета связана со своей звездой приливными силами. Вращаясь вокруг звезды, он всегда обращена к ней одной стороной. На одной стороне планеты вечный день, на другой — вечная ночь, а день и год имеют одинаковую продолжительность. Рост населения затруднён, хотя промышленность имеет преимущество за счёт постоянных местных условий на поверхности.'''
 
@@ -12808,7 +12814,7 @@ TEMPORAL_ANOMALY_SPECIAL
 Временна́я аномалия
 
 TEMPORAL_ANOMALY_SPECIAL_DESC
-'''Увеличивает [[metertype METER_TARGET_RESEARCH]] на этой планете на [[value TEMPORAL_ANOMALY_TARGET_RESEARCH_PERPOP]] за единицу [[metertype METER_POPULATION]], если фокус установлен на [[metertype RESEARCH_FOCUS_TITLE]]. Уменьшает [[metertype METER_TARGET_POPULATION]] (независимо от фокуса) на  [[value TEMPORAL_ANOMALY_TARGET_POPULATION_PERSIZE]] в зависимости от размера планеты: [[SZ_TINY]] −5, [[SZ_SMALL]] −10, [[SZ_MEDIUM]] −15, [[SZ_LARGE]] −20, [[SZ_HUGE]] −25.
+'''Увеличивает [[metertype METER_TARGET_RESEARCH]] на этой планете на [[value TEMPORAL_ANOMALY_TARGET_RESEARCH_PERPOP]] за единицу [[metertype METER_POPULATION]], если фокус установлен на [[encyclopedia RESEARCH_FOCUS_TITLE]]. Уменьшает [[metertype METER_TARGET_POPULATION]] (независимо от фокуса) на  [[value TEMPORAL_ANOMALY_TARGET_POPULATION_PERSIZE]] в зависимости от размера планеты: [[SZ_TINY]] −5, [[SZ_SMALL]] −10, [[SZ_MEDIUM]] −15, [[SZ_LARGE]] −20, [[SZ_HUGE]] −25.
 Для премии требуется показатель устойчивости [[value TEMPORAL_ANOMALY_MIN_STABILITY]].
 
 Течение времени на этой планете серьезно искажено. Хаотичные локальные ускорения и замедления времени вызывают серьёзные проблемы у любого живого существа. Социальная и сколько-либо продуктивная деятельность на планете практически невозможна. Потребуются все меры предосторожности и невероятная приспособляемость вида чтобы основать здесь колонию.

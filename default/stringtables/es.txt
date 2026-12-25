@@ -9726,7 +9726,7 @@ GREETINGS_GUIDE_TITLE
 **Saludos**
 
 GREETINGS_INTRO
-Bienvenida estimada Entidad, ¡Sea bienvenida al Universo FreeOrion!
+¡Te damos la bienvenida al universo de FreeOrion, estimada entidad!
 
 GREETINGS_GUIDE_REFERENCE
 Los nuevos habitantes de este universo pueden querer consultar la [[encyclopedia QUICK_START_GUIDE_TITLE]].
@@ -10680,6 +10680,12 @@ En %system%: ha llegado la flota «%fleet%» de %empire% (naves: %rawtext%).
 SITREP_FOREIGN_FLEET_ARRIVED_AT_DESTINATION_LABEL
 Llegada de una flota extranjera
 
+SITREP_FLEET_ARRIVED_AT_SYSTEM
+En %system%: ha llegado una flota.
+
+SITREP_FLEET_ARRIVED_AT_SYSTEM_LABEL
+Llegada de una flota desconocida
+
 SITREP_FLEET_BLOCKADED
 En %system%: un bloqueo de %empire:blockader% detuvo la flota %fleet% de %empire:blockaded%.
 
@@ -10933,7 +10939,7 @@ EFFECT_GATEWAY_VOID_DESTROY_LABEL
 Destrucción por el portal al vacío
 
 EFFECT_PSIONIC_CONTROL
-Un monstruo (%predefinedshipdesign%) se ha apoderado de la mente de la tripulación de %ship% '%rawtext%', que ha abandonado el imperio.
+Un monstruo (%predefinedshipdesign%) se ha apoderado de la mente de la tripulación de %ship% («%rawtext%»), que ha abandonado el imperio.
 
 SITREP_UNEXPLORED_SYSTEM
 un sistema sin explorar
@@ -11014,7 +11020,7 @@ SITREP_PLANET_DRIVE_FAILURE_LABEL
 Fallo del motor estelar planetario
 
 EFFECT_PSY_DOM
-¡%empire% se ha apoderado de las mentes a bordo de %ship% '%rawtext%'!
+¡%empire% se ha apoderado de las mentes a bordo de %ship% («%rawtext%»)!
 
 EFFECT_PSY_DOM_GAINED
 ¡Las mentes a bordo de %ship% están ahora bajo nuestro control!
