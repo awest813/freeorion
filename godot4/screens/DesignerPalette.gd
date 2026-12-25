@@ -267,7 +267,9 @@ static func slot_summary(hull: Dictionary) -> String:
 	for slot_type in ["external", "internal", "core"]:
 		if counts[slot_type] > 0:
 			var label := TranslationServer.translate("DESIGNER_SLOT_" + slot_type.to_upper())
-			summary.push_back("%d %s" % [counts[slot_type], String(label).to_lower()])
+			var count := String(TranslationServer.translate("DESIGNER_SLOT_COUNT"))
+			count = count.replace("%1%", str(counts[slot_type]))
+			summary.push_back(count.replace("%2%", String(label).to_lower()))
 	return " · ".join(summary)
 
 

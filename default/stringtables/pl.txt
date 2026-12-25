@@ -522,7 +522,7 @@ GSETUP_NUMBER_AIS
 Liczba graczy komputerowych
 
 GSETUP_STARS
-Liczba gwaizd
+Liczba gwiazd
 
 GSETUP_SHAPE
 Kształt galaktyki
@@ -531,7 +531,7 @@ GSETUP_AGE
 Wiek galaktyki
 
 GSETUP_STARLANE_FREQ
-Częstość szkalów gwiezdnych
+Częstość szlaków gwiezdnych
 
 GSETUP_PLANET_DENSITY
 Gęstość występowania planet
@@ -664,10 +664,10 @@ Projektowanie
 ##
 
 INDUSTRY_CONSUMPTION
-Koncumpcja produkcji przemysłowej
+Konsumpcja produkcji przemysłowej
 
 RESEARCH_CONSUMPTION
-Koncumpcja badań naukowych
+Konsumpcja badań naukowych
 
 IMPORT_EXPORT_TOOLTIP
 Import / Eksport

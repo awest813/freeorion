@@ -4396,6 +4396,9 @@ Internal
 DESIGNER_SLOT_CORE
 Core
 
+DESIGNER_SLOT_COUNT
+%1% %2%
+
 DESIGNER_STAT_ATTACK
 Attack
 
@@ -11213,7 +11216,7 @@ EFFECT_ART_PLANET
 %planet% has been turned into an artificial planet.
 
 EFFECT_ART_PLANET_LABEL
-Black Hole
+Artificial Planet
 
 INTERSPECIES_ACADEMY_LABEL
 Species InterDesign Academy

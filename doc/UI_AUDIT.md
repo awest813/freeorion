@@ -1410,3 +1410,24 @@ The rules page of galaxy setup was read tab by tab, in German, Spanish, French a
 
 Long species stories, client options and texts that only the original client shows are still in English
 in both languages.
+
+## Spelling and one name per thing
+
+All six translations went through a spell-checker. After that, each game term was checked for a single
+name within its language, and each English name for a single translation.
+
+| Found | Fix |
+|-------|-----|
+| About 360 misspelled words, mostly in older texts in Russian, Spanish, French and German. | Corrected. |
+| Spanish had three names for a starlane, two for armor and two for stealth. Two technologies had the same name, the Mind and the Enclave of the Void. | One name each, and two names for the two technologies. |
+| Russian called the Infrastructure meter "buildings" and the Species article "artifacts", and mixed up defense and protection. | Corrected. |
+| In German, Russian and Spanish, a technology and the part or building it unlocks could have different names. | About 50 names now match. |
+| German had two names each for the capital, fuel, fighters and hulls. | One name each. |
+| The Artificial Planet was labelled "Black Hole" in English and French. | Corrected. |
+| In Spanish and Russian, the ship designer and the hull descriptions used different words for a slot. | One word each. |
+| Counts of slots were ungrammatical in Spanish and French ("2 externo"). | They read "externo: 2". Russian keeps the short form, as the longer one was cut off. |
+| Russian called a ship part both "часть" and "модуль". | One word. |
+| The Spanish text of the Heavy Asteroid Hull technology promised three internal slots instead of two. | Corrected. The slot counts of all 23 hulls were compared in English, German, Spanish, French and Russian. |
+| A Spanish error message was half in English, and a few texts had broken markup or punctuation. | Corrected. |
+
+A spell-checker does not find a wrong word that is spelled correctly. No native speaker has reviewed this.

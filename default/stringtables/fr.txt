@@ -396,19 +396,19 @@ SD_SCOUT_2
 Éclaireur Radar
 
 SD_SCOUT_2_DESC
-Petit astronef économique mais non-armé, equipé d'un [[metertype METER_DETECTION]] légèrement amélioré, conçu pour la reconnaissance et l'exploration. [[BLD_SHIPYARD_BASE_REQUIRED]]
+Petit astronef économique mais non-armé, équipé d'un [[metertype METER_DETECTION]] légèrement amélioré, conçu pour la reconnaissance et l'exploration. [[BLD_SHIPYARD_BASE_REQUIRED]]
 
 SD_SCOUT_3
 Éclaireur Scanner
 
 SD_SCOUT_3_DESC
-Petit astronef économique mais non-armé, equipé d'un [[metertype METER_DETECTION]] grandement amélioré, conçu pour la reconnaissance et l'exploration. [[BLD_SHIPYARD_BASE_REQUIRED]]
+Petit astronef économique mais non-armé, équipé d'un [[metertype METER_DETECTION]] grandement amélioré, conçu pour la reconnaissance et l'exploration. [[BLD_SHIPYARD_BASE_REQUIRED]]
 
 SD_SCOUT_4
 Éclaireur Capteur
 
 SD_SCOUT_4_DESC
-Petit astronef économique mais non-armé, equipé d'un [[metertype METER_DETECTION]] de dernière génération, conçu pour la reconnaissance et l'exploration. [[BLD_SHIPYARD_BASE_REQUIRED]]
+Petit astronef économique mais non-armé, équipé d'un [[metertype METER_DETECTION]] de dernière génération, conçu pour la reconnaissance et l'exploration. [[BLD_SHIPYARD_BASE_REQUIRED]]
 
 SD_ENG_SCOUT
 Éclaireur Énergie
@@ -546,7 +546,7 @@ SD_COLONY_SHIP_DESC
 Astronef non-armé [[SHIPDESIGN_MILLIONS_COLONIZATION_CAPACITY]]. [[MIN_POPULATION_REQUIRED]], et disposant d'un [[buildingtype BLD_SHIPYARD_BASE]].
 
 SD_CRYONIC_COLONY_SHIP
-Colon Galactique Cryogenic
+Colon Galactique Cryogénique
 
 SD_CRYONIC_COLONY_SHIP_DESC
 Astronef non-armé [[SHIPDESIGN_MANY_MILLIONS_COLONIZATION_CAPACITY]]. [[MIN_POPULATION_REQUIRED]], et disposant d'un [[buildingtype BLD_SHIPYARD_BASE]].
@@ -570,7 +570,7 @@ SD_COLONY_BASE_DESC
 Astronef non-armé pouvant créer une [[SHIPDESIGN_COLONIZATION_CAPACITY_SAME_SYSTEM]]. [[MIN_POPULATION_REQUIRED]]. [[SHIPDESIGN_NO_TRAVEL]]
 
 SD_CRYONIC_COLONY_BASE
-Colon Stellaire Cryogenic
+Colon Stellaire Cryogénique
 
 SD_CRYONIC_COLONY_BASE_DESC
 Astronef non-armé pouvant créer une large [[SHIPDESIGN_COLONIZATION_CAPACITY_SAME_SYSTEM]]. [[MIN_POPULATION_REQUIRED]]. [[SHIPDESIGN_NO_TRAVEL]]
@@ -1157,10 +1157,10 @@ RULE_AGGRESSIVE_SHIPS_COMBAT_VISIBLE_DESC
 Les astronefs au sein d'une flotte en mode « [[FLEET_AGGRESSIVE]] » débutent les combats en étant visibles pour tous les empires, indépendamment des niveaux de Furtivité et de Capacité de Détection.
 
 RULE_RESEED_PRNG_SERVER
-Regénération aléatoire
+Régénération aléatoire
 
 RULE_RESEED_PRNG_SERVER_DESC
-Avec la regénération aléatoire, rejouer la même sauvegarde ou utiliser les mêmes réglages et Graine de hasard, ne doivent pas produire les mêmes effets aléatoires. Cela est préférable si les joueurs veulent s'assurer qu'aucun d'entre eux ne puissent prédire les événements aléatoires selon les expériences antérieures ou si un joueur désire 're-jouer' l'issue d'un combat ou d'un effet aléatoire en relançant un tour, et ne pas obtenir les mêmes résultats que lors du précédent essai.
+Avec la régénération aléatoire, rejouer la même sauvegarde ou utiliser les mêmes réglages et Graine de hasard, ne doivent pas produire les mêmes effets aléatoires. Cela est préférable si les joueurs veulent s'assurer qu'aucun d'entre eux ne puissent prédire les événements aléatoires selon les expériences antérieures ou si un joueur désire 're-jouer' l'issue d'un combat ou d'un effet aléatoire en relançant un tour, et ne pas obtenir les mêmes résultats que lors du précédent essai.
 
 RULE_SHIP_SPEED_FACTOR
 Ajustement Vitesse des Astronefs
@@ -3904,7 +3904,7 @@ OPTIONS_KEYPRESS_REPEAT_DELAY
 Délai avant répétition touche maintenue (ms)
 
 OPTIONS_KEYPRESS_REPEAT_INTERVAL
-Intervalle répétion touche maintenue (ms)
+Intervalle répétition touche maintenue (ms)
 
 OPTIONS_MOUSE_REPEAT_DELAY
 Délai avant répétition bouton de souris maintenu (ms)
@@ -4069,7 +4069,7 @@ OPTIONS_UI_HIDE_MAP_PANELS
 Cacher les panneaux d'information en vue Production
 
 OPTIONS_UI_LOCK_MAP
-Vérouiller zoom et défilement de la carte galactique
+Verrouiller zoom et défilement de la carte galactique
 
 OPTIONS_STARLANES
 Voies spatiales
@@ -6251,7 +6251,7 @@ ENC_GAME_RULES
 [Partie - Règles]
 
 ENC_SHIP_PART
-Equipement Astronef
+Équipement Astronef
 
 ENC_SHIP_PART_DESC
 Un Équipement d'Astronef peut être monté sur une <encyclopedia ENC_SHIP_HULL>Coque d'Astronef</encyclopedia> (dans une [[encyclopedia SLOT_TITLE]]) lors de la conception d'un astronef, afin d'améliorer ses statistiques. Certains équipements d'entrée de gamme sont disponibles par défaut, mais [[encyclopedia RESEARCH_TECH_GUIDE_TITLE]] permet de débloquer de meilleures versions ou de nouveaux types d'équipement. Chaque équipement d'astronef appartient à l'une des catégories listées ci-dessous.
@@ -7091,7 +7091,7 @@ CATEGORY_GAME_CONCEPTS
 *Concepts de jeu*
 
 DISTORTION_ARTICLE_SHORT_DESC  # translated
-Distortion
+Distorsion
 
 GROWTH_ARTICLE_SHORT_DESC
 Croissance
@@ -7176,7 +7176,7 @@ STOCKPILE_TITLE
 Stock Impérial
 
 STOCKPILE_TEXT
-'''La capacité industrielle est utilisée immédiatemment pour produire structures et astronefs. Un empire peut également accumuler les Points de Production (PP) dans le stock impérial en vue d'une utilisation ultérieure. Généralement, les PP peuvent être utilisés pour la production seulement si le lieu de production se trouve dans le réseau d'approvisionnement au sein duquel les PP sont générés. Cependant, les PP issus du stock impérial peuvent être utilisés par n'importe quel site de production appartenant à l'empire. Seule une quantité définie de ces PP -ne dépassant pas la limite d'usage impériale- peut être utilisée chaque tour pour la production.
+'''La capacité industrielle est utilisée immédiatement pour produire structures et astronefs. Un empire peut également accumuler les Points de Production (PP) dans le stock impérial en vue d'une utilisation ultérieure. Généralement, les PP peuvent être utilisés pour la production seulement si le lieu de production se trouve dans le réseau d'approvisionnement au sein duquel les PP sont générés. Cependant, les PP issus du stock impérial peuvent être utilisés par n'importe quel site de production appartenant à l'empire. Seule une quantité définie de ces PP -ne dépassant pas la limite d'usage impériale- peut être utilisée chaque tour pour la production.
 
 Il existe deux manières d'ajouter des PP au stock impérial:
 • les PP en excédent (PP non-alloués dans la file d'attente de production) de tout site de production sont automatiquement transférés vers le stock. Cela déclenche une alerte.
@@ -7443,7 +7443,7 @@ METER_SHIELD_VALUE_DESC
 
 Boucliers d'astronefs: les [[encyclopedia DAMAGE_TITLE]] infligés par chaque tir sont réduits de la valeur de solidité du Bouclier. Une arme peut pénétrer un Bouclier seulement si les Dommages qu'elle inflige sont supérieurs à la solidité du Bouclier. Cependant, les Boucliers d'astronef ne protègent pas des dommages infligés par les [[encyclopedia FIGHTER_TECHS]], ces derniers faisant feu une fois à l'intérieur de la zone de protection fournie par les Boucliers.
 
-Boucliers planétaires: Agit comme une sorte d'armure. La solidité d'un bouclier planétaire s'amenuise après chaque tir encaissé jusqu'à que celle-ci soit réduite à néant, les tirs suivants passant alors au travers et endommageant les structures planétaires (en premier lieu les structures de [[metertype METER_DEFENSE]], puis dans un second temps l'[[metertype METER_CONSTRUCTION]] dans son ensemble). Les Boucliers planétaires se regénèrent après chaque tour à un certain taux, ce dernier pouvant varier selon les technologies maîtrisées.
+Boucliers planétaires: Agit comme une sorte d'armure. La solidité d'un bouclier planétaire s'amenuise après chaque tir encaissé jusqu'à que celle-ci soit réduite à néant, les tirs suivants passant alors au travers et endommageant les structures planétaires (en premier lieu les structures de [[metertype METER_DEFENSE]], puis dans un second temps l'[[metertype METER_CONSTRUCTION]] dans son ensemble). Les Boucliers planétaires se régénèrent après chaque tour à un certain taux, ce dernier pouvant varier selon les technologies maîtrisées.
 
 Une différence supplémentaire réside dans le fait que les boucliers d'astronefs peuvent partiellement ou entièrement être neutralisés par un type de milieu interstellaire tel qu'un [[fieldtype FLD_MOLECULAR_CLOUD]].
 '''
@@ -7628,7 +7628,7 @@ Le Focus d'une planète peut procurer un bonus ou engendrer certains effets sur 
 Une planète sera réglée par défaut sur le Focus par défaut de l'espèce la peuplant (si cette dernière en possède un), ou sinon par défaut sur le Focus [[metertype METER_INDUSTRY]].'''
 
 DISTORTION_FOCUS_TITLE
-Focus Distortion Spatiale
+Focus Distorsion Spatiale
 
 DISTORTION_FOCUS_TEXT
 Manipule les Voies spatiales menant à la planète, ralentissant la progression des astronefs ennemis de 40 uu par tour. Les astronefs les plus lents peuvent même être repoussés à l'extrémité opposée de la Voie spatiale empruntée. Disponible après avoir construit un [[buildingtype BLD_SPATIAL_DISTORT_GEN]].
@@ -7962,7 +7962,7 @@ Pour ordonner à une flotte sélectionnée de se déplacer vers un autre systèm
 
 Les flottes peuvent être composées d'un nombre illimité d'astronefs, divisées en flottes plus petites ou bien fusionnées avec d'autres flottes se trouvant dans le même système. Un glisser-déposer permet également de déplacer un astronef d'une flotte à une autre.
 
-Chaque flotte a le choix entre se dissimuler (symbole Oeil) ou être agressive (symbole Poing).
+Chaque flotte a le choix entre se dissimuler (symbole Œil) ou être agressive (symbole Poing).
 
 Un clic-droit sur une flotte dans la Fenêtre Flottes donne accès aux options additionnelles telles que l'auto-exploration, renommer ou supprimer une flotte.'''
 
@@ -8012,7 +8012,7 @@ GREETINGS_GUIDE_TEXT
 [[DETAILED_PEDIA_REFERENCE]]
 [[GREETINGS_GUIDE_REFERENCE]]
 
-FreeOrion, projet open-source conçu et programmé par l'équipe Freeorion, est un jeu gratuit au tour par tour, permettant la gestion d'un empire reposant sur l'exploration spatiale et la conquête galactique (4X). FreeOrion s'inspire de jeux cultes tel Master of Orion, mais il n'est ni le clone ni le remake de cette série, ni d'aucun autre jeu du genre.
+FreeOrion, projet open-source conçu et programmé par l'équipe FreeOrion, est un jeu gratuit au tour par tour, permettant la gestion d'un empire reposant sur l'exploration spatiale et la conquête galactique (4X). FreeOrion s'inspire de jeux cultes tel Master of Orion, mais il n'est ni le clone ni le remake de cette série, ni d'aucun autre jeu du genre.
 
 Des informations complémentaires sont disponibles sur le site web freeorion.org
 '''
@@ -8027,7 +8027,7 @@ Au début d'une nouvelle partie, il est conseillé d'effectuer 3 tâches importa
 
 1. Les Flottes sont par défaut immobiles et stationnées dans leur système planétaire natal. Dans la [[encyclopedia MAP_WINDOW_ARTICLE_TITLE]] se trouve la carte galactique, avec au centre de l'écran, l'icône du système stellaire natal sélectionnée et en surbrillance. En haut à droite de cette icône est affichée l'icône de la flotte. Les Flottes peuvent être sélectionnées via un clic-gauche sur cette icône, ouvrant ainsi la Fenêtre Flottes, où toutes les flottes présentes dans le système, ainsi que les astronefs qu'elles contiennent, peuvent être consultées. Si une flotte est sélectionnée, il est possible de lui assigner un ordre de déplacement via un clic-droit sur un autre système stellaire proche, si celui-ci est accessible à la flotte par une Voie spatiale. Les Flottes n'ayant pas reçu d'ordres resteront immobiles. Un première décision souvent judicieuse est d'envoyer des flottes d'éclaireurs explorer les systèmes proches, afin d'en révéler leur contenu, ainsi que d'autres Voies spatiales. Voir également l'article [[encyclopedia FLEET_MOVEMENT_ARTICLE_TITLE]].
 
-2. L'Industre sur une planète natale ne produit rien tant qu'elle n'a pas reçu d'instructions. Un clic sur la roue dentée rouge dans la barre d'icônes suivies de nombres, en haut de l'écran, ou un double-clic sur l'image de la planète à droite de l'écran, ouvrira la [[encyclopedia PRODUCTION_WINDOW_ARTICLE_TITLE]]. Les commandes de production peuvent être transmises en double-cliquant sur les entrées de la liste "Projets". Si la file d'attente de production n'utilise pas encore tous les points de production (PP) disponibles pour le tour en cours, un point d'exclamation rouge sera affiché à côté de l'icône de Production (roue dentée rouge). Un premier choix souvent judicieux est de commander la production de plusieurs astronefs [[predefinedshipdesign SD_SCOUT]], ou d'une structure [[buildingtype BLD_MILITARY_COMMAND]]. Une fois tous les points de production assignés, la Fenêtre Production peut être fermée en cliquant à nouveau sur l'icône de roue dentée ou bien via la touche ESC.
+2. L'Industrie sur une planète natale ne produit rien tant qu'elle n'a pas reçu d'instructions. Un clic sur la roue dentée rouge dans la barre d'icônes suivies de nombres, en haut de l'écran, ou un double-clic sur l'image de la planète à droite de l'écran, ouvrira la [[encyclopedia PRODUCTION_WINDOW_ARTICLE_TITLE]]. Les commandes de production peuvent être transmises en double-cliquant sur les entrées de la liste "Projets". Si la file d'attente de production n'utilise pas encore tous les points de production (PP) disponibles pour le tour en cours, un point d'exclamation rouge sera affiché à côté de l'icône de Production (roue dentée rouge). Un premier choix souvent judicieux est de commander la production de plusieurs astronefs [[predefinedshipdesign SD_SCOUT]], ou d'une structure [[buildingtype BLD_MILITARY_COMMAND]]. Une fois tous les points de production assignés, la Fenêtre Production peut être fermée en cliquant à nouveau sur l'icône de roue dentée ou bien via la touche ESC.
 
 3. La Recherche sur une planète natale n'est pas lancée tant qu'aucune priorité de Recherche n'a été spécifiée. Un clic sur la fiole bleue dans la barre d'icônes ouvrira la Fenêtre Recherche contenant l'arbre des technologies. Voir également l'article [[encyclopedia RESEARCH_TECH_GUIDE_TITLE]]. Double-cliquer sur des technologies accessibles les ajoutera à la file d'attente de Recherche, utilisant ainsi les points de recherche (PR) disponibles. Un premier choix souvent judicieux est de rechercher une technologie fournissant divers bonus à la planète natale, telles [[tech GRO_PLANET_ECOL]] ou [[tech PRO_ROBOTIC_PROD]].
 
@@ -8538,7 +8538,7 @@ CONDITION_PTYPE_W_GG
 Géante Gazeuse avec Planète de type
 
 CONDITION_PTYPE_W_AST
-Astéroides avec Planète de type
+Astéroïdes avec Planète de type
 
 CONDITION_ANY
 Tout
@@ -10010,6 +10010,9 @@ Interne
 DESIGNER_SLOT_CORE
 Noyau
 
+DESIGNER_SLOT_COUNT
+%2% : %1%
+
 DESIGNER_STAT_ATTACK
 Attaque
 
@@ -10899,7 +10902,7 @@ SITREP_FLEET_BLOCKADED_NO_EMPIRE_LABEL
 Flotte soumise à un blocus
 
 SITREP_POP_THRESHOLD
-Sur %planet% : la colonie a atteint la taille et la [[metertype METER_HAPPINESS]] prérequise pour entreprendre la colonisation d'autres planètes. L'[[metertype METER_INDUSTRY]] et la [[metertype METER_RESEARCH]] peuvent commencer à croître.
+Sur %planet% : la colonie a atteint la taille et la [[metertype METER_HAPPINESS]] requise pour entreprendre la colonisation d'autres planètes. L'[[metertype METER_INDUSTRY]] et la [[metertype METER_RESEARCH]] peuvent commencer à croître.
 
 SITREP_POP_THRESHOLD_LABEL
 Seuil de Colonisation
@@ -11082,7 +11085,7 @@ EFFECT_ART_PLANET
 La planète %planet% a été transformée en planète artificielle.
 
 EFFECT_ART_PLANET_LABEL
-Trou Noir
+Planète Artificielle
 
 INTERSPECIES_ACADEMY_LABEL
 Académie InterDesign d'Espèce
@@ -11208,7 +11211,7 @@ EFFECT_PLANET_DRIVE_LABEL
 Réussite Navigation Planétaire
 
 SITREP_PLANET_DRIVE_FAILURE
-Dans %system% : en raison de l'absence d'un [[buildingtype SPY_LIGHTHOUSE]] à proximité, le [[buildingtype BLD_PLANET_DRIVE]] de la planète %planet% a été l'objet d'un disfonctionnement fatal lors de la phase d'arrivée, causant la destruction de la planète entière!
+Dans %system% : en raison de l'absence d'un [[buildingtype SPY_LIGHTHOUSE]] à proximité, le [[buildingtype BLD_PLANET_DRIVE]] de la planète %planet% a été l'objet d'un dysfonctionnement fatal lors de la phase d'arrivée, causant la destruction de la planète entière!
 
 SITREP_PLANET_DRIVE_FAILURE_LABEL
 Échec Navigation Planétaire
@@ -11220,7 +11223,7 @@ EFFECT_PSY_DOM_GAINED
 L'équipage de %ship% est désormais sous notre contrôle psychique !
 
 EFFECT_PSY_DOM_LABEL
-Contrôle psychique
+Domination Psychique
 
 IMPERIAL_GARRISON_ACTIVATED
 Garnison impériale : %empire% a colonisé la planète %planet% dans %system%.
@@ -11410,7 +11413,7 @@ BEGINNER_HINT_07
 7: Certaines structures, tel que le [[buildingtype BLD_INDUSTRY_CENTER]], engendreront un effet sur chaque planète lui étant reliée par ligne d'[[metertype METER_SUPPLY]]. D'autres structures, comme le [[buildingtype BLD_GAS_GIANT_GEN]], affectent seulement le système dans lequel elles sont construites. Consultez la section [[encyclopedia ENC_BUILDING_TYPE]] de l'Encyclopédie pour découvrir les fonctions des différentes structures.
 
 BEGINNER_HINT_08
-8: Un astronef [[predefinedshipdesign SD_OUTPOST_SHIP]] peut établir un [[encyclopedia OUTPOSTS_TITLE]] sur toute planète ou astéroide visible n'appartenant à aucun empire et atteignable par l'astronef, excepté si des astronefs hostiles se trouvent dans le même système.
+8: Un astronef [[predefinedshipdesign SD_OUTPOST_SHIP]] peut établir un [[encyclopedia OUTPOSTS_TITLE]] sur toute planète ou astéroïde visible n'appartenant à aucun empire et atteignable par l'astronef, excepté si des astronefs hostiles se trouvent dans le même système.
 
 BEGINNER_HINT_09
 9: Un astronef [[predefinedshipdesign SD_COLONY_SHIP]] nécessite un délai de construction plus important qu'un astronef [[predefinedshipdesign SD_OUTPOST_SHIP]], mais ils rendent possible l'établissement de colonies sur des planètes au-delà de votre portée d'[[metertype METER_SUPPLY]].
@@ -11428,7 +11431,7 @@ BEGINNER_HINT_13
 13: Contrairement à la plupart des espèces, l'espèce [[species SP_EXOBOT]] est capable de coloniser les Ceintures d'Astéroïdes. Si de nombreuses Ceintures d'Astéroïdes se trouvent à proximité des planètes de votre empire, il serait judicieux de rechercher comment produire ces Exobots!
 
 BEGINNER_HINT_14
-14: Recherchez les technologies améliorant l'[[metertype METER_SUPPLY]], telle la [[tech CON_ORBITAL_CON]], afin d'accroître la distance que vos lignes d'approvisonnement peuvent atteindre à partir de vos systèmes.
+14: Recherchez les technologies améliorant l'[[metertype METER_SUPPLY]], telle la [[tech CON_ORBITAL_CON]], afin d'accroître la distance que vos lignes d'approvisionnement peuvent atteindre à partir de vos systèmes.
 
 BEGINNER_HINT_15
 15: La plupart des espèces se retrouvent avec un indicateur [[metertype METER_HAPPINESS]] de 0 lorsque leur planète est capturée, puis ce dernier augmente normalement de 1 à chaque tour. Faites cependant attention aux espèces [[encyclopedia XENOPHOBIC_SPECIES_TITLE]]s! Elles n'apprécient guère la proximité d'autres espèces et cela aura un effet négatif sur la Stabilité ainsi que d'autres indicateurs, à la fois pour l'espèce xénophobe et les autres espèces à proximité.
@@ -11642,7 +11645,7 @@ Préfèrent les Planètes [[PT_TOXIC]]s.
 
 SP_CHATO_DESC
 '''Description:
-Les Chato'matou'Gormoshk sont en réalité deux espèces reliées, bien qu'on ne puisse pas affirmer si la connexion entre les deux espèces relève de la symbiose ou du parasitisme. Les Chato'matou sont l'espèce maître, des formes de vie cristalline d'environ 30 centimètres de hauteur et 10 de large. Leur spectre de couleur varie d'un bleu lumineux à un rouge très sombre. Ils obtiennent leur énergie vitale de leur étoile ou bien, dans des cas exceptionnels, des Gormoshk auxquels ils sont reliés. Les Gormosh sont des animaux prédateurs vivant à l'origine dans des cavernes souterraines. Leur corps sont plats et arrondis, et reposent sur cinq pattes de type insectoïde. Les Chato'matou se fixent sur la partie plate supérieure du corps des Gormoshk, directement au-dessus du cerveau. À l'aide d'une excroissance cristalline, ils peuvent ainsi contrôler complètement le Gormoshk hôte.
+Les Chato'matou'Gormoshk sont en réalité deux espèces reliées, bien qu'on ne puisse pas affirmer si la connexion entre les deux espèces relève de la symbiose ou du parasitisme. Les Chato'matou sont l'espèce maître, des formes de vie cristalline d'environ 30 centimètres de hauteur et 10 de large. Leur spectre de couleur varie d'un bleu lumineux à un rouge très sombre. Ils obtiennent leur énergie vitale de leur étoile ou bien, dans des cas exceptionnels, des Gormoshk auxquels ils sont reliés. Les Gormoshk sont des animaux prédateurs vivant à l'origine dans des cavernes souterraines. Leur corps sont plats et arrondis, et reposent sur cinq pattes de type insectoïde. Les Chato'matou se fixent sur la partie plate supérieure du corps des Gormoshk, directement au-dessus du cerveau. À l'aide d'une excroissance cristalline, ils peuvent ainsi contrôler complètement le Gormoshk hôte.
 
 Structure sociale:
 Dans la société Chato'matou, l'âge est le paramètre primordial, étant donné leur quasi-immortalité. Chaque commandement des anciens est respecté à la lettre et désobéir à un ancien est le plus grand des crimes au sein de la société Chato'matou. Ces organismes ont développé un système rendant possible la transmission instantanée de signaux à travers une colonie entière, leur permettant ainsi de communiquer entre eux à une vitesse proche de celle de la lumière. Cela améliore grandement les capacités mentales de l'espèce, puisque toutes nouvelles idées et théories peuvent être propagées instantanément à toute la colonie. Les Gormoshk sont considérés comme des montures de choix et sont la plupart du temps bien traités, mais restent toutefois de simples animaux pour leurs maîtres.
@@ -11663,7 +11666,7 @@ La Politique [[policy PLC_RACIAL_PURITY]] est disponible par défaut pour les em
 
 SP_TRITH_DESC
 '''Description:
-Les Trith sont un mélange de matière et d'énergie psychique. Leur physionomie est vaguement humanoïde. Tous les Trith sont télépathes, ceci expliquant la raison de leur colère: alors que les Thrith peuvent apprendre à contenir leurs propres pensées, il leur est impossible de réprimer celles des autres. Si pour un Trith adulte, cela est déjà très irritant, l'issue peut s'avérer fatal pour un jeune Trith. En effet, les Thrith développant ce pouvoir avant leur adolescence ne sont parfois pas préparés à endurer les pensées combinées de toutes les espèces intelligentes à travers l'Univers. Cette concentration subite d'influx spirituel peut les mener à la folie ou, dans le pire des cas, à la mort.
+Les Trith sont un mélange de matière et d'énergie psychique. Leur physionomie est vaguement humanoïde. Tous les Trith sont télépathes, ceci expliquant la raison de leur colère: alors que les Trith peuvent apprendre à contenir leurs propres pensées, il leur est impossible de réprimer celles des autres. Si pour un Trith adulte, cela est déjà très irritant, l'issue peut s'avérer fatal pour un jeune Trith. En effet, les Trith développant ce pouvoir avant leur adolescence ne sont parfois pas préparés à endurer les pensées combinées de toutes les espèces intelligentes à travers l'Univers. Cette concentration subite d'influx spirituel peut les mener à la folie ou, dans le pire des cas, à la mort.
 
 Structure sociale:
 La société Trith est une théocratie dominée par les prêtres de Quaran-Dor (le Dieu de l'Esprit). Ils ont prêté le serment solennel de réduire au silence toutes les autres espèces pensantes, afin d'atténuer le fracas spirituel incessant qui parcourt l'Univers. Les seules espèces dont les Trith peuvent s'accommoder sont les espèces de type [[LOW_BRAINPOWER]] telles les espèces [[SP_EXOBOT]] ou [[SP_ANCIENT_GUARDIANS]].
@@ -11733,7 +11736,7 @@ Préfèrent les Planètes [[PT_TERRAN]]s.
 
 SP_EAXAW_DESC
 '''Description:
-Les Eaxaw ont 3 formes différentes. La première est la forme larvaire lors de la naissance, suit celle du jeune mâle et enfin celle de la femelle adulte. Ces 3 formes sont totalement aveugles et utilisent le toucher, l'odorat et l'ouïe, ainsi qu'un sens détectant les courants électriques, pour appréhender leur environnement. La femelle est un ver à segments d'environ 8 mètres de long. À l'avant se situe un orifice à 3 becs leur servant à creuser et à étendre un réseau complexe de tunnels. Le système neuronal de la femelle s'étend tout le long du corps, sous forme de chaines neuronales reliées par des nœuds. Tout le reste du corps se compose de muscles, dont le support est une solide carapace externe segmentée. Un petit espace se trouve entre chaque segment externe (à la manière des écailles), dans lequel les larves sont élevées et grandissent. Les formes mâles des Eaxaw sont plus petites, faibles, et bien moins intelligentes. Au bout de leur queue se situe une griffe préhensile à l'anatomie complexe, présente seulement sur certaines variétés spécialisées.
+Les Eaxaw ont 3 formes différentes. La première est la forme larvaire lors de la naissance, suit celle du jeune mâle et enfin celle de la femelle adulte. Ces 3 formes sont totalement aveugles et utilisent le toucher, l'odorat et l'ouïe, ainsi qu'un sens détectant les courants électriques, pour appréhender leur environnement. La femelle est un ver à segments d'environ 8 mètres de long. À l'avant se situe un orifice à 3 becs leur servant à creuser et à étendre un réseau complexe de tunnels. Le système neuronal de la femelle s'étend tout le long du corps, sous forme de chaînes neuronales reliées par des nœuds. Tout le reste du corps se compose de muscles, dont le support est une solide carapace externe segmentée. Un petit espace se trouve entre chaque segment externe (à la manière des écailles), dans lequel les larves sont élevées et grandissent. Les formes mâles des Eaxaw sont plus petites, faibles, et bien moins intelligentes. Au bout de leur queue se situe une griffe préhensile à l'anatomie complexe, présente seulement sur certaines variétés spécialisées.
 
 Structure sociale:
 Les Eaxaw sont organisés en groupes matriarcaux de reproduction. Une femelle domine un "harem" d'environ 200 mâles, lesquels la protègent, la nourrissent et servent de reproducteurs. Tout nouveau mâle que la femelle met au monde est ajouté au harem, mais sert généralement de monnaie d'échange avec les autres femelles. Cela assure la diversité génétique et favorise une large variété de mâles spécialisés pour certaines tâches. Les femelles du plus haut rang (celles dominant les harems les plus grands et les plus diversifiés) forment la Grande Chambre Matriarcal, laquelle édicte la marche à suivre pour les Eaxaw.
@@ -11772,7 +11775,7 @@ Préfèrent les Planètes [[PT_OCEAN]]s.
 
 SP_LAENFA_DESC
 '''Description:
-Les Laenfa sont de longs organismes végétaux semblables à des vignes, capables de se combiner ou de se dissocier à volonté en vignes de tailles différentes. Chaque feuille a sa propre conscience, et en étant séparée des autres feuilles, détient le contrôle sur la petite longueur de vigne à laquelle elle est rattachée. Les Laenfa sont doués d'une grande mobilité sous-marine ainsi que d'une mobilité terrestre raisonnable, du fait de leur capacité à nager et à se faufiler comme un serpent. La communication téléphatique des Laenfa, renforcée par leur physiologie commune, leur permet de synchroniser le mouvement global de la vigne, pour des déplacements toujours plus optimaux.
+Les Laenfa sont de longs organismes végétaux semblables à des vignes, capables de se combiner ou de se dissocier à volonté en vignes de tailles différentes. Chaque feuille a sa propre conscience, et en étant séparée des autres feuilles, détient le contrôle sur la petite longueur de vigne à laquelle elle est rattachée. Les Laenfa sont doués d'une grande mobilité sous-marine ainsi que d'une mobilité terrestre raisonnable, du fait de leur capacité à nager et à se faufiler comme un serpent. La communication télépathique des Laenfa, renforcée par leur physiologie commune, leur permet de synchroniser le mouvement global de la vigne, pour des déplacements toujours plus optimaux.
 
 Structure sociale:
 Les Laenfa jouissent d'une culture unifiée due à la télépathie, mais comme leur capacité télépathique s'affaiblit avec la distance, le tronc central de la vigne est en charge des décisions importantes. Cette vigne centrale gère seule les arbitrages, mais prend en compte les voix des Laenfa qu'elle est en mesure de détecter. Les Laenfa évoluent donc à la manière d'un super-organisme, chaque individu œuvrant pour le collectif, dont le but est d'acquérir le savoir des autres espèces et de protéger le leur.
@@ -11914,7 +11917,7 @@ SP_CYNOS_GAMEPLAY_DESC
 
 SP_CYNOS_DESC
 '''Description:
-Les Cynos sont les constituants d'une plante mère semblable à une agave de 90 mètres de haut. Ses énormes feuilles arborent une couleur bleu marine brillante, rayonnant le long d'un bulbe central formant le cœur de la plante. Le sytème racinaire étendu mais peu profond, développe des bourgeons qui grandissent à côté de la plante principale. Une seule de ces plantes peut vivre près de 5000 ans. De nombreuses "chambres d'élevage" se trouvent à l'intérieur des feuilles, dans lesquelles les Cynos "naissent" et se régénèrent.
+Les Cynos sont les constituants d'une plante mère semblable à une agave de 90 mètres de haut. Ses énormes feuilles arborent une couleur bleu marine brillante, rayonnant le long d'un bulbe central formant le cœur de la plante. Le système racinaire étendu mais peu profond, développe des bourgeons qui grandissent à côté de la plante principale. Une seule de ces plantes peut vivre près de 5000 ans. De nombreuses "chambres d'élevage" se trouvent à l'intérieur des feuilles, dans lesquelles les Cynos "naissent" et se régénèrent.
 
 Un Cyno naît comme un petit bulbe à l'intérieur d'une chambre d'élevage, atteint sa taille adulte en quelques jours, puis se détache. Il mesure alors 3.5 mètres de long, et prend sa forme définitive rectangulaire, légèrement arrondie, avec une sorte de vigne effilée à chaque coin. Ces membres sont utilisés pour la locomotion, l'alimentation tout comme le combat. Un Cyno est capable d'évoluer indépendamment durant environ 30 heures, avant de devoir se nourrir auprès de la plante-mère qui l'a vu naître. Les substituts artificiels à la nourriture de la plante-mère sont possibles, mais entraîne l'infertilité d'un Cyno. Par conséquent, tout Cyno quittant sa planète natale devient stérile.
 
@@ -12022,7 +12025,7 @@ Planète Natale:
 Un environnement marécageux à forte gravité et atmosphère dense.
 
 Raison de la sédentarité:
-Les Fifty-Seven sont en contact constant avec tous les autres individus de l'espèce, prenant ainsi part à un "chant" fractal complexe, qui semble être un moyen de tester des hypothèses mathématiques sophistiquées ou bien une sorte d'expression artistique et sociale. Quitter ce chant fractal semble apparamment très peu avantageux.
+Les Fifty-Seven sont en contact constant avec tous les autres individus de l'espèce, prenant ainsi part à un "chant" fractal complexe, qui semble être un moyen de tester des hypothèses mathématiques sophistiquées ou bien une sorte d'expression artistique et sociale. Quitter ce chant fractal semble apparemment très peu avantageux.
 '''
 
 SP_SETINON  # translated
@@ -12174,7 +12177,7 @@ SP_NYMNMN_DESC
 '''Monde Natal:
 L'environnement désertique ancestral de leur monde présente une combinaison très rare de cycles récurrents de tempêtes fractales dans la haute ionosphère, combinés à des décharges électrostatiques continuelles causées par des effets de marée solaires provenant du système stellaire voisin, qui ont permis les tout premiers développements de ces ondes électromagnétiques autoréplicantes. Ces ondes sont comparables aux anciens précurseurs sous forme d'organismes unicellulaires, et ont continué à évoluer en des ondes spectrales de plus en plus complexes à travers les âges. Comme les Nymnmn existent seulement dans une bande spectrale très fine, il n'y jamais vraiment eu de place pour la biodiversité – chaque étape de développement plus avancée a totalement supprimé ses prédécesseurs afin d'être capable d'exister comme un tout homogène.
 
-Leur environnement natal étant quasiment impossible à reproduire ailleurs, les Nymnmn ne peuvent le quitter. À moins que leur monde entier ne soit déplacé, et que toutes les précautions soient prises pour ne pas interrompre les effets de marée électrostatiques provenant du sytème stellaire voisin.
+Leur environnement natal étant quasiment impossible à reproduire ailleurs, les Nymnmn ne peuvent le quitter. À moins que leur monde entier ne soit déplacé, et que toutes les précautions soient prises pour ne pas interrompre les effets de marée électrostatiques provenant du système stellaire voisin.
 
 Description:
 Un unique Nymnmnych est difficile à appréhender. Ils se fondent en une cascade cacophonique de décharges lumineuses électromagnétiques perpétuelles, de laquelle un observateur externe ne peut discerner qu'une légère vibration bleuâtre. Se déplaçant à la vitesse de la lumière, mais pourtant rivé au sol, chaque individu parcourt la surface entière de la planète plusieurs fois par seconde. Lorsqu'ils se rencontrent, ils entrent brièvement en résonance (dans la partie basse de la fréquence terahertz). Sans forme corporelle, ils impriment leurs mémoires dans la portion ferromagnétique de la croûte planétaire. Toute excavation ou activités mécaniques altèreraient ou même détruiraient leur mémoire collective, ce qui les empêche de développer une industrie.
@@ -12201,7 +12204,7 @@ Monde Natal:
 Le monde des Trenchers est une planète stérile et totalement plate, à l'exception des tranchées complexes creusées par ses habitants, ainsi qu'une chaîne de collines artificielles formées par les énormes quantités de terre extraites par les Trenchers. Leur monde est presque totalement dépourvu de vie végétale, exceptée une mousse endémique aux couleurs irisées, recouvrant les parois des tranchées.
 
 Société:
-Très peu de données sont disponibles concernant la structure sociale des Trenchers. Rien ne semble les intéresser, hormis creuser des tranchées et construire de nouveaux ouvriers. D'étranges rumeurs et informations mentionnent que les Trenchers peuvent se rassembler pour tournoyer tous ensemble sur leurs roues, dans ce qui s'apparente à une sorte de danse rituelle collective. Cependant, personne n'a été en mesure de prouver l'existence de ce comportement. La plupart des experts ont donc rejeté ces rapports résultant probablement des effets secondaires indésirables dûs à la consommation de la plante locale.
+Très peu de données sont disponibles concernant la structure sociale des Trenchers. Rien ne semble les intéresser, hormis creuser des tranchées et construire de nouveaux ouvriers. D'étranges rumeurs et informations mentionnent que les Trenchers peuvent se rassembler pour tournoyer tous ensemble sur leurs roues, dans ce qui s'apparente à une sorte de danse rituelle collective. Cependant, personne n'a été en mesure de prouver l'existence de ce comportement. La plupart des experts ont donc rejeté ces rapports résultant probablement des effets secondaires indésirables dus à la consommation de la plante locale.
 
 <img src="species/trenchers.png"></img>
 '''
@@ -12251,7 +12254,7 @@ Préfèrent les Planètes [[PT_TERRAN]]s.
 '''
 
 SP_SILEXIAN_DESC
-'''Les Silexians sont des robots de maintenance écologique. Ils conçoivent leur existence comme un moyen de développer la magnificience biologique et l'équilibre environnemental dans toute la galaxie.
+'''Les Silexians sont des robots de maintenance écologique. Ils conçoivent leur existence comme un moyen de développer la magnificence biologique et l'équilibre environnemental dans toute la galaxie.
 
 Description:
 Comme chaque type de Silexian est dédié à une tâche spécifique, leur apparence peut varier. Cependant, la majorité des Silexians partage plusieurs traits communs: ce sont principalement des organismes robotiques artificiels composés de métal. Ils utilisent une antenne radio à ondes courtes pour communiquer, des capteurs sensitifs avancés ainsi que des détecteurs photoniques à large fréquence.
@@ -12324,7 +12327,7 @@ SP_HIDDENGARDENER  # translated
 Hidden Gardener
 
 SP_HIDDENGARDENER_GAMEPLAY_DESC
-'''Réseau fongique sensible, implantion et prédation souterraines.
+'''Réseau fongique sensible, implantation et prédation souterraines.
 Préfèrent les Planètes [[PT_TERRAN]]s.
 [[encyclopedia ORGANIC_SPECIES_TITLE]]
 '''
@@ -12355,7 +12358,7 @@ Les Abaddoni ont une forme ovoïde d'environ 80cm de diamètre, arborent une pro
 À l'extrémité de chacune de leurs 6 pattes semblables à celles de crustacés, se trouve une sorte de sac gonflable qui leur permet de s'accrocher par effet de ventouse à n'importe quelle surface, quelle que soit son inclinaison. Comme les Abaddoni se développent en milieu souterrain, ils ne possèdent pas d'organe de vision, se référant ainsi principalement à leur odorat, et dans une moindre proportion, à l'ouïe et au toucher pour se déplacer.
 
 Structure sociale:
-L'espèce entière des Abaddonni vit sous le joug d'une intelligence artificielle sentiente appelée Mère. Cette IA fut créée par les Abaddoni comme une assistante gouvernementale, mais elle prit lentement le dessus sur ses créateurs. À présent, chaque nouveau-né Abaddoni se voit implanter un transmetteur dans le cerveau, pour que Mère puisse connaître les pensées de chacun de ses sujets et pouvoir contrôler leurs fonctions vitales au besoin. Il n'y aucun semblant de structure sociale chez les Abaddoni: ils sont tous semblables, c'est-à-dire esclaves.
+L'espèce entière des Abaddoni vit sous le joug d'une intelligence artificielle sentiente appelée Mère. Cette IA fut créée par les Abaddoni comme une assistante gouvernementale, mais elle prit lentement le dessus sur ses créateurs. À présent, chaque nouveau-né Abaddoni se voit implanter un transmetteur dans le cerveau, pour que Mère puisse connaître les pensées de chacun de ses sujets et pouvoir contrôler leurs fonctions vitales au besoin. Il n'y aucun semblant de structure sociale chez les Abaddoni: ils sont tous semblables, c'est-à-dire esclaves.
 <img src="species/abaddoni.png"></img>
 '''
 
@@ -12516,7 +12519,7 @@ Les Kilandow disposent de quatre membres dotés chacun à l'extrémité de plusi
 Les Kilandow sont très patients et sont friands d'expériences chimiques et physiques. Compte tenu de leur très longue durée de vie, ils ne rencontrent  aucun problème à mener des expériences sur plusieurs centaines d'années. L'exploitation minière est leur autre activité favorite, en particulier sur les Astéroïdes, où ils peuvent combiner la recherche, la chasse aux trésors et l'approvisionnement en nourriture.
 
 Structure sociale:
-D'après les documents découverts dans les Ruines Ancestrales, les Kilandow étaient organisés en démocratie et très respecteux des lois, mais s'avéraient davantage préocuppés par leurs expériences plutôt que par le développement de leur société.
+D'après les documents découverts dans les Ruines Ancestrales, les Kilandow étaient organisés en démocratie et très respectueux des lois, mais s'avéraient davantage préoccupés par leurs expériences plutôt que par le développement de leur société.
 
 Raison de l'extinction:
 La disparition des Kilandow semble résulter de leur nature très paisible ainsi que de leur très faible taux de reproduction.
@@ -12536,7 +12539,7 @@ SP_MISIORLA_DESC
 Un Misiorla est un mollusque doté de quatre tentacules flexibles et de deux paires de quatre yeux. Parfaitement adaptés à leur environnement natal, les Misiorla étaient capables de se mouvoir dans des mers de fluides acides et de flotter au sein d'épais nuages de brume. Ils étaient cependant considérés comme une espèce aux capacités très limitées, à peine digne de l'attention que leur portait une civilisation amie, du fait de leur absence totale de talent, que ce soit en matière de recherche ou d'industrie. Cet état de fait changea diamétralement lorsque qu'un Misiorla fut placé pour la première fois aux commandes d'un astronef. La nouvelle se répandit comme une traînée de poudre à travers toutes la galaxie: les Misiorla s'avéraient être les meilleurs pilotes de combat de l'univers. Les premiers mercenaires Misiorla furent recrutés pour piloter des chasseurs, les suivants se virent confier les commandes de croiseurs, mais leur potentiel réel se révéla entièrement lorsqu'un vaisseau amiral à la technologie dépassée, mais dirigé par un Misiorla, anéantit à lui seul toute la flotte d'un empire ennemi à la puissance pourtant bien supérieure.
 
 Structure sociale:
-Les Misiorla vouent leur existence au pilotage d'astronef. Piloter est leur métier, leur sport, leur activité favorite. Leur société devient alors totalement dépendante des autres espèces, car ils sont incapables de s'organiser dès qu'il sagit d'une autre activité. Un Misiorla peut être recruté par quiconque offrant quelque chose à piloter ainsi que le carburant nécessaire.
+Les Misiorla vouent leur existence au pilotage d'astronef. Piloter est leur métier, leur sport, leur activité favorite. Leur société devient alors totalement dépendante des autres espèces, car ils sont incapables de s'organiser dès qu'il s'agit d'une autre activité. Un Misiorla peut être recruté par quiconque offrant quelque chose à piloter ainsi que le carburant nécessaire.
 
 Raison de l'extinction:
 Dans une période trouble et peu référencée de l'Histoire, les Ultimes, une des civilisations de Précurseurs, décidèrent que les Misiorla pouvaient être une menace pour l'accomplissement du But Ultime.
@@ -12671,7 +12674,7 @@ GAIA_SPECIAL_DESC
 • [[SZ_HUGE]] (+15)
 et augmente la [[metertype METER_TARGET_HAPPINESS]] de 5.
 
-Cette planète s'est muée en organisme vivant, ce qui la rend capable de se modifier et de s'adapter afin de satisfaire les besoins de sa Population. Si l'[[encyclopedia ENVIRONMENT_TITLE]] devient parfait pour l'espèce, un bonus susbstantiel de Population sera acquis. Dans le cas contraire, la planète se terraformera lentement par paliers pour finalement atteindre une Habitabilité [[PE_GOOD]] pour l'espèce (NB: Les [[species SP_EXOBOT]]s ne s'adaptant parfaitement à aucun Environnement, une planète terraformée pour cette espèce ne pourra dépasser le stade [[PE_ADEQUATE]]).'''
+Cette planète s'est muée en organisme vivant, ce qui la rend capable de se modifier et de s'adapter afin de satisfaire les besoins de sa Population. Si l'[[encyclopedia ENVIRONMENT_TITLE]] devient parfait pour l'espèce, un bonus substantiel de Population sera acquis. Dans le cas contraire, la planète se terraformera lentement par paliers pour finalement atteindre une Habitabilité [[PE_GOOD]] pour l'espèce (NB: Les [[species SP_EXOBOT]]s ne s'adaptant parfaitement à aucun Environnement, une planète terraformée pour cette espèce ne pourra dépasser le stade [[PE_ADEQUATE]]).'''
 
 WORLDTREE_SPECIAL
 Arbre Planétaire
@@ -12834,7 +12837,7 @@ Enduit Astéroïdal
 ASTEROID_COATING_SPECIAL_DESC
 '''Un avant-poste ou une colonie sur ces astéroïdes fournira un bonus de [[metertype METER_STRUCTURE]] de +10% à tous les astronefs équipés de <encyclopedia HULL_LINE_ASTEROIDS>Coques Astéroïdales</encyclopedia> dans l'empire.
 
-Ces astéroïdes sont infestés par des vers transdimensionnels creusant des galeries à travers la roche, excrétant sur leur passage une substance visqueuse qui semble se propager automatiquement à toute la surface de l'astéroide infecté, l'empêchant ainsi de se désagréger.
+Ces astéroïdes sont infestés par des vers transdimensionnels creusant des galeries à travers la roche, excrétant sur leur passage une substance visqueuse qui semble se propager automatiquement à toute la surface de l'astéroïde infecté, l'empêchant ainsi de se désagréger.
 Appliquée aux astronefs équipés de coques astéroïdales, cette étrange substance augmente naturellement leur résistance. Bien que la durée de protection soit assez courte, ces vers viennent inspecter fréquemment les astronefs infectés, renouvelant ainsi la couche d'enduit protecteur, puis retournent dans leur habitat. Dans l'impossibilité de capturer un spécimen vivant, les scientifiques ont pour théorie que leurs déplacements seraient liés d'une manière ou d'une autre aux communications que nous émettons.'''
 
 ASTEROID_COATING_OWNED_SPECIAL
@@ -13326,7 +13329,7 @@ FOCUS_INDUSTRY
 Industrie
 
 FOCUS_INDUSTRY_DESC
-Genère plus de capacité industrielle
+Génère plus de capacité industrielle
 
 # Focus types
 FOCUS_STOCKPILE
@@ -13340,14 +13343,14 @@ FOCUS_RESEARCH
 Recherche
 
 FOCUS_RESEARCH_DESC
-Genère plus de capacité de recherche
+Génère plus de capacité de recherche
 
 # Focus types
 FOCUS_INFLUENCE  # translated
 Influence
 
 FOCUS_INFLUENCE_DESC
-Genère plus d'influence
+Génère plus d'influence
 
 # Focus types
 FOCUS_LOGISTICS
@@ -13393,7 +13396,7 @@ Déplace la planète vers le système adjacent doté d'une Balise planétaire, a
 
 # Focus types
 FOCUS_DISTORTION
-Distortion Spatiale
+Distorsion Spatiale
 
 FOCUS_DISTORTION_DESC
 Repousse les astronefs ennemis en route vers ce système le long de la Voie spatiale par laquelle ils arrivent
@@ -15967,7 +15970,7 @@ ASTEROID_HULL_TECHS
 Classe Astéroïde
 
 ASTEROID_HULL_TECHS_DESC
-Technologies relatives à la classe Asteroïde des coques d'astronef.
+Technologies relatives à la classe Astéroïde des coques d'astronef.
 
 ENERGY_HULL_TECHS
 Classe Énergie
@@ -16206,7 +16209,7 @@ LRN_COLLAPSER
 Inversion de Trou Noir
 
 LRN_COLLAPSER_DESC
-Le point culminant de la distortion spatiale et de la manipulation stellaire permet d'inverser la singularité d'un [[STAR_BLACK]], provoquant une perturbation de l'espace-temps à l'échelle interstellaire. Cette perturbation est cependant très instable, et s'effondre rapidement sur elle-même, attirant toutes les flottes, planètes, et systèmes entiers se trouvant à proximité, et détruisant tout ce qui tombe en son centre.
+Le point culminant de la distorsion spatiale et de la manipulation stellaire permet d'inverser la singularité d'un [[STAR_BLACK]], provoquant une perturbation de l'espace-temps à l'échelle interstellaire. Cette perturbation est cependant très instable, et s'effondre rapidement sur elle-même, attirant toutes les flottes, planètes, et systèmes entiers se trouvant à proximité, et détruisant tout ce qui tombe en son centre.
 
 LRN_TRANSCEND
 Singularité Transcendantale
@@ -16279,7 +16282,7 @@ GRO_NANOTECH_MED
 Médecine Nanotechnique
 
 GRO_NANOTECH_MED_DESC
-'''Les agents infectieux, notamment les procaryotes, sont vulnérables aux perturbations internes de leur matériel génétique - ce qui est le cas lors d'une infection virale, si l'on parvient à pénétrer la membrane cellulaire ou la protéïne de revêtement. En produisant des nanorobots capables d'identifier et de pénétrer de tels agents pathogènes, il deviendrait alors possible de détruire totalement ces derniers en démantelant leur matériel génétique.
+'''Les agents infectieux, notamment les procaryotes, sont vulnérables aux perturbations internes de leur matériel génétique - ce qui est le cas lors d'une infection virale, si l'on parvient à pénétrer la membrane cellulaire ou la protéine de revêtement. En produisant des nanorobots capables d'identifier et de pénétrer de tels agents pathogènes, il deviendrait alors possible de détruire totalement ces derniers en démantelant leur matériel génétique.
 
 Tandis que la modification génétique peut réparer ou annuler les effets de mutations nuisibles ou indésirées, ou bien corriger des déséquilibres biochimiques, le traitement des traumatismes physiques majeurs et des défauts congénitaux non génétiques exige cependant des mesures correctives. Les nanotechnologies peuvent être utilisées pour accomplir ces tâches, avec deux avantages considérables: les corrections peuvent être effectuées sans chirurgie invasive, risques ou effets secondaires, et le temps de mise en place du traitement est grandement réduit, puisque les outils de correction demeurent en place et prêts à opérer.'''
 
@@ -16292,7 +16295,7 @@ GRO_XENO_HYBRIDS_DESC
 • Planète [[PE_POOR]]: ([[SZ_TINY]] +1) ([[SZ_SMALL]] +2) ([[SZ_MEDIUM]] +3) ([[SZ_LARGE]] +4) ([[SZ_HUGE]] +5)
 • Planète [[PE_HOSTILE]]: ([[SZ_TINY]] +2) ([[SZ_SMALL]] +4) ([[SZ_MEDIUM]] +6) ([[SZ_LARGE]] +8) ([[SZ_HUGE]] +10)
 
-La plupart du temps, la faune native d'une planète est beaucoup mieux adaptée à l'environnement d'une planète que tout colons qui tenteraient de la peupler. Pour une espèce exogène, l'hostilité d'un environnement regroupe de nombreuses causes, des cycles météorologiques en passant par la taille de la planète. Grâce à l'hybridation xénobiologique, il est possible de créer une espèce colonisatrice adaptée génétiquement car disposant des caractéritiques avantageuses de la faune native, rendant ainsi plus facile et efficace la colonisation d'une planète peu accueillante.
+La plupart du temps, la faune native d'une planète est beaucoup mieux adaptée à l'environnement d'une planète que tout colons qui tenteraient de la peupler. Pour une espèce exogène, l'hostilité d'un environnement regroupe de nombreuses causes, des cycles météorologiques en passant par la taille de la planète. Grâce à l'hybridation xénobiologique, il est possible de créer une espèce colonisatrice adaptée génétiquement car disposant des caractéristiques avantageuses de la faune native, rendant ainsi plus facile et efficace la colonisation d'une planète peu accueillante.
 
 En dépit de son niveau de compréhension, ou de l'amélioration de ses capacités d'adaptation, tout système biologique demeure limité par sa nature inhérente. Les structures et la physiologie de base ne peuvent être modifiées au delà des limites de la biologie propre à une planète donnée. Toutefois, grâce à la compréhension d'autres biologies, des systèmes différents peuvent fusionner pour former une biologie hybride entièrement nouvelle, possédant des caractéristiques et des aptitudes potentielles bien plus évoluées que chacune de ses composantes.'''
 
@@ -16391,7 +16394,7 @@ Cet effet requiert une [[metertype METER_HAPPINESS]] de [[value PRO_MICROGRAV_MA
 
 L'extraction de ressources minières sur des planétoïdes implique de nombreux challenges mais aussi de réelles opportunités en comparaison d'une exploitation planétaire classique. Ne disposant pas de la masse nécessaire pour la liquéfaction et la différenciation, les astéroïdes permettent un accès bien plus aisé à certains éléments lourds, tandis que l'absence de gravité rend l'extraction en vue d'une utilisation directe dans l'espace bien plus efficace. Par contre, la taille généralement limitée des astéroïdes requiert des infrastructures d'extraction auto-suffisantes et d'une grande mobilité. Par conséquent, les défis relatifs à un environnement en microgravité doivent être surmontés, nécessitant une refonte totale des méthodes traditionnelles.
 
-La microgravité en orbite basse offre également de nouveaux concepts de production industrielle, d'équipement et de techniques impossibles à la surface. Les objets massifs peuvent être manipulés à l'aide d'une installation minimale. Les liquides et les gaz évoluent librement, soumis seulement à la tension de surface, à moins qu'ils ne soient manipulés d'une aute manière. Au sein des usines, les équipements sont agencés en trois dimensions d'une manière optimale. Si bien exploitées, toutes ces conditions permettent une amélioration conséquente en matière d'efficacité et de production.'''
+La microgravité en orbite basse offre également de nouveaux concepts de production industrielle, d'équipement et de techniques impossibles à la surface. Les objets massifs peuvent être manipulés à l'aide d'une installation minimale. Les liquides et les gaz évoluent librement, soumis seulement à la tension de surface, à moins qu'ils ne soient manipulés d'une autre manière. Au sein des usines, les équipements sont agencés en trois dimensions d'une manière optimale. Si bien exploitées, toutes ces conditions permettent une amélioration conséquente en matière d'efficacité et de production.'''
 
 PRO_ROBOTIC_PROD
 Production Robotisée
@@ -16444,7 +16447,7 @@ Cet effet requiert une [[metertype METER_HAPPINESS]] de [[value PRO_ADAPTIVE_AUT
 
 En concevant des usines automatisées ne nécessitant aucune supervision directe, il devient alors possible d'accroître la production industrielle via un processus totalement autonome. Ces usines peuvent être construites et entretenues sur n'importe quelle planète, quel que soit son Focus, engendrant un bonus industriel dans tout l'empire.
 
-Alors que les équipements deviennent de plus en plus autonomes, ces derniers développent également la capacité de se répliquer et de se réparer sans aucune intervention externe, si ce n'est l'apport de matériaux bruts ainsi que le produit final, exigé ou suggeré, à concevoir. Lorsqu'un esprit artificiel est aux commandes, le système entier peut apprendre, planifier, réagir et s'adapter de manière autonome, sans l'intervention généralement lente et peu efficace des ouvriers traditionnels.'''
+Alors que les équipements deviennent de plus en plus autonomes, ces derniers développent également la capacité de se répliquer et de se réparer sans aucune intervention externe, si ce n'est l'apport de matériaux bruts ainsi que le produit final, exigé ou suggéré, à concevoir. Lorsqu'un esprit artificiel est aux commandes, le système entier peut apprendre, planifier, réagir et s'adapter de manière autonome, sans l'intervention généralement lente et peu efficace des ouvriers traditionnels.'''
 
 PRO_SENTIENT_AUTOMATION
 Automates Conscients
@@ -16470,7 +16473,7 @@ Génération de Singularité
 PRO_SINGULAR_GEN_DESC
 '''Exploiter l'énergie d'un [[STAR_BLACK]] est considérablement plus dangereux qu'exploiter l'énergie d'une étoile normale, mais présente des bénéfices potentiels bien plus significatifs. La construction d'un générateur conçu pour puiser l'énergie des collisions entre particules et antiparticules aux abords de l'horizon des événements et de la singularité, permet d'envisager de formidables débouchés pour l'industrie.
 
-Tandis que la matière plonge vers la singularité en raison de l'extrême courbure de l'espace-temps, ou champ gravitationnel, la matière forme un disque d'accrétion intensément dense et chaud. Les radiations de haute énergie émises par le disque peuvent être captées et exploitées afin de générer de l'énergie. L'horizon des événements et la singularité émettent également des radiations causées par l'anéantissement des paires particule-antiparticule se produisant dans cet environnement. Cette méthode de genération d'énergie est considérablement plus délicate et instable que celle utilisant le disque d'accrétion, mais peut engendrer un rendement encore plus important.'''
+Tandis que la matière plonge vers la singularité en raison de l'extrême courbure de l'espace-temps, ou champ gravitationnel, la matière forme un disque d'accrétion intensément dense et chaud. Les radiations de haute énergie émises par le disque peuvent être captées et exploitées afin de générer de l'énergie. L'horizon des événements et la singularité émettent également des radiations causées par l'anéantissement des paires particule-antiparticule se produisant dans cet environnement. Cette méthode de génération d'énergie est considérablement plus délicate et instable que celle utilisant le disque d'accrétion, mais peut engendrer un rendement encore plus important.'''
 
 PRO_ZERO_GEN
 Génération Zero-Point
@@ -16520,7 +16523,7 @@ CON_ASYMP_MATS
 Matériaux Asymptotiques
 
 CON_ASYMP_MATS_DESC
-Une fois certains seuils de performance dépassés, mesurer les propriétés physiques des matériaux à des fins comparatives n'a plus de sens, si ce n'est pour obtenir des échelles de grandeur ou logarithmiques. Tout comme la superconductivité en électronique, la résistance à la traction, la robustesse, la densité, l'élasticité, l'indice de réfraction ainsi que d'autres propriétés mécaniques des matériaux peuvent être contrôlés d'une manière efficace et illimitée. Une fois abrogées toutes les anciennes limitations, de nouveaux horizons s'ouvrent en matière de conception structurelle, et peuvent éventuellement atteindre ou surpasser ces nouvelles échelles de grandeur.
+Une fois certains seuils de performance dépassés, mesurer les propriétés physiques des matériaux à des fins comparatives n'a plus de sens, si ce n'est pour obtenir des échelles de grandeur ou logarithmiques. Tout comme la supraconductivité en électronique, la résistance à la traction, la robustesse, la densité, l'élasticité, l'indice de réfraction ainsi que d'autres propriétés mécaniques des matériaux peuvent être contrôlés d'une manière efficace et illimitée. Une fois abrogées toutes les anciennes limitations, de nouveaux horizons s'ouvrent en matière de conception structurelle, et peuvent éventuellement atteindre ou surpasser ces nouvelles échelles de grandeur.
 
 CON_FRC_ENRG_STRC
 Structures Synergiques
@@ -16540,7 +16543,7 @@ CON_CONTGRAV_ARCH_DESC
 
 L'installation d'un générateur de gravité nulle au cœur d'une planète rend possible le contrôle binaire "marche/arrêt" de la gravité planétaire, mais seulement sur une zone limitée. L'industrie planétaire profite alors des nombreux bénéfices de la faible gravité et de la gravité zéro (low-G et zero-G), mais sans ses inconvénients. Une gravité inversée peut être également générée, rendant les coûts des lancements spatiaux quasiment inexistants.
 
-Le contrôle total de l'orientation et de la puissance des forces gravitationnelles s'exerçant sur ou à l'intérieur d'une structure, permet l'émergence de designs jouissant simultanément de la liberté de l'impesanteur et de la nécessité de définir les directions haut et bas. La structure elle-même, et l'environnement qu'elle fournit, peut prendre n'importe quelle forme dans l'espace, s'étirant sur de grandes distances, formant une boucle sur elle-même, et effectuant des interconnections à volonté. Simultanément, les environnements internes à ces structures reproduisent les mêmes modifications et adaptations, et peuvent présenter quelques similitudes ou être entièrements différents d'une zone adjacente à une autre. Une telle souplesse rend possible de nouveaux designs innovants et fonctionnels pour la société, l'industrie et bien d'autres domaines.'''
+Le contrôle total de l'orientation et de la puissance des forces gravitationnelles s'exerçant sur ou à l'intérieur d'une structure, permet l'émergence de designs jouissant simultanément de la liberté de l'impesanteur et de la nécessité de définir les directions haut et bas. La structure elle-même, et l'environnement qu'elle fournit, peut prendre n'importe quelle forme dans l'espace, s'étirant sur de grandes distances, formant une boucle sur elle-même, et effectuant des interconnections à volonté. Simultanément, les environnements internes à ces structures reproduisent les mêmes modifications et adaptations, et peuvent présenter quelques similitudes ou être entièrement différents d'une zone adjacente à une autre. Une telle souplesse rend possible de nouveaux designs innovants et fonctionnels pour la société, l'industrie et bien d'autres domaines.'''
 
 CON_ART_HEAVENLY
 Astres Artificiels
@@ -16574,7 +16577,7 @@ Augmente également de 10 la [[metertype METER_TARGET_CONSTRUCTION]] des planèt
 
 Les facteurs principaux limitant la capacité de population d'une planète ne sont autres que les milieux environnementaux et l'espace disponible. En répartissant le développement des infrastructures de base sur de multiples dimensions, les limitations spatiales disparaissent, et dans des conditions environnementales idéales, le maximum de population d'une planète peut être considérablement accru.
 
-De tous les faits étranges de la physique, la possibilité de courber l'espace sur lui-même influence le plus directement et profondément le design et la forme des structures. Les applications sont illimitées, avec comme exemple pratique, la sortie d'une pièce rejoignant son entrée, où le plafond et le sol ne font qu'un, selon la dimension de référence. En outre, le concept d'aménagement urbain devient obsolète, un nombre arbitraire et conséquent d'invidividus pouvant occuper un volume minuscule, car évoluant en toute sécurité dans un plan adjacent de la réalité.'''
+De tous les faits étranges de la physique, la possibilité de courber l'espace sur lui-même influence le plus directement et profondément le design et la forme des structures. Les applications sont illimitées, avec comme exemple pratique, la sortie d'une pièce rejoignant son entrée, où le plafond et le sol ne font qu'un, selon la dimension de référence. En outre, le concept d'aménagement urbain devient obsolète, un nombre arbitraire et conséquent d'individus pouvant occuper un volume minuscule, car évoluant en toute sécurité dans un plan adjacent de la réalité.'''
 
 SHP_GAL_EXPLO
 Exploration Galactique
@@ -16636,7 +16639,7 @@ SHP_CONTGRAV_MAINT
 Maintenance Anti-Gravitationnelle
 
 SHP_CONTGRAV_MAINT_DESC
-Lorsque la masse d'un astronef dépasse un certain seuil, il devient nécessaire de prendre en compte le stress gravitationnel occasionné sur les points structurels vitaux de l'appareil. Ces points ne pourraient supporter la pression gravitationnelle et s'effondreraient sur eux-mêmes, détruisant ainsi le vaisseau. Cela nécessite donc une maintenance quasi-constante de ces secteurs, qui s'avèrent vitaux pour présever une intégrité structurale totale.
+Lorsque la masse d'un astronef dépasse un certain seuil, il devient nécessaire de prendre en compte le stress gravitationnel occasionné sur les points structurels vitaux de l'appareil. Ces points ne pourraient supporter la pression gravitationnelle et s'effondreraient sur eux-mêmes, détruisant ainsi le vaisseau. Cela nécessite donc une maintenance quasi-constante de ces secteurs, qui s'avèrent vitaux pour préserver une intégrité structurale totale.
 
 SHP_NANOROBO_MAINT
 Maintenance Nano-Robotisée
@@ -16665,7 +16668,7 @@ SHP_MIDCOMB_LOG
 Logistique de Combat
 
 SHP_MIDCOMB_LOG_DESC
-Lorsque les flottes interstellaires se trouvent dans un système connu et contrôlé, le transfert de personnel et de matériel est une tâche relativement aisée en l'absence d'astronefs ennemis. En combat cependant, bien que de telles manœuvres puissent avoir une valeur tactique indéniable, d'importantes difficultés demeurent quant à la la coordination logistique nécessaire en cas de modifications soudaines du scénario tactique global. L'utilisation d'une station unique et mobile de commandement permet de planifier et de mettre en œuvre des modèles d'organisation logistique, et ce, dans le chaos et la confusion des combats.
+Lorsque les flottes interstellaires se trouvent dans un système connu et contrôlé, le transfert de personnel et de matériel est une tâche relativement aisée en l'absence d'astronefs ennemis. En combat cependant, bien que de telles manœuvres puissent avoir une valeur tactique indéniable, d'importantes difficultés demeurent quant à la coordination logistique nécessaire en cas de modifications soudaines du scénario tactique global. L'utilisation d'une station unique et mobile de commandement permet de planifier et de mettre en œuvre des modèles d'organisation logistique, et ce, dans le chaos et la confusion des combats.
 
 SHP_ASTEROID_HULLS
 Coques Astéroïdales
@@ -16680,7 +16683,7 @@ SHP_HEAVY_AST_HULL_DESC
 Permet l'élaboration de coques astéroïdales de grande envergure.
 
 SHP_ASTEROID_REFORM
-Recombination Astéroïdale
+Recombinaison Astéroïdale
 
 SHP_ASTEROID_REFORM_DESC
 Grâce à des procédés avancés de transformation des corps astéroïdaux, un blindage carbone aussi peu coûteux mais plus résistant qu'un blindage standard en plomb peut être produit.
@@ -16757,7 +16760,7 @@ SHP_ENRG_BOUND_MAN
 Modulation d'Énergie
 
 SHP_ENRG_BOUND_MAN_DESC
-'''Qu'il soit construit, organique, ou issu d'une structure pré-existente, un astronef composé de matière doit posséder une architecture logique et en adéquation avec les utilisations les plus basiques. L'énergie pure cependant, ne présente pas de telles restrictions, ce qui permet à une coque d'énergie pure de revêtir n'importe quelle forme à tout moment, alors que cela serait tout simplement impossible pour une coque matérielle classique.
+'''Qu'il soit construit, organique, ou issu d'une structure préexistante, un astronef composé de matière doit posséder une architecture logique et en adéquation avec les utilisations les plus basiques. L'énergie pure cependant, ne présente pas de telles restrictions, ce qui permet à une coque d'énergie pure de revêtir n'importe quelle forme à tout moment, alors que cela serait tout simplement impossible pour une coque matérielle classique.
 '''
 
 SHP_SOLAR_CONT
@@ -16903,7 +16906,7 @@ CON_CONC_CAMP
 Camps de Concentration
 
 CON_CONC_CAMP_DESC
-Généralement, des citoyens réduits en esclavage et tués à la tâche, opposeront une certaine résistance et s'attireront la sympathie et le secours d'observateurs extérieurs. Cependant, en concevant d'une manière minitieuse et méthodique des structures destinées à étouffer toute velléité de révolte et de justice de la part des opprimés, et répandant une atmosphère de résignation et de soumission au sein de la population, les camps de concentration deviennent alors extrêmement efficaces, sans crainte aucune d'une éventuelle rébellion.
+Généralement, des citoyens réduits en esclavage et tués à la tâche, opposeront une certaine résistance et s'attireront la sympathie et le secours d'observateurs extérieurs. Cependant, en concevant d'une manière minutieuse et méthodique des structures destinées à étouffer toute velléité de révolte et de justice de la part des opprimés, et répandant une atmosphère de résignation et de soumission au sein de la population, les camps de concentration deviennent alors extrêmement efficaces, sans crainte aucune d'une éventuelle rébellion.
 
 CON_FRC_ENRG_CAMO
 Camouflage Synergique
@@ -17029,7 +17032,7 @@ Cet effet requiert une [[metertype METER_HAPPINESS]] de [[value LRN_DISTRIB_THOU
 
 Octroie 1 [[encyclopedia ENC_POLICY_SLOTS]] militaire supplémentaire.
 
-Le citoyen moyen gaspille littéralement ses capacités cérébrales, pourtant issues d'un des outils de calcul les plus fins de l'univers. En intégrant les cycles cérébraux inactifs d'une population suffisament importante au sein d'un réseau de simples émetteurs-récepteurs cybernétiques, la totalité des centres de recherche d'un empire peuvent accéder à une puissance de calcul considérable et peu coûteuse.'''
+Le citoyen moyen gaspille littéralement ses capacités cérébrales, pourtant issues d'un des outils de calcul les plus fins de l'univers. En intégrant les cycles cérébraux inactifs d'une population suffisamment importante au sein d'un réseau de simples émetteurs-récepteurs cybernétiques, la totalité des centres de recherche d'un empire peuvent accéder à une puissance de calcul considérable et peu coûteuse.'''
 
 LRN_STELLAR_TOMOGRAPHY
 Tomographie Stellaire
@@ -17043,7 +17046,7 @@ LRN_STELLAR_TOMOGRAPHY_DESC
 Un réseau de satellites spécialisés peut utiliser des méthodes tomographiques pour cartographier et reconstituer les différentes activités se produisant dans les profondeurs d'une étoile. Ces conditions expérimentales, habituellement coûteuses à mettre en place, sont ici idéales pour une multitude de projets de recherche, les plus grands bénéfices scientifiques découlant de l'étude des types d'étoiles les plus exotiques.'''
 
 LRN_SPATIAL_DISTORT_GEN
-Distortion Spatiale
+Distorsion Spatiale
 
 LRN_SPATIAL_DISTORT_GEN_DESC
 En manipulant les propriétés dimensionnelles d'une Voie spatiale, il deviendrait alors possible de courber arbitrairement cette dernière. Les astronefs l'empruntant à une faible vitesse seraient alors renvoyés instantanément dans leur système stellaire de départ, tandis que les astronefs les plus rapides seraient considérablement retardés.
@@ -17212,7 +17215,7 @@ DEF_GARRISON_2_DESC
 Augmente l'[[metertype METER_TROOPS]] max de [[value GARRISON_2_MAXTROOPS_PERPOP]] par [[metertype METER_POPULATION]] sur toutes les planètes de l'empire (variable selon les attributs défensifs de l'espèce), et régénère l'Infanterie d'un bonus de [[value GARRISON_2_TROOPREGEN_FLAT]] par tour.
 
 DEF_GARRISON_3
-Réseau Fortication Planétaire
+Réseau Fortification Planétaire
 
 DEF_GARRISON_3_DESC
 Augmente l'[[metertype METER_TROOPS]] max de [[value GARRISON_3_MAX_TROOPS_FLAT]] sur toutes les planètes de l'empire (indépendamment des attributs de l'espèce), et régénère l'Infanterie d'un bonus de [[value GARRISON_3_TROOPREGEN_FLAT]] par tour cumulable avec le bonus de la [[DEF_GARRISON_2]].
@@ -17432,16 +17435,16 @@ SHP_WEAPON_1
 Canon Mitrailleur
 
 SHP_WEAPON_1_DESC
-L'avènement de l'armement spatial s'accompagne d'un changement de paragdime tendant à abandonner les armes classiques à projectiles au profit d'armes à énergie ou particules. Cependant, tandis que les techniques de manipulation de la matière ne cessent de progresser, il devient possible de lancer des projectiles massifs à des vitesses relativistes, causant autant si ce n'est plus de dommages que la plupart des armements à énergie.
+L'avènement de l'armement spatial s'accompagne d'un changement de paradigme tendant à abandonner les armes classiques à projectiles au profit d'armes à énergie ou particules. Cependant, tandis que les techniques de manipulation de la matière ne cessent de progresser, il devient possible de lancer des projectiles massifs à des vitesses relativistes, causant autant si ce n'est plus de dommages que la plupart des armements à énergie.
 
 SHP_WEAPON_4
 Rayon Gamma
 
 SHP_WEAPON_4_DESC
-Un rayon dévastateur de particules hyper-massives de haute énargie, déchirant l'espace-temps de failles mortelles et produisant un incroyable impact de haute énergie.
+Un rayon dévastateur de particules hyper-massives de haute énergie, déchirant l'espace-temps de failles mortelles et produisant un incroyable impact de haute énergie.
 
 SHP_PULSE_LASER
-Canon Laser Magnétique
+Canon Laser à Impulsions
 
 SHP_PULSE_LASER_DESC
 Débloque l'équipement Canon Laser Magnétique pour les astronefs.
@@ -17623,7 +17626,7 @@ La plupart des Sitreps sont prédéfinis ou déterminés automatiquement, mais d
 (Note: lors d'une partie multijoueur, les fichiers du Serveur sont utilisés afin de déterminer quels SitReps sont envoyés aux empires.)
 Des informations supplémentaires concernant les scripts dans FreeOrion sont disponibles sur le Wiki:  http://www.freeorion.org/index.php/Free_Orion_Content_Script_(FOCS)
 Il existe quatre labels prédéfinis pouvant être utilisés avec des Sitreps Personnalisés, afin que ces derniers apparaissent en tête de la Fenêtre Rapport de Situation. Des informations supplémentaires sur comment définir ces messages sont disponibles sur le Wiki, ainsi que dans le fichier custom_sitreps.txt.
-Ces quatres labels sont:
+Ces quatre labels sont:
 "[[CUSTOM_1]]"
 "[[CUSTOM_2]]"
 "[[CUSTOM_3]]"
@@ -17735,7 +17738,7 @@ SHP_BLACKSHIELD_DESC
 Les Boucliers Obscurs tiennent leur nom du fait qu'une sphère sombre et impénétrable se crée autour de l'objet qu'ils protègent. Un Bouclier Obscur est par essence une sorte de faille dimensionnelle entourant un astronef, engloutissant quasiment tout ce qui tente de passer au travers. Une quantité colossale d'énergie est nécessaire pour pénétrer la défense d'un Bouclier Obscur.'''
 
 SPY_DIST_MOD
-Modulateur de Distortion
+Modulateur de Distorsion
 
 SPY_DIST_MOD_DESC
 Tout objet possédant une masse crée une courbure de l'espace-temps en raison des effets gravitationnels. D'autres forces telles que la force électromagnétique, induisent des effets géométriques similaires. En amplifiant d'une manière distincte ces effets dans une région donnée, la distorsion de l'espace-temps causée par des astronefs peut être facilement distinguée et différenciée du champ gravitationnel et du rayonnement électromagnétique ambiant.
@@ -17788,7 +17791,7 @@ SHP_SENT_HULL
 Coque Sensitive
 
 SHP_SENT_HULL_DESC
-'''Cet astronef amiral doué de conscience dispose de capacités analytiques et mémorielles exceptionnelles, lui permettant ainsi d'intéragir avec les astronefs alliés, en leur fournissant des informations utiles et d'habiles orientations tactiques en situation de combat.
+'''Cet astronef amiral doué de conscience dispose de capacités analytiques et mémorielles exceptionnelles, lui permettant ainsi d'interagir avec les astronefs alliés, en leur fournissant des informations utiles et d'habiles orientations tactiques en situation de combat.
 
 Les empires contrôlant au moins un astronef équipé de cette coque reçoivent également un [[encyclopedia ENC_POLICY_SLOTS]] militaire supplémentaire.'''
 
@@ -17884,7 +17887,7 @@ FLEET_UNSTEALTHINESS_INSYSTEM_LABEL
 Manque de furtivité de la flotte (dans un système)
 
 FLEET_UNSTEALTHINESS_ON_STARLANE_LABEL
-Manque de furtivité de la flotte (route stellaire)
+Manque de furtivité de la flotte (voie spatiale)
 
 FLEET_UNSTEALTHINESS_TITLE
 Manque de furtivité de la flotte (concept de jeu)
@@ -18068,12 +18071,12 @@ BLD_SHIPYARD_AST_DESC
 Une immense usine dédiée à la manipulation et à la transformation d'astéroïdes afin de les utiliser comme coques d'astronefs. Les astéroïdes ainsi modifiés sont envoyés au [[buildingtype BLD_SHIPYARD_BASE]] situé dans le même système, où ils sont assemblés en tant que coque finale pour un astronef.'''
 
 BLD_SHIPYARD_AST_REF
-Processeur de Recombination Astéroïdale
+Processeur de Recombinaison Astéroïdale
 
 BLD_SHIPYARD_AST_REF_DESC
 '''Amélioration du [[buildingtype BLD_SHIPYARD_AST]] permettant la production de la [[shiphull SH_MINIASTEROID_SWARM]], la [[shiphull SH_SCATTERED_ASTEROID]], ainsi que la [[shiphull SH_CRYSTALLIZED_ASTEROID]]. Par ailleurs, cette structure permet à tout [[buildingtype BLD_SHIPYARD_BASE]] de l'empire ou d'un allié de l'empire de produire des astronefs dotés des équipements [[shippart AR_ROCK_PLATE]] et [[shippart AR_CRYSTAL_PLATE]].
 
-Une usine colossale dédiée à la fusion, au concassage, à la séparation et à la recombination d'astéroïdes préexistants afin de les utiliser comme coques d'astronefs.'''
+Une usine colossale dédiée à la fusion, au concassage, à la séparation et à la recombinaison d'astéroïdes préexistants afin de les utiliser comme coques d'astronefs.'''
 
 BLD_SHIPYARD_ORG_ORB_INC
 Incubateur Orbital
@@ -18177,7 +18180,7 @@ Centre d'Intrication Impériale
 BLD_STOCKPILING_CENTER_DESC
 '''Augmente la [[metertype METER_STOCKPILE]] de 0.1 par [[metertype METER_INDUSTRY]].
 
-Au lieu de recourir à l'implantation classique d'infastructures associant le lieu de production et la main d'œuvre planétaire, un noyau central peut permettre la connexion entre n'importe quelle infrastructure et main d'œuvre disponible. Cela engendre une très grande flexibilité des lieux de production.'''
+Au lieu de recourir à l'implantation classique d'infrastructures associant le lieu de production et la main d'œuvre planétaire, un noyau central peut permettre la connexion entre n'importe quelle infrastructure et main d'œuvre disponible. Cela engendre une très grande flexibilité des lieux de production.'''
 
 BLD_MEGALITH
 Mégalithe
@@ -18193,7 +18196,7 @@ Ascenseur Spatial
 BLD_SPACE_ELEVATOR_DESC
 '''Remplace le malus/bonus d'[[metertype METER_SUPPLY]] induit par la taille de la planète par un bonus de +3.
 
-La nano-construction rend possible la production de câbles extensibles suffisamment solides pour atteindre des orbites géostationnaires. Des navettes s'élevant magnétiquement le long du câble sont de très loin supérieures aux lancements coûteux, peu efficaces, et hautement périlleux de fusées afin de se libérer de la gravité planétaire. Un câble gigantesque et pratiquement incassable est relié d'un côté à un satellite en orbite géostationnaire, et de l'autre à une platforme de lancement se trouvant à la surface de la planète.'''
+La nano-construction rend possible la production de câbles extensibles suffisamment solides pour atteindre des orbites géostationnaires. Des navettes s'élevant magnétiquement le long du câble sont de très loin supérieures aux lancements coûteux, peu efficaces, et hautement périlleux de fusées afin de se libérer de la gravité planétaire. Un câble gigantesque et pratiquement incassable est relié d'un côté à un satellite en orbite géostationnaire, et de l'autre à une plateforme de lancement se trouvant à la surface de la planète.'''
 
 BLD_GENOME_BANK
 Banque du Génome
@@ -18232,7 +18235,7 @@ BLD_GATEWAY_VOID
 Portail du Vide
 
 BLD_GATEWAY_VOID_DESC
-'''La possibilité de verrouiller presque entièrement l'accès à un système peut s'avérer très avantageux pour un empire sur la défensive. Tout astronef entrant dans ce système sans passer à travers le Portail durant le même tour sera détruit, tandis que toutes les colonies se trouvant dans ce système sont réduites immédiatemment à l'état d'[[encyclopedia OUTPOSTS_TITLE]]. La [[metertype METER_STEALTH]] de tous les objets situés dans le système augmente de 1000, les rendant quasiment impossibles à détecter.
+'''La possibilité de verrouiller presque entièrement l'accès à un système peut s'avérer très avantageux pour un empire sur la défensive. Tout astronef entrant dans ce système sans passer à travers le Portail durant le même tour sera détruit, tandis que toutes les colonies se trouvant dans ce système sont réduites immédiatement à l'état d'[[encyclopedia OUTPOSTS_TITLE]]. La [[metertype METER_STEALTH]] de tous les objets situés dans le système augmente de 1000, les rendant quasiment impossibles à détecter.
 
 Une faille dimensionnelle libérant la force destructrice de l'Esprit du Vide dans une région spécifique.'''
 
@@ -18435,18 +18438,18 @@ Navigateur Planétaire
 BLD_PLANET_DRIVE_DESC
 '''Permet à une planète de se déplacer entre les systèmes stellaires. Un [[buildingtype BLD_LIGHTHOUSE]] doit se trouver à une distance de 200 uu ou moins du système visé, afin que la planète y arrive en toute sécurité. Dans le cas contraire, la planète aura 50% de chance de se perdre ou d'être détruite durant son voyage. S'agissant dans tous les cas d'un périple dangereux, même si la planète arrive à bon port, seule la moitié de sa [[metertype METER_POPULATION]] survivra, qu'un Phare Interstellaire ait été utilisé ou non. [[BUILDING_AVAILABLE_ON_OUTPOSTS]], mais ne peut pas être exploitée à moins que la planète ne soit colonisée.
 
-Une [[buildingtype BLD_PLANET_BEACON]] ou bien un astronef équipé d'une [[shippart SP_PLANET_BEACON]], est nécessaire et doit se trouver à l'arrivée de la Voie spatiale empruntée. L'un comme l'autre s'auto-détruiront une fois utilisés, afin que la planète puisse événtuellement se déplacer vers un autre système si nécessaire.
+Une [[buildingtype BLD_PLANET_BEACON]] ou bien un astronef équipé d'une [[shippart SP_PLANET_BEACON]], est nécessaire et doit se trouver à l'arrivée de la Voie spatiale empruntée. L'un comme l'autre s'auto-détruiront une fois utilisés, afin que la planète puisse éventuellement se déplacer vers un autre système si nécessaire.
 
 Pour utiliser le Navigateur Planétaire, une [[buildingtype BLD_PLANET_BEACON]] doit être construite dans le système adjacent de destination, ou bien un astronef équipé d'une [[shippart SP_PLANET_BEACON]] doit s'y trouver, tandis que la planète migrante doit être réglée sur le Focus Navigation Planétaire, afin qu'elle se dirige vers le système de destination. Il est à noter que la balise doit se trouver dans le système de destination depuis au moins un tour: le Navigateur ne fonctionnera donc pas durant le tour où sa construction est achevée, ou durant lequel un astronef équipé du dispositif arrive dans le système de destination. D'autre part, un [[buildingtype BLD_TRANSFORMER]] est en mesure de reproduire les effets d'un Navigateur Planétaire.
 
-Une [[buildingtype BLD_PLANET_BEACON]] ne peut être construite qu'au sein de systèmes abritant moins de 7 planètes (Géantes Gazeuses et Astéroides compris). Si le [[BLD_PLANET_DRIVE]] est utilisé pour déplacer une planète vers un système dépassant cette limite, la planète restera saine et sauve dans son système d'origine à condition qu'un [[buildingtype BLD_LIGHTHOUSE]] soit présent à une distance de 200 uu au plus. Dans le cas contraire, la planète a 50% de chance d'être détruite en tentant d'atteindre le système de destination déjà complet.
+Une [[buildingtype BLD_PLANET_BEACON]] ne peut être construite qu'au sein de systèmes abritant moins de 7 planètes (Géantes Gazeuses et Astéroïdes compris). Si le [[BLD_PLANET_DRIVE]] est utilisé pour déplacer une planète vers un système dépassant cette limite, la planète restera saine et sauve dans son système d'origine à condition qu'un [[buildingtype BLD_LIGHTHOUSE]] soit présent à une distance de 200 uu au plus. Dans le cas contraire, la planète a 50% de chance d'être détruite en tentant d'atteindre le système de destination déjà complet.
 '''
 
 BLD_PLANET_BEACON
 Balise Planétaire
 
 BLD_PLANET_BEACON_DESC
-Indique le système cible pour le [[buildingtype BLD_PLANET_DRIVE]]. Cette structure ne peut être construite qu'au sein de systèmes abritant moins de 7 planètes (Géantes Gazeuses et Astéroides compris). [[BUILDING_AVAILABLE_ON_OUTPOSTS]].
+Indique le système cible pour le [[buildingtype BLD_PLANET_DRIVE]]. Cette structure ne peut être construite qu'au sein de systèmes abritant moins de 7 planètes (Géantes Gazeuses et Astéroïdes compris). [[BUILDING_AVAILABLE_ON_OUTPOSTS]].
 
 BLD_ART_PLANET
 Planète Artificielle
@@ -18499,10 +18502,10 @@ BLD_PLANET_CLOAK_DESC
 Un puissant dispositif de camouflage capable d'envelopper un monde entier.'''
 
 BLD_SPATIAL_DISTORT_GEN
-Générateur de Distortion Spatiale
+Générateur de Distorsion Spatiale
 
 BLD_SPATIAL_DISTORT_GEN_DESC
-Manipule les propriétés dimensionnelles des Voies spatiales attenantes. Tout astronef ennemi se dirigeant vers le système abritant cette structure sera repoussé à une distance de 40 uu sur la même route qu'il a emprunté, tant que l'astronef en question ne parcourt pas la distance suffisante pour compléter son voyage et ainsi atteindre le système visé. Le Générateur s'active si la planète sur laquelle il est construit est réglée sur le Focus Distortion Spatiale.
+Manipule les propriétés dimensionnelles des Voies spatiales attenantes. Tout astronef ennemi se dirigeant vers le système abritant cette structure sera repoussé à une distance de 40 uu sur la même route qu'il a emprunté, tant que l'astronef en question ne parcourt pas la distance suffisante pour compléter son voyage et ainsi atteindre le système visé. Le Générateur s'active si la planète sur laquelle il est construit est réglée sur le Focus Distorsion Spatiale.
 
 BLD_STARGATE  # translated
 Stargate
@@ -18875,7 +18878,7 @@ FT_HANGAR_4_FIGHTER
 Bombardier Lourd
 
 FT_HANGAR_4_DESC
-Système de stockage pour chasseurs lourdement armés. Peut attaquer les astonefs ennemis ainsi que les planètes.
+Système de stockage pour chasseurs lourdement armés. Peut attaquer les astronefs ennemis ainsi que les planètes.
 
 FT_HANGAR_KRILL
 Essaim Krill
@@ -18979,7 +18982,7 @@ Lance Flux Spatial
 SR_FLUX_LANCE_DESC
 '''La Lance Flux Spatial, un armement de courte portée destiné aux niches internes des astronefs. Peu cher à produire, mais n'inflige que de légers dommages.
 
-Le générateur de Lance Flux Spatial crée une distortion spatiale éphémère à proximité de l'astronef. Cette distortion est fatale pour les chasseurs et une menace pour les astronefs blindés. De multiples générateurs créant des interférences, un seul équipement de Lance Flux Spatial peut être monté dans chaque astronef.
+Le générateur de Lance Flux Spatial crée une distorsion spatiale éphémère à proximité de l'astronef. Cette distorsion est fatale pour les chasseurs et une menace pour les astronefs blindés. De multiples générateurs créant des interférences, un seul équipement de Lance Flux Spatial peut être monté dans chaque astronef.
 
 Une Lance Flux Spatial peut infliger des [[encyclopedia DAMAGE_TITLE]] aux astronefs à partir de la passe [[value FIRST_COMBAT_ROUND_IN_CLOSE_TARGETING_RANGE]] de combat, les cibles étant trop éloignées lors des passes préalables. La Lance Flux Spatial commence à détruire les chasseurs lorsqu'ils sont à portée lors de la 2ème passe de combat.
 
@@ -19176,7 +19179,7 @@ FU_SINGULARITY_ENGINE_CORE
 Noyau de Motorisation à Singularité
 
 FU_SINGULARITY_ENGINE_CORE_DESC
-'''Dispositif derivé de la structure [[buildingtype BLD_HYPER_DAM]] et miniaturisé pour les astronefs, le Noyau de Motorisation à Singularité accroît considérablement la génération d'énergie.
+'''Dispositif dérivé de la structure [[buildingtype BLD_HYPER_DAM]] et miniaturisé pour les astronefs, le Noyau de Motorisation à Singularité accroît considérablement la génération d'énergie.
 
 - Augmente de 80 la [[metertype METER_SPEED]].
 - [[FU_ENGINE_PART_LIMIT]]'''
@@ -19367,7 +19370,7 @@ CO_COLONY_POD_DESC
 [[COLONY_SHIP_PARTS_MIN_POP]] [[COLONY_SHIP_PARTS_UPKEEP_COST]]'''
 
 CO_SUSPEND_ANIM_POD
-Module de Colonisation Cryogenic
+Module de Colonisation Cryogénique
 
 CO_SUSPEND_ANIM_POD_DESC
 '''Les colons sont maintenus en animation suspendue (ou biostase) pendant le voyage, et ne nécessitent donc aucun apport vital, ce qui augmente considérablement le nombre de colons pouvant être transportées par un seul astronef.
@@ -19408,7 +19411,7 @@ SP_DISTORTION_MODULATOR
 Modulateur de Distorsion
 
 SP_DISTORTION_MODULATOR_DESC
-Distingue les irrégularités géométriques naturelles des astronefs ennemis en analysant les distortions spatio-temporelles causées par tout objet à proximité. Tous les objets situés au même emplacement que cet équipement verront leur [[metertype METER_STEALTH]] max réduite de 20. Les effets de plusieurs exemplaires ne s'additionnent pas.
+Distingue les irrégularités géométriques naturelles des astronefs ennemis en analysant les distorsions spatio-temporelles causées par tout objet à proximité. Tous les objets situés au même emplacement que cet équipement verront leur [[metertype METER_STEALTH]] max réduite de 20. Les effets de plusieurs exemplaires ne s'additionnent pas.
 
 SP_CLOUD
 Générateur de Nuées
@@ -19528,7 +19531,7 @@ RS_AUTOLAB_DESC
 Génère des Points de Recherche pour l'empire.
 
 RS_AUTOFACTORY
-Autofabrik
+Autofabrique
 
 RS_AUTOFACTORY_DESC
 Génère des Points de Production pour l'empire.
@@ -19592,7 +19595,7 @@ SH_SPACE_FLUX_COMPOSITE
 Coque Composite Flux Spatial
 
 SH_SPACE_FLUX_COMPOSITE_DESC
-'''Un grand astronef construit à dessein autour d'un unique équipement utilisant la technologie de [[tech SHP_SPACE_FLUX_COMPOSITION]]. Il est capable d'atteindre une vitesse appréciable sur de longues distances. Il dispose d'une niche centrale, d'une niche interne et d'une niche externe, tandis que sa [[metertype METER_STRUCTURE]] max est elevée.
+'''Un grand astronef construit à dessein autour d'un unique équipement utilisant la technologie de [[tech SHP_SPACE_FLUX_COMPOSITION]]. Il est capable d'atteindre une vitesse appréciable sur de longues distances. Il dispose d'une niche centrale, d'une niche interne et d'une niche externe, tandis que sa [[metertype METER_STRUCTURE]] max est élevée.
 
 [[FLUX_STEALTH_DESC]]
 
@@ -19723,7 +19726,7 @@ Coque Essaim Mini-Astéroïdal
 SH_MINIASTEROID_SWARM_DESC
 '''Cette coque est conçue à partir d'un petit astéroïde, la majeure partie de ce dernier ayant été fragmentée en plusieurs autres petits astéroïdes, lesquels sont contrôlés par la coque astéroïdale principale. Ces astéroïdes protègent l'astronef, procurant un bonus aux [[metertype METER_SHIELD]]. Cette coque dispose de deux niches externes, mais d'aucune niche interne. Sa [[metertype METER_STRUCTURE]] est très faible.
 
-Sa [[metertype METER_STEALTH]] est très elevée et cette coque bénéficie d'un bonus conséquent de Furtivité lorsqu'elle se trouve dans un système abritant une Ceinture d'Astéroïdes, ou en combat lorsqu'elle se dissimule dans une Ceinture d'Astéroïdes. Son [[metertype METER_DETECTION]] est standard et sa [[metertype METER_SPEED]] est faible.
+Sa [[metertype METER_STEALTH]] est très élevée et cette coque bénéficie d'un bonus conséquent de Furtivité lorsqu'elle se trouve dans un système abritant une Ceinture d'Astéroïdes, ou en combat lorsqu'elle se dissimule dans une Ceinture d'Astéroïdes. Son [[metertype METER_DETECTION]] est standard et sa [[metertype METER_SPEED]] est faible.
 
 [[BLD_SHIPYARD_BASE_AST_REQUIRED]] [[BLD_SHIPYARD_AST_REF_REQUIRED]]'''
 
@@ -19871,7 +19874,7 @@ SH_SENTIENT
 Coque Sensitive
 
 SH_SENTIENT_DESC
-'''Cet astronef amiral vivant et doué de conscience, dispose de capacités analytiques et mémorielles exceptionnelles lui permettant d'intéragir avec les astronefs alliés, en leur fournissant des informations utiles et d'habiles orientations tactiques en situation de combat, procurant ainsi un bonus de [[metertype METER_STEALTH]] et de [[metertype METER_DETECTION]] à tous les astronefs alliés se trouvant à proximité. Cette coque dispose de six niches externes, de trois niches internes, et d'une niche centrale.
+'''Cet astronef amiral vivant et doué de conscience, dispose de capacités analytiques et mémorielles exceptionnelles lui permettant d'interagir avec les astronefs alliés, en leur fournissant des informations utiles et d'habiles orientations tactiques en situation de combat, procurant ainsi un bonus de [[metertype METER_STEALTH]] et de [[metertype METER_DETECTION]] à tous les astronefs alliés se trouvant à proximité. Cette coque dispose de six niches externes, de trois niches internes, et d'une niche centrale.
 Croissance Organique: débute avec une [[metertype METER_STRUCTURE]] égale à [[value SH_SENTIENT_STRUCTURE]], mais bénéficie d'un bonus additionnel de [[value SH_SENTIENT_GROWTH_STRUCTURE]] réparti sur [[value SH_SENTIENT_GROWTH_TURNS]] tours.
 
 Sa [[metertype METER_STEALTH]] est très élevée de même que son [[metertype METER_DETECTION]], tandis que sa [[metertype METER_SPEED]] est élevée.
@@ -21340,7 +21343,7 @@ CLOAK_INTERFERENCE
 Brouillage Camouflage
 
 TRANSPATIAL_CLOAK_INTERACTION
-Interaction Propulsion Transpatiale - Camouflage
+Interaction Propulsion Transspatiale - Camouflage
 
 FUEL_TITLE
 Carburant
@@ -21430,7 +21433,7 @@ LITHIC
 Lithique
 
 PHOTOTROPHIC
-Phototropique
+Phototrophique
 
 SELF_SUSTAINING
 Autosuffisant
@@ -21700,7 +21703,7 @@ AI_FIRST_TURN_GREETING_MSG402
 Ave, Human, morituri te salutant!
 
 AI_FIRST_TURN_GREETING_MSG403
-Saluations, Étranger! Nous espérons de tout cœur avoir affaire à un adversaire de valeur.
+Salutations, Étranger! Nous espérons de tout cœur avoir affaire à un adversaire de valeur.
 
 AI_FIRST_TURN_GREETING_MSG501
 Bienvenue cher ennemi, nos vaillants et puissants guerriers vous attendent...

@@ -449,19 +449,19 @@ SD_ROBO_FLUX_SCOUT
 Explorador de flujo
 
 SD_ROBO_FLUX_SCOUT_DESC
-Explorador rápido con alguna capacidad de sigilo
+Explorador rápido con alguna capacidad de ocultación
 
 SD_ROBO_FLUX_TROOPS
 Nave de flujo de tropas
 
 SD_ROBO_FLUX_TROOPS_DESC
-Transporte de tropas rápido con alguna capacidad de sigilo
+Transporte de tropas rápido con alguna capacidad de ocultación
 
 SD_ROBO_FLUX_TROOPS_HVY
 Nave de flujo de tropas avanzadas
 
 SD_ROBO_FLUX_TROOPS_HVY_DESC
-Transporte de tropas avanzadas con alguna capacidad de sigilo
+Transporte de tropas avanzadas con alguna capacidad de ocultación
 
 SD_ROBOTIC1
 Robocrucero Mfs
@@ -649,16 +649,16 @@ SM_DRAGON
 Dragón del vacío
 
 SM_DRAGON_DESC
-Monstruo gigantesto y terrorífico que acecha por el espacio en busca de presas, sembrando caos y destrucción en áreas pobladas.
+Monstruo gigantesco y terrorífico que acecha por el espacio en busca de presas, sembrando caos y destrucción en áreas pobladas.
 
 SM_DRONE
 Dron
 
 SM_DRONE_DESC
-Herramienta de guerras olvidadas, aún cumplien con su propósito original: atacar ciegamente cualquier nave que encuentre a su paso.
+Herramienta de guerras olvidadas, aún cumplen con su propósito original: atacar ciegamente cualquier nave que encuentre a su paso.
 
 SM_DRONE_FACTORY
-Factoría de drones
+Fábrica de drones
 
 SM_DRONE_FACTORY_DESC
 Una instalación de producción construida en alguna guerra olvidada hace mucho para defender a unos constructores ya desaparecidos. Sorprendentemente, aún funciona y produce poco a poco nuevos drones de combate.
@@ -691,7 +691,7 @@ SM_KRAKEN_1
 Larva de kraken
 
 SM_KRAKEN_1_DESC
-'''Forma larval del Kraken, cautiosa y relativamente inofensiva. Su presa natural es el Krill. Una vez bien alimentado podría crecer a su forma adulta y volverse más peligroso.
+'''Forma larval del Kraken, cautelosa y relativamente inofensiva. Su presa natural es el Krill. Una vez bien alimentado podría crecer a su forma adulta y volverse más peligroso.
 
 [[SM_KRAKEN_ENVIRONMENT]]'''
 
@@ -782,9 +782,9 @@ SM_BLOATED_JUGGERNAUT
 Juggernaut hinchado
 
 SM_BLOATED_JUGGERNAUT_DESC
-'''Masivo mounstruo espacial, de aspecto enfermizo, con poderosos escudos y armamento. Supone un gran peligro para naves y planetas habitados.
+'''Masivo monstruo espacial, de aspecto enfermizo, con poderosos escudos y armamento. Supone un gran peligro para naves y planetas habitados.
 
-Estos monstruos, resultado de bioingeniería avanzada, son increiblemente resistentes, con elevado [[metertype METER_STEALTH]], y capades de diezmar la [[metertype METER_POPULATION]] de los planetas a los que ataquen. Buscan activamente y atacan planetas con construcciones visibles. Hará falta una flota formidable con gran poder de [[encyclopedia DETECTION_TITLE]] para detenerlos.'''
+Estos monstruos, resultado de bioingeniería avanzada, son increíblemente resistentes, con elevado [[metertype METER_STEALTH]], y capaces de diezmar la [[metertype METER_POPULATION]] de los planetas a los que ataquen. Buscan activamente y atacan planetas con construcciones visibles. Hará falta una flota formidable con gran poder de [[encyclopedia DETECTION_TITLE]] para detenerlos.'''
 
 SM_CLOUD
 Nube espacial
@@ -889,7 +889,7 @@ FLD_ACCRETION_DISC
 Disco de acreción
 
 FLD_ACCRETION_DISC_DESC
-Disco circumstelar formado por material difuso en órbital alrededor de una estrella masiva. Los planetas en el sistema reciben una penalización de -1 a su [[metertype METER_SUPPLY]].
+Disco circunestelar formado por material difuso en orbital alrededor de una estrella masiva. Los planetas en el sistema reciben una penalización de -1 a su [[metertype METER_SUPPLY]].
 
 FLD_NANITE_SWARM
 Enjambre de nanitos
@@ -961,7 +961,7 @@ INVALID_CLIENT_SAVE_DATA_RECEIVED
 El servidor recibió datos de guardado inválidos del cliente. Algunos podrían ser ignorados.
 
 NON_HOST_SAVE_REQUEST_IGNORED
-El servidor recivió una solicitud de guardado inválida de su cliente. Usted no aloja el servidor por lo que no puede guardar la partida.
+El servidor recibió una solicitud de guardado inválida de su cliente. Usted no aloja el servidor por lo que no puede guardar la partida.
 
 UNABLE_TO_WRITE_CONFIG_XML
 No se puede escribir en el archivo config.xml
@@ -1018,7 +1018,7 @@ SERVER_UNIVERSE_GENERATION_ERRORS
 El generación del universo se completó con errores. Vea en el archivo de log mensajes de error detallados. La partida se puede iniciar pero podría tener problemas.
 
 SERVER_TURN_EVENTS_ERRORS
-Python scripted turn events executed with errors. Vea en el archivo de log mensajes de error detallados. Game can continue, but gameplay will probably be impaired.
+Los sucesos del turno escritos en Python se ejecutaron con errores. Los archivos de registro contienen mensajes detallados. La partida puede continuar, pero es probable que no funcione del todo bien.
 
 SERVER_ALREADY_PLAYING_GAME
 El servidor no acepta jugadores en estos momentos porque se está jugando una partida.
@@ -1149,7 +1149,7 @@ RULE_SHIP_STRUCTURE_FACTOR
 Escalado de estructura de naves
 
 RULE_SHIP_STRUCTURE_FACTOR_DESC
-Ajusta la estructura de cascos de naves y piezas de armadura, así como el crecimiento de estructura, el control de daños y los escudos planetarios.
+Ajusta la estructura de cascos de naves y piezas de blindaje, así como el crecimiento de estructura, el control de daños y los escudos planetarios.
 
 RULE_SHIP_WEAPON_DAMAGE_FACTOR
 Escalado de daño de armamento
@@ -1296,12 +1296,12 @@ RULE_OVERRIDE_VIS_LEVEL_DESC
 Nivel de visibilidad con el que las flotas y naves ocultas se muestran al imperio cuya flota bloquean.
 
 RULE_UNSEEN_STEALTHY_PLANETS_INVISIBLE
-Planetas sigilosos invisibles
+Planetas ocultos indetectables
 
 RULE_UNSEEN_STEALTHY_PLANETS_INVISIBLE_DESC
-'''<u>Activado</u>: Los planetas con mayor sigilo que la capacidad de detección de un imperio no pueden ser detectadas simplemente con que dicho imperio disponga de un objeto en el mismo sistema, salvo que ese planeta ya haya sido previamente detectado por el imperio.
+'''<u>Activado</u>: Los planetas con mayor ocultación que la capacidad de detección de un imperio no pueden ser detectados simplemente con que dicho imperio disponga de un objeto en el mismo sistema, salvo que ese planeta ya haya sido previamente detectado por el imperio.
 
-<u>Desactivado</u>: Los planetas con mayor nivel de sigilo que la capacidad de detección de un imperio pueden ser detectados por dicho imperio si éste posee un objeto en su sistema.'''
+<u>Desactivado</u>: Los planetas con mayor nivel de ocultación que la capacidad de detección de un imperio pueden ser detectados por dicho imperio si éste posee un objeto en su sistema.'''
 
 RULE_BASIC_VIS_SYSTEM_INFO_SHOWN
 Información Básica del Sistema Visible
@@ -1657,13 +1657,13 @@ OPTIONS_DB_STARLANE_THICKNESS
 Establece el ancho para renderizar las líneas de suministro en pixeles.
 
 OPTIONS_DB_STARLANE_CORE
-Multiplicador de grosor para la lineas estelares principales del imperio
+Multiplicador de grosor para las vías estelares principales del imperio
 
 OPTIONS_DB_RESOURCE_STARLANE_COLOURING
-Alterna entre colorear las líneas estelares con los colores del imperio, si puede intercambiar recursos por ellas.
+Alterna entre colorear las vías estelares con los colores del imperio, si puede intercambiar recursos por ellas.
 
 OPTIONS_DB_UNOWNED_STARLANE_COLOUR
-Establece el color por defecto para renderizar la líneas estelares.
+Establece el color por defecto para renderizar las vías estelares.
 
 OPTIONS_DB_FLEET_SUPPLY_LINES
 Alterna entre mostrar las líneas de suministro con indicadores de color del imperio.
@@ -2277,16 +2277,16 @@ DESIGN_WINDOW_ARTICLE_TEXT_GODOT
 
 1. Elige un casco a la izquierda, o parte de uno de los diseños listados debajo.
 
-2. Llena las ranuras ([[encyclopedia SLOT_TITLE]]) del casco con las piezas de la derecha. Haz clic en una pieza para ponerla en la primera ranura libre donde quepa (Mayús: en todas), o arrástrala. Arrastra una pieza fuera del casco, o haz clic derecho en su ranura, para quitarla. Las cifras del diseño siguen cada cambio.
+2. Llena los huecos ([[encyclopedia SLOT_TITLE]]) del casco con las piezas de la derecha. Haz clic en una pieza para ponerla en el primer hueco libre donde quepa (Mayús: en todos), o arrástrala. Arrastra una pieza fuera del casco, o haz clic derecho en su hueco, para quitarla. Las cifras del diseño siguen cada cambio.
 
-3. Pon nombre al diseño y pulsa Crear diseño. Si no se puede crear, se indica el motivo. Un diseño puede tener ranuras vacías.
+3. Pon nombre al diseño y pulsa Crear diseño. Si no se puede crear, se indica el motivo. Un diseño puede tener huecos vacíos.
 
 <b>Tus diseños:</b> el menú de un diseño le cambia el nombre, lo mueve al principio o al final de la lista, o lo borra. «Apartar» hace que producción deje de ofrecerlo. «Guardar este diseño para otras partidas» lo guarda para que lo encuentres entre los diseños guardados de otras partidas. Nada de esto afecta a las naves en cola o ya construidas.
 
 <b>Los filtros</b> sobre los cascos y las piezas muestran los disponibles, los aún no disponibles o los marcados como obsoletos. Haz clic derecho en un casco o una pieza para marcarlo o leer su artículo. Los que aún no puedes usar necesitan investigación, o pertenecen a monstruos.'''
 
 FLEET_MOVEMENT_ARTICLE_TEXT_GODOT
-'''Las flotas aparecen como marcadores junto a una estrella, o en la ruta estelar por la que viajan. Haz clic en un marcador, o en una flota del panel del sistema, para abrir su panel.
+'''Las flotas aparecen como marcadores junto a una estrella, o en la vía estelar por la que viajan. Haz clic en un marcador, o en una flota del panel del sistema, para abrir su panel.
 
 <b>Movimiento:</b> con una de tus flotas seleccionada, haz clic derecho en un sistema para enviarla allí. Con Mayús, ese sistema pasa a ser otra parada. La ruta aparece en el mapa con los turnos de cada tramo. Para cancelar, haz clic derecho en el sistema donde está la flota. Arrastra un recuadro en el espacio vacío para seleccionar varias flotas y enviarlas juntas.
 
@@ -2333,9 +2333,9 @@ FIELDS_TEXT_GODOT
 Hay varios tipos de campo, cada uno con un aspecto característico y algo difuso. Apunta a uno en la [[encyclopedia MAP_WINDOW_ARTICLE_TITLE]] para ver su nombre, y haz clic en él para abrir su artículo.
 
 METER_SUPPLY_VALUE_DESC_GODOT
-'''El indicador de suministro de un planeta representa el número de rutas estelares por las que puede extenderse el suministro. Los planetas pequeños pueden abastecer a mayor distancia, los grandes a menor.
+'''El indicador de suministro de un planeta representa el número de vías estelares por las que puede extenderse el suministro. Los planetas pequeños pueden abastecer a mayor distancia, los grandes a menor.
 
-Las líneas de suministro se muestran coloreando las rutas estelares con el color del imperio. Los planetas conectados por ellas forman un «grupo de recursos» y pueden compartir recursos físicos. Los puntos de producción (PP) creados en un planeta se pueden usar en cualquier planeta conectado para construir naves o edificios.
+Las líneas de suministro se muestran coloreando las vías estelares con el color del imperio. Los planetas conectados por ellas forman un «grupo de recursos» y pueden compartir recursos físicos. Los puntos de producción (PP) creados en un planeta se pueden usar en cualquier planeta conectado para construir naves o edificios.
 
 Si en un grupo de recursos quedan PP sin usar, haz clic en la industria de la barra superior para ver dónde.
 
@@ -2406,7 +2406,7 @@ HINT_GOVERNMENT
 Una política cuesta influencia una sola vez, en el turno en que se adopta. Adopta una de la lista de la derecha en un hueco libre de su categoría; si no se puede, se indica el motivo.
 
 HINT_DESIGN
-Elige un casco a la izquierda y llena sus ranuras con las piezas de la derecha. Pon nombre al diseño para crearlo; después se podrá construir.
+Elige un casco a la izquierda y llena sus huecos con las piezas de la derecha. Pon nombre al diseño para crearlo; después se podrá construir.
 
 HINT_OBJECTS
 Todos los planetas, flotas, naves y edificios que conoces. Agrúpalos y fíltralos arriba; clic derecho en un título para elegir columnas, y en una fila para las acciones.
@@ -2946,10 +2946,10 @@ SYSTEM_PANEL_ORDER_REFUSED
 La flota seleccionada no puede ir a ese sistema.
 
 DESIGNER_EMPTY_SLOT
-1 ranura está vacía: el diseño se puede añadir igualmente.
+1 hueco está vacío: el diseño se puede añadir igualmente.
 
 DESIGNER_EMPTY_SLOTS
-%1% ranuras están vacías: el diseño se puede añadir igualmente.
+%1% huecos están vacíos: el diseño se puede añadir igualmente.
 
 EMPIRES_STRENGTH
 Fuerza conocida: %1%× la tuya (industria, naves y planetas vistos)
@@ -3024,7 +3024,7 @@ SETTLE_TARGETS_SEND
 Enviar la flota a %1%. Una vez allí, asiéntate desde el panel del sistema.
 
 MOVE_PROBLEM_NO_ROUTE
-Ninguna ruta estelar conocida lleva allí. Explora antes los sistemas más cercanos.
+Ninguna vía estelar conocida lleva allí. Explora antes los sistemas más cercanos.
 
 MOVE_PROBLEM_IMMOBILE
 Esta flota no puede moverse: su velocidad es 0.
@@ -3594,7 +3594,7 @@ DESIGNER_CANT_BUILD
 aún no se puede construir
 
 DESIGNER_FILL_SLOTS
-Llenar todas las ranuras libres donde quepa
+Llenar todos los huecos libres donde quepa
 
 DESIGNER_UNMARK_OBSOLETE
 Ya no es obsoleto
@@ -3615,10 +3615,10 @@ DESIGNER_UPDATED
 «%1%» actualizado.
 
 DESIGNER_TOO_MANY_PARTS
-Más piezas que ranuras tiene el casco.
+Más piezas que huecos tiene el casco.
 
 DESIGNER_WRONG_SLOT
-%1% no cabe en la ranura donde está.
+%1% no cabe en el hueco donde está.
 
 PEDIA_SHOW_ON_MAP
 Mostrar en el mapa
@@ -4234,7 +4234,7 @@ DESIGNER_CREATE
 Crear diseño
 
 DESIGNER_INVALID
-Diseño aún no válido: cada pieza debe caber en su ranura.
+Diseño aún no válido: cada pieza debe caber en su hueco.
 
 DESIGNER_CREATED
 %1% creado. Se puede construir desde la pantalla de producción.
@@ -4246,22 +4246,25 @@ DESIGNER_REFUSED
 No se pudo crear ese diseño. ¿Ya se usa el nombre?
 
 DESIGNER_NO_SLOT
-Ninguna ranura libre admite esa pieza.
+Ningún hueco libre admite esa pieza.
 
 DESIGNER_SLOT_HINT
-Elige una ranura y haz clic en una pieza, o haz clic en una pieza para llenar la primera ranura libre donde quepa (Mayús: todas). Arrastra piezas a las ranuras, entre ellas o fuera del casco. Clic derecho en una ranura, o Supr tras elegirla, para vaciarla.
+Elige un hueco y haz clic en una pieza, o haz clic en una pieza para llenar el primer hueco libre donde quepa (Mayús: todos). Arrastra piezas a los huecos, entre ellos o fuera del casco. Clic derecho en un hueco, o Supr tras elegirlo, para vaciarlo.
 
 DESIGNER_FITS
-Cabe en la ranura elegida
+Cabe en el hueco elegido
 
 DESIGNER_SLOT_EXTERNAL
-Externa
+Externo
 
 DESIGNER_SLOT_INTERNAL
-Interna
+Interno
 
 DESIGNER_SLOT_CORE
 Núcleo
+
+DESIGNER_SLOT_COUNT
+%2%: %1%
 
 DESIGNER_STAT_ATTACK
 Ataque
@@ -4617,10 +4620,10 @@ OPTIONS_DB_UI_SIDEPANEL_WIDTH
 Establece el tamaño del panel lateral de sistema.
 
 OPTIONS_DB_UI_SIDEPANEL_PLANET_MAX_DIAMETER
-Establece el tamaño de los planetas mas grandes en el panel lateral.
+Establece el tamaño de los planetas más grandes en el panel lateral.
 
 OPTIONS_DB_UI_SIDEPANEL_PLANET_MIN_DIAMETER
-Establece el tamaño de los planetas mas pequeños en el panel lateral.
+Establece el tamaño de los planetas más pequeños en el panel lateral.
 
 OPTIONS_DB_UI_SIDEPANEL_PLANET_SHOWN
 Establece si se muestran renderizados o no los planetas, asteroides en el panel lateral.
@@ -4660,9 +4663,9 @@ OPTIONS_DB_GAMESETUP_PLANET_DENSITY
 '''
 
 OPTIONS_DB_GAMESETUP_STARLANE_FREQUENCY
-'''Número de lineas estelares en la galaxia.
+'''Número de vías estelares en la galaxia.
 
-Cuando se asigna valor Bajo, la mayoría de sistemas tendrán una o dos lineas estelares. Cuando se asigna valor Alto, la mayoría de sistemas tendrán líneas estelares conectándolos con la mayoría de sistemas en un radio de 120 uu.'''
+Cuando se asigna valor Bajo, la mayoría de sistemas tendrán una o dos vías estelares. Cuando se asigna valor Alto, la mayoría de sistemas tendrán vías estelares conectándolos con la mayoría de sistemas en un radio de 120 uu.'''
 
 OPTIONS_DB_GAMESETUP_SPECIALS_FREQUENCY
 '''Proporción de planetas y sistemas que contienen particularidades.
@@ -4816,7 +4819,7 @@ Pulsa solo el botón de turno los primeros N turnos (hasta 400; cero por defecto
 #* <not translated 1970-01-01 01:00:00>
 
 OPTIONS_DB_DUMP_EFFECTS_GROUPS_DESC
-Habilita el volcado del grupo de efectos en tecnologías, construcciones o descriptions de partes de naves.
+Habilita el volcado del grupo de efectos en tecnologías, construcciones o descripciones de piezas de naves.
 
 OPTIONS_DB_VERBOSE_SITREP_DESC
 Habilita la inclusión de informes de situación con errores.
@@ -4846,7 +4849,7 @@ OPTIONS_DB_BINARY_SERIALIZATION
 Usar serialización binaria para guardar el juego. La serialización binartia es más rápida para guardar y cargar partidas,pero puede no ser posible cargar el archivo en un sistema operativo distinto.
 
 OPTIONS_DB_SERVER_BINARY_SERIALIZATION
-El servidor usará serialización binaria la interacción cliente-servidor si la versión del cliente es igual a la del servidor. La serialización binaria se transfiere más rapidamente, pero puede resultar incompatible entre distintos sistemas operativos y arquitecturas.
+El servidor usará serialización binaria la interacción cliente-servidor si la versión del cliente es igual a la del servidor. La serialización binaria se transfiere más rápidamente, pero puede resultar incompatible entre distintos sistemas operativos y arquitecturas.
 
 OPTIONS_DB_XML_ZLIB_SERIALIZATION
 Al salvar partidas usando serialización XML, comprime gran parte del XML antes de escribir el fichero. La compresión reduce sustancialmente el tamaño de los ficheros de guardado, pero puede hacer las partidas imposibles de cargar debido a los requisitos de memoria requeridos para descomprimir la información guardada.
@@ -5037,7 +5040,7 @@ Tipo(s):
 
 FILE_DLG_OVERWRITE_PROMPT
 '''%1% existe.
-¿Sobreescribir?'''
+¿Sobrescribir?'''
 
 FILE_DLG_FILENAME_IS_A_DIRECTORY
 '''"%1%"
@@ -5048,7 +5051,7 @@ FILE_DLG_FILE_DOES_NOT_EXIST
 no existe.'''
 
 FILE_DLG_DEVICE_IS_NOT_READY
-El dispositivo no esta preparado.
+El dispositivo no está preparado.
 
 
 ##
@@ -5363,7 +5366,7 @@ GSETUP_RANDOM_SEED
 Activa/Desactiva la generación de una semilla aleatoria
 
 GSETUP_STARS
-Estrellas
+Sistemas
 
 GSETUP_SHAPE
 Forma de la galaxia
@@ -5372,7 +5375,7 @@ GSETUP_AGE
 Edad de la galaxia
 
 GSETUP_STARLANE_FREQ
-Cantidad de líneas estelares
+Cantidad de vías estelares
 
 GSETUP_PLANET_DENSITY
 Densidad de planetas
@@ -5521,7 +5524,7 @@ TITLE_ABOUT
 Acerca de
 
 FREEORION_VISION
-FreeOrion, un juego de código abierto inspirado en Master of Orion, es un juego por turnos de estrategia espacial del clásico modelo 4X que incorpora elementos de construcción de naciones de juegos como Europa Universalis 2 y un motor de combate táctico versátil. Su diseño modular de código abierto permite a la comunidad un grado significativo de personalización del motor del juego y de los elementos de la historia. El equipo de FreeOrion esta dedicado a la construcción de un universo vivo en un modelo de 'gran campaña'.
+FreeOrion, un juego de código abierto inspirado en Master of Orion, es un juego por turnos de estrategia espacial del clásico modelo 4X que incorpora elementos de construcción de naciones de juegos como Europa Universalis 2 y un motor de combate táctico versátil. Su diseño modular de código abierto permite a la comunidad un grado significativo de personalización del motor del juego y de los elementos de la historia. El equipo de FreeOrion está dedicado a la construcción de un universo vivo en un modelo de 'gran campaña'.
 
 
 ##
@@ -5535,7 +5538,7 @@ GAME_MENU_SAVE
 Guardar juego
 
 GAME_MENU_LOAD
-Cargar Juego
+Cargar partida
 
 GAME_MENU_RESIGN
 Salir al menú principal
@@ -5612,7 +5615,7 @@ SAVE_SPECIALS_FREQ_TITLE
 <u>Frecuencia de las particularidades</u>
 
 SAVE_STARLANE_FREQ_TITLE
-<u>Frecuencia de las líneas estelares</u>
+<u>Frecuencia de las vías estelares</u>
 
 SAVE_GALAXY_SIZE_TITLE
 <u>Tamaño de la galaxia</u>
@@ -5898,10 +5901,10 @@ OPTIONS_STARLANES
 Líneas Estelares
 
 OPTIONS_STARLANE_THICKNESS
-Densidad de las líneas estelares
+Densidad de las vías estelares
 
 OPTIONS_RESOURCE_STARLANE_COLOURING
-Recurso para colorear las líneas estelares
+Recurso para colorear las vías estelares
 
 OPTIONS_FLEET_SUPPLY_LINES
 Líneas de suministro de flota
@@ -6171,7 +6174,7 @@ OPTIONS_CREATE_PERSISTENT_CONFIG_TOOLTIP_TITLE
 Guarda el archivo de configuración persistente (avanzado)
 
 OPTIONS_CREATE_PERSISTENT_CONFIG_TOOLTIP_DESC
-'''Guarda la configuración actual en el archivo de configuración persistente persistent_config.xml. Sobreescribe el archivo anterior si lo hubiere.
+'''Guarda la configuración actual en el archivo de configuración persistente persistent_config.xml. Sobrescribe el archivo anterior si lo hubiere.
 
 Ese archivo tiene prioridad sobre cualquier configuración en config.xml, pero no sobre las opciones pasadas por línea de comandos.
 
@@ -6204,7 +6207,7 @@ Crear configuración completa (intermedio)
 OPTIONS_CREATE_ALL_CONFIG_TOOLTIP_DESC
 '''Guarda la configuración actual completa en config.xml, incluso las opciones que no cambian con respecto a los valores por defecto.
 
-El archivo config.xml es sobreescrito, pero podría ser recreado (sin los valores por de defecto) is otra opción es cambiada, incluyendo la recolocación de ventanas o los ajustes en la ventana de opciones.'''
+El archivo config.xml es sobrescrito, pero podría ser recreado (sin los valores por de defecto) is otra opción es cambiada, incluyendo la recolocación de ventanas o los ajustes en la ventana de opciones.'''
 
 
 ##
@@ -7110,10 +7113,10 @@ MOD_SET_OWNER
 Fijar propietario
 
 MOD_ADD_STARLANE
-Añadir ruta estelar
+Añadir vía estelar
 
 MOD_REMOVE_STARLANE
-Quitar ruta estelar
+Quitar vía estelar
 
 
 ##
@@ -7215,7 +7218,7 @@ TECH_WND_UNRESEARCHED_PREREQUISITES
 '''Requisitos sin investigar: '''
 
 TECH_WND_VIEW_TYPE
-Vde Árbol / De Lista
+Vista de árbol / lista
 
 # %1% research points already spent on a reseach.
 # %2% total research points required to complete the research.
@@ -7309,7 +7312,7 @@ PRODUCTION_INFO_TOTAL_PS_LABEL
 Puntos disponibles
 
 PRODUCTION_INFO_WASTED_PS_LABEL
-Puntos gastados
+Excedente
 
 PRODUCTION_INFO_STOCKPILE_PS_LABEL
 Puntos en reserva
@@ -7699,7 +7702,7 @@ DESIGN_WND_STARTS
 Comenzar Diseño
 
 DESIGN_WND_HULLS
-Cascos Vacios
+Cascos
 
 DESIGN_WND_FINISHED_DESIGNS
 Diseños Acabados
@@ -8026,13 +8029,13 @@ ENC_SHIP_PART
 Pieza de Nave
 
 ENC_SHIP_PART_DESC
-Una pieza de nave puede ser ensamblada a un [[encyclopedia ENC_SHIP_HULL]] (en un [[encyclopedia SLOT_TITLE]] disponible) durante el diseño de una nave, para  mejorar sus estadísticas. Algunas piezas de nivel bajo están disponibles desde el principio, siendo posible mejorarlas o adquirir nuevos tipos mediante [[encyclopedia RESEARCH_TECH_GUIDE_TITLE]]. Cada tipo de pieza partenece a una de las siguiente categorías:
+Una pieza de nave puede ser ensamblada a un [[encyclopedia ENC_SHIP_HULL]] (en un [[encyclopedia SLOT_TITLE]] disponible) durante el diseño de una nave, para  mejorar sus estadísticas. Algunas piezas de nivel bajo están disponibles desde el principio, siendo posible mejorarlas o adquirir nuevos tipos mediante [[encyclopedia RESEARCH_TECH_GUIDE_TITLE]]. Cada tipo de pieza pertenece a una de las siguiente categorías:
 
 ENC_SHIP_HULL
 Casco de Nave
 
 ENC_SHIP_HULL_DESC
-El casco de la nave el elemento principal de su arquitectura, ya que define las estadísiticas base del su diseño (antes de añadir los modificadores que incorpora cada [[encyclopedia ENC_SHIP_PART]]). Algunos cascos de nivel bajo están disponibles desde el principio, siendo posible mejorarlas o adquirir nuevos tipos mediante [[encyclopedia RESEARCH_TECH_GUIDE_TITLE]]. Cada tipo de casco partenece a una de las siguiente categorías:
+El casco de la nave el elemento principal de su arquitectura, ya que define las estadísticas base del su diseño (antes de añadir los modificadores que incorpora cada [[encyclopedia ENC_SHIP_PART]]). Algunos cascos de nivel bajo están disponibles desde el principio, siendo posible mejorarlas o adquirir nuevos tipos mediante [[encyclopedia RESEARCH_TECH_GUIDE_TITLE]]. Cada tipo de casco pertenece a una de las siguiente categorías:
 
 ENC_TECH
 Tecnología
@@ -8963,13 +8966,13 @@ Bloqueo de sistemas
 SYSTEM_BLOCKADE_TEXT
 '''Cuando una flota armada con la actitud Bloquear o Atacar llega a un sistema, establece un bloqueo contra todos los imperios con los que está en [[encyclopedia WAR_TITLE]] y que no bloquean ya el sistema. Al establecerse un bloqueo, se interrumpe la extensión del [[metertype METER_SUPPLY]] del imperio bloqueado.
 
-Una vez establecido, la fuerza que bloquea vigila todas las entradas de rutas estelares del sistema, de modo que las fuerzas hostiles que entren solo pueden salir por la ruta por la que llegaron. Sin embargo, si llegan más flotas del imperio bloqueado por otras rutas, esas entradas también quedan disponibles como salida. Si todas las flotas armadas del imperio bloqueado son destruidas o dejan el sistema antes de que lleguen otras suyas, las salidas abiertas antes vuelven a cerrarse.
+Una vez establecido, la fuerza que bloquea vigila todas las entradas de vías estelares del sistema, de modo que las fuerzas hostiles que entren solo pueden salir por la ruta por la que llegaron. Sin embargo, si llegan más flotas del imperio bloqueado por otras rutas, esas entradas también quedan disponibles como salida. Si todas las flotas armadas del imperio bloqueado son destruidas o dejan el sistema antes de que lleguen otras suyas, las salidas abiertas antes vuelven a cerrarse.
 
 Las flotas aliadas no influyen directamente en el bloqueo del suministro ni en las rutas disponibles, salvo ayudando a eliminar las fuerzas del imperio que bloquea.
 
 Si flotas de dos o más imperios hostiles llegan a la vez a un sistema sin bloqueo, ninguno de ellos bloquea a los otros, pero sí a los demás imperios hostiles que lleguen más tarde.
 
-Los monstruos espaciales también pueden establecer bloqueos. Sin embargo, si un monstruo bloquea una flota imperial, el bloqueo termina tras el combate, y la flota podrá salir por cualquier ruta estelar o bloquear a su vez al monstruo. Además, si la flota bloqueada está armada y tiene la actitud Bloquear o Atacar, se restablece la extensión del suministro. Si un monstruo y una flota imperial llegan a la vez, la flota actúa primero y puede bloquear al monstruo.'''
+Los monstruos espaciales también pueden establecer bloqueos. Sin embargo, si un monstruo bloquea una flota imperial, el bloqueo termina tras el combate, y la flota podrá salir por cualquier vía estelar o bloquear a su vez al monstruo. Además, si la flota bloqueada está armada y tiene la actitud Bloquear o Atacar, se restablece la extensión del suministro. Si un monstruo y una flota imperial llegan a la vez, la flota actúa primero y puede bloquear al monstruo.'''
 
 
 ##
@@ -9434,7 +9437,7 @@ ARMOR_TEXT
 Aumenta el máximo de [[metertype METER_STRUCTURE]] de la nave según la fuerza de la pieza de blindaje.
 
 SLOT_TITLE
-Ranura
+Hueco
 
 SLOT_TEXT
 Un hueco es un tipo de soporte de un [[encyclopedia ENC_SHIP_HULL]] en el que cabe cierto tipo de [[encyclopedia ENC_SHIP_PART]], como armas, escudos, blindaje, motores y otros dispositivos. Hay tres tipos de huecos: externos, internos y centrales. La descripción de cada [[encyclopedia ENC_SHIP_PART]] indica con qué huecos es compatible; algunas lo son con varios. Esta información también se ve en [[encyclopedia DESIGN_WINDOW_ARTICLE_TITLE]], donde cada tipo de hueco del casco tiene su propia forma. Allí, cada [[encyclopedia ENC_SHIP_PART]] tiene también una forma que indica en qué huecos cabe. Casi siempre la forma de la pieza corresponde claramente a la de un tipo de hueco. Las piezas que caben en varios tienen formas visiblemente compatibles con todos ellos. Los cascos más grandes (y caros) suelen tener más huecos.
@@ -9879,13 +9882,13 @@ TURN_PROGRESS_PHASE_WAITING
 Esperando a otros jugadores
 
 TURN_PROGRESS_PHASE_ORDERS
-Ejecutando ordenes
+Ejecutando órdenes
 
 TURN_PROGRESS_COLONIZE_AND_SCRAP
 Colonizaciones, invasiones y desmantelamientos
 
 TURN_PROGRESS_PHASE_DOWNLOADING
-Descargando y descomprimiento nuevo estado del juego
+Descargando y descomprimiendo nuevo estado del juego
 
 TURN_PROGRESS_PHASE_LOADING_GAME
 Cargando
@@ -10342,7 +10345,7 @@ SITREP_SHIP_BATCH_BUILT_LABEL
 Lote de naves producido
 
 SITREP_BUILDING_BUILT
-Un nuevo %building% esta disponible en %planet%.
+Un nuevo %building% está disponible en %planet%.
 
 SITREP_BUILDING_BUILT_LABEL
 Edificio producido
@@ -10537,7 +10540,7 @@ SITREP_PLANET_CAPTURED_NEUTRALS_LABEL
 Un planeta se independiza
 
 SITREP_PLANET_DEPOPULATED
-La población entera en %planet% se muere de hambre. ¡El planeta esta perdido!
+La población entera en %planet% se muere de hambre. ¡El planeta está perdido!
 
 SITREP_PLANET_DEPOPULATED_LABEL
 Planeta destruido
@@ -10849,10 +10852,10 @@ Erradicación de nidos
 #* <not translated 1970-01-01 01:00:00>
 
 EFFECT_STARLANE_BORE_LABEL
-Perforador de rutas estelares
+Perforador de vías estelares
 
 EFFECT_STARLANE_NEXUS_LABEL
-Nexo de rutas estelares
+Nexo de vías estelares
 
 #*EFFECT_BLACKHOLE
 #* <not translated 1970-01-01 01:00:00>
@@ -11103,7 +11106,7 @@ BEGINNER_HINTS
 Pistas de juego aleatorias
 
 BEGINNER_HINTS_TEXT
-'''Colección de informes de situación enfoncados a ayudar a los jugadores principiantes.
+'''Colección de informes de situación enfocados a ayudar a los jugadores principiantes.
 Cada turno se selecciona una de estas pistas de manera aleatoria, siendo almacenadas aquí para referencias futuras.
 
 Las pistas aleatorias son:
@@ -11165,7 +11168,7 @@ BEGINNER_HINT_03
 3: Es posible reparar las naves en sistemas que tengan un [[buildingtype BLD_SHIPYARD_ORBITAL_DRYDOCK]] aliado si no se produjo combate en dicho sistema durante el turno anterior y el planeta tiene una [[metertype METER_HAPPINESS]] igual o mayor a 5. Las naves tendrán que esperar un turno en el sistema antes de que pueda empezar la reparación.
 
 BEGINNER_HINT_04
-4: Los planetas conectados por lineas de [[metertype METER_SUPPLY]] están vinculados y comparten puntos de producción (PP) de [[metertype METER_INDUSTRY]].
+4: Los planetas conectados por líneas de [[metertype METER_SUPPLY]] están vinculados y comparten puntos de producción (PP) de [[metertype METER_INDUSTRY]].
 
 BEGINNER_HINT_05
 5: Todos los sistemas comparten puntos de [[metertype METER_RESEARCH]] (RP) que generan incluso sin tener líneas de [[metertype METER_SUPPLY]] entre ellos. Cuándo no existan dichas líneas, establecer el [[encyclopedia FOCUS_TITLE]] a investigación puede resultar más eficiente para un planeta que otras opciones.
@@ -11195,10 +11198,10 @@ BEGINNER_HINT_13
 13: Únicamente los [[species SP_EXOBOT]]s pueden colonizar cinturones de asteroides. Si descubres muchos cinturones de asteroides próximos, puede que quieras investigar como construirlos más pronto que tarde.
 
 BEGINNER_HINT_14
-14: Investiga mejoras en [[metertype METER_SUPPLY]], como [[tech CON_ORBITAL_CON]], para incrementar la distancia que alcanzan tus lineas de suministro desde tu sistema.
+14: Investiga mejoras en [[metertype METER_SUPPLY]], como [[tech CON_ORBITAL_CON]], para incrementar la distancia que alcanzan tus líneas de suministro desde tu sistema.
 
 BEGINNER_HINT_15
-15: La mayoria de las especies comienzan con una [[metertype METER_HAPPINESS]] de 0 cuando su planeta es capturado, que (usualmente) irá aumentando en 1 por cada turno que pase. Presta atención a las especies [[encyclopedia XENOPHOBIC_SPECIES_TITLE]]s. No les gusta estar cerca de otras especies, lo cual afectará a la estabilidad u otros valores tanto suyos como de especies cercanas.
+15: La mayoría de las especies comienzan con una [[metertype METER_HAPPINESS]] de 0 cuando su planeta es capturado, que (usualmente) irá aumentando en 1 por cada turno que pase. Presta atención a las especies [[encyclopedia XENOPHOBIC_SPECIES_TITLE]]s. No les gusta estar cerca de otras especies, lo cual afectará a la estabilidad u otros valores tanto suyos como de especies cercanas.
 
 BEGINNER_HINT_16
 16: Puede que quieras retrasar la investigación de [[tech LRN_PSIONICS]] hasta que tu imperio incluya especies con [[encyclopedia TELEPATHIC_TITLE]].
@@ -12357,7 +12360,7 @@ Vórtice polar
 
 POLAR_VORTEX_SPECIAL_DESC
 '''Este planeta tiene cristales de vórtices en los polos: conjuntos geométricos de vórtices del mismo signo y de gran estabilidad.
-Eso los hace ideales para un generador de gigante de gas.
+Eso los hace ideales para un generador de gigante gaseoso.
 
 Si se construye uno en este planeta, da una bonificación adicional de [[value POLAR_VORTEX_INDUSTRY_BONUS]] a la industria de los planetas aliados con foco de industria del sistema.'''
 
@@ -13005,7 +13008,7 @@ Genera más producción industrial
 
 # Focus types
 FOCUS_STOCKPILE
-Extracción
+Distribución de reservas
 
 FOCUS_STOCKPILE_DESC
 Aumenta la capacidad de extracción de la reserva imperial
@@ -13059,7 +13062,7 @@ FOCUS_STARGATE_RECEIVE_DESC
 Abre la puerta estelar para recibir naves enviadas desde otro lugar.
 
 FOCUS_PLANET_DRIVE
-Unidad de Planeta
+Motor planetario
 
 FOCUS_PLANET_DRIVE_DESC
 Mueve el planeta al sistema adyacente con una baliza planetaria, a costa de la mitad de su población
@@ -13068,7 +13071,7 @@ FOCUS_DISTORTION
 Distorsión espacial
 
 FOCUS_DISTORTION_DESC
-Empuja las naves enemigas que se dirigen a este sistema de vuelta por la ruta estelar por la que vienen
+Empuja las naves enemigas que se dirigen a este sistema de vuelta por la vía estelar por la que vienen
 
 FOCUS_PROTECTION
 Protección
@@ -13077,7 +13080,7 @@ FOCUS_PROTECTION_DESC
 Aumenta escudos, defensa y tropas.
 
 FOCUS_DOMINATION
-Dominación psiquica
+Dominación psíquica
 
 FOCUS_DOMINATION_DESC
 Controla psíquicamente naves enemigas.
@@ -13154,7 +13157,7 @@ Suministro máximo
 
 # Meter types
 METER_MAX_STOCKPILE
-Extracción máxima
+Distribución máxima de reservas
 
 # Meter types
 METER_MAX_TROOPS
@@ -13287,7 +13290,7 @@ Edificio
 
 # Unlockable item types
 UIT_SHIP_PART
-Parte de Nave
+Pieza de nave
 
 # Unlockable item types
 UIT_SHIP_HULL
@@ -13389,7 +13392,7 @@ A los escudos de nave no les afectan los impactos: reducen en la misma cantidad 
 
 # Ship part classes
 PC_ARMOUR
-Armadura
+Blindaje
 
 PC_ARMOUR_DESC
 Las piezas de blindaje aumentan [[metertype METER_STRUCTURE]] de una nave, que así puede soportar más [[encyclopedia DAMAGE_TITLE]] antes de ser destruida.
@@ -14730,10 +14733,10 @@ DESC_OWNER_HAS_SHIP_DESIGN_NOT
 ''' diseño de nave no desbloqueado para el imperio'''
 
 DESC_OWNER_HAS_SHIP_PART
-''' parte de nave desbloqueada para el imperio'''
+''' pieza de nave desbloqueada para el imperio'''
 
 DESC_OWNER_HAS_SHIP_PART_NOT
-''' parte de nave no desbloqueada para el imperio'''
+''' pieza de nave no desbloqueada para el imperio'''
 
 # %1% FIXME
 # %2% FIXME
@@ -15347,7 +15350,7 @@ Flanqueo
 PLC_FLANKING_DESC
 '''En los sistemas donde el imperio que adoptó esta política tenga más naves armadas inmóviles que naves enemigas haya, las armas de ese imperio causan daño estructural adicional por disparo.
 
-También causan ese daño adicional las naves que hacen un ataque en pinza: cuando naves del imperio llegan el próximo turno al mismo sistema por rutas estelares distintas.
+También causan ese daño adicional las naves que hacen un ataque en pinza: cuando naves del imperio llegan el próximo turno al mismo sistema por vías estelares distintas.
 
 • El daño de las armas de nave aumenta en [[value PLC_FLANKING_DAMAGE_BOOST]] (es decir, para [[shippart SR_WEAPON_1_1]], [[shippart SR_WEAPON_2_1]], [[shippart SR_WEAPON_3_1]], [[shippart SR_WEAPON_4_1]] o [[shippart SR_ARC_CONCENTRATOR]])
 • El daño de los cazas de ataque, bombarderos y bombarderos pesados aumenta en [[value PLC_FLANKING_FIGHTER_DAMAGE_BOOST]] (es decir, para [[shippart FT_HANGAR_2]], [[shippart FT_HANGAR_3]] o [[shippart FT_HANGAR_4]])
@@ -15519,7 +15522,7 @@ SPY_CATEGORY
 Inteligencia
 
 SPY_CATEGORY_DESC
-Tecnologías relacionadas con intelicencia y espionaje.
+Tecnologías relacionadas con inteligencia y espionaje.
 
 EXTINCT_SPECIES_TECHS
 Especies extintas
@@ -15589,13 +15592,13 @@ LRN_GRAVITONICS
 Gravitónicos
 
 LRN_GRAVITONICS_DESC
-Análogos al “color de la carga” de cromodinámicas cuánticas, hay varios tipos de gravitón. Con la común fuerza-atracción del gravitón, el coloquial “anti-graviton”, “graviton-derecho” y “graviton-izquierdo” pueden ser combinados para doblar y flexionar la superficie del espacio tiempo arbitrariamente. Esta manipulación es percibida como el control de la fuerza de gravedad, permitiendo estructuras, trabajo e investigaciones previamente imposibles, incluso teóricamente.
+Análogos al “color de la carga” de cromodinámicas cuánticas, hay varios tipos de gravitón. Con la común fuerza-atracción del gravitón, el coloquial “anti-gravitón”, “gravitón-derecho” y “gravitón-izquierdo” pueden ser combinados para doblar y flexionar la superficie del espacio tiempo arbitrariamente. Esta manipulación es percibida como el control de la fuerza de gravedad, permitiendo estructuras, trabajo e investigaciones previamente imposibles, incluso teóricamente.
 
 LRN_EVERYTHING
 Teoría del Todo
 
 LRN_EVERYTHING_DESC
-Tiempo atrás, teorías sencillas, describían subelementos de las cuatro fuerzas de la naturaleza: electromagnetismo, fuertes y débiles fuerzas nucleares y gravedad. Un marco completo que expresa todas las fuerzas como casos especiales de una singular interacción, representa el santo grial de la ciencia. Esta teoría describe los primeros momentos del universo, la más distorsionada profundidad de una singularidad, el más apretado devaneo que dimensiones ocultas y el destino final del cosmos. Aun así, pueden existir planos de existencia mas allá de lo que puede ser observado y describido por la ciencia...
+Tiempo atrás, teorías sencillas, describían subelementos de las cuatro fuerzas de la naturaleza: electromagnetismo, fuertes y débiles fuerzas nucleares y gravedad. Un marco completo que expresa todas las fuerzas como casos especiales de una singular interacción, representa el santo grial de la ciencia. Esta teoría describe los primeros momentos del universo, la más distorsionada profundidad de una singularidad, el más apretado devaneo que dimensiones ocultas y el destino final del cosmos. Aun así, pueden existir planos de existencia más allá de lo que puede ser observado y descrito por la ciencia...
 
 LRN_FORCE_FIELD
 Campos de Fuerza Armónicos
@@ -15688,7 +15691,7 @@ GRO_GENETIC_MED
 Medicina Genética
 
 GRO_GENETIC_MED_DESC
-La ingeniería tradicional genética altera códigos genéticos e implementa o aumenta el organismo modificado. Técnicas similares pueden ser aplicadas a individuos maduros también. Las metas de estos tratamientos pueden ser cosmeticos o mejorar modificaciones, o correciones, preventivas o tratamientos médicos de tiempo crítico. Reduciendo el retraso entre alteración y resultados de generaciones a meses, días u horas tiene su incremento correspondiente en el alcance y poder de posibles alteraciones.
+La ingeniería tradicional genética altera códigos genéticos e implementa o aumenta el organismo modificado. Técnicas similares pueden ser aplicadas a individuos maduros también. Las metas de estos tratamientos pueden ser cosméticos o mejorar modificaciones, o correcciones, preventivas o tratamientos médicos de tiempo crítico. Reduciendo el retraso entre alteración y resultados de generaciones a meses, días u horas tiene su incremento correspondiente en el alcance y poder de posibles alteraciones.
 
 GRO_LIFECYCLE_MAN
 Manipulación del Ciclo de Vida
@@ -15707,7 +15710,7 @@ GRO_ADV_ECOMAN_DESC
 Incluso en un entorno artificial, el clima y los ciclos ecológicos naturales pueden descontrolarse y causar grandes daños. Al introducir factores estabilizadores se reducen los incidentes de fuerzas ecológicas destructivas en entornos artificiales, lo que permite modificar el medio a gran escala.
 
 GRO_XENO_GENETICS
-Geneticas Xenológicas
+Genéticas Xenológicas
 
 GRO_XENO_GENETICS_DESC
 '''Aumenta [[metertype METER_TARGET_POPULATION]] de los planetas según su idoneidad y su tamaño:
@@ -15728,7 +15731,7 @@ GRO_NANOTECH_MED_DESC
 La alteración genética puede reparar o deshacer los efectos de mutaciones dañinas o no deseadas y corregir desequilibrios bioquímicos, pero tratar traumatismos graves y defectos congénitos no genéticos exige una corrección física. La nanotecnología puede hacerlo con dos ventajas importantes: la corrección no requiere cirugía invasiva ni sus daños y riesgos secundarios, y el tiempo de reacción se reduce mucho, porque las herramientas están siempre en su sitio y listas para funcionar.'''
 
 GRO_XENO_HYBRIDS
-Hybridación Xenológica
+Hibridación Xenológica
 
 GRO_XENO_HYBRIDS_DESC
 '''Aumenta [[metertype METER_TARGET_POPULATION]] de los planetas según su idoneidad y su tamaño:
@@ -15747,7 +15750,7 @@ GRO_NANO_CYBERNET_DESC
 Después de aplicar nanotecnología para corregir defectos internos o heridas, el siguiente paso es aumentar o reemplazar sistemas bioquímicos naturales con reemplazos artificiales superiores. En vez de recrecer miembros perdidos o reparar órganos dañados, los aumentos son capaces de crear nuevas partes para cubrir las necesidades en cualquier momento. Sistemas biológicos anticuados, desde tejido muscular y tendones, hasta órganos o encimas pueden ser reemplazados, ofreciendo una resistencia mucho mayor, así como durabilidad y flexibilidad.
 
 GRO_TRANSORG_SENT
-Sensibilidad Trans-Organica
+Sensibilidad Trans-Orgánica
 
 GRO_TRANSORG_SENT_DESC
 '''• [[metertype METER_INFLUENCE]] se acerca [[value GRO_TRANSORG_INFLUENCE_RATE]] por turno más rápido a [[metertype METER_TARGET_INFLUENCE]].
@@ -15869,7 +15872,7 @@ PRO_NANOTECH_PROD
 Producción Nanotecnológica
 
 PRO_NANOTECH_PROD_DESC
-Las técnicas tradicionales de producción estan fundamentalmente limitadas por el tamaño y forma de las herramientas usadas. Cuando un producto toma forma, su exterior puede evitar la manipulación directa de las capas de la estructura interior, requiriendo ajustes inconvenientes e ineficientes para la orden de ensamblaje. Además, los componentes de un producto mayor deben ser formados y ensamblados cuidadosamente para que las especificaciones sean exactas para asegurar que funcionaran como se pretende cuando sean combinados. Usando nanotecnología para formar un producto completo en un solo paso, directamente con materiales almacenados, las limitaciones pueden ser ignoradas, incrementando dramáticamente la eficiencia y la velocidad de producción.
+Las técnicas tradicionales de producción están fundamentalmente limitadas por el tamaño y forma de las herramientas usadas. Cuando un producto toma forma, su exterior puede evitar la manipulación directa de las capas de la estructura interior, requiriendo ajustes inconvenientes e ineficientes para la orden de ensamblaje. Además, los componentes de un producto mayor deben ser formados y ensamblados cuidadosamente para que las especificaciones sean exactas para asegurar que funcionaran como se pretende cuando sean combinados. Usando nanotecnología para formar un producto completo en un solo paso, directamente con materiales almacenados, las limitaciones pueden ser ignoradas, incrementando dramáticamente la eficiencia y la velocidad de producción.
 
 PRO_ORBITAL_GEN
 Generación Orbital
@@ -15909,7 +15912,7 @@ PRO_NDIM_ASSMB_DESC
 La geometría del espacio físico siempre ha sido un gran obstáculo para montar objetos en él. Dos objetos no pueden ocupar el mismo lugar, ni un volumen puede estar a la vez cerrado y abierto, si su existencia se limita a tres dimensiones. Más allá de ese límite, partes de un objeto se pueden plegar y apartar en dimensiones de bolsillo, y se pueden pasar líneas continuas alrededor de otras masas «saliéndose del eje». Con mecanismos parecidos se montan objetos de menos dimensiones en configuraciones que serían imposibles sin caminos de dimensión superior.'''
 
 PRO_SINGULAR_GEN
-Generación de Singuralidad
+Generación de Singularidad
 
 PRO_SINGULAR_GEN_DESC
 '''Obtener energía de una estrella de tipo [[STAR_BLACK]] es mucho más peligroso que hacerlo de una estrella normal, pero también puede dar mucho más. Con un generador que aproveche la energía de las colisiones entre partículas y antipartículas en el horizonte de sucesos de una singularidad, la industria obtiene enormes beneficios.
@@ -15927,10 +15930,10 @@ A la escala adecuada y en condiciones concretas, la materia y la energía se con
 Las técnicas de producción anteriores eran, en esencia, maneras de evitar o eliminar problemas especialmente molestos al manipular la materia. Ninguna cambió de raíz el método básico: montar objetos grandes con materiales suministrados, ya fueran piezas prefabricadas o minerales en bruto. Si se convierte energía pura directamente en el objeto deseado, en tiempos de necesidad hacen falta muchos menos suministros, como minerales o alimentos.'''
 
 PRO_NEUTRONIUM_EXTRACTION
-Extracción de Neutronium
+Extracción de Neutronio
 
 PRO_NEUTRONIUM_EXTRACTION_DESC
-El núcleo de una estrella [[STAR_NEUTRON]] consiste de materia de neutrones degenerada, comprimida por la gravedad a una densidad mucho mayor que la materia normal mas pesada. Este exótico material tiene numerosas aplicaciones una vez extraído de la estrella, permitiendo la producción de partes de nave y estructuras imposibles de otra forma.
+El núcleo de una estrella [[STAR_NEUTRON]] consiste de materia de neutrones degenerada, comprimida por la gravedad a una densidad mucho mayor que la materia normal más pesada. Este exótico material tiene numerosas aplicaciones una vez extraído de la estrella, permitiendo la producción de piezas de nave y estructuras imposibles de otra forma.
 
 CON_OUTPOST
 Puestos avanzados
@@ -15964,7 +15967,7 @@ CON_ASYMP_MATS
 Materiales Asintóticos
 
 CON_ASYMP_MATS_DESC
-Una vez ciertos umbrales de rendimiento son sobrepasados, medir las propiedades físicas de materiales para comparación relativa se vuelve impractico en cualquier termino aparte de magnitudes de orden o escalas logarítmicas. Casi como la superconductividad en la electrónica, la fuerza tensora, dureza, densidad, elasticidad, indice de refracción y otras propiedades mecánicas de materiales pueden ser controlados sin limites efectivos. Con todas las limitaciones previas quitadas, los diseños de estructuras son mas trabados, y pueden extender o cambiar por orden similar a las escalas de magnitud.
+Una vez ciertos umbrales de rendimiento son sobrepasados, medir las propiedades físicas de materiales para comparación relativa se vuelve impráctico en cualquier término aparte de magnitudes de orden o escalas logarítmicas. Casi como la superconductividad en la electrónica, la fuerza tensora, dureza, densidad, elasticidad, índice de refracción y otras propiedades mecánicas de materiales pueden ser controlados sin límites efectivos. Con todas las limitaciones previas quitadas, los diseños de estructuras son más trabados, y pueden extender o cambiar por orden similar a las escalas de magnitud.
 
 CON_FRC_ENRG_STRC
 Estructuras Fuerza-Energía
@@ -15990,7 +15993,7 @@ CON_ART_HEAVENLY
 Cuerpos Celestiales Artificiales
 
 CON_ART_HEAVENLY_DESC
-Una gran masa de una pequeña luna o mas grande no es suficiente para concebir lo que se considera como una estructura, estación o nave. Mas bien, bajo esta escala, el objeto se convierte en algo más parecido a un cuerpo celestial; su gravedad influencia los movimientos orbitales, puede retener una fina atmósfera en su superficie y puede ser orbitada en vez de orbitar con menores estructuras. A escalas mucho mayores, planetas enteros pueden ser construidos, reconstruidos o incluso nuevas estrellas pueden ser formadas o encendidas, pregonando el poder y determinación de sus creadores a través del universo.
+Una gran masa de una pequeña luna o más grande no es suficiente para concebir lo que se considera como una estructura, estación o nave. Mas bien, bajo esta escala, el objeto se convierte en algo más parecido a un cuerpo celestial; su gravedad influencia los movimientos orbitales, puede retener una fina atmósfera en su superficie y puede ser orbitada en vez de orbitar con menores estructuras. A escalas mucho mayores, planetas enteros pueden ser construidos, reconstruidos o incluso nuevas estrellas pueden ser formadas o encendidas, pregonando el poder y determinación de sus creadores a través del universo.
 
 CON_TRANS_ARCH
 Arquitectura Transcendental
@@ -16024,7 +16027,7 @@ SHP_GAL_EXPLO
 Exploración Galáctica
 
 SHP_GAL_EXPLO_DESC
-El descubrimiento de los viajes interestelares mediante las líneas estelares impulsa una nueva era en el desarrollo de la sociedad. Viejas disputas políticas entre facciones menores, pasan a ser insignificantes cuando toda una civilización se enfrenta al potencial ilimitado de las estrellas... para crecer con prosperidad o enfrentarse a la total destrucción.
+El descubrimiento de los viajes interestelares mediante las vías estelares impulsa una nueva era en el desarrollo de la sociedad. Viejas disputas políticas entre facciones menores, pasan a ser insignificantes cuando toda una civilización se enfrenta al potencial ilimitado de las estrellas... para crecer con prosperidad o enfrentarse a la total destrucción.
 
 SHP_INTSTEL_LOG
 Logística Interestelar
@@ -16060,7 +16063,7 @@ SHP_SPACE_FLUX_DRIVE
 Motor Espacial Fluido
 
 SHP_SPACE_FLUX_DRIVE_DESC
-Ordinariamente, la propulsión en el espacio es limitada por el combustible o el campo de propulsión. A escalas relativamente pequeñas, es posible impulsar un objeto en el espacio como se haría en el agua, empujando hacia atrás el medio en el que el objeto es inmerso. Esto requiere la manipulación del espacio mismo donde las mas pequeñas unidades de espacio colapsan, forzando a la materia que una vez contuvieron en unidades de espacio adyacentes. Este método de propulsión es muy eficiente, pero peligroso en escalas grandes y fácilmente detectable debido a los efectos dimensionales.
+Ordinariamente, la propulsión en el espacio es limitada por el combustible o el campo de propulsión. A escalas relativamente pequeñas, es posible impulsar un objeto en el espacio como se haría en el agua, empujando hacia atrás el medio en el que el objeto es inmerso. Esto requiere la manipulación del espacio mismo donde las más pequeñas unidades de espacio colapsan, forzando a la materia que una vez contuvieron en unidades de espacio adyacentes. Este método de propulsión es muy eficiente, pero peligroso en escalas grandes y fácilmente detectable debido a los efectos dimensionales.
 
 SHP_SPACE_FLUX_BUBBLE
 Burbuja de flujo espacial
@@ -16086,7 +16089,7 @@ SHP_NANOROBO_MAINT
 Mantenimiento Nano-Robótico
 
 SHP_NANOROBO_MAINT_DESC
-Así como los nanorobots pueden ser usados en producción, también pueden ser usados para mantenimiento. Un casco con un complemento de ingenieros nanitos organizados centralizados pueden reparar rápidamente el daño, incluso en combate. Estas máquinas tendrían una gran dificultad en distinguir seres orgánicos como parte del casco que necesiten reparación, por lo que el concepto solo se aplicaria a cascos automatizados.
+Así como los nanorobots pueden ser usados en producción, también pueden ser usados para mantenimiento. Un casco con un complemento de ingenieros nanitos organizados centralizados pueden reparar rápidamente el daño, incluso en combate. Estas máquinas tendrían una gran dificultad en distinguir seres orgánicos como parte del casco que necesiten reparación, por lo que el concepto solo se aplicaría a cascos automatizados.
 
 SHP_MASSPROP_SPEC
 Especialización Masa-Producción
@@ -16095,7 +16098,7 @@ SHP_MASSPROP_SPEC_DESC
 Los dispositivos tradicionales de propulsión operan en objetos de relativamente poca masa. Cuando la masa de una nave se acerca a una luna pequeña, métodos de propulsión ordinarios son muy toscos y requieren enormes cantidades de energía. Un nuevo enfoque de la propulsión, teniendo en cuenta el tamaño del objeto en cuestión como un aspecto fundamental del sistema, permitiría a estas naves una movilidad útil.
 
 SHP_TRANSSPACE_DRIVE
-Motor Trans-Espacial
+Motor transespacial
 
 SHP_TRANSSPACE_DRIVE_DESC
 '''[[COLONY_BUILDING_TIME_DECREASE]]
@@ -16119,19 +16122,19 @@ SHP_ASTEROID_HULLS
 Cascos de Asteroide
 
 SHP_ASTEROID_HULLS_DESC
-En vez de construir un casco desde cero, es mucho mas fácil usar un objeto pre-existente espacial y adaptarlo para el rol del casco de una nave. No solo serían estas naves muy baratas de producir, sino que también serían capaces de evadir la detección de naves enemigas escondiéndose entre asteroides.
+En vez de construir un casco desde cero, es mucho más fácil usar un objeto pre-existente espacial y adaptarlo para el rol del casco de una nave. No solo serían estas naves muy baratas de producir, sino que también serían capaces de evadir la detección de naves enemigas escondiéndose entre asteroides.
 
 SHP_HEAVY_AST_HULL
 Casco de Asteroide Pesado
 
 SHP_HEAVY_AST_HULL_DESC
-Este casco se construye a partir de un asteroide gigantesco. Tiene seis espacios externos y tres internos. La velocidad es muy baja, pero su estructura es moderadamente alta. Este casco recibe una gran bonificación a la ocultación en el mapa de galaxia cuando esta en un sistema con un cinturón de asteroides y en combate cuando se oculta en ellos.
+Este casco se construye a partir de un asteroide gigantesco. Tiene seis huecos externos y dos internos. La velocidad es muy baja, pero su estructura es moderadamente alta. Este casco recibe una gran bonificación a la ocultación en el mapa de galaxia cuando está en un sistema con un cinturón de asteroides y en combate cuando se oculta en ellos.
 
 SHP_ASTEROID_REFORM
 Reformación de Asteroide
 
 SHP_ASTEROID_REFORM_DESC
-Mientras la modificación de asteroides para ser usados como casco de nave es muy eficiente, esta limitado por la disponibilidad de tamaños y formas. Combinando o rompiendo, los cascos de asteroide de tamaño extremo o pequeñas partes pueden ser producidas.
+Mientras la modificación de asteroides para ser usados como casco de nave es muy eficiente, está limitado por la disponibilidad de tamaños y formas. Combinando o rompiendo, los cascos de asteroide de tamaño extremo o pequeñas partes pueden ser producidas.
 
 SHP_MONOMOLEC_LATTICE
 Enrejado Monomolecular
@@ -16143,7 +16146,7 @@ SHP_MULTICELL_CAST
 Fundición Multi-Celular
 
 SHP_MULTICELL_CAST_DESC
-Incluso cuando estan inertes, los materiales orgánicos son mucho mas versátiles que un material standard. Una nave multi-celular sin vida puede proporcionar algunas de las ventajas de materiales orgánicos sin las molestias habituales de la vida orgánica.
+Incluso cuando están inertes, los materiales orgánicos son mucho más versátiles que un material standard. Una nave multi-celular sin vida puede proporcionar algunas de las ventajas de materiales orgánicos sin las molestias habituales de la vida orgánica.
 
 SHP_DOMESTIC_MONSTER
 Megafauna domesticada
@@ -16185,7 +16188,7 @@ SHP_FRC_ENRG_COMP
 Compresión Fuerza-Energía
 
 SHP_FRC_ENRG_COMP_DESC
-De manera habitual, la manipulación de energía requiere que tenga forma de materia para que el potencial energético pueda ser almacenado a voluntad y ofrecido bajo demanda. La materia convertida en pura energía almacenada en la fábrica del espacio-tiempo mismo sería mas versatil que cualquier otra substancia, pero imposible de obtener sin tecnología avanzada de campos de fuerza.
+De manera habitual, la manipulación de energía requiere que tenga forma de materia para que el potencial energético pueda ser almacenado a voluntad y ofrecido bajo demanda. La materia convertida en pura energía almacenada en la fábrica del espacio-tiempo mismo sería más versátil que cualquier otra substancia, pero imposible de obtener sin tecnología avanzada de campos de fuerza.
 
 SHP_ENRG_FRIGATE
 Compresión de energía militar
@@ -16211,7 +16214,7 @@ SHP_SOLAR_CONT
 Contención Solar
 
 SHP_SOLAR_CONT_DESC
-Un casco construido de pura energía, aunque mas versátil que un casco sólido, tiene la desventaja de no poder recolectar la potencial energía de objetos materiales. Aunque si fuera posible contener un casco compuesto no de pura energía sino de gases supercalientes llevando a cabo un reacción de fusión auto sostenida, las limitaciones de ambos, pura energía y materia sólida pueden ser evitados.
+Un casco construido de pura energía, aunque más versátil que un casco sólido, tiene la desventaja de no poder recolectar la potencial energía de objetos materiales. Aunque si fuera posible contener un casco compuesto no de pura energía sino de gases supercalientes llevando a cabo un reacción de fusión auto sostenida, las limitaciones de ambos, pura energía y materia sólida pueden ser evitados.
 
 SHP_KRILL_SPAWN
 Criadero de krill
@@ -16350,7 +16353,7 @@ CON_CONC_CAMP
 Campos de Concentración
 
 CON_CONC_CAMP_DESC
-Habitualmente, cuando los obreros son forzados a trabajar hasta la muerte, los ciudadanos pondran algo de resistencia y tendran la simpatia y el soporte de observadores extranjeros. Aunque, creando cuidadosamente edificios designados para apagar el fuego de la justicia y promoviendo sentimientos de futilidad y servilismo en los que estan dentro, los campos de concentración puede ser efectivamente usados sin miedo a revueltas.
+Habitualmente, cuando los obreros son forzados a trabajar hasta la muerte, los ciudadanos pondrán algo de resistencia y tendrán la simpatía y el soporte de observadores extranjeros. Aunque, creando cuidadosamente edificios designados para apagar el fuego de la justicia y promoviendo sentimientos de futilidad y servilismo en los que están dentro, los campos de concentración puede ser efectivamente usados sin miedo a revueltas.
 
 CON_FRC_ENRG_CAMO
 Camuflaje Fuerza-Energía
@@ -16361,16 +16364,16 @@ CON_FRC_ENRG_CAMO_DESC
 Las estructuras físicas normales suelen ser opacas y rígidas, porque se construyen con materiales naturales que también lo son. Un campo de fuerza no tiene por qué poseer esas cualidades de forma permanente: se puede encender y apagar o cambiar de color a voluntad. Casi todos los edificios se ven fácilmente desde lejos con un buen aparato de detección, pero una estructura de energía, o una normal rodeada de campos de fuerza de camuflaje, sería casi invisible a grandes distancias.'''
 
 CON_PLANET_DRIVE
-Motor de Línea Estelar Planetario
+Motor planetario de vías estelares
 
 CON_PLANET_DRIVE_DESC
-Los planetas en sistemas alejados de un imperio suelen estar en peligro de ataque por flotas enemigas, aunque estos planetas pueden a veces contener recursos y especiales extremadamente valiosos. Equipando un planeta con los medios para abrir y navegar a líneas estelares, puede ser posible mover esos planetas a lugares mas seguros en tiempos de necesidad.
+Los planetas en sistemas alejados de un imperio suelen estar en peligro de ataque por flotas enemigas, aunque estos planetas pueden a veces contener recursos y particularidades extremadamente valiosos. Equipando un planeta con los medios para abrir y navegar a vías estelares, puede ser posible mover esos planetas a lugares más seguros en tiempos de necesidad.
 
 CON_STARGATE
 Puerta Estelar
 
 CON_STARGATE_DESC
-En imperios particularmente expansivos, la necesidad de mover naves a lugares defensivos especificos rapidamente a veces excede la factibilidad. Creando una aceleración entre dos o mas puntos del espacio, puede ser posible mover naves a traves del imperio entere cuando es necesario, permitiendo nuevas estrategias ofensivas y defensivas.
+En imperios particularmente expansivos, la necesidad de mover naves a lugares defensivos específicos rápidamente a veces excede la factibilidad. Creando una aceleración entre dos o más puntos del espacio, puede ser posible mover naves a través del imperio entere cuando es necesario, permitiendo nuevas estrategias ofensivas y defensivas.
 
 CON_ART_PLANET
 Planeta Artificial
@@ -16384,7 +16387,7 @@ CON_PALACE_EXCLUDE
 Palacio Excluidor
 
 CON_PALACE_EXCLUDE_DESC
-Asegura que solo un palacio imperial este presente en el imperio al mismo tiempo. Asegurate de destruir tu antiguo palacio imperial antes de construir este.
+Asegura que solo un palacio imperial este presente en el imperio al mismo tiempo. Asegúrate de destruir tu antiguo palacio imperial antes de construir este.
 
 GRO_SUBTER_HAB
 Hábitats subterráneos
@@ -16396,13 +16399,13 @@ GRO_GENOME_BANK
 Banco de Genomas
 
 GRO_GENOME_BANK_DESC
-Las desconocidas variables en los calculos genomicos para cualquier especie siguen siendo severos para todos incluso para las mas simples reparaciones, sin mencionar los cambios que una modificación genetica puede potencialmente tener en una gran bioesfera de múltiples especies. Para darse cuenta de los beneficios de la medicina genetica, es necesario colectar una masiva base de datos genómica para todas las especies de todos los mundos conocidos.
+Las desconocidas variables en los cálculos genómicos para cualquier especie siguen siendo severos para todos incluso para las más simples reparaciones, sin mencionar los cambios que una modificación genética puede potencialmente tener en una gran bioesfera de múltiples especies. Para darse cuenta de los beneficios de la medicina genética, es necesario colectar una masiva base de datos genómica para todas las especies de todos los mundos conocidos.
 
 GRO_INDUSTRY_CLONE
 Clonación Industrial
 
 GRO_INDUSTRY_CLONE_DESC
-Primitivas técnicas de clonación de transferencia nuclear son poco mas que novedades para grandes organismos. Aplicando técnicas similares para masas de producción industriales o procesos bioquímicos de ingeniería, se convierten en una posiblidad para generar docenas o millones de copias maduras de una sola copia genetica. Las poblaciones pueden ser hechas a medida para cubrir las necesidades especificas para la sociedad.
+Primitivas técnicas de clonación de transferencia nuclear son poco más que novedades para grandes organismos. Aplicando técnicas similares para masas de producción industriales o procesos bioquímicos de ingeniería, se convierten en una posibilidad para generar docenas o millones de copias maduras de una sola copia genética. Las poblaciones pueden ser hechas a medida para cubrir las necesidades especificas para la sociedad.
 
 GRO_TERRAFORM
 Terraformar
@@ -16430,7 +16433,7 @@ GRO_BIOTERROR
 Instalaciones Bioterror
 
 GRO_BIOTERROR_DESC
-Un centro de investigación creado para desarrollar con seguridad las armas biológicas mas peligrosas, manteniendo las miradas indiscretas fuera. Las armas biológicas surten efecto muy lentamente para ser usadas en un conflicto militar directo, pero como arma de terror no tiene rival. Una lenta y creciente contaminación expandirá el pánico antes que las imágenes de la gente desesperada en cuarentena por su propio gobierno, siembre la desesperación en el área afectada, aunque se debe tener cuidado durante el desarrollo de estos organismos para asegurarse que no son accidentalmente liberados, manteniendo el secretismo que es necesario para evitar dañar las relaciones con otros imperios o tu propio pueblo.
+Un centro de investigación creado para desarrollar con seguridad las armas biológicas más peligrosas, manteniendo las miradas indiscretas fuera. Las armas biológicas surten efecto muy lentamente para ser usadas en un conflicto militar directo, pero como arma de terror no tiene rival. Una lenta y creciente contaminación expandirá el pánico antes que las imágenes de la gente desesperada en cuarentena por su propio gobierno, siembre la desesperación en el área afectada, aunque se debe tener cuidado durante el desarrollo de estos organismos para asegurarse que no son accidentalmente liberados, manteniendo el secretismo que es necesario para evitar dañar las relaciones con otros imperios o tu propio pueblo.
 
 GRO_REMOTE_TERRAFORM_SHORT_DESC
 Permite la terraformación remota
@@ -16463,7 +16466,7 @@ LRN_SOLAR_MAN
 Manipulación Solar
 
 LRN_SOLAR_MAN_DESC
-Diferentes tipos de estrella no solo tienen sus propios atributos distintivos y oportunidades para ser explotados, también tienden a dar aumento a un tipo particular de planeta. A veces, la estrella de un tipo particular dará la bonificación deseada, pero casi seguro se carece de planetas deseables, o no estarán en un sitio oportuno en la galaxia. Manipulando las reacciones de alta energia en el núcleo de una estrella, sería posible frenar o acelerar el proceso natural en la estrella, permitiendo cambiarla a un tipo diferente bajo demanda.
+Diferentes tipos de estrella no solo tienen sus propios atributos distintivos y oportunidades para ser explotados, también tienden a dar aumento a un tipo particular de planeta. A veces, la estrella de un tipo particular dará la bonificación deseada, pero casi seguro se carece de planetas deseables, o no estarán en un sitio oportuno en la galaxia. Manipulando las reacciones de alta energía en el núcleo de una estrella, sería posible frenar o acelerar el proceso natural en la estrella, permitiendo cambiarla a un tipo diferente bajo demanda.
 
 LRN_DISTRIB_THOUGHT
 Red Distribuida de Computadores
@@ -16502,7 +16505,7 @@ LRN_GATEWAY_VOID_DESC
 El poder de la Mente del Vacío es casi impredecible en un espacio-tiempo simple de cuatro dimensiones. Creando una puerta permanente con acceso a un inmenso número de dimensiones, una fuerza no discriminatoria puede ser liberada en un área concreta.
 
 LRN_ENCLAVE_VOID
-Mente del Vacío
+Enclave del Vacío
 
 LRN_ENCLAVE_VOID_DESC
 El estudio de la Mente del Vacío puede ser acelerada mediante ingeniería genética de la población de un mundo entero para estar en sintonía con el Vacío. Esta nueva clase sacerdotal puede transformar la estructura social total de su mundo para entender mejor y canalizar la sabiduría de la Mente del Vacío a todo el imperio.
@@ -16514,7 +16517,7 @@ LRN_ART_BLACK_HOLE_DESC
 Al colapsar con cuidado una estrella [[STAR_RED]], se puede formar un [[STAR_BLACK]]. Es una tarea cara y peligrosa, pero con grandes beneficios posibles para [[metertype METER_RESEARCH]] e [[metertype METER_INDUSTRY]].
 
 LRN_PSY_DOM
-Dominación Psicogenica
+Dominación Psicogénica
 
 LRN_PSY_DOM_DESC
 '''Tiene un 10% de probabilidad de tomar el control de las naves enemigas con tripulación no telepática que estén en el mismo sistema que un planeta con foco de dominación, salvo que el imperio enemigo también conozca [[tech LRN_PSY_DOM]]. El foco de dominación solo se puede asignar a planetas colonizados por especies telepáticas.
@@ -16876,7 +16879,7 @@ SHP_ION_CANNON
 Cañón de Iones
 
 SHP_ION_CANNON_DESC
-Desbloquea la parte de nave del Cañón de Iones.
+Desbloquea la pieza de nave del Cañón de Iones.
 
 SHP_WEAPON_1
 Cañón de masa
@@ -16894,55 +16897,55 @@ SHP_PULSE_LASER
 Laser de Pulso
 
 SHP_PULSE_LASER_DESC
-Desbloquea la parte de nave Laser de Pulso.
+Desbloquea la pieza de nave Laser de Pulso.
 
 SHP_PHASOR
 Phaser
 
 SHP_PHASOR_DESC
-Desbloquea la parte de nave Phaser.
+Desbloquea la pieza de nave Phaser.
 
 SHP_INTERCEPTOR
 Interceptor
 
 SHP_INTERCEPTOR_DESC
-Desbloquea la parte de nave Interceptor.
+Desbloquea la pieza de nave Interceptor.
 
 SHP_BOMBER
 Bombardero
 
 SHP_BOMBER_DESC
-Desbloque la parte de nave Bombardero.
+Desbloquea la pieza de nave Bombardero.
 
 SHP_RECON_FIGHT
 Caza de Reconocimiento
 
 SHP_RECON_FIGHT_DESC
-Desbloquea la parte de nave Caza de Reconocimiento.
+Desbloquea la pieza de nave Caza de Reconocimiento.
 
 SHP_NUCLEAR_MISSILE
 Misil Nuclear
 
 SHP_NUCLEAR_MISSILE_DESC
-Desbloquea la parte de nave del Misil Nuclear.
+Desbloquea la pieza de nave del Misil Nuclear.
 
 SHP_NEUTRONIUM_PLATE_NUC_MIS
 Misil Blindado Nuclear de Neutronio
 
 SHP_NEUTRONIUM_PLATE_NUC_MIS_DESC
-Desbloquea la parte de nave Misil Blindado Nuclear de Neutronium.
+Desbloquea la pieza de nave Misil Blindado Nuclear de Neutronio.
 
 SHP_SPECTRAL_MISSILE
 Misil Espectral
 
 SHP_SPECTRAL_MISSILE_DESC
-Desbloquea la parte de nave Misil Espectral.
+Desbloquea la pieza de nave Misil Espectral.
 
 SHP_NEUTRONIUM_PLATE_SPEC_MIS
 Misil Blindado Espectral de Neutronio
 
 SHP_NEUTRONIUM_PLATE_SPEC_MIS_DESC
-Desbloquea la parte de nave Misil Blindado Espectral de Neutronio.
+Desbloquea la pieza de nave Misil Blindado Espectral de Neutronio.
 
 SHP_MULTISPEC_SHIELD
 Escudo Multi-Espectral
@@ -16951,7 +16954,7 @@ SHP_MULTISPEC_SHIELD_DESC
 Da un escudo adecuado para que una nave pueda entrar en el corazón de una estrella. Las naves en un sistema con una estrella que no sea [[STAR_BLACK]] ni [[STAR_NEUTRON]] reciben una enorme bonificación de [[metertype METER_STEALTH]].
 
 SPY_DETECT_1
-Escaner Óptico
+Escáner Óptico
 
 SPY_DETECT_1_DESC
 Todas las colonias empiezan la partida con [[metertype METER_DETECTION]] de [[value SPY_DETECT_1_RANGE]], y el imperio con [[encyclopedia DETECTION_TITLE]] de 10. La pieza [[shippart DT_DETECTOR_1]] permite a las naves alcanzar el mismo nivel de detección.
@@ -16974,7 +16977,7 @@ SPY_DETECT_2_DESC
 Depender de forma pasiva de la radiación electromagnética que llega para saber qué objetos hay cerca es tosco y poco práctico, porque esa radiación se puede enmascarar o amortiguar. Emitiendo radiación electromagnética y detectando la que vuelve se puede determinar la posición y la velocidad de muchos objetos.'''
 
 SPY_DETECT_3
-Escaner de Neutrones
+Escáner de Neutrones
 
 SPY_DETECT_3_DESC
 '''Desbloquea la pieza [[shippart DT_DETECTOR_3]], aumenta [[metertype METER_DETECTION]] de todos los planetas a [[value SPY_DETECT_3_RANGE]] y aumenta [[encyclopedia DETECTION_TITLE]] del imperio a 50.
@@ -17145,13 +17148,13 @@ SHP_ZORTRIUM_PLATE_DESC
 Al refinar los métodos para construir [[encyclopedia ARMOR_TITLE]], se pueden usar materiales especiales mejores y más duraderos, que dan piezas de blindaje más fuertes.
 
 SHP_DIAMOND_PLATE
-Armadura Blindada de Diamante
+Blindaje de diamante
 
 SHP_DIAMOND_PLATE_DESC
 Técnicas avanzadas permiten construir [[encyclopedia ARMOR_TITLE]] tallado en un solo diamante sintético enorme. Da piezas de blindaje muy resistentes.
 
 SHP_XENTRONIUM_PLATE
-Armadura Blindada de Xentronio
+Blindaje de xentronio
 
 SHP_XENTRONIUM_PLATE_DESC
 El xentronio es uno de los materiales más resistentes que se conocen, pero también es muy difícil de trabajar. Dominar el arte de hacer [[encyclopedia ARMOR_TITLE]] de xentronio permite construir piezas de blindaje de una resistencia extrema.
@@ -17184,10 +17187,10 @@ SPY_DIST_MOD
 Modulador de Distorsión
 
 SPY_DIST_MOD_DESC
-Todos los objetos con masa causan una curvatura en el espacio-tiempo debido a los efectos gravitacionales. Otras fuerzas como las electromagnéticas tienen efectos geométricos similares. Amplificando indiscriminadamente estos efectos en un area localizada, distorsiones en el espacio-tiempo causadas por naves puede ser fácilmente distinguidas del fondo electromagnético y la radiación gravitacional.
+Todos los objetos con masa causan una curvatura en el espacio-tiempo debido a los efectos gravitacionales. Otras fuerzas como las electromagnéticas tienen efectos geométricos similares. Amplificando indiscriminadamente estos efectos en un área localizada, distorsiones en el espacio-tiempo causadas por naves puede ser fácilmente distinguidas del fondo electromagnético y la radiación gravitacional.
 
 SHP_ANTIMAT_TORP
-Torpedo Antimateria
+Torpedo de Antimateria
 
 SHP_ANTIMAT_TORP_DESC
 Un misil rápido y de largo alcance, propulsado por [[tech SHP_SPACE_FLUX_DRIVE]] y armado con una potente cabeza de antimateria.
@@ -17205,10 +17208,10 @@ SHP_CAMO_AST_HULL_DESC
 Este casco está diseñado para parecer exactamente un asteroide de verdad. Recibe una enorme bonificación de [[metertype METER_STEALTH]] en el mapa de la galaxia cuando está en un sistema con un cinturón de asteroides, y en combate cuando se oculta en uno.
 
 SHP_MINIAST_SWARM
-Enjambre de Mini Asteroides
+Enjambre de Mini-Asteroides
 
 SHP_MINIAST_SWARM_DESC
-Este casco se construye a partir de un asteroide pequeño, donde muchos de los trozos se han dividido para formar numerosos asteroides diminutos, controlados por el casco principal. Estos asteroides protegen a la nave, otorgando una bonificación a sus escudo. Este casco tiene dos espacios externos pero ninguno interno. La estructura es muy baja, pero con una velocidad alta. Este casco recibe una gran bonificación a la ocultación en el mapa de galaxia cuando esta en un sistema con un cinturón de asteroides y en combate cuando se oculta en ellos.
+Este casco se construye a partir de un asteroide pequeño, donde muchos de los trozos se han dividido para formar numerosos asteroides diminutos, controlados por el casco principal. Estos asteroides protegen a la nave, otorgando una bonificación a sus escudos. Este casco tiene dos huecos externos pero ninguno interno. La estructura es muy baja, pero con una velocidad alta. Este casco recibe una gran bonificación a la ocultación en el mapa de galaxia cuando está en un sistema con un cinturón de asteroides y en combate cuando se oculta en ellos.
 
 SHP_SCAT_AST_HULL
 Casco de Asteroide Esparcido
@@ -17228,7 +17231,7 @@ SHP_ENDOSYMB_HULL
 Casco Endosimbiótico
 
 SHP_ENDOSYMB_HULL_DESC
-Este casco monocelular existe en una relación simbiótica con su tripulación, suspendiendolos en citoplasma y usando sus órganos. Tiene tres espacios externos y dos internos. La velocidad y ocultación son buenas y su estructura moderada. Este casco regenera estructura y combustible entre combates.
+Este casco monocelular existe en una relación simbiótica con su tripulación, suspendiéndola en citoplasma y usando sus órganos. Tiene tres huecos externos y dos internos. La velocidad y ocultación son buenas y su estructura moderada. Este casco regenera estructura y combustible entre combates.
 
 SHP_SENT_HULL
 Casco Sensible
@@ -17346,7 +17349,7 @@ FLEET_UNSTEALTHINESS_INSYSTEM_LABEL
 Falta de ocultación de la flota (en el sistema)
 
 FLEET_UNSTEALTHINESS_ON_STARLANE_LABEL
-Falta de ocultación de la flota (ruta estelar)
+Falta de ocultación de la flota (vía estelar)
 
 FLEET_UNSTEALTHINESS_TITLE
 Falta de ocultación de la flota (concepto del juego)
@@ -17435,7 +17438,7 @@ Observatorio
 BLD_OBSERVATORY_DESC
 '''La extensión natural de telescopios industriales -e información-, con algoritmos inspirados en los militares permite mejorar la detección de largo alcance. El planeta en el que el Observatorio es construido emite ondas de alta frecuencia en el espacio profundo. Estos pulsos interfieren con cualquier intento de hacer al planeta invisible, pero las señales pueden reflejarse en objetos de las proximidades de la galaxia, permitiendo que sean más fácilmente detectables por planetas amigos en las proximidades del Observatorio.
 
-Un estrella al azar sera revelada cada turno para la galaxia entera. A veces, una estrella que ya es visible/explorada puede ser revelada, resultando en que ninguna nueva estrella sea descubierta para los imperios en la galaxia.'''
+Una estrella al azar será revelada cada turno para la galaxia entera. A veces, una estrella que ya es visible/explorada puede ser revelada, resultando en que ninguna nueva estrella sea descubierta para los imperios en la galaxia.'''
 
 BLD_CULTURE_ARCHIVES
 Archivos Culturales
@@ -17518,7 +17521,7 @@ BLD_SHIPYARD_ORBITAL_DRYDOCK_DESC
 Cuando se construye una gran nave interestelar, no es práctico subir y bajar piezas grandes en ascensores espaciales para montarlas en órbita. Es mucho más práctico fabricar las piezas y montarlas en la misma instalación orbital, sin tener que transportar desde la superficie las más pesadas.'''
 
 BLD_SHIPYARD_CON_NANOROBO
-Unidad de Proceso Nanorobotica
+Unidad de Proceso nanorrobótica
 
 BLD_SHIPYARD_CON_NANOROBO_DESC
 '''Es una mejora de [[buildingtype BLD_SHIPYARD_ORBITAL_DRYDOCK]] que permite producir [[shiphull SH_NANOROBOTIC]] y, junto con otros edificios, [[shiphull SH_LOGISTICS_FACILITATOR]].
@@ -17534,7 +17537,7 @@ BLD_SHIPYARD_CON_GEOINT_DESC
 Cuando las necesidades de un astillero crecen lo suficiente, ya no es práctico que siga separado del planeta donde está construido. Es más útil integrarlos en una unidad armoniosa, con un astillero que va desde debajo de la superficie hasta más allá de la órbita geosíncrona y aprovecha todas las características geológicas del planeta.'''
 
 BLD_SHIPYARD_CON_ADV_ENGINE
-Bahia de Ingeniería Avanzada
+Bahía de Ingeniería Avanzada
 
 BLD_SHIPYARD_CON_ADV_ENGINE_DESC
 '''Es una mejora de [[buildingtype BLD_SHIPYARD_ORBITAL_DRYDOCK]] que permite construir [[shippart FU_TRANSPATIAL_DRIVE]] y, junto con otros edificios, [[shiphull SH_LOGISTICS_FACILITATOR]].
@@ -17868,7 +17871,7 @@ BLD_NEUTRONIUM_EXTRACTOR
 Extractor de Neutronio
 
 BLD_NEUTRONIUM_EXTRACTOR_DESC
-'''Construida en una estrella [[STAR_NEUTRON]], provee al imperio de neutronio. El neutronio extraido en esta instalación es transportado a cuaquier [[buildingtype BLD_NEUTRONIUM_FORGE]] del imperio para la construcción de naves equipadas con piezas de neutronio, como el [[shippart AR_NEUTRONIUM_PLATE]].
+'''Construida en una estrella [[STAR_NEUTRON]], provee al imperio de neutronio. El neutronio extraído en esta instalación es transportado a cualquier [[buildingtype BLD_NEUTRONIUM_FORGE]] del imperio para la construcción de naves equipadas con piezas de neutronio, como el [[shippart AR_NEUTRONIUM_PLATE]].
 [[BUILDING_AVAILABLE_ON_OUTPOSTS]].'''
 
 BLD_NEUTRONIUM_FORGE
@@ -17914,7 +17917,7 @@ El efecto requiere una estabilidad de [[value BLD_BLACK_HOLE_POW_GEN_MIN_STABILI
 [[BUILDING_AVAILABLE_ON_OUTPOSTS]], pero debe estar en un sistema con [[STAR_BLACK]].'''
 
 BLD_PLANET_DRIVE
-Motor Planetario de Línea Estelar
+Motor planetario de vías estelares
 
 BLD_PLANET_DRIVE_DESC
 '''Permite a un planeta moverse entre sistemas estelares. Para que viaje seguro, antes de moverse debe haber [[buildingtype BLD_LIGHTHOUSE]] a 200 uu o menos del planeta. Si no, hay un 50% de probabilidad de que sea destruido por el camino. Aun así, el viaje es peligroso: solo sobrevive la mitad de [[metertype METER_POPULATION]], incluso con la ayuda del faro. [[BUILDING_AVAILABLE_ON_OUTPOSTS]], pero no se puede usar si el planeta no está colonizado.
@@ -17966,7 +17969,7 @@ BLD_SOL_REJUV_DESC
 Un rejuvenecedor solar rejuvenece artificialmente una estrella aumentando su reserva de combustible. La estrella pasa al siguiente tipo, más joven, en este orden: [[STAR_RED]], [[STAR_ORANGE]], [[STAR_YELLOW]], [[STAR_WHITE]], [[STAR_BLUE]]. Este proceso se puede realizar en un [[encyclopedia OUTPOSTS_TITLE]].
 
 BLD_TRANSFORMER
-Tranformador
+Transformador
 
 BLD_TRANSFORMER_DESC
 '''Un edificio versátil y carísimo que puede tener los efectos de varios otros. Se eligen con el foco del planeta donde está construido, siempre que el dueño haya desbloqueado el edificio que el Transformador imita.
@@ -17996,7 +17999,7 @@ BLD_STARGATE_DESC
 Para activarlo, pon el planeta en el foco de envío del portal estelar y otro planeta con un portal, en otro sistema, en el foco de recepción.'''
 
 BLD_GAS_GIANT_GEN
-Generador de Gigante de Gas
+Generador de gigante gaseoso
 
 BLD_GAS_GIANT_GEN_DESC
 '''Este edificio solo se puede construir en un [[PT_GASGIANT]]. Da a los planetas con [[encyclopedia INDUSTRY_FOCUS_TITLE]] del mismo sistema una bonificación de [[value BLD_GAS_GIANT_GEN_OUTPOST_TARGET_INDUSTRY_FLAT]] de [[metertype METER_INDUSTRY]]. Si [[BLD_GAS_GIANT_GEN]] se construye en un gigante gaseoso habitado, la bonificación es de solo [[value BLD_GAS_GIANT_GEN_COLONY_TARGET_INDUSTRY_FLAT]] de [[metertype METER_INDUSTRY]].
@@ -18006,7 +18009,7 @@ Varios edificios en el mismo sistema no se acumulan.
 Un generador diseñado para obtener la energía de un [[PT_GASGIANT]].'''
 
 BLD_STARLANE_BORE
-Perforador de rutas estelares
+Perforador de vías estelares
 
 BLD_STARLANE_BORE_DESC
 '''Genera una sola vía estelar nueva hasta el sistema más cercano que se pueda conectar sin cruzar otras vías ni pasar demasiado cerca de otro sistema.
@@ -18014,7 +18017,7 @@ Las vías nuevas no pueden pasar a menos de 20 uu de otro sistema ni formar un �
 [[BUILDING_AVAILABLE_ON_OUTPOSTS]].'''
 
 BLD_STARLANE_NEXUS
-Nexo de rutas estelares
+Nexo de vías estelares
 
 BLD_STARLANE_NEXUS_DESC
 '''Genera vías estelares nuevas hacia otros sistemas. Funciona como [[buildingtype BLD_STARLANE_BORE]], pero sigue creando vías hasta que no se puede añadir ninguna más.
@@ -18538,7 +18541,7 @@ PD_PHASOR_DESC
 Punto de defensa fuerte y rápido
 
 PD_PARTICLE_BEAM
-Rayo de Particulas
+Rayo de Partículas
 
 PD_PARTICLE_BEAM_DESC
 Arma de punto de defensa definitiva
@@ -18610,7 +18613,7 @@ LR_PLASMA_TORPEDO_DESC
 Un misil rápido y de largo alcance con una excelente [[metertype METER_STEALTH]], propulsado por [[tech SHP_TRANSSPACE_DRIVE]] y armado con una cabeza de plasma de potencia devastadora. [[BLD_SHIPYARD_CON_ADV_ENGINE_REQUIRED_ANY_SYSTEM]]
 
 DT_DETECTOR_1
-Escaner Óptico
+Escáner Óptico
 
 DT_DETECTOR_1_DESC
 Detección Básica de Detección
@@ -18622,7 +18625,7 @@ DT_DETECTOR_2_DESC
 Poder de detección moderado con una penalización a la ocultación de la nave que lo monta.
 
 DT_DETECTOR_3
-Escaner de Neutrones
+Escáner de Neutrones
 
 DT_DETECTOR_3_DESC
 Fuerte detección
@@ -18684,7 +18687,7 @@ Mejoras de combustible por tecnología para un casco de eficiencia normal:
 - [[tech SHP_ANTIMATTER_TANK]]: [[value SHP_ANTIMATTER_TANK_EFFECT_MULT]].'''
 
 FU_ZERO_FUEL
-Generador de Combustible Punto Cero
+Generador de combustible de punto cero
 
 FU_ZERO_FUEL_DESC
 '''Llena el depósito de su nave cada turno.
@@ -18756,37 +18759,37 @@ AR_ZORTRIUM_PLATE_DESC
 Aumenta [[metertype METER_STRUCTURE]] del casco. Defiende mejor que [[shippart AR_STD_PLATE]].
 
 AR_DIAMOND_PLATE
-Armadura Blindada de Diamante
+Blindaje de diamante
 
 AR_DIAMOND_PLATE_DESC
 Aumenta la [[metertype METER_STRUCTURE]] del casco. Más resistente que [[shippart AR_ZORTRIUM_PLATE]].
 
 AR_XENTRONIUM_PLATE
-Armadura Blindada de Xentronio
+Blindaje de xentronio
 
 AR_XENTRONIUM_PLATE_DESC
 Aumenta [[metertype METER_STRUCTURE]] del casco. Placas de blindaje extremadamente fuertes y resistentes.
 
 AR_ROCK_PLATE
-Armadura Blindada de Roca
+Blindaje de roca
 
 AR_ROCK_PLATE_DESC
 Aumenta [[metertype METER_STRUCTURE]] del casco. Una alternativa fuerte y barata a las aleaciones. [[BLD_SHIPYARD_AST_REF_REQUIRED_ANY_SYSTEM_SHIP_PARTS_TEXT]]
 
 AR_CRYSTAL_PLATE
-Armadura Blindada de Cristal
+Blindaje de cristal
 
 AR_CRYSTAL_PLATE_DESC
 Aumenta [[metertype METER_STRUCTURE]] del casco. Un blindaje increíblemente fuerte, producido con técnicas avanzadas de cristalización. [[BLD_SHIPYARD_AST_REF_REQUIRED_ANY_SYSTEM_SHIP_PARTS_TEXT]]
 
 AR_NEUTRONIUM_PLATE
-Armadura Blindada de Neutronio
+Blindaje de neutronio
 
 AR_NEUTRONIUM_PLATE_DESC
 Aumenta [[metertype METER_STRUCTURE]] del casco. Las placas de blindaje más fuertes y resistentes. Una defensa admirable. [[MACRO_NEUTRONIUM_BUILDINGS]]
 
 AR_PRECURSOR_PLATE
-Armadura Blindada Precursora
+Blindaje de los Precursores
 
 AR_PRECURSOR_PLATE_DESC
 Aumenta [[metertype METER_STRUCTURE]] del casco. Un blindaje de maravillosa eficacia y composición desconocida.
@@ -19334,7 +19337,7 @@ Este casco no tiene bonificaciones de regeneración de [[metertype METER_STRUCTU
 [[BLD_SHIPYARD_BASE_ORG_ORB_INC_ORG_XENO_FAC_REQUIRED]]'''
 
 SH_BIOADAPTIVE
-Casco Bio-Adaptivo
+Casco Bio-Adaptativo
 
 SH_BIOADAPTIVE_DESC
 '''Un casco vivo con mente y cuerpo en armonía, maestro de la curación y la resistencia. Tiene tres huecos externos y tres internos.
@@ -19417,7 +19420,7 @@ SH_BASIC_SMALL
 Casco básico pequeño
 
 SH_BASIC_SMALL_DESC
-'''Un casco interestelar básico y pequeño. Solo tiene un hueco externo, pero es muy eficiente al viajar por las rutas estelares.
+'''Un casco interestelar básico y pequeño. Solo tiene un hueco externo, pero es muy eficiente al viajar por las vías estelares.
 
 [[metertype METER_STEALTH]]: nivel medio; [[metertype METER_DETECTION]]: nivel medio; [[metertype METER_SPEED]]: nivel normal.
 
@@ -19669,7 +19672,7 @@ SM_SNOWFLAKE_ENVIRONMENT
 Entorno preferido: planetas de tamaño [[SZ_SMALL]]. Los nidos de copos de nieve suelen encontrarse en la órbita de planetas de tamaño [[SZ_SMALL]], y los copos pueden alcanzar formas mayores en sistemas con planetas de tamaño [[SZ_SMALL]].
 
 SM_JUGGERNAUT_ENVIRONMENT
-Su ambiente predilecto, donde se encuentran sus nidos, son los [[PT_ASTEROIDS]]. Los juggernauts pueden madurar a formas más grandes y poderosas en systemas con [[PT_ASTEROIDS]].
+Su ambiente predilecto, donde se encuentran sus nidos, son los [[PT_ASTEROIDS]]. Los juggernauts pueden madurar a formas más grandes y poderosas en sistemas con [[PT_ASTEROIDS]].
 
 
 ##
@@ -19772,7 +19775,7 @@ SHIPDESIGN_OUTPOSTS_CAPACITY
 capaz de crear un [[encyclopedia OUTPOSTS_TITLE]] en un mundo inhabitable
 
 SHIPDESIGN_NO_TRAVEL
-Esta nave no puede viajar por rutas estelares.
+Esta nave no puede viajar por vías estelares.
 
 SHIPDESIGN_PLANET_INVASION
 [[metertype METER_TROOPS]] y equipamiento que se puede usar para invadir un planeta
@@ -21211,7 +21214,7 @@ HOTKEYS_UI_MAP_FLEET
 Flotas
 
 HOTKEYS_UI_MAP_SYSTEM
-Systemas
+Sistemas
 
 HOTKEYS_GENERAL
 General

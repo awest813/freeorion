@@ -1003,7 +1003,7 @@ OPTIONS_VIDEO_MODE_WINDOWED
 Modalità video in finestra (richiede riavvio)
 
 OPTIONS_VIDEO_MODE_WINDOWED_SPINNERS_DESCRIPTION
-Imposta larghezza ed altezza della modalità a finetra. Questo sistema utilizza i bit per pixel della modalità schermo intero.
+Imposta larghezza ed altezza della modalità a finestra. Questo sistema utilizza i bit per pixel della modalità schermo intero.
 
 OPTIONS_APP_WIDTH_WINDOWED
 Larghezza finestra
@@ -3027,7 +3027,7 @@ LRN_EVERYTHING
 Teoria del Tutto
 
 LRN_EVERYTHING_DESC
-Le ingenue teorie iniziali descrivono i sottoinsiemi delle quattro forze fondamentali della natura: l'elettromagnetismo, le forze nucleari forti e deboli e la gravità. Una struttura completa che esprima tutte le forze come casi speciali di una singola interazione rappresenta un Sacro Graal della scienza. Questa teoria descrive i momenti iniziali della nascita dell'universo, le profonde distorzioni della singolarità, le involuzioni più minute di dimensioni nascoste ed il destino finale dell'universo. Tuttavia possono ancora "esistere" strati dell'esistenza oltre i quali osservare e descrivere scentificamente ...
+Le ingenue teorie iniziali descrivono i sottoinsiemi delle quattro forze fondamentali della natura: l'elettromagnetismo, le forze nucleari forti e deboli e la gravità. Una struttura completa che esprima tutte le forze come casi speciali di una singola interazione rappresenta un Sacro Graal della scienza. Questa teoria descrive i momenti iniziali della nascita dell'universo, le profonde distorzioni della singolarità, le involuzioni più minute di dimensioni nascoste ed il destino finale dell'universo. Tuttavia possono ancora "esistere" strati dell'esistenza oltre i quali osservare e descrivere scientificamente ...
 
 LRN_FORCE_FIELD
 Campi di forza Armonici
@@ -3035,7 +3035,7 @@ Campi di forza Armonici
 LRN_FORCE_FIELD_DESC
 '''Aumenta il massimo di [[metertype METER_SHIELD]] su tutti i pianeti di [[value LRN_FORCE_FIELD_MAX_SHIELD_FLAT]] e sblocca la tecnologia di base degli scudi per navi. Gli [[metertype METER_SHIELD]] sono in genere molto più costosi di [[encyclopedia ARMOR_TITLE]], a causa della tecnologia necessaria per produrre i campi di schermatura, ma forniscono una difesa molto più forte. Tuttavia, su una nave può esserci un solo generatore di scudo attivo, quindi gli scudi non si sommano.
 
-Come nell'analisi di Fourier del suono, l'elettromagnetismo e le forze nucleari forti e deboli, possono essere espresse come armoniche quantiche di onde che si sovrapposizionano alle particelle portatrici di forze. Selettivamente amplificando queste armoniche, le forze possono essere controllate arbitrariamente per proteggere, attaccare, contenere o sostenere qualsiasi struttura.'''
+Come nell'analisi di Fourier del suono, l'elettromagnetismo e le forze nucleari forti e deboli, possono essere espresse come armoniche quantiche di onde che si sovrappongono alle particelle portatrici di forze. Selettivamente amplificando queste armoniche, le forze possono essere controllate arbitrariamente per proteggere, attaccare, contenere o sostenere qualsiasi struttura.'''
 
 LRN_MIND_VOID
 Percezione del Vuoto
