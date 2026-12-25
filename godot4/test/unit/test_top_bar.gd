@@ -30,6 +30,7 @@ func test_shows_empire_and_turn():
 	assert_eq(bar._turn.text, tr("MAP_BTN_TURN_UPDATE").replace("%1%", "12"))
 	assert_false(bar._end_turn.disabled)
 	assert_eq(bar._end_turn.text, tr("TOPBAR_END_TURN"))
+	assert_false(bar._end_turn.tooltip_text.contains("<"), "The tooltip shows no markup")
 
 
 func test_no_game_disables_end_turn():

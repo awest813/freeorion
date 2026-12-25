@@ -279,8 +279,20 @@ POPUP_MENU_PEDIA_PREFIX
 GENERAL
 Allgemein
 
+TEST
+Test
+
+BALANCE
+Balance:Sonstiges
+
+CONTENT
+Inhalte
+
 MULTIPLAYER
 Mehrspieler
+
+BALANCE_STABILITY
+Balance:Stabilität
 
 
 ##
@@ -883,17 +895,32 @@ FLD_NEBULA_3_DESC
 FLD_SUBSPACE_RIFT
 Scissor Rift
 
+FLD_SUBSPACE_RIFT_DESC
+Gewaltiger, zerstörerischer Riss in der Raumzeit, der schnell in sich zusammenfällt. Zieht Schiffe, Systeme und Planeten in seinem Bereich an und verschlingt sie. Schiffe können entkommen, wenn sie schnell genug sind.
+
 FLD_ACCRETION_DISC
 Akkretionsscheibe
+
+FLD_ACCRETION_DISC_DESC
+Eine Akkretionsscheibe (oft um einen Stern) besteht aus verteiltem Material, das um einen massereichen Körper kreist. Alle Planeten im betroffenen System erhalten −1 auf [[metertype METER_SUPPLY]].
 
 FLD_NANITE_SWARM
 Nanitenschwarm
 
+FLD_NANITE_SWARM_DESC
+Ein Schwarm uralter Nanoroboter, die sich an die Rümpfe von Schiffen im Schwarm heften und sie zu reparieren versuchen. [[metertype METER_STRUCTURE]] der Schiffe steigt um [[value FLD_NANITE_SWARM_STRUCTURE_FLAT]] je Runde, gleichmäßig verteilt auf alle Schiffe im Schwarm.
+
 FLD_METEOR_BLIZZARD
 Meteorsturm
 
+FLD_METEOR_BLIZZARD_DESC
+Ungewöhnliche Ansammlung von Meteoren, die sich gegenseitig anziehen. Schiffe darin beobachten die Erscheinung und erzeugen so [[metertype METER_RESEARCH]].
+
 FLD_VOID_RIFT
 Riss in die Leere
+
+FLD_VOID_RIFT_DESC
+Ungewöhnlicher Riss in der Raumzeit, der die [[metertype METER_SPEED]] von Schiffen um 50% senkt.
 
 ##
 ## Predefined starting fleets
@@ -996,8 +1023,475 @@ Aufgeben ist nicht erlaubt.
 ERROR_CHECKSUM_MISMATCH
 Die Prüfsummen der Spielinhalte von Server und Client sind verschieden.
 
+RULE_PRODUCTION_QUEUE_FRONTLOAD_FACTOR
+PP-Überbuchung je Runde
+
+RULE_PRODUCTION_QUEUE_FRONTLOAD_FACTOR_DESC
+Um wie viel Prozent je Baurunde mehr PP zugeteilt werden dürfen, damit ein Projekt rechtzeitig fertig wird.
+
+RULE_PRODUCTION_QUEUE_TOPPING_UP_FACTOR
+PP-Überbuchung zum Schluss
+
+RULE_PRODUCTION_QUEUE_TOPPING_UP_FACTOR_DESC
+Um wie viel Prozent in der letzten Baurunde mehr PP zugeteilt werden dürfen, damit ein Projekt rechtzeitig fertig wird.
+
+RULE_CHEAP_AND_FAST_TECH_RESEARCH
+Billige und schnelle Technologien
+
+RULE_CHEAP_AND_FAST_TECH_RESEARCH_DESC
+Technologien kosten 1 FP und brauchen 1 Runde zur Erforschung.
+
+RULE_CHEAP_POLICIES
+Billige Richtlinien
+
+RULE_CHEAP_POLICIES_DESC
+Es kostet 1 IP, eine Richtlinie anzunehmen.
+
+RULE_CHEAP_AND_FAST_BUILDING_PRODUCTION
+Billige und schnelle Gebäude
+
+RULE_CHEAP_AND_FAST_BUILDING_PRODUCTION_DESC
+Gebäude kosten 1 PP und brauchen 1 Runde zum Bau.
+
+RULE_CHEAP_AND_FAST_SHIP_PRODUCTION
+Billige und schnelle Schiffe
+
+RULE_CHEAP_AND_FAST_SHIP_PRODUCTION_DESC
+Schiffe kosten 1 PP und brauchen 1 Runde zum Bau.
+
+RULE_NUM_COMBAT_ROUNDS
+Kampfphasen
+
+RULE_NUM_COMBAT_ROUNDS_DESC
+Wie viele Phasen ein Kampf in jeder Runde hat.
+
+RULE_FIRST_COMBAT_ROUND_IN_CLOSE_TARGETING_RANGE
+Kampfphase für Nahkampfwaffen
+
+RULE_FIRST_COMBAT_ROUND_IN_CLOSE_TARGETING_RANGE_DESC
+Die erste Kampfphase, in der Waffen mit kurzer Reichweite auf Ziele schießen können.
+
+RULE_AGGRESSIVE_SHIPS_COMBAT_VISIBLE
+Aggressive Schiffe im Kampf sichtbar
+
+RULE_AGGRESSIVE_SHIPS_COMBAT_VISIBLE_DESC
+Schiffe in Flotten, die auf „[[FLEET_AGGRESSIVE]]“ gestellt sind, sind zu Beginn des Kampfes für alle Imperien sichtbar, unabhängig von Tarnung und Ortung.
+
+RULE_RESEED_PRNG_SERVER
+Zufall neu auslosen
+
+RULE_RESEED_PRNG_SERVER_DESC
+Wird neu ausgelost, ergeben derselbe Spielstand oder dieselben Einstellungen mit demselben Startwert in der Regel nicht dieselben Zufallsergebnisse. Das ist sinnvoll, wenn niemand künftige Ergebnisse aus früheren vorhersagen können soll, oder wenn du beim Wiederholen einer Runde einen Kampf oder Zufallseffekt neu auswürfeln willst.
+
+RULE_SHIP_SPEED_FACTOR
+Faktor für Schiffsgeschwindigkeit
+
+RULE_SHIP_SPEED_FACTOR_DESC
+Passt die Geschwindigkeit von Schiffsrümpfen und Antriebsteilen an.
+
+RULE_SHIP_STRUCTURE_FACTOR
+Faktor für Schiffsstruktur
+
+RULE_SHIP_STRUCTURE_FACTOR_DESC
+Passt die Struktur von Schiffsrümpfen und Panzerungsteilen an, ebenso das Strukturwachstum, die Schadenskontrolle und die Schilde von Planeten.
+
+RULE_SHIP_WEAPON_DAMAGE_FACTOR
+Faktor für Schiffswaffen
+
+RULE_SHIP_WEAPON_DAMAGE_FACTOR_DESC
+Passt den Schaden der Hauptwaffen und die Schilde von Schiffen an, ebenso die Verteidigung von Planeten.
+
+RULE_FIGHTER_DAMAGE_FACTOR
+Faktor für Jägerschaden
+
+RULE_FIGHTER_DAMAGE_FACTOR_DESC
+Passt den Schaden von Jägern an.
+
+RULE_SHIP_HULL_COST_FACTOR
+Faktor für Rumpfkosten
+
+RULE_SHIP_HULL_COST_FACTOR_DESC
+Passt die Kosten von Schiffsrümpfen an.
+
+RULE_SHIP_PART_COST_FACTOR
+Faktor für Schiffsteilkosten
+
+RULE_SHIP_PART_COST_FACTOR_DESC
+Passt die Kosten von Schiffsteilen an.
+
+RULE_BUILDING_COST_FACTOR
+Faktor für Gebäudekosten
+
+RULE_BUILDING_COST_FACTOR_DESC
+Passt die Kosten von Gebäuden an.
+
+RULE_TECH_COST_FACTOR
+Faktor für Technologiekosten
+
+RULE_TECH_COST_FACTOR_DESC
+Passt die Kosten von Technologien an.
+
+RULE_SINGULARITY_COST_FACTOR
+Kostenfaktor: [[LRN_TRANSCEND]]
+
+RULE_SINGULARITY_COST_FACTOR_DESC
+Passt die Kosten dieser Technologie an: [[LRN_TRANSCEND]].
+
+RULE_ENABLE_EXPERIMENTORS
+Experimentatoren zulassen
+
+RULE_ENABLE_EXPERIMENTORS_DESC
+Lässt beim Erzeugen der Galaxie Experimentatoren zu.
+
+RULE_EXPERIMENTORS_SPAWN_BASE_TURN
+Früheste Runde der Experimentatoren
+
+RULE_EXPERIMENTORS_SPAWN_BASE_TURN_DESC
+Runde, ab der die Experimentatoren Monster aussenden, bei KIs der Stufe „[[GSETUP_MANIACAL]]“ in einer Galaxie mit mittlerer Planetendichte und bis zu 200 Systemen. Weniger aggressive KIs und mehr Systeme verschieben sie nach hinten (bei KIs der Stufe „[[GSETUP_CAUTIOUS]]“ oder darunter um mehr als 1000 Runden); bei niedriger Planetendichte kommt sie ein Zehntel später, bei hoher ein Zehntel früher.
+
+RULE_NESTS_ALWAYS_SPAWN_WILD
+Nester bringen immer wilde Monster hervor
+
+RULE_NESTS_ALWAYS_SPAWN_WILD_DESC
+Monsternester bringen nur wilde Monster hervor, selbst auf Planeten eines Imperiums, das [[tech SHP_DOMESTIC_MONSTER]] kennt.
+
+RULE_WANDERING_MONSTERS_CAN_STOP_INSYSTEM
+Wandernde Monster halten manchmal in Systemen
+
+RULE_WANDERING_MONSTERS_CAN_STOP_INSYSTEM_DESC
+Wandernde Monster bleiben gelegentlich in einem System stehen.
+
+RULE_WILD_NEST_MONSTER_SPAWN_FACTOR
+Faktor für wilde Nestmonster
+
+RULE_WILD_NEST_MONSTER_SPAWN_FACTOR_DESC
+Vervielfacht die Wahrscheinlichkeit, dass ein Nest ein wildes Monster hervorbringt.
+
+RULE_DOMESTIC_NEST_MONSTER_SPAWN_FACTOR
+Faktor für zahme Nestmonster
+
+RULE_DOMESTIC_NEST_MONSTER_SPAWN_FACTOR_DESC
+Vervielfacht die Wahrscheinlichkeit, dass ein Nest ein zahmes Monster hervorbringt.
+
+RULE_ENABLE_SUPER_TESTER
+Übernahme durch Supertester zulassen
+
+RULE_ENABLE_SUPER_TESTER_DESC
+Schaltet das Gebäude [[BLD_SUPER_TEST]] frei.
+
+RULE_ALLOW_REPEATED_SPECIES
+Mehrfache Spezies zulassen
+
+RULE_ALLOW_REPEATED_SPECIES_DESC
+Erlaubt mehrfach vergebene Spezies, auch wenn es weniger Spieler als spielbare Spezies gibt. Gibt es mehr Spieler als spielbare Spezies, kommen Spezies immer mehrfach vor.
+
+RULE_ENSURE_HABITABLE_PLANET_HW_VICINITY
+Bewohnbarer Planet nahe der Heimatwelt
+
+RULE_ENSURE_HABITABLE_PLANET_HW_VICINITY_DESC
+Garantiert mindestens 1 Planeten mit adäquater oder besserer Umwelt nahe der Heimatwelt. Das geschieht derzeit, bevor Ureinwohner und Besonderheiten verteilt werden.
+
+RULE_STOCKPILE_IMPORT_LIMITED
+Entnahme aus dem Vorrat begrenzt
+
+RULE_STOCKPILE_IMPORT_LIMITED_DESC
+Begrenzt, wie viel je Runde aus dem Vorrat entnommen werden kann.
+
+RULE_TEST_INT
+Test-Ganzzahl
+
+RULE_TEST_INT_DESC
+Test.
+
+RULE_TEST_STRING
+Test-Text
+
+RULE_TEST_STRING_DESC
+Test.
+
+RULE_STARLANES_EVERYWHERE
+Sternstraßen überall
+
+RULE_STARLANES_EVERYWHERE_DESC
+Zwischen allen Systemen, die nahe genug beieinander liegen, entstehen Sternstraßen, unabhängig von der Geometrie und der gewählten Häufigkeit. Im Lauf des Spiels können Sternstraßen trotzdem verschwinden.
+
+RULE_ALL_OBJECTS_VISIBLE
+Alle Objekte sichtbar
+
+RULE_ALL_OBJECTS_VISIBLE_DESC
+Alle Imperien sehen sämtliche Systeme, Planeten, Gebäude, Flotten, Schiffe und Felder mindestens teilweise.
+
+RULE_ALL_SYSTEMS_VISIBLE
+Alle Systeme sichtbar
+
+RULE_ALL_SYSTEMS_VISIBLE_DESC
+Alle Imperien kennen die Lage aller Systeme.
+
+RULE_EXTRASOLAR_SHIP_DETECTION
+Ortung durch Schiffe außerhalb von Systemen
+
+RULE_EXTRASOLAR_SHIP_DETECTION_DESC
+Schiffe außerhalb von Systemen liefern Ortung.
+
+RULE_OVERRIDE_VIS_LEVEL
+Sichtbarkeit getarnter Blockierer
+
+RULE_OVERRIDE_VIS_LEVEL_DESC
+Sichtbarkeitsstufe, auf der sonst getarnte Flotten und Schiffe dem Imperium gezeigt werden, dessen Flotte sie blockieren.
+
+RULE_UNSEEN_STEALTHY_PLANETS_INVISIBLE
+Getarnte Planeten nicht zu orten
+
+RULE_UNSEEN_STEALTHY_PLANETS_INVISIBLE_DESC
+'''<u>An</u>: Planeten, deren Tarnung höher ist als die Ortungsstärke eines Imperiums, kann es nicht allein dadurch orten, dass es ein Objekt im selben System hat, außer es hat den Planeten schon früher geortet.
+
+<u>Aus</u>: Solche Planeten kann ein Imperium orten, wenn es ein anderes Objekt im selben System besitzt.'''
+
+RULE_BASIC_VIS_SYSTEM_INFO_SHOWN
+Grunddaten von Systemen sichtbar
+
+RULE_BASIC_VIS_SYSTEM_INFO_SHOWN_DESC
+'''<u>An</u>: Von Systemen, die ein Imperium nur in der niedrigsten Stufe sieht, erfährt es Namen und Sterntyp. Dadurch ist schwer zu erkennen, ob die Sternstraßen eines Systems bekannt sind.
+
+<u>Aus</u>: Name und Sterntyp solcher Systeme bleiben unbekannt, bis sie einmal besser gesehen wurden.'''
+
+RULE_HIDDEN_POLICIES
+Richtlinien der Imperien verbergen
+
+RULE_HIDDEN_POLICIES_DESC
+'''<u>An</u>: Wer nicht mit einem Imperium verbündet ist, kennt dessen angenommene und verfügbare Richtlinien nicht.
+
+<u>Aus</u>: Alle kennen die angenommenen und verfügbaren Richtlinien aller anderen Imperien.'''
+
+RULE_HIDDEN_TECHS_QUEUES_AVAILABILITIES
+Technologien, Warteschlangen und Verfügbares verbergen
+
+RULE_HIDDEN_TECHS_QUEUES_AVAILABILITIES_DESC
+'''<u>An</u>: Wer nicht mit einem Imperium verbündet ist, kennt weder dessen erforschte Technologien und Warteschlangen noch dessen verfügbare Schiffsteile, Rümpfe und Gebäude.
+
+<u>Aus</u>: Alle kennen erforschte Technologien, Warteschlangen und Verfügbares aller anderen Imperien.'''
+
+RULE_HABITABLE_SIZE_TINY
+Bewohnbare Größe: winzige Planeten
+
+RULE_HABITABLE_SIZE_SMALL
+Bewohnbare Größe: kleine Planeten
+
+RULE_HABITABLE_SIZE_MEDIUM
+Bewohnbare Größe: mittlere Planeten
+
+RULE_HABITABLE_SIZE_LARGE
+Bewohnbare Größe: große Planeten
+
+RULE_HABITABLE_SIZE_HUGE
+Bewohnbare Größe: gewaltige Planeten
+
+RULE_HABITABLE_SIZE_ASTEROIDS
+Bewohnbare Größe: Asteroiden
+
+RULE_HABITABLE_SIZE_GASGIANT
+Bewohnbare Größe: Gasriesen
+
+RULE_HABITABLE_SIZE_DESC
+Mit diesem Wert werden Änderungen von „[[METER_POPULATION]]“ auf einem Planeten dieser Größe verrechnet.
+
+RULE_BASELINE_PLANET_STABILITY
+Grundstabilität von Planeten
+
+RULE_BASELINE_PLANET_STABILITY_DESC
+Grundwert von „[[METER_HAPPINESS]]“ auf Planeten.
+
+RULE_BASELINE_SPECIES_EMPIRE_OPINION
+Grundmeinung der Spezies über Imperien
+
+RULE_BASELINE_SPECIES_EMPIRE_OPINION_DESC
+Grundwert der Meinung, die Spezies von Imperien haben.
+
+RULE_INVASION_OPINION_PENALTY_SCALING
+Meinungsfaktor für Invasionen
+
+RULE_INVASION_OPINION_PENALTY_SCALING_DESC
+Faktor für den Abzug bei der Meinung einer Spezies über das Imperium, das zuletzt Planeten mit ihr eingenommen hat.
+
+RULE_SHIPS_LOST_DESTROYED_PENALTY_SCALING
+Meinungsfaktor für verlorene oder zerstörte Schiffe
+
+RULE_SHIPS_LOST_DESTROYED_PENALTY_SCALING_DESC
+Faktor für den Abzug bei der Meinung einer Spezies über ein Imperium, das Schiffe dieser Spezies im Kampf verliert oder zerstört.
+
+RULE_COLONIES_FOUNDED_BONUS_SCALING
+Meinungsfaktor für gegründete Kolonien
+
+RULE_COLONIES_FOUNDED_BONUS_SCALING_DESC
+Faktor für den Bonus bei der Meinung einer Spezies über ein Imperium, das Kolonien mit ihr gründet.
+
+RULE_PROTECTION_FOCUS_STABILITY
+Stabilitätsbonus des Schutzfokus
+
+RULE_PROTECTION_FOCUS_STABILITY_DESC
+Bonus auf „[[METER_HAPPINESS]]“ durch den Schutzfokus.
+
+RULE_IMPERIAL_PALACE_INFLUENCE
+Einfluss des Imperialen Palasts
+
+RULE_IMPERIAL_PALACE_INFLUENCE_DESC
+„[[METER_INFLUENCE]]“, die der Imperiale Palast erzeugt.
+
+RULE_GOOD_ENVIRONMENT_STABILITY
+Stabilität bei guter Umwelt
+
+RULE_GOOD_ENVIRONMENT_STABILITY_DESC
+Änderung von „[[METER_HAPPINESS]]“ bei guter Umwelt.
+
+RULE_ADEQUATE_ENVIRONMENT_STABILITY
+Stabilität bei adäquater Umwelt
+
+RULE_ADEQUATE_ENVIRONMENT_STABILITY_DESC
+Änderung von „[[METER_HAPPINESS]]“ bei adäquater Umwelt.
+
+RULE_POOR_ENVIRONMENT_STABILITY
+Stabilität bei armseliger Umwelt
+
+RULE_POOR_ENVIRONMENT_STABILITY_DESC
+Änderung von „[[METER_HAPPINESS]]“ bei armseliger Umwelt.
+
+RULE_HOSTILE_ENVIRONMENT_STABILITY
+Stabilität bei feindlicher Umwelt
+
+RULE_HOSTILE_ENVIRONMENT_STABILITY_DESC
+Änderung von „[[METER_HAPPINESS]]“ bei feindlicher oder unbewohnbarer Umwelt.
+
+RULE_TINY_SIZE_STABILITY
+Stabilität auf winzigen Planeten
+
+RULE_TINY_SIZE_STABILITY_DESC
+Änderung von „[[METER_HAPPINESS]]“ auf winzigen Planeten.
+
+RULE_SMALL_SIZE_STABILITY
+Stabilität auf kleinen Planeten
+
+RULE_SMALL_SIZE_STABILITY_DESC
+Änderung von „[[METER_HAPPINESS]]“ auf kleinen Planeten.
+
+RULE_MEDIUM_SIZE_STABILITY
+Stabilität auf mittleren Planeten
+
+RULE_MEDIUM_SIZE_STABILITY_DESC
+Änderung von „[[METER_HAPPINESS]]“ auf mittleren Planeten.
+
+RULE_LARGE_SIZE_STABILITY
+Stabilität auf großen Planeten
+
+RULE_LARGE_SIZE_STABILITY_DESC
+Änderung von „[[METER_HAPPINESS]]“ auf großen Planeten.
+
+RULE_HUGE_SIZE_STABILITY
+Stabilität auf gewaltigen Planeten
+
+RULE_HUGE_SIZE_STABILITY_DESC
+Änderung von „[[METER_HAPPINESS]]“ auf gewaltigen Planeten.
+
+RULE_GAS_GIANT_SIZE_STABILITY
+Stabilität auf Gasriesen
+
+RULE_GAS_GIANT_SIZE_STABILITY_DESC
+Änderung von „[[METER_HAPPINESS]]“ auf Gasriesen.
+
+RULE_MINIMUM_MONSTER_DISTANCE_CAPITAL
+Mindestabstand der Monster zur Hauptstadt
+
+RULE_MINIMUM_MONSTER_DISTANCE_CAPITAL_DESC
+Mindestabstand zur Hauptstadt, in dem Monster zu Spielbeginn stehen.
+
 RULE_ALLOW_CONCEDE
 Aufgeben erlauben
+
+RULE_ALLOW_CONCEDE_DESC
+Imperien dürfen aufgeben. Der Besitz des Imperiums verschwindet dann aus dem Universum, und das Spiel geht mit den übrigen Spielern weiter.
+
+RULE_CONCEDE_COLONIES_THRESHOLD
+Höchstzahl an Kolonien zum Aufgeben
+
+RULE_CONCEDE_COLONIES_THRESHOLD_DESC
+Imperien mit mehr Kolonien dürfen nicht aufgeben.
+
+RULE_CONCEDE_DESTROY_COLONIES
+Aufgegebene Kolonien entvölkern
+
+RULE_CONCEDE_DESTROY_COLONIES_DESC
+An: Kolonien von Imperien, die aufgeben, werden entvölkert. Aus: Sie gehören danach niemandem.
+
+RULE_CONCEDE_DESTROY_BUILDINGS
+Aufgegebene Gebäude zerstören
+
+RULE_CONCEDE_DESTROY_BUILDINGS_DESC
+An: Gebäude von Imperien, die aufgeben, werden zerstört. Aus: Sie gehören danach niemandem.
+
+RULE_CONCEDE_DESTROY_SHIPS
+Aufgegebene Schiffe zerstören
+
+RULE_CONCEDE_DESTROY_SHIPS_DESC
+An: Schiffe von Imperien, die aufgeben, werden zerstört. Aus: Sie gehören danach niemandem.
+
+RULE_THRESHOLD_HUMAN_PLAYER_WIN
+Höchstzahl menschlicher Sieger
+
+RULE_THRESHOLD_HUMAN_PLAYER_WIN_DESC
+Wie viele menschliche Spieler im Mehrspielermodus höchstens gemeinsam gewinnen können, wenn kein anderer menschlicher Spieler mehr übrig ist.
+
+RULE_ONLY_ALLIANCE_WIN
+Nur Verbündete gewinnen
+
+RULE_ONLY_ALLIANCE_WIN_DESC
+Verbündete können gemeinsam gewinnen, wenn ihr Bündnis nicht mehr menschliche Spieler hat als die Höchstzahl menschlicher Sieger und kein anderer menschlicher Spieler mehr übrig ist.
+
+RULE_SHIP_PART_BASED_UPKEEP
+Unterhalt nach Schiffsteilen
+
+RULE_SHIP_PART_BASED_UPKEEP_DESC
+Berechnet den Unterhalt nach der Zahl der Schiffsteile statt der Schiffe.
+
+RULE_DIPLOMACY
+Erlaubte Diplomatie
+
+RULE_DIPLOMACY_DESC
+Regelt, welche Diplomatie zwischen Spielern erlaubt ist. Normalerweise ist alles erlaubt.
+
+RULE_DIPLOMACY_ALLOWED_FOR_ALL
+Alles erlaubt
+
+RULE_DIPLOMACY_FORBIDDEN_FOR_ALL
+Alles verboten
+
+RULE_ANNEX_COST_OPINION_EXP_BASE
+Annexionskosten: Basis für Meinung
+
+RULE_ANNEX_COST_OPINION_EXP_BASE_DESC
+Basis der Potenz, mit der die Annexionskosten von der Meinung der Spezies über das Imperium abhängen.
+
+RULE_ANNEX_COST_SCALING
+Annexionskosten: Faktor für Bevölkerung
+
+RULE_ANNEX_COST_SCALING_DESC
+Faktor, mit dem die Annexionskosten von der Bevölkerung des Planeten abhängen.
+
+RULE_ANNEX_COST_STABILITY_EXP_BASE
+Annexionskosten: Basis für Stabilität
+
+RULE_ANNEX_COST_STABILITY_EXP_BASE_DESC
+Basis der Potenz, mit der die Annexionskosten von der Stabilität des Planeten abhängen.
+
+RULE_BUILDING_ANNEX_COST_SCALING
+Annexionskosten: Faktor für Gebäude
+
+RULE_BUILDING_ANNEX_COST_SCALING_DESC
+Faktor, mit dem die Annexionskosten von den Produktionskosten der Gebäude abhängen.
+
+RULE_ANNEX_COST_MINIMUM
+Mindestkosten einer Annexion
+
+RULE_ANNEX_COST_MINIMUM_DESC
+Was die Annexion eines Planeten mindestens kostet.
 
 
 ##
@@ -1074,10 +1568,10 @@ OPTIONS_DB_FLEET_SUPPLY_LINE_DOT_RATE
 Setzt, wie schnell die Punkte der Flottenversorgungslinien gezeichnet werden sollen.
 
 OPTIONS_DB_GALAXY_MAP_DETECTION_RANGE
-Entscheidet, ob auf der Galaxiekarte die Aufklärungsreichweite als Kreis um Objekte angezeigt wird.
+Entscheidet, ob auf der Galaxiekarte die Ortungsreichweite als Kreis um Objekte angezeigt wird.
 
 OPTIONS_DB_GALAXY_MAP_DETECTION_RANGE_OPACITY
-Setzt die Transparenz des Kreises, der die Aufklärungsreichweite anzeigt.
+Setzt die Transparenz des Kreises, der die Ortungsreichweite anzeigt.
 
 OPTIONS_DB_FORCE_EXTERNAL_SERVER
 Zwinge den Client dazu keinen Server zu starten, selbst wenn ein Spiel auf dem lokalen Rechner eröffnet wird, im Einzelspielermodus gespielt wird, usw.
@@ -1392,7 +1886,7 @@ TOPBAR_REVISE_TIP
 Nimmt das Rundenende zurück, um Befehle zu ändern. Möglich, bis der Server die Runde auswertet.
 
 OPTIONS_DB_UI_MAP_DETECTION_SHOWN
-Zeigt die Aufklärungsreichweiten deiner Planeten und Schiffe auf der Karte (Strg+D)
+Zeigt die Ortungsreichweiten deiner Planeten und Schiffe auf der Karte (Strg+D)
 
 OPTIONS_DB_UI_TURN_READINESS_CHECK
 Weist vor dem Rundenende auf ungenutzte Punkte und auf Schiffe ohne Befehle hin
@@ -1434,7 +1928,7 @@ HOTKEY_GODOT_OPTIONS
 Optionen öffnen
 
 HOTKEY_GODOT_DETECTION
-Aufklärungsreichweiten ein- oder ausblenden
+Ortungsreichweiten ein- oder ausblenden
 
 HOTKEY_GODOT_MINIMAP
 Übersichtskarte ein- oder ausblenden
@@ -1474,6 +1968,12 @@ Hebt das Versorgungsgebiet jedes Imperiums hervor.
 
 MAP_MODE_TIP_DETECTION
 Wohin deine Planeten und Schiffe sehen können.
+
+MAP_MODE_TIP_RESOURCES
+Industrie (links, orange) und Forschung (rechts, blau) deiner Systeme; größer heißt mehr.
+
+MAP_MODE_TIP_THREAT
+Stärke (Struktur) der Monsterflotten und der Flotten von Imperien, mit denen du Krieg führst, je System.
 
 MINIMAP_TIP
 Die ganze Galaxie: Klicke oder ziehe, um die Karte dorthin zu bewegen. Die Höfe zeigen die Versorgung jedes Imperiums.
@@ -1625,9 +2125,9 @@ Konkurrieren mehrere Imperien um die Versorgung eines Systems (ohne dass die Aus
 Bleibt es beim Gleichstand und sind alle beteiligten Imperien verbündet, wird eines davon zufällig gewählt. Ist mindestens ein nicht verbündetes Imperium beteiligt, gewinnt keines, und das System gehört zu keiner Versorgungsgruppe.'''
 
 METER_DETECTION_VALUE_DESC_GODOT
-'''Die Aufklärungsreichweite gibt in uu an, wie weit Sensoren reichen. Ein Imperium sieht nur Objekte, deren Wert für [[metertype METER_STEALTH]] nicht höher ist als seine [[encyclopedia DETECTION_TITLE]] und die in der Aufklärungsreichweite eines eigenen Schiffs oder Planeten liegen.
+'''Die Ortungsreichweite gibt in uu an, wie weit Sensoren reichen. Ein Imperium sieht nur Objekte, deren Wert für [[metertype METER_STEALTH]] nicht höher ist als seine [[encyclopedia DETECTION_TITLE]] und die in der Ortungsreichweite eines eigenen Schiffs oder Planeten liegen.
 
-Schiffe und Planeten haben einen Wert für die Aufklärungsreichweite. Die Karte kann die Reichweiten als Kreise zeigen: Klicke mit rechts in den leeren Raum und wähle Aufklärungsreichweiten. Um Entfernungen abzuschätzen, hat dasselbe Menü eine Maßstabslinie und einen gleich langen Maßstabskreis um das ausgewählte System.
+Schiffe und Planeten haben einen Wert für die Ortungsreichweite. Die Karte kann die Reichweiten als Kreise zeigen: Klicke mit rechts in den leeren Raum und wähle Ortungsreichweiten. Um Entfernungen abzuschätzen, hat dasselbe Menü eine Maßstabslinie und einen gleich langen Maßstabskreis um das ausgewählte System.
 
 Manches erlaubt Sicht über diese Reichweite hinaus. Dazu gehören die Fähigkeiten der Spezies [[species SP_FULVER]], [[species SP_GEORGE]], [[SP_NIGHTSIDERS]] oder [[species SP_TRITH]], das Gebäude [[buildingtype BLD_SCRYING_SPHERE]] oder der Fund einer Karte in einem verlassenen Erkundungsschiff beim Erkunden neuer Systeme.
 
@@ -2574,11 +3074,29 @@ SAVE_MONSTER_FREQ_TITLE
 SAVE_NATIVE_FREQ_TITLE
 <u>Häufigkeit Eingeborene</u>
 
+SAVE_PLANET_FREQ_TITLE
+<u>Häufigkeit der Planeten</u>
+
 SAVE_SPECIALS_FREQ_TITLE
 <u>Häufigkeit Besonderheiten</u>
 
+SAVE_STARLANE_FREQ_TITLE
+<u>Häufigkeit der Sternstraßen</u>
+
+SAVE_GALAXY_SIZE_TITLE
+<u>Größe der Galaxie</u>
+
+SAVE_GALAXY_SHAPE_TITLE
+<u>Form der Galaxie</u>
+
+SAVE_AI_AGGRESSION_TITLE
+<u>Aggression der KI</u>
+
 SAVE_NUMBER_EMPIRES_TITLE
 <u>Imperien</u>
+
+SAVE_NUMBER_HUMANS_TITLE
+<u>Menschliche Spieler</u>
 
 SAVE_FILENAME
 Datei:
@@ -2747,7 +3265,7 @@ OPTIONS_GALAXY_MAP_ZOOM_SLIDER
 Galaxiekarte Vergrösserungsregler
 
 OPTIONS_GALAXY_MAP_DETECTION_RANGE
-Kreise für Aufklärungsreichweite
+Kreise für Ortungsreichweite
 
 OPTIONS_GALAXY_MAP_POPUP
 Galaxiekarte Popupmenü
@@ -3266,7 +3784,7 @@ PL_NEVER_SCANNED
 Planet wurde nie von Ihrem Imperium abgetastet.
 
 PL_NOT_IN_RANGE
-Dieser Planet ist außerhalb der Aufklärungsreichweite Ihres Imperiums.
+Dieser Planet ist außerhalb der Ortungsreichweite Ihres Imperiums.
 
 # %1% last known stealth value of the planet.
 # %2% detection strength of the empire which scanned the planet.
@@ -3458,8 +3976,14 @@ Flotte blockiert feindliche Systeme und startet den Kampf gegen jeden Feind im S
 FW_OBSTRUCTIVE
 [[FLEET_OBSTRUCTIVE]]
 
+FW_OBSTRUCTIVE_DESC
+Die Flotte hindert feindliche Flotten an der Durchfahrt durch ihr System, beginnt aber keinen Kampf. An Kämpfen, die andere Imperien oder Flotten beginnen, kann sie trotzdem teilnehmen.
+
 FW_DEFENSIVE
 [[FLEET_DEFENSIVE]]
+
+FW_DEFENSIVE_DESC
+Die Flotte versucht verborgen zu bleiben, solange es nicht zum Kampf kommt; sie blockiert keine feindlichen Flotten und beginnt keinen Kampf. An Kämpfen, die andere Imperien oder Flotten beginnen, kann sie trotzdem teilnehmen.
 
 FW_PASSIVE
 [[FLEET_PASSIVE]]
@@ -3469,6 +3993,9 @@ Flotte wird versuchen getarnt zu bleiben; sie wird keine Blockade oder Kampf er�
 
 FW_AUTO
 Haltung automatisch wählen
+
+FW_AUTO_DESC
+Wählt das Verhalten einer neuen Flotte danach, ob ihre Schiffe Waffen haben.
 
 FW_UNKNOWN_DESIGN_NAME
 Unbekannter Entwurf
@@ -4215,6 +4742,9 @@ ENC_SUITABILITY_REPORT_NEGATIVE_HEADER
 
 '''
 
+ENC_SUITABILITY_REPORT_WHEEL_INTRO
+Die Eignung hängt vom Abstand zur bevorzugten Planetenart in diesem Rad ab ([[encyclopedia ENVIRONMENT_TITLE]]):
+
 ENC_GRAPH
 [Spiel - Diagramme]
 
@@ -4241,11 +4771,20 @@ ENC_GAME_RULES
 ENC_SHIP_PART
 Schiffsteil
 
+ENC_SHIP_PART_DESC
+Ein Schiffsteil wird beim Entwerfen eines Schiffs an einem [[encyclopedia ENC_SHIP_HULL]] angebracht (in einem freien [[encyclopedia SLOT_TITLE]]), um dessen Werte zu verbessern. Einige einfache Teile sind von Anfang an verfügbar; bessere Ausführungen und neue Arten werden durch Forschung freigeschaltet: [[encyclopedia RESEARCH_TECH_GUIDE_TITLE]]. Jedes Schiffsteil gehört zu einer der folgenden Kategorien.
+
 ENC_SHIP_HULL
 Schiffsrumpf
 
+ENC_SHIP_HULL_DESC
+Ein Schiffsrumpf ist das Grundelement eines Schiffs und bestimmt die Grundwerte eines Entwurfs (solange noch kein [[encyclopedia ENC_SHIP_PART]] angebracht ist). Einige einfache Rümpfe sind von Anfang an verfügbar; bessere Ausführungen und neue Baureihen werden durch Forschung freigeschaltet: [[encyclopedia RESEARCH_TECH_GUIDE_TITLE]]. Jeder Rumpf gehört zu einer der folgenden Kategorien.
+
 ENC_TECH
 Technologie
+
+ENC_TECH_DESC
+Neue Effekte, bessere Planetenwerte, Gebäude und Schiffsteile werden durch Forschung freigeschaltet: [[encyclopedia RESEARCH_TECH_GUIDE_TITLE]]. Jede Technologie gehört zu einer der hier aufgeführten Kategorien.
 
 ENC_POLICY
 Richtlinien
@@ -4265,6 +4804,12 @@ ENC_POICY_PREREQUISITES
 ENC_SPECIAL
 Besonderheit
 
+KNOWN_FIELDS_OF_THIS_TYPE
+Derzeit bekannte Felder dieser Art mit ihren Koordinaten (anklickbar):
+
+NO_KNOWN_FIELDS
+keine
+
 OBJECTS_WITH_SPECIAL
 '''Objekte mit Besonderheit: '''
 
@@ -4279,6 +4824,9 @@ Gebäudetyp
 
 ENC_SPECIES
 Spezies
+
+ENC_SPECIES_DESC
+Jede Spezies wird nach ihrem Stoffwechsel eingeordnet: [[encyclopedia METABOLISM_TITLE]].
 
 ENC_FIELD_TYPE
 Feldtyp
@@ -4328,8 +4876,14 @@ Vor der ersten Runde
 TURN
 Runde
 
+NO_TECHS_RESEARCHED
+Keine Technologien erforscht
+
 ADOPTED_POLICIES
 '''Eingeführte Richtlinien: '''
+
+NO_POLICIES_ADOPTED
+Keine angenommenen Richtlinien bekannt
 
 POLICY_ADOPTED_ON_TURN_AND_TOTAL_TURNS
 %1%  seit %2%  Runden insgesamt: %3%
@@ -4346,11 +4900,20 @@ Runde: %1%
 AVAILABLE_PARTS
 '''Verfügbare Schiffsteile: '''
 
+NO_PARTS_AVAILABLE
+Keine Schiffsteile verfügbar
+
 AVAILABLE_HULLS
 '''Verfügbare Rümpfe: '''
 
+NO_HULLS_AVAILABLE
+Keine Rümpfe verfügbar
+
 AVAILABLE_BUILDINGS
 '''Verfügbare Gebäude: '''
+
+NO_BUILDINGS_AVAILABLE
+Keine Gebäude verfügbar
 
 OWNED_PLANETS
 '''Planeten in Besitz: '''
@@ -4742,6 +5305,9 @@ Möglichkeiten der Diplomatie:
 METABOLISM_TITLE
 Metabolism
 
+METABOLISM_TEXT
+Der Stoffwechsel jeder [[encyclopedia ENC_SPECIES]] in der Galaxie gehört zu einer der hier aufgeführten Arten.
+
 STOCKPILE_TITLE
 Imperialer Vorrat
 
@@ -4942,7 +5508,7 @@ METER_CONSTRUCTION_VALUE_DESC
 Die Zielinfrastruktur ist der Wert, dem sich die Infrastruktur eines Planeten unter den jetzigen Umständen nähert. Sie hängt von Gebäuden auf dem Planeten ab ([[encyclopedia ENC_BUILDING_TYPE]]), von erforschten Technologien ([[encyclopedia ENC_TECH]]), Besonderheiten ([[encyclopedia ENC_SPECIAL]]) und weiteren Wirkungen. Ändern sich diese, verschiebt sich meist auch das Ziel.'''
 
 METER_HAPPINESS_VALUE_LABEL
-Zufriedenheit
+Stabilität
 
 METER_HAPPINESS_VALUE_DESC
 '''Die Stabilität einer neuen Kolonie beginnt bei 0, ebenso nach einer Eroberung, und nähert sich um 1 pro Runde der Zielstabilität. Eine Kolonie braucht mindestens 5 Stabilität, um Siedler für andere Planeten zu schicken. Auch [[metertype METER_INDUSTRY]] und [[metertype METER_RESEARCH]] wachsen unter 5 langsam und bei 0 oder weniger gar nicht. Unter 0 erheben sich jede Runde Rebellen ([[metertype METER_REBEL_TROOPS]]) gegen die Garnison.
@@ -5048,18 +5614,18 @@ METER_REBEL_TROOPS_VALUE_LABEL
 Rebellentruppen
 
 METER_DETECTION_VALUE_LABEL
-Erkennungsreichweite
+Ortungsreichweite
 
 DETECTION_STAR_MODIFIERS
-'''Die Art des Sterns in einem System ändert Aufklärungsreichweite und Tarnung der Schiffe:
-• Kein Stern: +10 Aufklärungsreichweite. [[value SPY_DECEPTION_EMPTY_SPACE_PENALTY]] Tarnung der Schiffe.
-• Neutronenstern: -15 Aufklärungsreichweite. [[value SPY_DECEPTION_NEUTRON_INTERFERENCE]] Tarnung der Schiffe.
-• Schwarzes Loch: +5 Aufklärungsreichweite. [[value SPY_DECEPTION_BLACK_INTERFERENCE]] Tarnung der Schiffe.
+'''Die Art des Sterns in einem System ändert Ortungsreichweite und Tarnung der Schiffe:
+• Kein Stern: +10 Ortungsreichweite. [[value SPY_DECEPTION_EMPTY_SPACE_PENALTY]] Tarnung der Schiffe.
+• Neutronenstern: -15 Ortungsreichweite. [[value SPY_DECEPTION_NEUTRON_INTERFERENCE]] Tarnung der Schiffe.
+• Schwarzes Loch: +5 Ortungsreichweite. [[value SPY_DECEPTION_BLACK_INTERFERENCE]] Tarnung der Schiffe.
 • Roter Stern: [[value SPY_DECEPTION_DIM_STAR_PENALTY]] Tarnung der Schiffe.
 • Orangefarbener Stern: keine Änderung.
-• Gelber Stern: -5 Aufklärungsreichweite.
-• Weißer Stern: -10 Aufklärungsreichweite.
-• Blauer Stern: -15 Aufklärungsreichweite.'''
+• Gelber Stern: -5 Ortungsreichweite.
+• Weißer Stern: -10 Ortungsreichweite.
+• Blauer Stern: -15 Ortungsreichweite.'''
 
 METER_SPEED_VALUE_LABEL
 Geschwindigkeit
@@ -5081,6 +5647,17 @@ Krieg ist der anfängliche diplomatische Zustand zwischen Imperien. Bewaffnete S
 
 METER_STEALTH_VALUE_LABEL
 Tarnung
+
+METER_STEALTH_VALUE_DESC
+'''Tarnung ist die Fähigkeit eines Objekts, allen Arten von Sensoren zu entgehen. Nur Imperien, deren [[encyclopedia DETECTION_TITLE]] mindestens so hoch ist wie die Tarnung, können das Objekt sehen.
+
+Raumschiffe, Gebäude, Besonderheiten, Systeme und Planeten haben einen Tarnungswert.
+
+Was die Tarnung von Planeten ändert:
+[[PLANET_STEALTH_MODIFIERS]]
+
+Was die Tarnung von Raumschiffen ändert:
+[[SHIP_STEALTH_MODIFIERS]]'''
 
 PEACE_TITLE
 Frieden
@@ -5193,6 +5770,9 @@ Eine Heimatwelt mit diesem Fokus hilft auch anderen Planeten derselben Spezies u
 ARMOR_TITLE
 Panzerung
 
+ARMOR_TEXT
+Erhöht die höchste [[metertype METER_STRUCTURE]] eines Schiffs um die Stärke des Panzerungsteils.
+
 SLOT_TITLE
 Steckplatz
 
@@ -5200,7 +5780,7 @@ DETECTION_TITLE
 Aufklärungsstärke
 
 DETECTION_TEXT
-'''Die Aufklärungsstärke steht für den technischen Stand der Sensoren eines Imperiums. Ein Imperium sieht nur Objekte, deren Wert für [[metertype METER_STEALTH]] nicht höher ist als seine Aufklärungsstärke und die in der [[metertype METER_DETECTION]] eines eigenen Schiffs oder Planeten liegen. Bei herrenlosen Monstern und Eingeborenen ist die Aufklärungsstärke gleich ihrer Aufklärungsreichweite.
+'''Die Aufklärungsstärke steht für den technischen Stand der Sensoren eines Imperiums. Ein Imperium sieht nur Objekte, deren Wert für [[metertype METER_STEALTH]] nicht höher ist als seine Aufklärungsstärke und die in der [[metertype METER_DETECTION]] eines eigenen Schiffs oder Planeten liegen. Bei herrenlosen Monstern und Eingeborenen ist die Aufklärungsstärke gleich ihrer Ortungsreichweite.
 
 Jedes Imperium hat einen Wert für die Aufklärungsstärke.'''
 
@@ -5231,8 +5811,14 @@ Phototropher Stoffwechsel
 SELF_SUSTAINING_SPECIES_TITLE
 Autarker Stoffwechsel
 
+SELF_SUSTAINING_SPECIES_TEXT
+Spezies der Art [[encyclopedia SELF_SUSTAINING_SPECIES_CLASS]] können Energie- oder Kristallwesen sein oder etwas noch Seltsameres. Gemeinsam ist ihnen, dass sie keine Nahrung brauchen, daher ist ihre [[metertype METER_TARGET_POPULATION]] sehr hoch. Zwar fördert keine Besonderheit ihr Wachstum, aber auf Planeten mit der Umwelt „[[PE_GOOD]]“ ([[encyclopedia ENVIRONMENT_TITLE]]) entspricht ihre Zielbevölkerung der einer Spezies, die mit allen drei Wachstumsbesonderheiten versorgt ist ([[encyclopedia GROWTH_FOCUS_TITLE]]).
+
 GASEOUS_SPECIES_TITLE
 Gasförmiger Stoffwechsel
+
+GASEOUS_SPECIES_TEXT
+Der Stoffwechsel von Spezies der Art [[encyclopedia GASEOUS_SPECIES_CLASS]] beruht auf Elementen, die in einer erdähnlichen Umwelt gasförmig sind. Die meisten Forscher halten komplexes Leben auf dieser Grundlage für physikalisch unmöglich, und die Suche danach im wahrscheinlichsten Lebensraum, auf Gasriesen, wird meist vernachlässigt. Gasriesen sind zwar wirklich riesig, aber ihr bewohnbarer Bereich entspricht dem eines mittelgroßen Planeten. Auch fördert keine Besonderheit das Wachstum gasförmiger Spezies.
 
 TELEPATHIC_TITLE
 Telepathie
@@ -5268,14 +5854,34 @@ Fremdenfeindliche Spezies:'''
 ARTISTIC_SPECIES_TITLE
 Künstlerisches Merkmal
 
+ARTISTIC_SPECIES_TRAIT_TEXT
+'''Künstlerische Spezies schaffen Kunstwerke, wenn ihr Imperium [[policy PLC_ARTISAN_WORKSHOPS]] angenommen hat; das erzeugt Einfluss. Außerdem sind andere Planeten im selben System mit anderen künstlerischen Spezies stabiler.
+
+Liste der künstlerischen Spezies:'''
+
 INDEPENDENT_SPECIES_TITLE
 Unabhängiges Merkmal
+
+INDEPENDENT_SPECIES_TRAIT_TEXT
+'''Die Stabilität unabhängiger Spezies hängt nicht von der Entfernung zu Hauptstädten oder Regionalverwaltungen ab.
+
+Liste der unabhängigen Spezies:'''
 
 SNEAKY_TITLE
 Heimlich
 
+SNEAKY_TEXT
+'''Heimliche Spezies erforschen [[tech SPY_STEALTH_1]], [[tech SPY_STEALTH_2]], [[tech SPY_STEALTH_3]] und [[tech SPY_STEALTH_4]] zu geringeren Kosten.
+
+Liste der heimlichen Spezies:'''
+
 ADAPTIVE_TITLE
 Anpassungsfähig
+
+ADAPTIVE_TEXT
+'''Anpassungsfähige Spezies erforschen [[tech GRO_SYMBIOTIC_BIO]], [[tech GRO_XENO_GENETICS]] und [[tech GRO_XENO_HYBRIDS]] zu geringeren Kosten.
+
+Liste der anpassungsfähigen Spezies:'''
 
 FLEET_UPKEEP_TITLE
 Flotten Unterhalt
@@ -5343,6 +5949,15 @@ Der Server hat eine Nachricht geschickt, die nicht verstanden wurde.
 
 ORBITAL_DRYDOCK_REPAIR_TITLE
 Reparatur im orbitalen Trockendock
+
+ORBITAL_DRYDOCK_REPAIR_TEXT
+'''Das [[buildingtype BLD_SHIPYARD_ORBITAL_DRYDOCK]] gilt als beste Reparaturanlage und kann ein Schiff vollständig wiederherstellen.
+
+Liegt [[metertype METER_HAPPINESS]] des Planeten unter 15, wird weniger repariert. Fällt sie unter 5, kann das Trockendock in dieser Runde gar nicht reparieren.
+
+Bei Schiffen, die gerade erst ins System kommen, verzögert sich die Reparatur um eine Runde: Sie müssen andocken, und das Trockendock muss Werkzeug und Schiff vorbereiten.
+
+Jeder Kampf im System verhindert die Reparatur in dieser Runde.'''
 
 CONFIG_GUIDE_TITLE
 Anleitung zur Konfiguration
@@ -5926,7 +6541,7 @@ SHIP_PANEL_PARTS
 Schiffsteile
 
 SHIP_PANEL_CAPACITY
-Kapazität: je nach Teil Schaden pro Schuss, Treibstoff, Aufklärungsreichweite, Jäger, …
+Kapazität: je nach Teil Schaden pro Schuss, Treibstoff, Ortungsreichweite, Jäger, …
 
 SHIP_PANEL_DAMAGE_TIP
 Schaden pro Kampf gegen ein Schiff ohne Schilde, Jäger eingerechnet.
@@ -6115,7 +6730,7 @@ MAP_MENU_STARFIELDS
 Hintergrundsterne
 
 MAP_MENU_DETECTION
-Aufklärungsreichweiten
+Ortungsreichweiten
 
 MAP_MENU_SCALE_LINE
 Maßstabslinie
@@ -7240,6 +7855,9 @@ Richte ein Spiel im Netzwerk aus oder tritt einem bei.
 GAME_MENU_LOAD_HINT
 Öffnet einen Spielstand.
 
+MAP_BTN_PEDIA_HINT
+Lies nach über Spezies, Technologien, Gebäude, Schiffe und wie das Spiel funktioniert.
+
 TITLE_ABOUT_HINT
 Wer FreeOrion gemacht hat, seine Vision und Lizenz.
 
@@ -7729,8 +8347,14 @@ Auf der Karte zeigen
 EMPIRES_LOCATE_CAPITAL
 Zur Hauptstadt dieses Imperiums.
 
+EMPIRES_LOCATE_PLANET
+Zum Planeten dieses Imperiums, der deiner Hauptstadt am nächsten liegt (seine Hauptstadt ist nicht bekannt).
+
+EMPIRES_LOCATE_FLEET
+Dorthin, wo zuletzt eine Flotte dieses Imperiums gesehen wurde (keiner seiner Planeten ist bekannt).
+
 EMPIRES_NOT_LOCATED
-Von diesem Imperium wurde noch nichts gesehen: Erkunde weiter oder vergrößere deine Aufklärungsreichweite.
+Von diesem Imperium wurde noch nichts gesehen: Erkunde weiter oder vergrößere deine Ortungsreichweite.
 
 SETTLE_TARGETS_TITLE
 Orte zum Besiedeln
@@ -8013,6 +8637,9 @@ EFFECT_TERRAFORM
 
 EFFECT_TERRAFORM_LABEL
 Terraformation
+
+INTERSPECIES_ACADEMY_LABEL
+Artenübergreifende Akademie
 
 EFFECT_TAME_MONSTER_HATCHED
 Ein gezähmtes %predefinedshipdesign% ist auf %planet% bereit zum Dienst.
@@ -8410,6 +9037,12 @@ Bevorzugt ozeanische Planeten.
 SP_VOLP
 Volp-Uglush
 
+SP_VOLP_GAMEPLAY_DESC
+'''Überaus bürokratische Wühler in übervölkerten Bauten.
+Bevorzugte Planeten: [[PT_BARREN]].
+[[encyclopedia LITHIC_SPECIES_TITLE]]
+'''
+
 
 ##
 ## Encyclopedia articles in Species category
@@ -8418,119 +9051,367 @@ Volp-Uglush
 SP_SCYLIOR
 Scylior
 
+SP_SCYLIOR_GAMEPLAY_DESC
+'''<img src="species/preview/scylior.png"></img>
+Im Wasser lebende Nautiloiden mit drei Tentakeln.
+Bevorzugte Planeten: [[PT_OCEAN]].
+[[encyclopedia ORGANIC_SPECIES_TITLE]], [[encyclopedia ARTISTIC]]
+'''
+
 SP_GYSACHE
 Gysache
+
+SP_GYSACHE_GAMEPLAY_DESC
+'''<img src="species/preview/gysache.png"></img>
+Feige, absonderliche, schafähnliche Pflanzenfresser.
+Bevorzugte Planeten: [[PT_SWAMP]].
+[[encyclopedia ORGANIC_SPECIES_TITLE]]
+'''
 
 SP_CHATO
 Chato
 
+SP_CHATO_GAMEPLAY_DESC
+'''<img src="species/preview/chato.png"></img>
+Festsitzende Kristallwesen, die auf dem Tier Gormoshk reiten.
+Bevorzugte Planeten: [[PT_TOXIC]].
+[[encyclopedia PHOTOTROPHIC_SPECIES_TITLE]]
+'''
+
 SP_TRITH
 Trith
+
+SP_TRITH_GAMEPLAY_DESC
+'''<img src="species/preview/trith.png"></img>
+Trauernde, fremdenfeindliche Telepathen.
+Bevorzugte Planeten: [[PT_RADIATED]].
+[[encyclopedia SELF_SUSTAINING_SPECIES_TITLE]], [[encyclopedia TELEPATHIC_TITLE]], [[encyclopedia XENOPHOBIC_SPECIES_TITLE]]
+
+Imperien mit Trith auf ihrem Hauptstadtplaneten haben [[policy PLC_RACIAL_PURITY]] freigeschaltet.
+'''
 
 SP_HAPPY
 Happybirthday
 
+SP_HAPPY_GAMEPLAY_DESC
+'''<img src="species/preview/happybirthdays.png"></img>
+Verlassene, einsame Unterwasserroboter, darauf programmiert, sich in regelmäßigen Abständen selbst „Happy Birthday“ zu singen.
+Bevorzugte Planeten: [[PT_OCEAN]].
+[[encyclopedia ROBOTIC_SPECIES_TITLE]], [[encyclopedia TELEPATHIC_TITLE]]
+'''
+
 SP_HHHOH
 Hhhoh
+
+SP_HHHOH_GAMEPLAY_DESC
+'''<img src="species/preview/hhhoh.png"></img>
+Riesige, langsame Mammuts mit mehreren Rüsseln.
+Bevorzugte Planeten: [[PT_TUNDRA]].
+[[encyclopedia ORGANIC_SPECIES_TITLE]]
+'''
 
 SP_EAXAW
 Eaxaw
 
+SP_EAXAW_GAMEPLAY_DESC
+'''<img src="species/preview/eaxaw.png"></img>
+Böse, amazonenhafte, fremdenfeindliche und aggressive Würmer.
+Bevorzugte Planeten: [[PT_TERRAN]].
+[[encyclopedia ORGANIC_SPECIES_TITLE]], [[encyclopedia XENOPHOBIC_SPECIES_TITLE]]
+'''
+
 SP_DERTHREAN
 Derthrean
+
+SP_DERTHREAN_GAMEPLAY_DESC
+'''Friedliebende, schmerzgeplagte, schwebende Verbindung aus Pflanze und Virus, die Biotechnik betreibt.
+Bevorzugte Planeten: [[PT_TOXIC]].
+[[encyclopedia ORGANIC_SPECIES_TITLE]], [[encyclopedia TELEPATHIC_TITLE]]
+'''
 
 SP_LAENFA
 Laenfa
 
+SP_LAENFA_GAMEPLAY_DESC
+'''<img src="species/preview/laenfa.png"></img>
+Heimtückische, telepathische, denkende Ranken.
+Bevorzugte Planeten: [[PT_OCEAN]].
+[[encyclopedia PHOTOTROPHIC_SPECIES_TITLE]], [[encyclopedia TELEPATHIC_TITLE]], [[encyclopedia SNEAKY_TITLE]]
+'''
+
 SP_SLY
 Sly
+
+SP_SLY_GAMEPLAY_DESC
+'''Freundliche, gern übersehene Gassäcke.
+Bevorzugte Planeten: [[PT_GASGIANT]].
+[[encyclopedia GASEOUS_SPECIES_TITLE]]
+'''
 
 SP_LEMBALALAM
 Lembala'Lam
 
+SP_LEMBALALAM_GAMEPLAY_DESC
+'''Egozentrische, degenerierte uralte Reptilien, die sich nicht mehr fortpflanzen.
+Bevorzugte Planeten: [[PT_DESERT]].
+[[encyclopedia ORGANIC_SPECIES_TITLE]]
+Der Besitz der Lembala bringt diese Technologien: [[tech SPY_STEALTH_1]], [[tech SPY_STEALTH_2]] und [[tech GRO_LIFECYCLE_MAN]].
+'''
+
 SP_TAEGHIRUS
 Tae Ghirus
+
+SP_TAEGHIRUS_GAMEPLAY_DESC
+'''Schwache, flugunfähige Vögel, vereint in vollkommener Zusammenarbeit.
+Bevorzugte Planeten: [[PT_SWAMP]].
+[[encyclopedia ORGANIC_SPECIES_TITLE]], [[encyclopedia TELEPATHIC_TITLE]]
+'''
 
 SP_MUURSH
 Mu Ursh
 
+SP_MUURSH_GAMEPLAY_DESC
+'''Kämpferisch friedliche Pflanzenfresser.
+Bevorzugte Planeten: [[PT_DESERT]].
+[[encyclopedia ORGANIC_SPECIES_TITLE]]
+'''
+
 SP_GEORGE
 George
+
+SP_GEORGE_GAMEPLAY_DESC
+'''Ein einziges, kindliches, telepathisches Wesen aus Unmengen von Tausendfüßlerartigen.
+Bevorzugte Planeten: [[PT_TUNDRA]].
+[[encyclopedia LITHIC_SPECIES_TITLE]], [[encyclopedia TELEPATHIC_TITLE]]
+'''
 
 SP_CRAY
 Cray
 
+SP_CRAY_GAMEPLAY_DESC
+'''Fröhliche, begeisterungsfähige Roboter.
+Bevorzugte Planeten: [[PT_BARREN]].
+[[encyclopedia ROBOTIC_SPECIES_TITLE]], [[encyclopedia ARTISTIC]]
+'''
+
 SP_ETTY
 Etty
+
+SP_ETTY_GAMEPLAY_DESC
+'''Kybernetische Pflanzen.
+Bevorzugte Planeten: [[PT_DESERT]].
+[[encyclopedia ROBOTIC_SPECIES_TITLE]]
+'''
 
 SP_CYNOS
 Cynos
 
+SP_CYNOS_GAMEPLAY_DESC
+'''Wandelnde Pflanzen, die von einer riesigen, nicht denkenden Mutterpflanze leben.
+[[encyclopedia PHOTOTROPHIC_SPECIES_TITLE]], [[encyclopedia ARTISTIC]]
+'''
+
 SP_PHINNERT
 Phinnert
+
+SP_PHINNERT_GAMEPLAY_DESC
+'''<img src="species/preview/phinnert.png"></img>
+Fleißige fliegende Affen.
+[[encyclopedia ORGANIC_SPECIES_TITLE]]
+'''
 
 SP_REPLICON
 Replicon
 
+SP_REPLICON_GAMEPLAY_DESC
+'''Kaum denkfähige Roboter, die sich selbst nachbauen.
+Bevorzugte Planeten: [[PT_RADIATED]].
+[[encyclopedia ROBOTIC_SPECIES_TITLE]], [[encyclopedia ADAPTIVE_TITLE]]
+'''
+
 SP_EGASSEM
 Egassem
+
+SP_EGASSEM_GAMEPLAY_DESC
+'''Extrem massige, nukleare, kristalline Amöben, die in Lava leben.
+Bevorzugte Planeten: [[PT_INFERNO]].
+[[encyclopedia LITHIC_SPECIES_TITLE]], [[encyclopedia ARTISTIC]]
+'''
 
 SP_SSLITH
 Sslith
 
+SP_SSLITH_GAMEPLAY_DESC
+'''Flache, biegsame Wasserwesen.
+Bevorzugte Planeten: [[PT_OCEAN]].
+[[encyclopedia ORGANIC_SPECIES_TITLE]], [[encyclopedia ARTISTIC]], [[encyclopedia TELEPATHIC_TITLE]]
+'''
+
 SP_FIFTYSEVEN
 Siebenundfünfzig
+
+SP_FIFTYSEVEN_GAMEPLAY_DESC
+'''Von Mathematik besessene Himmelsschlangen, die planetenweite fraktale Lieder singen.
+[[encyclopedia ORGANIC_SPECIES_TITLE]], [[encyclopedia ARTISTIC]]
+'''
 
 SP_SETINON
 Setinon
 
+SP_SETINON_GAMEPLAY_DESC
+'''Individualistische, denkende, mikroskopisch kleine Zellen.
+Bevorzugte Planeten: [[PT_SWAMP]].
+[[encyclopedia ORGANIC_SPECIES_TITLE]]
+'''
+
 SP_THENIAN
 Thenianer
+
+SP_THENIAN_GAMEPLAY_DESC
+'''Nachdenkliche Gassäcke.
+[[encyclopedia GASEOUS_SPECIES_TITLE]], [[encyclopedia ARTISTIC]]
+'''
 
 SP_CELESTEPHYTE
 Celestephyten
 
+SP_CELESTEPHYTE_GAMEPLAY_DESC
+'''
+Langsam wachsende telepathische Flechten. Recht zerbrechlich und meistens harmlos.
+[[encyclopedia PHOTOTROPHIC_SPECIES_TITLE]], lebt nur auf wenigen Asteroiden.
+'''
+
 SP_KHAKTURIAN
 Khakturianer
+
+SP_KHAKTURIAN_GAMEPLAY_DESC
+'''
+Stachelig und zäh. Zweijähriges, wucherndes Unkraut, resistent gegen Unkrautvernichter.
+Verschießt im frühen, festsitzenden Stadium giftige, scheuernde Dornen und bildet später zur Fortpflanzung eindrucksvolle Ableger, die Steppenläufern ähneln.
+[[encyclopedia PHOTOTROPHIC_SPECIES_TITLE]]
+'''
 
 SP_SLEEPERS
 Schläfer
 
+SP_SLEEPERS_GAMEPLAY_DESC
+'''
+Langweilige Wühler mit gefiederten Füßen. Schlafen viel.
+Manchmal träumen sie von fernen Orten, die sie nie besuchen können.
+[[encyclopedia ORGANIC_SPECIES_TITLE]]
+'''
+
 SP_NIGHTSIDERS
 Nachtseiter
+
+SP_NIGHTSIDERS_GAMEPLAY_DESC
+'''
+Zwielichtige Blutsauger mit dunklem Humor. Buchstäblich.
+Bestens an die ewige höllische Nacht angepasst und in ihr zu Hause.
+[[encyclopedia ORGANIC_SPECIES_TITLE]]
+'''
 
 SP_NYMNMN
 Nymnmn
 
+SP_NYMNMN_GAMEPLAY_DESC
+'''Planetenweite denkende magnetische Wellen.
+Bevorzugte Planeten: [[PT_DESERT]].
+[[encyclopedia SELF_SUSTAINING_SPECIES_TITLE]]
+'''
+
 SP_TRENCHERS
 Grabenbauer
+
+SP_TRENCHERS_GAMEPLAY_DESC
+'''<img src="species/preview/trenchers.png"></img>
+Rätselhafte Roboter auf Rädern, die sich ganz der Aufgabe widmen, ihren Planeten mit kunstvollen Kurven und Spiralen zu durchziehen.
+Bevorzugte Planeten: [[PT_BARREN]].
+[[encyclopedia ROBOTIC_SPECIES_TITLE]]
+'''
 
 SP_RAAAGH
 Raaagh
 
+SP_RAAAGH_GAMEPLAY_DESC
+'''Katzenartige mit ausgeprägtem Revierverhalten.
+Bevorzugte Planeten: [[PT_TERRAN]].
+[[encyclopedia ORGANIC_SPECIES_TITLE]]
+'''
+
 SP_BEIGEGOO
 Beiger Schleim
+
+SP_BEIGEGOO_GAMEPLAY_DESC
+'''Wahnsinniger, äußerst zurückgezogener Schwarm von Naniten, der Planeten verschlingt.
+Bevorzugte Planeten: [[PT_RADIATED]].
+[[encyclopedia ROBOTIC_SPECIES_TITLE]]
+'''
 
 SP_SILEXIAN
 Silexian
 
+SP_SILEXIAN_GAMEPLAY_DESC
+'''Glänzende Gärtnerroboter, die sich selbst überlassen wurden.
+Bevorzugte Planeten: [[PT_TERRAN]].
+[[encyclopedia ROBOTIC_SPECIES_TITLE]], [[encyclopedia ARTISTIC]]
+'''
+
 SP_KOBUNTURA
 Kobuntura
+
+SP_KOBUNTURA_GAMEPLAY_DESC
+'''Denkende Gebilde aus magnetischem Staub mit einer Leidenschaft für das Bauen.
+Bevorzugte Planeten: [[PT_BARREN]].
+[[encyclopedia SELF_SUSTAINING_SPECIES_TITLE]]
+'''
 
 SP_UGMORS
 Ugmors
 
+SP_UGMORS_GAMEPLAY_DESC
+'''<img src="species/preview/ugmors.png"></img>
+In Lava lebende Hefehaufen, die zeitweise Golems bilden.
+Bevorzugte Planeten: [[PT_INFERNO]].
+[[encyclopedia LITHIC_SPECIES_TITLE]]
+'''
+
 SP_GISGUFGTHRIM
 Gis Guf Gthrim
+
+SP_GISGUFGTHRIM_GAMEPLAY_DESC
+'''Pflanzenfresser mit Panzer, die von einem einzigen planetengroßen Koloniegel leben.
+Bevorzugte Planeten: [[PT_TOXIC]].
+[[encyclopedia ORGANIC_SPECIES_TITLE]]
+'''
 
 SP_HIDDENGARDENER
 Verborgene Gärtner
 
+SP_HIDDENGARDENER_GAMEPLAY_DESC
+'''Ein denkendes Pilzgeflecht, das seine pflanzliche Nahrung von unten pflegt.
+Bevorzugte Planeten: [[PT_TERRAN]].
+[[encyclopedia ORGANIC_SPECIES_TITLE]]
+'''
+
 SP_ABADDONI
 Abaddoni
 
+SP_ABADDONI_GAMEPLAY_DESC
+'''<img src="species/preview/abaddoni.png"></img>
+Im Grunde anständige Höhlenbewohner, die in dauernder Knechtschaft eines überfürsorglichen Computers leben, den sie selbst erschaffen haben.
+Bevorzugte Planeten: [[PT_INFERNO]].
+[[encyclopedia LITHIC_SPECIES_TITLE]]
+'''
+
 SP_ACIREMA
 Acirema
+
+SP_ACIREMA_GAMEPLAY_DESC
+'''Ein Volk mit nahezu grenzenloser Macht, das in diesem Universum nicht überleben kann.
+Bevorzugte Planeten: [[PT_RADIATED]].
+[[encyclopedia SELF_SUSTAINING_SPECIES_TITLE]]
+'''
 
 SP_OURBOOLS
 Ourbools
@@ -8538,38 +9419,103 @@ Ourbools
 SP_FULVER
 Fulver
 
+SP_FULVER_GAMEPLAY_DESC
+'''Hellsichtige, unzufriedene Ameisen.
+Bevorzugte Planeten: [[PT_TUNDRA]].
+[[encyclopedia LITHIC_SPECIES_TITLE]], [[encyclopedia TELEPATHIC_TITLE]]
+'''
+
 SP_FURTHEST
 Furthest
+
+SP_FURTHEST_GAMEPLAY_DESC
+'''Paranoide Pflanzenfresser mit drei Köpfen und drei Beinen.
+Bevorzugte Planeten: [[PT_TUNDRA]].
+[[encyclopedia ORGANIC_SPECIES_TITLE]]
+'''
 
 SP_BANFORO
 Banforo
 
+SP_BANFORO_GAMEPLAY_DESC
+'''<img src="species/preview/banforo.png"></img>
+Niedliche, emsige Sterngucker.
+Bevorzugte Planeten: [[PT_BARREN]].
+[[encyclopedia LITHIC_SPECIES_TITLE]]
+'''
+
 SP_KILANDOW
 Kilandow
+
+SP_KILANDOW_GAMEPLAY_DESC
+'''Stachelige, geruhsame Experimentierer, die Strahlung aufnehmen.
+Bevorzugte Planeten: [[PT_RADIATED]].
+[[encyclopedia PHOTOTROPHIC_SPECIES_TITLE]]
+'''
 
 SP_MISIORLA
 Misiorla
 
+SP_MISIORLA_GAMEPLAY_DESC
+'''Chaotische, freiheitsliebende, geborene Piloten.
+Bevorzugte Planeten: [[PT_TOXIC]].
+[[encyclopedia ORGANIC_SPECIES_TITLE]], [[encyclopedia ARTISTIC]]
+'''
+
 SP_EXOBOT
 Exobot
+
+SP_EXOBOT_GAMEPLAY_DESC
+'''Halbautonome Roboter, gebaut für die Arbeit auf Planeten mit jeder Umwelt.
+[[encyclopedia ROBOTIC_SPECIES_TITLE]]
+'''
 
 SP_ANCIENT_GUARDIANS
 Uralte Wächter
 
+SP_ANCIENT_GUARDIANS_GAMEPLAY_DESC
+'''Wächterroboter, vor Äonen von einer Zivilisation der Vorläufer gebaut.
+[[encyclopedia ROBOTIC_SPECIES_TITLE]]
+Zerstört sich bei Eroberung selbst und hinterlässt einen Außenposten, der dem Eroberer gehört.
+'''
+
 SP_EXPERIMENTOR
 Experimentatoren
+
+SP_EXPERIMENTOR_GAMEPLAY_DESC
+'''Verrückte Wissenschaftler der Vorläufer.
+[[encyclopedia SELF_SUSTAINING_SPECIES_TITLE]], [[encyclopedia TELEPATHIC_TITLE]]
+'''
+
+SP_SUPER_TEST_GAMEPLAY_DESC
+'''Supertester sind maßlos unausgewogen und unfair. Sie sind nahezu allwissend und gedeihen auf allen Planeten. (Ihre Fähigkeit, jede [[metertype METER_STEALTH]] zu durchschauen, wirkt nur, wenn sie eine Hauptstadt bewohnen.)
+[[encyclopedia ORGANIC_SPECIES_TITLE]], [[encyclopedia LITHIC_SPECIES_TITLE]], [[encyclopedia ROBOTIC_SPECIES_TITLE]], [[encyclopedia PHOTOTROPHIC_SPECIES_TITLE]]
+[[encyclopedia ARTISTIC]], [[encyclopedia TELEPATHIC_TITLE]]
+'''
 
 INDEPENDENT_COLONY_SHIELD_SPECIAL
 Unabhängiger planetarer Schild
 
+INDEPENDENT_COLONY_SHIELD_SPECIAL_DESC
+Sorgt dafür, dass [[metertype METER_MAX_SHIELD]] dieses Planeten mindestens so hoch ist wie der Wert der Besonderheit, solange er unabhängig und bewohnt ist. Verschwindet bei Invasion oder Entvölkerung.
+
 INDEPENDENT_COLONY_DEFENSE_SPECIAL
 Unabhängige planetare Verteidigung
+
+INDEPENDENT_COLONY_DEFENSE_SPECIAL_DESC
+Sorgt dafür, dass [[metertype METER_MAX_DEFENSE]] dieses Planeten mindestens so hoch ist wie der Wert der Besonderheit, solange er unabhängig und bewohnt ist. Verschwindet bei Invasion oder Entvölkerung.
 
 INDEPENDENT_COLONY_TROOPS_SPECIAL
 Unabhängige planetare Truppen
 
+INDEPENDENT_COLONY_TROOPS_SPECIAL_DESC
+Sorgt dafür, dass [[metertype METER_MAX_TROOPS]] dieses Planeten mindestens so hoch ist wie der Wert der Besonderheit, solange er unabhängig und bewohnt ist. Verschwindet bei Invasion oder Entvölkerung.
+
 INDEPENDENT_COLONY_POPULATION_SPECIAL
 Unabhängige Bevölkerung
+
+INDEPENDENT_COLONY_POPULATION_SPECIAL_DESC
+Sorgt dafür, dass [[metertype METER_TARGET_POPULATION]] dieses Planeten mindestens so hoch ist wie der Wert der Besonderheit, solange er unabhängig und bewohnt ist. Verschwindet bei Invasion oder Entvölkerung.
 
 ##
 ## Specials
@@ -8590,14 +9536,26 @@ Die Ureinwohner dieses Planeten sind technologisch sehr hoch entwickelt, weshalb
 NATIVE_FORTIFICATION_MINIMAL
 Minimale Befestigungen der Eingeborenen
 
+NATIVE_FORTIFICATION_MINIMAL_DESC
+Die Ureinwohner dieses Planeten haben minimale Befestigungen gebaut. Solange er keinem Imperium angehört, ist er dadurch besser gegen Angriffe und Invasionen geschützt.
+
 NATIVE_FORTIFICATION_LOW
 Einfache Befestigungen der Eingeborenen
+
+NATIVE_FORTIFICATION_LOW_DESC
+Die Ureinwohner dieses Planeten haben einfache Befestigungen gebaut. Solange er keinem Imperium angehört, ist er dadurch besser gegen Angriffe und Invasionen geschützt.
 
 NATIVE_FORTIFICATION_MEDIUM
 Mäßige Befestigungen der Eingeborenen
 
+NATIVE_FORTIFICATION_MEDIUM_DESC
+Die Ureinwohner dieses Planeten haben mittlere Befestigungen gebaut. Solange er keinem Imperium angehört, ist er dadurch besser gegen Angriffe und Invasionen geschützt.
+
 NATIVE_FORTIFICATION_HIGH
 Starke Befestigungen der Eingeborenen
+
+NATIVE_FORTIFICATION_HIGH_DESC
+Die Ureinwohner dieses Planeten haben starke Befestigungen gebaut. Solange er keinem Imperium angehört, ist er dadurch besser gegen Angriffe und Invasionen geschützt.
 
 GAIA_SPECIAL
 Gaia
@@ -8624,8 +9582,19 @@ Ein riesiger Baum, dessen Krone aus der Atmosphäre des Planeten herausragt. Wis
 EQUATORIAL_MODONS_SPECIAL
 Äquatoriale Modonen
 
+EQUATORIAL_MODONS_SPECIAL_DESC
+'''Die Winde dieses Planeten bilden in der Äquatorzone regelmäßig große, zusammenhängende Zwillingswirbelstürme. Die langsame Bewegung dieser äquatorialen Modonen bietet perfekte Bedingungen für Leben.
+
+Diese Besonderheit gibt einen Bonus von [[value EQUATORIAL_MODONS_POPULATION_BONUS]] auf die Bevölkerung des Planeten.'''
+
 POLAR_VORTEX_SPECIAL
 Polarwirbel
+
+POLAR_VORTEX_SPECIAL_DESC
+'''An den Polen dieses Planeten gibt es Wirbelkristalle, geometrische Anordnungen gleichsinniger, sehr stabiler Wirbel.
+Das macht ihn ideal für einen Gasriesengenerator.
+
+Wird auf diesem Planeten ein Gasriesengenerator gebaut, gibt er zusätzlich [[value POLAR_VORTEX_INDUSTRY_BONUS]] auf die Industrie verbündeter Planeten mit Industriefokus im System.'''
 
 ANCIENT_RUINS_DEPLETED_SPECIAL
 Uralte Ruinen (Ausgegraben)
@@ -8733,6 +9702,11 @@ Dafür ermöglicht diese Anomalie aber auch das Durchführen von Experimenten, d
 RESONANT_MOON_SPECIAL
 Resonanzmond
 
+RESONANT_MOON_SPECIAL_DESC
+'''[[metertype METER_STEALTH]] von Gebäuden auf dem Planeten und von eigenen Schiffen im selben System steigt um 10.
+
+Die Umlaufzeit des Mondes dieses Planeten steht in 1:1-Resonanz mit seiner Drehung, sodass eine „dunkle Seite“ stets vom Planeten abgewandt ist. Sie ist ein perfekter Ort für geheime Anlagen. Zwischen Planet und Mond lassen sich Gebäude und Flotten vor anderen Imperien verbergen.'''
+
 COMPUTRONIUM_SPECIAL
 Computroniummond
 
@@ -8798,6 +9772,11 @@ Tief unter der eisigen Kruste dieses Planeten liegt ein prähistorischer weißer
 HEAD_ON_A_SPIKE_SPECIAL
 Kopf auf einem Pfahl
 
+HEAD_ON_A_SPIKE_SPECIAL_DESC
+'''Der Kopf des früheren Imperators steckt für alle sichtbar auf einem Spieß und lehrt die Feinde des jetzigen Imperiums das Fürchten.
+
+Fremde Schiffe, feindliche wie verbündete, haben im Umkreis von 100 uu etwas weniger [[metertype METER_SHIELD]], [[metertype METER_STRUCTURE]] und Waffenstärke. Der Planet selbst erhält +1 auf den Höchstwert von [[metertype METER_SHIELD]] und [[metertype METER_DEFENSE]].'''
+
 HEAD_ON_A_SPIKE_SPECIAL_EFFECT
 Angsterfüllt
 
@@ -8821,6 +9800,9 @@ Dieses Imperium wendet die Richtlinie [[policy PLC_RACIAL_PURITY]] an.
 
 RACIAL_PURITY_REMNANT_SPECIAL
 Groll wegen Rassenreinheit
+
+RACIAL_PURITY_REMNANT_SPECIAL_DESC
+Dieses Imperium hat vor Kurzem die Richtlinie [[policy PLC_RACIAL_PURITY]] aufgegeben, und die Erinnerung daran hält sich in der Bevölkerung. Der Schaden für [[metertype METER_HAPPINESS]] auf den Planeten des Imperiums lässt mit der Zeit nach.
 
 CLOUD_COVER_MASTER_SPECIAL
 Wolkenbrut
@@ -8966,11 +9948,21 @@ Dieser Planet hat reine Eleriumvorkommen, was Produktion oder Lithisches Wachstu
 SUCCULENT_BARNACLES_SPECIAL
 Saftige Seepocken
 
+SUCCULENT_BARNACLES_SPECIAL_DESC
+'''Auf dem Planeten lebt eine Kolonie saftiger Seepocken, die geerntet und ausgeführt werden können.
+
+[[LUXURY_SPECIAL]]'''
+
 SUCCULENT_BARNACLES_SPECIAL_IMPORTS
 Importiert: [[SUCCULENT_BARNACLES_SPECIAL]]
 
 FRACTAL_GEODES_SPECIAL
 Fraktale Geoden
+
+FRACTAL_GEODES_SPECIAL_DESC
+'''Auf dem Planeten liegen schillernde fraktale Geoden verstreut, die gesammelt und ausgeführt werden können.
+
+[[LUXURY_SPECIAL]]'''
 
 FRACTAL_GEODES_SPECIAL_IMPORTS
 Importiert: [[FRACTAL_GEODES_SPECIAL]]
@@ -8978,11 +9970,21 @@ Importiert: [[FRACTAL_GEODES_SPECIAL]]
 SHIMMER_SILK_SPECIAL
 Schimmerseide
 
+SHIMMER_SILK_SPECIAL_SPECIAL_DESC
+'''Dieser Planet scheidet Bahnen eines zarten, schimmernden, seidenartigen Stoffs aus, die gesammelt und ausgeführt werden können.
+
+[[LUXURY_SPECIAL]]'''
+
 SHIMMER_SILK_SPECIAL_IMPORTS
 Importiert: [[SHIMMER_SILK_SPECIAL]]
 
 SPARK_FOSSILS_SPECIAL
 Funkenfossilien
+
+SPARK_FOSSILS_SPECIAL_DESC
+'''In der äußeren Kruste dieses Planeten stecken Lebewesen, die zu klarem Kristall versteinert sind und bei Berührung elektrische Funken sprühen. Sie können ausgegraben und ausgeführt werden.
+
+[[LUXURY_SPECIAL]]'''
 
 SPARK_FOSSILS_SPECIAL_IMPORTS
 Importiert: [[SPARK_FOSSILS_SPECIAL]]
@@ -8990,8 +9992,17 @@ Importiert: [[SPARK_FOSSILS_SPECIAL]]
 MIMETIC_ALLOY_SPECIAL
 Mimetische Legierung
 
+MIMETIC_ALLOY_SPECIAL_DESC
+'''An der Oberfläche dieses Planeten gibt es Becken mit einer mimetischen Legierung, die die Form nahe gelegener Gegenstände annimmt und abgefüllt und ausgeführt werden kann.
+
+[[LUXURY_SPECIAL]]'''
+
 MIMETIC_ALLOY_SPECIAL_IMPORTS
 Importiert: [[MIMETIC_ALLOY_SPECIAL]]
+
+LUXURY_SPECIAL
+'''Erhöht [[metertype METER_TARGET_INFLUENCE]] auf diesem Planeten um [[value SPECIAL_INFLUENCE_FOCUS_BONUS]], wenn dieser Fokus eingestellt ist: [[encyclopedia INFLUENCE_FOCUS_TITLE]].
+Gibt weitere Boni, wenn das Imperium [[policy PLC_CAPITAL_MARKETS]] oder [[policy PLC_BLACK_MARKET]] angenommen hat.'''
 
 
 ##
@@ -9242,6 +10253,9 @@ Erhöht die Tarnung des Planeten um 15
 FOCUS_BIOTERROR
 Bioterror
 
+FOCUS_BIOTERROR_DESC
+Senkt die Zielbevölkerung feindlicher Planeten im Umkreis von 4 Sprüngen um 4, außer ihr Imperium hat eine Genombank
+
 # Focus types
 FOCUS_STARGATE_SEND
 Stargate Sendung
@@ -9259,8 +10273,14 @@ Das Stargate öffnen um ankommende Schiffe von anderswo zu empfangen
 FOCUS_PLANET_DRIVE
 Planetenantrieb
 
+FOCUS_PLANET_DRIVE_DESC
+Bewegt den Planeten in ein Nachbarsystem mit Planetarem Leuchtfeuer; das kostet die Hälfte seiner Bevölkerung
+
 FOCUS_DISTORTION
 Weltraum Verzerrung
+
+FOCUS_DISTORTION_DESC
+Drängt feindliche Schiffe auf dem Weg in dieses System auf der Sternstraße zurück, auf der sie kommen
 
 FOCUS_PROTECTION
 Schutz
@@ -9366,7 +10386,7 @@ Einfluss
 
 # Meter types
 METER_CONSTRUCTION
-Konstruktion
+Infrastruktur
 
 # Meter types
 METER_HAPPINESS
@@ -9418,7 +10438,7 @@ Tarnung
 
 # Meter types
 METER_DETECTION
-Aufklärungsreichweite
+Ortungsreichweite
 
 # Meter types
 METER_SPEED
@@ -9707,8 +10727,14 @@ Allgemeine Reihe von Rümpfen ohne Spezialisierung
 HULL_LINE_ASTEROIDS
 Rumpfreihe: [[PT_ASTEROIDS]]
 
+HULL_LINE_ASTEROIDS_DESC
+Baureihe von Rümpfen nach dem Vorbild von und aus: [[PT_ASTEROIDS]].
+
 HULL_LINE_ENERGY
 Rumpfreihe: Energie
+
+HULL_LINE_ENERGY_DESC
+Baureihe von Rümpfen, die auf hoher Energiedichte beruhen.
 
 ##
 ## Ship hull categories
@@ -9723,29 +10749,56 @@ Reihe von Rümpfen aus organischem Material.
 HULL_LINE_ROBOTIC
 Rumpfreihe: Robotisch
 
+HULL_LINE_ROBOTIC_DESC
+Baureihe von Rümpfen mit viel künstlicher Intelligenz und Automatisierung.
+
 HULL_LINE_SPATIAL_FLUX
 Rumpfreihe: Raumfluss
+
+HULL_LINE_SPATIAL_FLUX_DESC
+Baureihe von Rümpfen, die mit Raumfluss arbeiten. Weniger wandelbar als die meisten Rümpfe
 
 HULL_MONSTER
 Körper von Monstern
 
+HULL_MONSTER_DESC
+Körper für Monster
+
 HULL_MONSTER_GUARD
 Körper von Wächtern
+
+HULL_MONSTER_GUARD_DESC
+Körper für Wächtermonster
 
 HULL_MONSTER_JUGGERNAUT
 Körper von Juggernauts
 
+HULL_MONSTER_JUGGERNAUT_DESC
+Körper für Juggernauts
+
 HULL_MONSTER_KRAKEN
 Körper von Kraken
+
+HULL_MONSTER_KRAKEN_DESC
+Körper für Kraken
 
 HULL_MONSTER_KRILL
 Körper von Krill
 
+HULL_MONSTER_KRILL_DESC
+Körper für Krill
+
 HULL_MONSTER_SNOWFLAKE
 Körper von Schneeflocken
 
+HULL_MONSTER_SNOWFLAKE_DESC
+Körper für Schneeflocken
+
 HULL_MONSTER_TREE
 Körper von Bäumen
+
+HULL_MONSTER_TREE_DESC
+Körper für Baummonster
 
 ##
 ## FOCS value references, effects & condition descriptions
@@ -10371,7 +11424,7 @@ PLC_CONTINUOUS_SCANNING
 Dauerhafte Überwachung
 
 PLC_CONTINUOUS_SCANNING_DESC
-'''• Erhöht die Aufklärungsreichweite der Schiffe um [[value CONTINUOUS_SCANNING_RANGE_BOOST]].
+'''• Erhöht die Ortungsreichweite der Schiffe um [[value CONTINUOUS_SCANNING_RANGE_BOOST]].
 • Erhöht die Aufklärungsstärke des Imperiums um 1 pro Runde seit der Einführung dieser Richtlinie, bis zu [[value CONTINUOUS_SCANNING_MAX_DETECTION_BOOST]].
 • Senkt die Tarnung der Schiffe um [[value CONTINUOUS_SCANNING_STEALTH_PENALTY]].'''
 
@@ -10948,17 +12001,32 @@ Technologien der Schiffsrümpfe
 ASTEROID_HULL_TECHS
 Asteroidenreihe
 
+ASTEROID_HULL_TECHS_DESC
+Technologien für die Asteroidenrümpfe.
+
 ENERGY_HULL_TECHS
 Energiereihe
+
+ENERGY_HULL_TECHS_DESC
+Technologien für die Energierümpfe.
 
 ORGANIC_HULL_TECHS
 Organische Reihe
 
+ORGANIC_HULL_TECHS_DESC
+Technologien für die organischen Rümpfe.
+
 ROBOTIC_HULL_TECHS
 Robotische Reihe
 
+ROBOTIC_HULL_TECHS_DESC
+Technologien für die Robotikrümpfe.
+
 FLUX_HULL_TECHS
 Raumflussreihe
+
+FLUX_HULL_TECHS_DESC
+Technologien für die Raumflussrümpfe.
 
 SHIP_PARTS_CATEGORY
 Schiffstechnik
@@ -10969,23 +12037,44 @@ Technologien der Schiffstechnik.
 SHIELD_PART_TECHS
 Schilde
 
+SHIELD_PART_TECHS_DESC
+Technologien für Schiffsschilde.
+
 ENGINE_PART_TECHS
 Antriebe
+
+ENGINE_PART_TECHS_DESC
+Technologien für Schiffsantriebe.
 
 FUEL_PART_TECHS
 Treibstoff
 
+FUEL_PART_TECHS_DESC
+Technologien für Treibstoffteile.
+
 ARMOR_PART_TECHS
 Panzerung
+
+ARMOR_PART_TECHS_DESC
+Technologien für Panzerungsteile.
 
 STEALTH_PART_TECHS
 Tarnung
 
+STEALTH_PART_TECHS_DESC
+Technologien für Tarnungsteile.
+
 DETECTION_PART_TECHS
 Aufklärung
 
+DETECTION_PART_TECHS_DESC
+Technologien für Ortungsteile.
+
 DAMAGE_CONTROL_PART_TECHS
 Schadenskontrolle
+
+DAMAGE_CONTROL_PART_TECHS_DESC
+Technologien für die Schadenskontrolle auf Schiffen.
 
 SHIP_WEAPONS_CATEGORY
 Schiffswaffen
@@ -11002,8 +12091,14 @@ Technologien für Schiffswaffen mit kurzer Reichweite.
 FIGHTER_TECHS
 Jäger
 
+FIGHTER_TECHS_DESC
+Technologien für Jäger auf Schiffen.
+
 BOMBARD_WEAPON_TECHS
 Bombardierung
+
+BOMBARD_WEAPON_TECHS_DESC
+Technologien für Bombardierungswaffen auf Schiffen.
 
 DEFENSE_CATEGORY
 Verteidigung
@@ -11019,6 +12114,9 @@ Technologien der Aufklärung.
 
 EXTINCT_SPECIES_TECHS
 Ausgestorbene Spezies
+
+EXTINCT_SPECIES_TECHS_DESC
+Technologien für ausgestorbene Spezies.
 
 
 ##
@@ -12613,6 +13711,9 @@ Antimaterietank
 SHP_ANTIMATTER_TANK_DESC
 Mittlere Verbesserung für jedes Schiffsteil [[shippart FU_BASIC_TANK]]. Erhöht die Kapazität für [[metertype METER_FUEL]] um [[value SHP_ANTIMATTER_TANK_EFFECT_MULT]] und damit die Zahl der Sprünge ohne Auftanken.
 
+SHP_ANTIMATTER_TANK_EFFECT
+Technologie <i>Antimaterietreibstoff</i>
+
 SHP_ZERO_POINT
 Nullpunkt-Treibstoffgenerator
 
@@ -12818,6 +13919,17 @@ PLANET_STEALTH_MODIFIERS
 • Je nach Spezies kann [[metertype METER_STEALTH]] einer Kolonie höher oder niedriger sein.
 • Besonderheiten zur Tarnung erhöhen [[metertype METER_STEALTH]] des Planeten. Sie entstehen vor allem durch die Erforschung von Technologien zur planetaren Tarnung.'''
 
+SHIP_STEALTH_MODIFIERS
+'''
+• Große Flotten sind leichter zu entdecken. Je mehr Schiffe eines Imperiums im selben System oder auf derselben Sternstraße sind, desto niedriger ist ihre [[metertype METER_STEALTH]]. Siehe [[encyclopedia FLEET_UNSTEALTHINESS_TITLE]].
+• Tarnungsteile erhöhen [[metertype METER_STEALTH]] des Schiffs.
+• System vom Typ „[[STAR_NONE]]“: [[value SPY_DECEPTION_EMPTY_SPACE_PENALTY]] auf [[metertype METER_STEALTH]] von Schiffen ([[SPY_DECEPTION_EMPTY_SPACE_PENALTY]]).
+• Sternfarbe „[[STAR_RED]]“: [[value SPY_DECEPTION_DIM_STAR_PENALTY]] auf [[metertype METER_STEALTH]] von Schiffen ([[SPY_DECEPTION_DIM_STAR_PENALTY]]).
+• Sterntyp „[[STAR_NEUTRON]]“: [[value SPY_DECEPTION_NEUTRON_INTERFERENCE]] auf [[metertype METER_STEALTH]] von Schiffen ([[SPY_DECEPTION_SUBSTELLAR_INTERFERENCE]]).
+• Sterntyp „[[STAR_BLACK]]“: [[value SPY_DECEPTION_BLACK_INTERFERENCE]] auf [[metertype METER_STEALTH]] von Schiffen ([[SPY_DECEPTION_SUBSTELLAR_INTERFERENCE]]).
+• In Feldern wie [[fieldtype FLD_ION_STORM]] oder [[fieldtype FLD_NEBULA_1]] ist [[metertype METER_STEALTH]] von Schiffen höher.
+• Auch Gebäude und Richtlinien können [[metertype METER_STEALTH]] senken.'''
+
 BASIC_PLANET_STEALTH
 Allgemeine Grundtarnung
 
@@ -12832,6 +13944,12 @@ Auffälligkeit der Flotte (Sternstraße)
 
 FLEET_UNSTEALTHINESS_TITLE
 Auffälligkeit der Flotte (Spielkonzept)
+
+LOWER_STEALTH_COUNT_SPECIAL_DESC
+Zahl der eigenen Schiffe am selben Ort, bevor die Auffälligkeit großer Flotten verrechnet wird. Hilfswert für [[encyclopedia FLEET_UNSTEALTHINESS_TITLE]].
+
+BASE_STEALTH_SPECIAL_DESC
+Tarnungswert, bevor die Auffälligkeit großer Flotten verrechnet wird. Hilfswert für [[encyclopedia FLEET_UNSTEALTHINESS_TITLE]].
 
 
 ##
@@ -12951,8 +14069,11 @@ BLD_MILITARY_COMMAND_DESC
 • Gibt einen weiteren für das Militär, wenn das Imperium mindestens 5 Schiffe zerstört hat: [[encyclopedia ENC_POLICY_SLOTS]].
 • Erhöht auf dem Planeten, auf dem es steht, die Höchstwerte für [[metertype METER_DEFENSE]] und, um 6, für [[metertype METER_TROOPS]].'''
 
+BLD_SUPER_TEST
+Übernahme durch Supertester
+
 BLD_SUPER_TEST_DESC
-Ändert die Spezies des Planeten in Supertester. Für amtliche Testzwecke oder zum Mogeln.
+Macht die Spezies des Planeten zu Supertestern. Für amtliche Testzwecke oder zum Mogeln.
 
 BLD_SHIPYARD_BASE
 Einfache Werft
@@ -14183,10 +15304,13 @@ Druckvariable Nanobeschichtung
 ST_COATING_GG_DESC
 '''Rümpfe mit Nanoventilen können die Atmosphären von Gasriesen trotz des hohen Drucks sicher erkunden und sich darin verbergen. Die Ventile im Rumpf regeln den Druck äußerst genau, sodass Schiffe die extremen Bedingungen aushalten. In den Wolken eines Gasriesen ist ein Schiff langsamer und sieht schlechter. Die Erforschung von [[tech GRO_XENO_HYBRIDS]] passt die Beschichtung an tiefere Schichten an.
 
-Erlaubt Schiffen, sich in Systemen mit Gasriesen zu verbergen. Ein Schiff mit der Haltung „[[FLEET_PASSIVE]]“ verbirgt sich in der Atmosphäre und verbessert so seine Tarnung um [[value ST_COATING_GG_BONUS]]. Ist [[tech GRO_XENO_HYBRIDS]] erforscht, verbirgt sich ein stillstehendes Schiff mit der Haltung „[[FLEET_PASSIVE]]“ tiefer im Gasriesen. Das erhöht die Tarnung um weitere [[value ST_COATING_GG_GRO_XENO_HYBRIDS_BONUS]]. In der Atmosphäre sinken Geschwindigkeit (-[[value ST_COATING_GG_SPEED_MALUS]]) und Aufklärungsreichweite (-[[value ST_COATING_GG_DETECTION_MALUS]], also fast auf null); tief im Gasriesen verdoppelt sich dieser Abzug.'''
+Erlaubt Schiffen, sich in Systemen mit Gasriesen zu verbergen. Ein Schiff mit der Haltung „[[FLEET_PASSIVE]]“ verbirgt sich in der Atmosphäre und verbessert so seine Tarnung um [[value ST_COATING_GG_BONUS]]. Ist [[tech GRO_XENO_HYBRIDS]] erforscht, verbirgt sich ein stillstehendes Schiff mit der Haltung „[[FLEET_PASSIVE]]“ tiefer im Gasriesen. Das erhöht die Tarnung um weitere [[value ST_COATING_GG_GRO_XENO_HYBRIDS_BONUS]]. In der Atmosphäre sinken Geschwindigkeit (-[[value ST_COATING_GG_SPEED_MALUS]]) und Ortungsreichweite (-[[value ST_COATING_GG_DETECTION_MALUS]], also fast auf null); tief im Gasriesen verdoppelt sich dieser Abzug.'''
 
 GAS_GIANT_FIELD_STEALTH_DEEP_LABEL
 Tief im Gasriesen
+
+VALVE_SPEED_REDUCTION
+Senkt die Geschwindigkeit des Schiffs wegen der Nanoventile mit variablem Druck
 
 AR_STD_PLATE
 Standardpanzerplatten
@@ -14721,7 +15845,7 @@ Organisches Wachstum: beginnt mit [[value SH_SYMBIOTIC_STRUCTURE]] [[metertype M
 
 [[metertype METER_STEALTH]] ist hoch, [[metertype METER_DETECTION]] ist hoch und [[metertype METER_SPEED]] ist hoch.
 
-Mit so wenigen externen Steckplätzen taugt er nicht für die Front, aber dank der internen Steckplätze, der Aufklärungsreichweite und der Tarnung als Kundschafter oder Handelsstörer.
+Mit so wenigen externen Steckplätzen taugt er nicht für die Front, aber dank der internen Steckplätze, der Ortungsreichweite und der Tarnung als Kundschafter oder Handelsstörer.
 
 [[LIVING_HULL_AUTO_REGEN]]
 
@@ -14736,7 +15860,7 @@ Organisches Wachstum: beginnt mit [[value SH_PROTOPLASMIC_STRUCTURE]] [[metertyp
 
 [[metertype METER_STEALTH]] ist hoch, [[metertype METER_DETECTION]] ist hoch und [[metertype METER_SPEED]] ist hoch.
 
-Mit so wenigen externen Steckplätzen taugt er nicht für die Front, aber dank der internen Steckplätze, der Aufklärungsreichweite und der Tarnung als Kundschafter oder Handelsstörer.
+Mit so wenigen externen Steckplätzen taugt er nicht für die Front, aber dank der internen Steckplätze, der Ortungsreichweite und der Tarnung als Kundschafter oder Handelsstörer.
 
 [[LIVING_HULL_AUTO_REGEN]]
 
@@ -15337,6 +16461,9 @@ Planet <i>%1%</i> [[TT_SPECIAL]]
 NO_INDUSTRY_DESC
 −−−	Keine [[metertype METER_INDUSTRY]]
 
+VERY_BAD_INDUSTRY_DESC
+−−	Sehr schlechte [[metertype METER_INDUSTRY]]: 50%
+
 BAD_INDUSTRY_DESC
 −	Schlechte [[metertype METER_INDUSTRY]]: 75%
 
@@ -15355,6 +16482,9 @@ ULTIMATE_INDUSTRY_DESC
 NO_RESEARCH_DESC
 −−−	Keine [[metertype METER_RESEARCH]]
 
+VERY_BAD_RESEARCH_DESC
+−−	Sehr schlechte [[metertype METER_RESEARCH]]: 50%
+
 BAD_RESEARCH_DESC
 −	Schlechte [[metertype METER_RESEARCH]]: 75%
 
@@ -15370,23 +16500,83 @@ GREAT_RESEARCH_DESC
 ULTIMATE_RESEARCH_DESC
 +++	Perfekte [[metertype METER_RESEARCH]]: 300%
 
+NO_INFLUENCE_DESC
+−−−	Kein [[metertype METER_INFLUENCE]]
+
+VERY_BAD_INFLUENCE_DESC
+−−	Sehr schlechter [[metertype METER_INFLUENCE]]: 66,7%
+
+BAD_INFLUENCE_DESC
+−	Schlechter [[metertype METER_INFLUENCE]]: 80%
+
+AVERAGE_INFLUENCE_DESC
+⋄	Durchschnittlicher [[metertype METER_INFLUENCE]]: 100%
+
+GOOD_INFLUENCE_DESC
++	Guter [[metertype METER_INFLUENCE]]: 125%
+
+GREAT_INFLUENCE_DESC
+++	Hervorragender [[metertype METER_INFLUENCE]]: 150%
+
+ULTIMATE_INFLUENCE_DESC
++++	Perfekter [[metertype METER_INFLUENCE]]: 200%
+
+VERY_BAD_HAPPINESS_DESC
+−−	Sehr schlechte [[metertype METER_HAPPINESS]]: [[value VERY_BAD_HAPPINESS_VAL]]
+
+BAD_HAPPINESS_DESC
+−	Schlechte [[metertype METER_HAPPINESS]]: [[value BAD_HAPPINESS_VAL]]
+
+AVERAGE_HAPPINESS_DESC
+⋄	Durchschnittliche [[metertype METER_HAPPINESS]]: +0
+
+GOOD_HAPPINESS_DESC
++	Gute [[metertype METER_HAPPINESS]]: +[[value GOOD_HAPPINESS_VAL]]
+
+GREAT_HAPPINESS_DESC
+++	Hervorragende [[metertype METER_HAPPINESS]]: +[[value GREAT_HAPPINESS_VAL]]
+
+ULTIMATE_HAPPINESS_DESC
++++	Perfekte [[metertype METER_HAPPINESS]]: +[[value ULTIMATE_HAPPINESS_VAL]]
+
 NO_DEFENSE_TROOPS_DESC
-−−−	Keine Boden[[metertype METER_TROOPS]]
+−−−	Keine verteidigenden [[metertype METER_TROOPS]]
 
 BAD_DEFENSE_TROOPS_DESC
-−	Schlechte Boden[[metertype METER_TROOPS]]: 50%
+−	Schlechte verteidigende [[metertype METER_TROOPS]]: 50%
 
 AVERAGE_DEFENSE_TROOPS_DESC
-⋄	Durchschnittliche Boden[[metertype METER_TROOPS]]: 100%
+⋄	Durchschnittliche verteidigende [[metertype METER_TROOPS]]: 100%
 
 GOOD_DEFENSE_TROOPS_DESC
-+	Gute Boden[[metertype METER_TROOPS]]: 150%
++	Gute verteidigende [[metertype METER_TROOPS]]: 150%
 
 GREAT_DEFENSE_TROOPS_DESC
-++	Hervorragende Boden[[metertype METER_TROOPS]]: 200%
+++	Hervorragende verteidigende [[metertype METER_TROOPS]]: 200%
 
 ULTIMATE_DEFENSE_TROOPS_DESC
-+++	Perfekte Boden[[metertype METER_TROOPS]]: 300%
++++	Perfekte verteidigende [[metertype METER_TROOPS]]: 300%
+
+ANCIENT_DEFENSE_TROOPS_DESC
++++	Uralte verteidigende [[metertype METER_TROOPS]]: +[[value ANCIENT_PLANETARY_TROOPS]] je [[metertype METER_POPULATION]]
+
+NO_OFFENSE_TROOPS_DESC
+−−−	Keine angreifenden [[metertype METER_TROOPS]]
+
+BAD_OFFENSE_TROOPS_DESC
+−	Schlechte angreifende [[metertype METER_TROOPS]]: 50%
+
+AVERAGE_OFFENSE_TROOPS_DESC
+⋄	Durchschnittliche angreifende [[metertype METER_TROOPS]]: 100%
+
+GOOD_OFFENSE_TROOPS_DESC
++	Gute angreifende [[metertype METER_TROOPS]]: 150%
+
+GREAT_OFFENSE_TROOPS_DESC
+++	Hervorragende angreifende [[metertype METER_TROOPS]]: 200%
+
+ULTIMATE_OFFENSE_TROOPS_DESC
++++	Perfekte angreifende [[metertype METER_TROOPS]]: 300%
 
 BAD_DETECTION_DESC
 −	Schlechte [[metertype METER_DETECTION]]: −20 Malus, −9 bei Schiffen
@@ -15415,6 +16605,18 @@ GREAT_STEALTH_DESC
 ULTIMATE_STEALTH_DESC
 +++	Perfekte [[metertype METER_STEALTH]]: +60 Bonus
 
+BAD_WEAPONS_DESC
+−	Schlechte Piloten: Waffenschaden eine Stufe niedriger
+
+GOOD_WEAPONS_DESC
++	Gute Piloten: Waffenschaden eine Stufe höher
+
+GREAT_WEAPONS_DESC
+++	Hervorragende Piloten: Waffenschaden zwei Stufen höher
+
+ULTIMATE_WEAPONS_DESC
++++	Perfekte Piloten: Waffenschaden drei Stufen höher
+
 PHOTOTROP_DESC
 +	Tankt an weißen Sternen 1,0 und an blauen 2,0 pro Runde auf
 
@@ -15434,17 +16636,77 @@ SLY_STARTING_UNLOCKS_DESC
 EXTREMELY_BAD_POPULATION_DESC
 −−−	Extrem schlechte [[metertype METER_POPULATION]]: 25%
 
+VERY_BAD_POPULATION_DESC
+−−	Sehr schlechte [[metertype METER_POPULATION]]: 50%
+
 BAD_POPULATION_DESC
-−	Niedrige Bevölkerung 75%
+−	Schlechte [[metertype METER_POPULATION]]: 75%
 
 AVERAGE_POPULATION_DESC
-⋄	Durchschnittlich [[metertype METER_POPULATION]]: 100%
+⋄	Durchschnittliche [[metertype METER_POPULATION]]: 100%
 
 GOOD_POPULATION_DESC
-+	Hohe Bevölkerung 125%
++	Gute [[metertype METER_POPULATION]]: 125%
+
+GREAT_POPULATION_DESC
+++	Hervorragende [[metertype METER_POPULATION]]: 150%
 
 FIXED_LOW_POPULATION_DESC
 −−	Höchste Bevölkerung ist fest 5
+
+VERY_BAD_SUPPLY_DESC
+−−	Sehr schlechte [[metertype METER_SUPPLY]]: -1
+
+BAD_SUPPLY_DESC
+−	Schlechte [[metertype METER_SUPPLY]]: kein Bonus
+
+AVERAGE_SUPPLY_DESC
+⋄	Durchschnittliche [[metertype METER_SUPPLY]]: +1
+
+GREAT_SUPPLY_DESC
++	Hervorragende [[metertype METER_SUPPLY]]: +2
+
+ULTIMATE_SUPPLY_DESC
+++	Perfekte [[metertype METER_SUPPLY]]: +3
+
+NO_STOCKPILE_DESC
+−−	Keine [[metertype METER_STOCKPILE]]
+
+BAD_STOCKPILE_DESC
+−	Schlechte [[metertype METER_STOCKPILE]]: +0,01 je [[metertype METER_POPULATION]]
+
+AVERAGE_STOCKPILE_DESC
+⋄	Durchschnittliche [[metertype METER_STOCKPILE]]: +0,02 je [[metertype METER_POPULATION]]
+
+GOOD_STOCKPILE_DESC
++	Gute [[metertype METER_STOCKPILE]]: +0,06 je [[metertype METER_POPULATION]]
+
+GREAT_STOCKPILE_DESC
+++	Hervorragende [[metertype METER_STOCKPILE]]: +0,2 je [[metertype METER_POPULATION]]
+
+ULTIMATE_STOCKPILE_DESC
++++	Perfekte [[metertype METER_STOCKPILE]]: +0,3 je [[metertype METER_POPULATION]]
+
+BAD_SHIP_SHIELD_DESC
+-	Schlechter [[metertype METER_SHIELD]] von Schiffen: schwächere Schiffsschilde
+
+GOOD_SHIP_SHIELD_DESC
++	Guter [[metertype METER_SHIELD]] von Schiffen: stärkere Schiffsschilde
+
+GREAT_SHIP_SHIELD_DESC
+++	Hervorragender [[metertype METER_SHIELD]] von Schiffen: noch stärkere Schiffsschilde
+
+ULTIMATE_SHIP_SHIELD_DESC
++++	Perfekter [[metertype METER_SHIELD]] von Schiffen: die stärksten Schiffsschilde
+
+GOOD_PLANETARY_SHIELD_DESC
++	Guter [[metertype METER_SHIELD]] von Planeten: +40
+
+ANCIENT_PLANETARY_SHIELD_DESC
++++	Uralter [[metertype METER_SHIELD]] von Planeten: +[[value ANCIENT_PLANETARY_SHIELD]]
+
+GOOD_PLANETARY_DEFENSE_DESC
++	Gute [[metertype METER_DEFENSE]] von Planeten: +30
 
 BROAD_EP_DESC
 +	Breite Planetentoleranz: verträgt mehr Arten
@@ -15458,11 +16720,32 @@ FAST_COLONIZATION_DESC
 SLOW_COLONIZATION_DESC
 −	Langsame Besiedlung: 20% mehr Zeit für den Bau von Kolonien
 
+NO_FUEL_DESC
+−−−	Schiffe haben keinen [[metertype METER_FUEL]]
+
+BAD_FUEL_DESC
+−	Schlechter maximaler [[metertype METER_FUEL]]: -0,5
+
+AVERAGE_FUEL_DESC
+⋄	Durchschnittlicher maximaler [[metertype METER_FUEL]]: +0
+
+GOOD_FUEL_DESC
++	Guter maximaler [[metertype METER_FUEL]]: +0,5
+
+GREAT_FUEL_DESC
+++	Hervorragender maximaler [[metertype METER_FUEL]]: +1
+
+ULTIMATE_FUEL_DESC
++++	Perfekter maximaler [[metertype METER_FUEL]]: +1,5
+
 GREAT_ASTEROID_INDUSTRY_DESC
 +	Guter Asteroidenbergbau: + 0.2 [[metertype METER_INDUSTRY]] je [[metertype METER_POPULATION]] bei Industriefokus in Systemen mit besetzten Asteroidengürteln
 
 LIGHT_SENSITIVE_DESC
-−	Lichtempfindlich: [[metertype METER_POPULATION]] stark reduziert in Systemen mit blauen Sternen, weniger stark in Systemen mit weißen Sternen
+−	Lichtempfindlich: [[metertype METER_POPULATION]] ist in Systemen mit Sternen vom Typ „[[STAR_BLUE]]“ und, etwas weniger, „[[STAR_WHITE]]“ geringer.
+
+HAEMAESTHETIC_DETECTION_DESC
++	Blutsinn: spürt nahe Planeten, auf denen organische Wesen leben.
 
 TELEPATHIC_DETECTION_DESC
 +	Telepathische Wahrnehmung: kann nahe besiedelte Welten wahrnehmen
@@ -15475,6 +16758,12 @@ COMMUNAL_VISION_DESC
 
 ARTISTIC_TRAIT_DESC
 +	[[encyclopedia ARTISTIC]]: Mehr Stabilität und Zufriedenheit
+
+AVERAGE_BASE_FUEL_REGEN_DESC
+'''	[[metertype METER_FUEL]]: durchschnittliche Erholung im Stand: +0,1'''
+
+LIVING_HULL_BASE_FUEL_REGEN_DESC
+'''	[[metertype METER_FUEL]]: Erholung lebender organischer Rümpfe im Stand: +0,3'''
 
 COLONY_ADMIN_COSTS_LABEL
 Verwaltungskosten der Kolonien
@@ -15543,6 +16832,9 @@ HOSTILE_ENVIRONMENT_LABEL
 UNINHABTIABLE_ENVIRONMENT_LABEL
 %1% Unbewohnbare Umwelt
 
+GOOD_ENVIRONMENT_STABILITY_LABEL
+%1%: gute Umwelt
+
 ADEQUATE_ENVIRONMENT_STABILITY_LABEL
 %1% Angemessene Umwelt
 
@@ -15601,98 +16893,200 @@ DEPENDENCE_ON_IMPERIAL_SUPPORT_DUE_TO_ENVIRONMENT
 Vom Imperium abhängig wegen %1% Umwelt
 
 EXTREMELY_BAD_POPULATION_LABEL
-%2% Extrem schlechte Bevölkerung
+%2%: extrem schlechte Bevölkerung
+
+VERY_BAD_POPULATION_LABEL
+%2%: sehr schlechte Bevölkerung
 
 # %1% FIXME
 # %2% FIXME
 BAD_POPULATION_LABEL
-%2% Schlechte Bevölkerung
+%2%: schlechte Bevölkerung
 
 # %1% FIXME
 # %2% FIXME
 GOOD_POPULATION_LABEL
-%2% Gute Bevölkerung
+%2%: gute Bevölkerung
+
+GREAT_POPULATION_LABEL
+%2%: hervorragende Bevölkerung
 
 # %1% FIXME
 # %2% FIXME
 FOCUS_INDUSTRY_LABEL
 %2% Industrie Fokus
 
+VERY_BAD_INDUSTRY_LABEL
+%2%: sehr schlechte Industrie
+
 # %1% FIXME
 # %2% FIXME
 BAD_INDUSTRY_LABEL
-%2% Schlechte Industrie
+%2%: schlechte Industrie
 
 # %1% FIXME
 # %2% FIXME
 GOOD_INDUSTRY_LABEL
-%2% Gute Industrie
+%2%: gute Industrie
 
 # %1% FIXME
 # %2% FIXME
 GREAT_INDUSTRY_LABEL
-%2% Beste Industrie
+%2%: hervorragende Industrie
 
 # %1% FIXME
 # %2% FIXME
 ULTIMATE_INDUSTRY_LABEL
-%2% Top Industrie
+%2%: perfekte Industrie
 
 # %1% FIXME
 # %2% FIXME
 FOCUS_RESEARCH_LABEL
 %2% Forschung Fokus
 
+VERY_BAD_RESEARCH_LABEL
+%2%: sehr schlechte Forschung
+
 # %1% FIXME
 # %2% FIXME
 BAD_RESEARCH_LABEL
-%2% Schlechte Forschung
+%2%: schlechte Forschung
 
 # %1% FIXME
 # %2% FIXME
 GOOD_RESEARCH_LABEL
-%2% Gute Forschung
+%2%: gute Forschung
 
 # %1% FIXME
 # %2% FIXME
 GREAT_RESEARCH_LABEL
-%2% Beste Forschung
+%2%: hervorragende Forschung
 
 # %1% FIXME
 # %2% FIXME
 ULTIMATE_RESEARCH_LABEL
-%2% Top Forschung
+%2%: perfekte Forschung
 
 FOCUS_INFLUENCE_LABEL
 %2% Einflussfokus
 
+VERY_BAD_INFLUENCE_LABEL
+%2%: sehr schlechter Einfluss
+
+BAD_INFLUENCE_LABEL
+%2%: schlechter Einfluss
+
+GOOD_INFLUENCE_LABEL
+%2%: guter Einfluss
+
+GREAT_INFLUENCE_LABEL
+%2%: hervorragender Einfluss
+
+ULTIMATE_INFLUENCE_LABEL
+%2%: perfekter Einfluss
+
+VERY_BAD_HAPPINESS_LABEL
+%2%: sehr schlechte Stabilität
+
+BAD_HAPPINESS_LABEL
+%2%: schlechte Stabilität
+
+GOOD_HAPPINESS_LABEL
+%2%: gute Stabilität
+
+GREAT_HAPPINESS_LABEL
+%2%: hervorragende Stabilität
+
+ULTIMATE_HAPPINESS_LABEL
+%2%: perfekte Stabilität
+
+VERY_BAD_SUPPLY_LABEL
+%2%: sehr schlechte Versorgung
+
+BAD_SUPPLY_LABEL
+%2%: schlechte Versorgung
+
+AVERAGE_SUPPLY_LABEL
+%2%: durchschnittliche Versorgung
+
+GREAT_SUPPLY_LABEL
+%2%: hervorragende Versorgung
+
+ULTIMATE_SUPPLY_LABEL
+%2%: perfekte Versorgung
+
+BAD_STOCKPILE_LABEL
+%2%: schlechte Vorratsverteilung
+
+AVERAGE_STOCKPILE_LABEL
+%2%: durchschnittliche Vorratsverteilung
+
+GOOD_STOCKPILE_LABEL
+%2%: gute Vorratsverteilung
+
+GREAT_STOCKPILE_LABEL
+%2%: hervorragende Vorratsverteilung
+
+ULTIMATE_STOCKPILE_LABEL
+%2%: perfekte Vorratsverteilung
+
 HOMEWORLD_STOCKPILE_FOCUS_BONUS_LABEL
 %2% Heimatwelt mit Vorratsfokus
+
+NO_OFFENSIVE_TROOPS_LABEL
+%2%: keine angreifenden Truppen
+
+BAD_OFFENSIVE_TROOPS_LABEL
+%2%: schlechte angreifende Truppen
+
+GOOD_OFFENSIVE_TROOPS_LABEL
+%2%: gute angreifende Truppen
+
+GREAT_OFFENSIVE_TROOPS_LABEL
+%2%: hervorragende angreifende Truppen
+
+NO_FUEL_LABEL
+%2%: kein Treibstoff
+
+BAD_FUEL_LABEL
+%2%: schlechter maximaler Treibstoff
+
+AVERAGE_FUEL_LABEL
+%2%: durchschnittlicher maximaler Treibstoff
+
+GOOD_FUEL_LABEL
+%2%: guter maximaler Treibstoff
+
+GREAT_FUEL_LABEL
+%2%: hervorragender maximaler Treibstoff
+
+ULTIMATE_FUEL_LABEL
+%2%: perfekter maximaler Treibstoff
 
 # %1% FIXME
 # %2% FIXME
 BAD_TROOPS_LABEL
-%2% Schlechte Bodentruppen
+%2%: schlechte verteidigende Truppen
 
 # %1% FIXME
 # %2% FIXME
 AVERAGE_TROOPS_LABEL
-%2% Durchschnittliche Bodentruppen
+%2%: durchschnittliche verteidigende Truppen
 
 # %1% FIXME
 # %2% FIXME
 GOOD_TROOPS_LABEL
-%2% Gute Bodentruppen
+%2%: gute verteidigende Truppen
 
 # %1% FIXME
 # %2% FIXME
 GREAT_TROOPS_LABEL
-%2% Beste Bodentruppen
+%2%: hervorragende verteidigende Truppen
 
 # %1% FIXME
 # %2% FIXME
 ULTIMATE_TROOPS_LABEL
-%2% Top Bodentruppen
+%2%: perfekte verteidigende Truppen
 
 INDEPENDENT_TROOP_LABEL
 Unabhängige Heimatwelt
@@ -15715,11 +17109,17 @@ NATIVE_PLANETARY_DEFENSE_LABEL
 NATIVE_PLANETARY_SHIELDS_LABEL
 %2% Schilde der Eingeborenen
 
+VERY_BRIGHT_STAR
+Sehr heller Stern
+
 BRIGHT_STAR
 Heller Stern
 
 DIM_STAR
 Schwacher Stern
+
+NO_STAR
+Kein Stern
 
 TINY_PLANET_LABEL
 Winziger Planet
@@ -15781,6 +17181,15 @@ Imperiales Verschränkungszentrum
 CONCENTRATION_CAMPS_LABEL
 Konzentrationslager
 
+GENERIC_SUPPLIES_FIXED_BONUS_LABEL
+[[PRO_GENERIC_SUPPLIES]]: fester Bonus
+
+GENERIC_SUPPLIES_FOCUS_BONUS_LABEL
+[[PRO_GENERIC_SUPPLIES]]: Bonus nach Fokus
+
+GENERIC_SUPPLIES_POPULATION_BONUS_LABEL
+[[PRO_GENERIC_SUPPLIES]]: Bonus nach Bevölkerung
+
 INTERSTELLAR_ENTANGLEMENT_FACTORY_POPULATION_BONUS_LABEL
 Interstellare Verschränkungsfabrik, Bonus nach Bevölkerung
 
@@ -15804,6 +17213,9 @@ Durchschnittliche Sicht
 
 GOOD_VISION_LABEL
 Gute Sicht
+
+VERY_GOOD_VISION_LABEL
+Sehr gute Sicht
 
 EXCELLENT_VISION_LABEL
 Ausgezeichnete Sicht
@@ -15870,6 +17282,18 @@ Auftanken im Stillstand
 
 FUEL_EFFICIENCY_DESC
 [[FUEL_EFFICIENCY_TITLE]]
+
+BAD_FUEL_EFFICIENCY_LABEL
+Rumpf <i>%2%</i> -40%% [[encyclopedia FUEL_EFFICIENCY_TITLE]]
+
+AVERAGE_FUEL_EFFICIENCY_LABEL
+Rumpf <i>%2%</i> +0%% [[encyclopedia FUEL_EFFICIENCY_TITLE]]
+
+GOOD_FUEL_EFFICIENCY_LABEL
+Rumpf <i>%2%</i> +100%% [[encyclopedia FUEL_EFFICIENCY_TITLE]]
+
+GREAT_FUEL_EFFICIENCY_LABEL
+Rumpf <i>%2%</i> +300%% [[encyclopedia FUEL_EFFICIENCY_TITLE]]
 
 INFINITE_FUEL_LABEL
 Endloser Treibstoff

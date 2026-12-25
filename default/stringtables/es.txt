@@ -1079,23 +1079,29 @@ La suma de verificación (checksum) del cliente es diferente de la del servidor.
 ## Game Rules
 ##
 
-#*RULE_PRODUCTION_QUEUE_FRONTLOAD_FACTOR
-#* <not translated 1970-01-01 01:00:00>
+RULE_PRODUCTION_QUEUE_FRONTLOAD_FACTOR
+Exceso de PP por turno
 
-#*RULE_PRODUCTION_QUEUE_FRONTLOAD_FACTOR_DESC
-#* <not translated 1970-01-01 01:00:00>
+RULE_PRODUCTION_QUEUE_FRONTLOAD_FACTOR_DESC
+Porcentaje de PP que se puede asignar de más en cada turno de producción de un proyecto para terminarlo a tiempo.
 
-#*RULE_PRODUCTION_QUEUE_TOPPING_UP_FACTOR
-#* <not translated 1970-01-01 01:00:00>
+RULE_PRODUCTION_QUEUE_TOPPING_UP_FACTOR
+Exceso de PP final
 
-#*RULE_PRODUCTION_QUEUE_TOPPING_UP_FACTOR_DESC
-#* <not translated 1970-01-01 01:00:00>
+RULE_PRODUCTION_QUEUE_TOPPING_UP_FACTOR_DESC
+Porcentaje de PP que se puede asignar de más en el último turno de producción de un proyecto para terminarlo a tiempo.
 
 RULE_CHEAP_AND_FAST_TECH_RESEARCH
 Tecnologías baratas y rápidas
 
 RULE_CHEAP_AND_FAST_TECH_RESEARCH_DESC
 Las tecnologías cuestan 1 RP y se investigan en 1 turno.
+
+RULE_CHEAP_POLICIES
+Políticas baratas
+
+RULE_CHEAP_POLICIES_DESC
+Adoptar una política cuesta 1 IP.
 
 RULE_CHEAP_AND_FAST_BUILDING_PRODUCTION
 Edificios baratos y rápidos
@@ -1115,6 +1121,12 @@ Rondas de combate
 RULE_NUM_COMBAT_ROUNDS_DESC
 Cuántas rondas (fases) tiene un combate en cada turno.
 
+RULE_FIRST_COMBAT_ROUND_IN_CLOSE_TARGETING_RANGE
+Ronda de armas de corto alcance
+
+RULE_FIRST_COMBAT_ROUND_IN_CLOSE_TARGETING_RANGE_DESC
+La primera ronda de combate en la que las armas de corto alcance pueden disparar.
+
 RULE_AGGRESSIVE_SHIPS_COMBAT_VISIBLE
 Naves agresivas visibles en combate
 
@@ -1122,7 +1134,7 @@ RULE_AGGRESSIVE_SHIPS_COMBAT_VISIBLE_DESC
 Las naves de flotas con la orden [[FLEET_AGGRESSIVE]] empiezan el combate visibles para todos los imperios, sean cuales sean su ocultación y los niveles de detección.
 
 RULE_RESEED_PRNG_SERVER
-<i>Reseeding</i> aleatorio
+Nueva semilla aleatoria
 
 RULE_RESEED_PRNG_SERVER_DESC
 Si está activado, jugar de nuevo una partida guardada o iniciar una nueva partida con la misma semilla y parámetros de juego no dará los mismos resultados. Esto será preferible si los jugadores prefieren que ninguno de ellos pueda predecir resultados futuros, o si un jugador quiere repetir un combate o efecto sin que se repita el resultado del intento anterior.
@@ -1145,11 +1157,11 @@ Escalado de daño de armamento
 RULE_SHIP_WEAPON_DAMAGE_FACTOR_DESC
 Ajusta el daño de las armas de naves y defensas planetarias, y la fuerza de los escudos de naves.
 
-#*RULE_FIGHTER_DAMAGE_FACTOR
-#* <not translated 1970-01-01 01:00:00>
+RULE_FIGHTER_DAMAGE_FACTOR
+Escalado de daño de cazas
 
-#*RULE_FIGHTER_DAMAGE_FACTOR_DESC
-#* <not translated 1970-01-01 01:00:00>
+RULE_FIGHTER_DAMAGE_FACTOR_DESC
+Ajusta el daño de los cazas.
 
 RULE_SHIP_HULL_COST_FACTOR
 Escalado de coste de cascos
@@ -1158,52 +1170,100 @@ RULE_SHIP_HULL_COST_FACTOR_DESC
 Ajusta el coste de los cascos de naves.
 
 RULE_SHIP_PART_COST_FACTOR
-Escalado de coste de partes
+Escalado de coste de piezas
 
-#*RULE_SHIP_PART_COST_FACTOR_DESC
-#* <not translated 1970-01-01 01:00:00>
+RULE_SHIP_PART_COST_FACTOR_DESC
+Ajusta el coste de las piezas de nave.
 
-#*RULE_BUILDING_COST_FACTOR
-#* <not translated 1970-01-01 01:00:00>
+RULE_BUILDING_COST_FACTOR
+Escalado de coste de edificios
 
-#*RULE_BUILDING_COST_FACTOR_DESC
-#* <not translated 1970-01-01 01:00:00>
+RULE_BUILDING_COST_FACTOR_DESC
+Ajusta el coste de los edificios.
 
-#*RULE_TECH_COST_FACTOR
-#* <not translated 1970-01-01 01:00:00>
+RULE_TECH_COST_FACTOR
+Escalado de coste de tecnologías
 
-#*RULE_TECH_COST_FACTOR_DESC
-#* <not translated 1970-01-01 01:00:00>
+RULE_TECH_COST_FACTOR_DESC
+Ajusta el coste de las tecnologías.
 
-#*RULE_ENABLE_EXPERIMENTORS
-#* <not translated 1970-01-01 01:00:00>
+RULE_SINGULARITY_COST_FACTOR
+Escalado de coste: [[LRN_TRANSCEND]]
 
-#*RULE_ENABLE_EXPERIMENTORS_DESC
-#* <not translated 1970-01-01 01:00:00>
+RULE_SINGULARITY_COST_FACTOR_DESC
+Ajusta el coste de esta tecnología: [[LRN_TRANSCEND]].
 
-#*RULE_ENABLE_SUPER_TESTER
-#* <not translated 1970-01-01 01:00:00>
+RULE_ENABLE_EXPERIMENTORS
+Activar Experimentadores
 
-#*RULE_ENABLE_SUPER_TESTER_DESC
-#* <not translated 1970-01-01 01:00:00>
+RULE_ENABLE_EXPERIMENTORS_DESC
+Permite que haya Experimentadores al generar la galaxia.
 
-#*RULE_STOCKPILE_IMPORT_LIMITED
-#* <not translated 1970-01-01 01:00:00>
+RULE_EXPERIMENTORS_SPAWN_BASE_TURN
+Turno base de los Experimentadores
 
-#*RULE_STOCKPILE_IMPORT_LIMITED_DESC
-#* <not translated 1970-01-01 01:00:00>
+RULE_EXPERIMENTORS_SPAWN_BASE_TURN_DESC
+Turno a partir del cual los Experimentadores envían monstruos, contra IA de agresividad «[[GSETUP_MANIACAL]]» en una galaxia con densidad media de planetas y hasta 200 sistemas. Con IA menos agresivas y más sistemas se retrasa (contra IA de agresividad «[[GSETUP_CAUTIOUS]]» o menor, más de 1000 turnos); con baja densidad de planetas llega una décima parte más tarde, y con alta, una décima parte antes.
 
-#*RULE_TEST_INT
-#* <not translated 1970-01-01 01:00:00>
+RULE_NESTS_ALWAYS_SPAWN_WILD
+Los nidos siempre crean monstruos salvajes
 
-#*RULE_TEST_INT_DESC
-#* <not translated 1970-01-01 01:00:00>
+RULE_NESTS_ALWAYS_SPAWN_WILD_DESC
+De los nidos solo salen monstruos salvajes, incluso en planetas de un imperio que conozca [[tech SHP_DOMESTIC_MONSTER]].
 
-#*RULE_TEST_STRING
-#* <not translated 1970-01-01 01:00:00>
+RULE_WANDERING_MONSTERS_CAN_STOP_INSYSTEM
+Los monstruos errantes a veces paran en sistemas
 
-#*RULE_TEST_STRING_DESC
-#* <not translated 1970-01-01 01:00:00>
+RULE_WANDERING_MONSTERS_CAN_STOP_INSYSTEM_DESC
+Los monstruos errantes se detienen de vez en cuando en un sistema.
+
+RULE_WILD_NEST_MONSTER_SPAWN_FACTOR
+Factor de monstruos salvajes de nido
+
+RULE_WILD_NEST_MONSTER_SPAWN_FACTOR_DESC
+Multiplica la probabilidad de que de un nido salga un monstruo salvaje.
+
+RULE_DOMESTIC_NEST_MONSTER_SPAWN_FACTOR
+Factor de monstruos domesticados de nido
+
+RULE_DOMESTIC_NEST_MONSTER_SPAWN_FACTOR_DESC
+Multiplica la probabilidad de que de un nido salga un monstruo domesticado.
+
+RULE_ENABLE_SUPER_TESTER
+Activar la toma de los superprobadores
+
+RULE_ENABLE_SUPER_TESTER_DESC
+Permite el edificio [[BLD_SUPER_TEST]].
+
+RULE_ALLOW_REPEATED_SPECIES
+Permitir especies repetidas
+
+RULE_ALLOW_REPEATED_SPECIES_DESC
+Permite especies repetidas aunque haya menos jugadores que especies jugables. Si hay más jugadores que especies jugables, siempre se repiten.
+
+RULE_ENSURE_HABITABLE_PLANET_HW_VICINITY
+Planeta habitable cerca del mundo natal
+
+RULE_ENSURE_HABITABLE_PLANET_HW_VICINITY_DESC
+Garantiza al menos 1 planeta con entorno adecuado o mejor cerca del mundo natal. Ahora mismo se hace antes de colocar nativos y particularidades.
+
+RULE_STOCKPILE_IMPORT_LIMITED
+Uso de la reserva limitado
+
+RULE_STOCKPILE_IMPORT_LIMITED_DESC
+Limita cuánto se puede sacar de la reserva cada turno.
+
+RULE_TEST_INT
+Entero de prueba
+
+RULE_TEST_INT_DESC
+Prueba.
+
+RULE_TEST_STRING
+Texto de prueba
+
+RULE_TEST_STRING_DESC
+Prueba.
 
 RULE_STARLANES_EVERYWHERE
 Vías estelares completas
@@ -1224,10 +1284,16 @@ RULE_ALL_SYSTEMS_VISIBLE_DESC
 La localización de todos los sistemas es conocida por todos los imperios.
 
 RULE_EXTRASOLAR_SHIP_DETECTION
-Detección de naves extrasolares
+Detección desde naves fuera de los sistemas
 
 RULE_EXTRASOLAR_SHIP_DETECTION_DESC
 Las naves fuera de sistemas solares otorgan detección.
+
+RULE_OVERRIDE_VIS_LEVEL
+Visibilidad de bloqueadores ocultos
+
+RULE_OVERRIDE_VIS_LEVEL_DESC
+Nivel de visibilidad con el que las flotas y naves ocultas se muestran al imperio cuya flota bloquean.
 
 RULE_UNSEEN_STEALTHY_PLANETS_INVISIBLE
 Planetas sigilosos invisibles
@@ -1241,12 +1307,28 @@ RULE_BASIC_VIS_SYSTEM_INFO_SHOWN
 Información Básica del Sistema Visible
 
 RULE_BASIC_VIS_SYSTEM_INFO_SHOWN_DESC
-'''<u>Activado</u>: Los sistemas detectados por un imperios con visibilidad baja muestran su nombre y tipo de estrella a dicho imperio.
+'''<u>Activado</u>: Los sistemas detectados por un imperio con visibilidad baja muestran su nombre y tipo de estrella a dicho imperio.
 
-<u>Desactivado</u>: Los sistemas que no sean detectados a niveles de visibilidad altos nunca muestrna su nombre y el tipo de su estrella.'''
+<u>Desactivado</u>: Los sistemas que no sean detectados a niveles de visibilidad altos nunca muestran su nombre y el tipo de su estrella.'''
+
+RULE_HIDDEN_POLICIES
+Ocultar las políticas de los imperios
+
+RULE_HIDDEN_POLICIES_DESC
+'''<u>Sí</u>: quien no es aliado de un imperio no conoce sus políticas adoptadas ni disponibles.
+
+<u>No</u>: todos conocen las políticas adoptadas y disponibles de los demás imperios.'''
+
+RULE_HIDDEN_TECHS_QUEUES_AVAILABILITIES
+Ocultar tecnologías, colas y elementos disponibles
+
+RULE_HIDDEN_TECHS_QUEUES_AVAILABILITIES_DESC
+'''<u>Sí</u>: quien no es aliado de un imperio no conoce sus tecnologías investigadas, sus colas ni sus piezas, cascos y edificios disponibles.
+
+<u>No</u>: todos conocen las tecnologías investigadas, las colas y los elementos disponibles de los demás imperios.'''
 
 RULE_HABITABLE_SIZE_TINY
-Espacio habitable en planetas enanos
+Espacio habitable en planetas diminutos
 
 RULE_HABITABLE_SIZE_SMALL
 Espacio habitable en planetas pequeños
@@ -1269,47 +1351,203 @@ Espacio habitable en gigantes gaseosos
 RULE_HABITABLE_SIZE_DESC
 Valor empleado para ajustarse a los cambios de [[METER_POPULATION]] en planetas de este tamaño.
 
+RULE_BASELINE_PLANET_STABILITY
+Estabilidad base de los planetas
+
+RULE_BASELINE_PLANET_STABILITY_DESC
+Nivel base de [[METER_HAPPINESS]] de los planetas.
+
+RULE_BASELINE_SPECIES_EMPIRE_OPINION
+Opinión base de las especies sobre los imperios
+
+RULE_BASELINE_SPECIES_EMPIRE_OPINION_DESC
+Nivel base de la opinión de las especies sobre los imperios.
+
+RULE_INVASION_OPINION_PENALTY_SCALING
+Factor de opinión por invasiones
+
+RULE_INVASION_OPINION_PENALTY_SCALING_DESC
+Factor de la penalización a la opinión de una especie sobre el último imperio que invadió planetas habitados por ella.
+
+RULE_SHIPS_LOST_DESTROYED_PENALTY_SCALING
+Factor de opinión por naves perdidas o destruidas
+
+RULE_SHIPS_LOST_DESTROYED_PENALTY_SCALING_DESC
+Factor de la penalización a la opinión de una especie sobre un imperio que pierde o destruye en combate naves de esa especie.
+
+RULE_COLONIES_FOUNDED_BONUS_SCALING
+Factor de opinión por colonias fundadas
+
+RULE_COLONIES_FOUNDED_BONUS_SCALING_DESC
+Factor de la bonificación a la opinión de una especie sobre un imperio que funda colonias con ella.
+
+RULE_PROTECTION_FOCUS_STABILITY
+Estabilidad por foco de protección
+
+RULE_PROTECTION_FOCUS_STABILITY_DESC
+Bonificación a [[METER_HAPPINESS]] por el foco de protección.
+
+RULE_IMPERIAL_PALACE_INFLUENCE
+Influencia del Palacio Imperial
+
+RULE_IMPERIAL_PALACE_INFLUENCE_DESC
+[[METER_INFLUENCE]] que genera el Palacio Imperial.
+
+RULE_GOOD_ENVIRONMENT_STABILITY
+Estabilidad con entorno bueno
+
+RULE_GOOD_ENVIRONMENT_STABILITY_DESC
+Modificador de [[METER_HAPPINESS]] con entorno bueno.
+
+RULE_ADEQUATE_ENVIRONMENT_STABILITY
+Estabilidad con entorno adecuado
+
+RULE_ADEQUATE_ENVIRONMENT_STABILITY_DESC
+Modificador de [[METER_HAPPINESS]] con entorno adecuado.
+
+RULE_POOR_ENVIRONMENT_STABILITY
+Estabilidad con entorno pobre
+
+RULE_POOR_ENVIRONMENT_STABILITY_DESC
+Modificador de [[METER_HAPPINESS]] con entorno pobre.
+
+RULE_HOSTILE_ENVIRONMENT_STABILITY
+Estabilidad con entorno hostil
+
+RULE_HOSTILE_ENVIRONMENT_STABILITY_DESC
+Modificador de [[METER_HAPPINESS]] con entorno hostil o inhabitable.
+
+RULE_TINY_SIZE_STABILITY
+Estabilidad en planetas diminutos
+
+RULE_TINY_SIZE_STABILITY_DESC
+Modificador de [[METER_HAPPINESS]] en planetas diminutos.
+
+RULE_SMALL_SIZE_STABILITY
+Estabilidad en planetas pequeños
+
+RULE_SMALL_SIZE_STABILITY_DESC
+Modificador de [[METER_HAPPINESS]] en planetas pequeños.
+
+RULE_MEDIUM_SIZE_STABILITY
+Estabilidad en planetas medianos
+
+RULE_MEDIUM_SIZE_STABILITY_DESC
+Modificador de [[METER_HAPPINESS]] en planetas medianos.
+
+RULE_LARGE_SIZE_STABILITY
+Estabilidad en planetas grandes
+
+RULE_LARGE_SIZE_STABILITY_DESC
+Modificador de [[METER_HAPPINESS]] en planetas grandes.
+
+RULE_HUGE_SIZE_STABILITY
+Estabilidad en planetas enormes
+
+RULE_HUGE_SIZE_STABILITY_DESC
+Modificador de [[METER_HAPPINESS]] en planetas enormes.
+
+RULE_GAS_GIANT_SIZE_STABILITY
+Estabilidad en gigantes gaseosos
+
+RULE_GAS_GIANT_SIZE_STABILITY_DESC
+Modificador de [[METER_HAPPINESS]] en gigantes gaseosos.
+
+RULE_MINIMUM_MONSTER_DISTANCE_CAPITAL
+Distancia mínima de los monstruos a la capital
+
+RULE_MINIMUM_MONSTER_DISTANCE_CAPITAL_DESC
+Distancia mínima a la capital a la que empiezan los monstruos.
+
 RULE_ALLOW_CONCEDE
 Permitir rendirse
 
-#*RULE_ALLOW_CONCEDE_DESC
-#* <not translated 1970-01-01 01:00:00>
+RULE_ALLOW_CONCEDE_DESC
+Permite que los imperios se rindan. Las posesiones del imperio desaparecen del universo y la partida sigue con los demás jugadores.
 
-#*RULE_CONCEDE_COLONIES_THRESHOLD
-#* <not translated 1970-01-01 01:00:00>
+RULE_CONCEDE_COLONIES_THRESHOLD
+Máximo de colonias para rendirse
 
-#*RULE_CONCEDE_COLONIES_THRESHOLD_DESC
-#* <not translated 1970-01-01 01:00:00>
+RULE_CONCEDE_COLONIES_THRESHOLD_DESC
+Los imperios con más colonias que estas no pueden rendirse.
 
-#*RULE_THRESHOLD_HUMAN_PLAYER_WIN
-#* <not translated 1970-01-01 01:00:00>
+RULE_CONCEDE_DESTROY_COLONIES
+Despoblar las colonias al rendirse
 
-#*RULE_THRESHOLD_HUMAN_PLAYER_WIN_DESC
-#* <not translated 1970-01-01 01:00:00>
+RULE_CONCEDE_DESTROY_COLONIES_DESC
+Sí: las colonias de los imperios que se rinden quedan despobladas. No: quedan sin dueño.
 
-#*RULE_ONLY_ALLIANCE_WIN
-#* <not translated 1970-01-01 01:00:00>
+RULE_CONCEDE_DESTROY_BUILDINGS
+Destruir los edificios al rendirse
 
-#*RULE_ONLY_ALLIANCE_WIN_DESC
-#* <not translated 1970-01-01 01:00:00>
+RULE_CONCEDE_DESTROY_BUILDINGS_DESC
+Sí: los edificios de los imperios que se rinden se destruyen. No: quedan sin dueño.
 
-#*RULE_SHIP_PART_BASED_UPKEEP
-#* <not translated 1970-01-01 01:00:00>
+RULE_CONCEDE_DESTROY_SHIPS
+Destruir las naves al rendirse
 
-#*RULE_SHIP_PART_BASED_UPKEEP_DESC
-#* <not translated 1970-01-01 01:00:00>
+RULE_CONCEDE_DESTROY_SHIPS_DESC
+Sí: las naves de los imperios que se rinden se destruyen. No: quedan sin dueño.
 
-#*RULE_DIPLOMACY
-#* <not translated 1970-01-01 01:00:00>
+RULE_THRESHOLD_HUMAN_PLAYER_WIN
+Máximo de ganadores humanos
 
-#*RULE_DIPLOMACY_DESC
-#* <not translated 1970-01-01 01:00:00>
+RULE_THRESHOLD_HUMAN_PLAYER_WIN_DESC
+Cuántos jugadores humanos, como máximo, pueden ganar juntos una partida multijugador si no queda ningún otro jugador humano.
 
-#*RULE_DIPLOMACY_ALLOWED_FOR_ALL
-#* <not translated 1970-01-01 01:00:00>
+RULE_ONLY_ALLIANCE_WIN
+Solo ganan los aliados
 
-#*RULE_DIPLOMACY_FORBIDDEN_FOR_ALL
-#* <not translated 1970-01-01 01:00:00>
+RULE_ONLY_ALLIANCE_WIN_DESC
+Los aliados pueden ganar juntos si su alianza no tiene más jugadores humanos que el máximo de ganadores humanos y no queda ningún otro jugador humano.
+
+RULE_SHIP_PART_BASED_UPKEEP
+Mantenimiento según las piezas
+
+RULE_SHIP_PART_BASED_UPKEEP_DESC
+Calcula el mantenimiento según las piezas de nave en vez de las naves.
+
+RULE_DIPLOMACY
+Diplomacia permitida
+
+RULE_DIPLOMACY_DESC
+Regula la diplomacia entre jugadores. Por defecto se permite todo.
+
+RULE_DIPLOMACY_ALLOWED_FOR_ALL
+Todo permitido
+
+RULE_DIPLOMACY_FORBIDDEN_FOR_ALL
+Todo prohibido
+
+RULE_ANNEX_COST_OPINION_EXP_BASE
+Coste de anexión: base por opinión
+
+RULE_ANNEX_COST_OPINION_EXP_BASE_DESC
+Base de la potencia con la que el coste de anexión depende de la opinión de la especie sobre el imperio.
+
+RULE_ANNEX_COST_SCALING
+Coste de anexión: factor por población
+
+RULE_ANNEX_COST_SCALING_DESC
+Factor con el que el coste de anexión depende de la población del planeta.
+
+RULE_ANNEX_COST_STABILITY_EXP_BASE
+Coste de anexión: base por estabilidad
+
+RULE_ANNEX_COST_STABILITY_EXP_BASE_DESC
+Base de la potencia con la que el coste de anexión depende de la estabilidad del planeta.
+
+RULE_BUILDING_ANNEX_COST_SCALING
+Coste de anexión: factor por edificios
+
+RULE_BUILDING_ANNEX_COST_SCALING_DESC
+Factor con el que el coste de anexión depende del coste de producción de los edificios.
+
+RULE_ANNEX_COST_MINIMUM
+Coste mínimo de anexión
+
+RULE_ANNEX_COST_MINIMUM_DESC
+Lo mínimo que cuesta anexionar un planeta.
 
 
 ##
@@ -11095,11 +11333,11 @@ Lista de especies con [[encyclopedia GASEOUS_SPECIES_TITLE]]:
 SP_HUMAN
 Humana
 
-#*SP_HUMAN_GAMEPLAY_DESC
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+SP_HUMAN_GAMEPLAY_DESC
+'''Depredadores tribales e implacables que persiguen a su presa.
+Planetas preferidos: [[PT_TERRAN]].
+[[encyclopedia ORGANIC_SPECIES_TITLE]], [[encyclopedia ARTISTIC]]
+'''
 
 #*SP_HUMAN_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -11112,12 +11350,12 @@ Humana
 #*SP_SCYLIOR
 #* <not translated 1970-01-01 01:00:00>
 
-#*SP_SCYLIOR_GAMEPLAY_DESC
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+SP_SCYLIOR_GAMEPLAY_DESC
+'''<img src="species/preview/scylior.png"></img>
+Nautiloides acuáticos de tres tentáculos.
+Planetas preferidos: [[PT_OCEAN]].
+[[encyclopedia ORGANIC_SPECIES_TITLE]], [[encyclopedia ARTISTIC]]
+'''
 
 #*SP_SCYLIOR_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -11138,12 +11376,12 @@ Humana
 #*SP_GYSACHE
 #* <not translated 1970-01-01 01:00:00>
 
-#*SP_GYSACHE_GAMEPLAY_DESC
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+SP_GYSACHE_GAMEPLAY_DESC
+'''<img src="species/preview/gysache.png"></img>
+Herbívoros cobardes y estrafalarios, parecidos a ovejas.
+Planetas preferidos: [[PT_SWAMP]].
+[[encyclopedia ORGANIC_SPECIES_TITLE]]
+'''
 
 #*SP_GYSACHE_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -11163,12 +11401,12 @@ Humana
 #*SP_CHATO
 #* <not translated 1970-01-01 01:00:00>
 
-#*SP_CHATO_GAMEPLAY_DESC
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+SP_CHATO_GAMEPLAY_DESC
+'''<img src="species/preview/chato.png"></img>
+Seres cristalinos sésiles que montan al animal Gormoshk.
+Planetas preferidos: [[PT_TOXIC]].
+[[encyclopedia PHOTOTROPHIC_SPECIES_TITLE]]
+'''
 
 #*SP_CHATO_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -11182,12 +11420,14 @@ Humana
 #*SP_TRITH
 #* <not translated 1970-01-01 01:00:00>
 
-#*SP_TRITH_GAMEPLAY_DESC
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+SP_TRITH_GAMEPLAY_DESC
+'''<img src="species/preview/trith.png"></img>
+Telépatas xenófobos y afligidos.
+Planetas preferidos: [[PT_RADIATED]].
+[[encyclopedia SELF_SUSTAINING_SPECIES_TITLE]], [[encyclopedia TELEPATHIC_TITLE]], [[encyclopedia XENOPHOBIC_SPECIES_TITLE]]
+
+Los imperios con Trith en su planeta capital tienen desbloqueada [[policy PLC_RACIAL_PURITY]].
+'''
 
 #*SP_TRITH_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -11201,12 +11441,12 @@ Humana
 #*SP_HAPPY
 #* <not translated 1970-01-01 01:00:00>
 
-#*SP_HAPPY_GAMEPLAY_DESC
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+SP_HAPPY_GAMEPLAY_DESC
+'''<img src="species/preview/happybirthdays.png"></img>
+Robots submarinos abandonados y solitarios, programados para cantarse el «cumpleaños feliz» a intervalos regulares.
+Planetas preferidos: [[PT_OCEAN]].
+[[encyclopedia ROBOTIC_SPECIES_TITLE]], [[encyclopedia TELEPATHIC_TITLE]]
+'''
 
 #*SP_HAPPY_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -11231,12 +11471,12 @@ Humana
 #*SP_HHHOH
 #* <not translated 1970-01-01 01:00:00>
 
-#*SP_HHHOH_GAMEPLAY_DESC
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+SP_HHHOH_GAMEPLAY_DESC
+'''<img src="species/preview/hhhoh.png"></img>
+Mamuts enormes y lentos con varias trompas.
+Planetas preferidos: [[PT_TUNDRA]].
+[[encyclopedia ORGANIC_SPECIES_TITLE]]
+'''
 
 #*SP_HHHOH_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -11252,12 +11492,12 @@ Humana
 #*SP_EAXAW
 #* <not translated 1970-01-01 01:00:00>
 
-#*SP_EAXAW_GAMEPLAY_DESC
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+SP_EAXAW_GAMEPLAY_DESC
+'''<img src="species/preview/eaxaw.png"></img>
+Gusanos amazónicos malvados, xenófobos y agresivos.
+Planetas preferidos: [[PT_TERRAN]].
+[[encyclopedia ORGANIC_SPECIES_TITLE]], [[encyclopedia XENOPHOBIC_SPECIES_TITLE]]
+'''
 
 #*SP_EAXAW_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -11274,11 +11514,11 @@ Humana
 #*SP_DERTHREAN
 #* <not translated 1970-01-01 01:00:00>
 
-#*SP_DERTHREAN_GAMEPLAY_DESC
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+SP_DERTHREAN_GAMEPLAY_DESC
+'''Síntesis flotante de planta y virus, pacifista, atormentada por el dolor y experta en bioingeniería.
+Planetas preferidos: [[PT_TOXIC]].
+[[encyclopedia ORGANIC_SPECIES_TITLE]], [[encyclopedia TELEPATHIC_TITLE]]
+'''
 
 #*SP_DERTHREAN_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -11291,12 +11531,12 @@ Humana
 #*SP_LAENFA
 #* <not translated 1970-01-01 01:00:00>
 
-#*SP_LAENFA_GAMEPLAY_DESC
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+SP_LAENFA_GAMEPLAY_DESC
+'''<img src="species/preview/laenfa.png"></img>
+Enredaderas inteligentes, telépatas y sigilosas.
+Planetas preferidos: [[PT_OCEAN]].
+[[encyclopedia PHOTOTROPHIC_SPECIES_TITLE]], [[encyclopedia TELEPATHIC_TITLE]], [[encyclopedia SNEAKY_TITLE]]
+'''
 
 #*SP_LAENFA_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -11310,11 +11550,11 @@ Humana
 #*SP_SLY
 #* <not translated 1970-01-01 01:00:00>
 
-#*SP_SLY_GAMEPLAY_DESC
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+SP_SLY_GAMEPLAY_DESC
+'''Bolsas de gas simpáticas a las que nadie presta atención.
+Planetas preferidos: [[PT_GASGIANT]].
+[[encyclopedia GASEOUS_SPECIES_TITLE]]
+'''
 
 #*SP_SLY_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -11329,12 +11569,12 @@ Humana
 #*SP_LEMBALALAM
 #* <not translated 1970-01-01 01:00:00>
 
-#*SP_LEMBALALAM_GAMEPLAY_DESC
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+SP_LEMBALALAM_GAMEPLAY_DESC
+'''Antiguos reptiles egocéntricos y degenerados que ya no se reproducen.
+Planetas preferidos: [[PT_DESERT]].
+[[encyclopedia ORGANIC_SPECIES_TITLE]]
+Poseer a los Lembala otorga estas tecnologías: [[tech SPY_STEALTH_1]], [[tech SPY_STEALTH_2]] y [[tech GRO_LIFECYCLE_MAN]].
+'''
 
 #*SP_LEMBALALAM_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -11347,11 +11587,11 @@ Humana
 #*SP_TAEGHIRUS
 #* <not translated 1970-01-01 01:00:00>
 
-#*SP_TAEGHIRUS_GAMEPLAY_DESC
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+SP_TAEGHIRUS_GAMEPLAY_DESC
+'''Aves débiles que no vuelan, unidas en una cooperación mutua total.
+Planetas preferidos: [[PT_SWAMP]].
+[[encyclopedia ORGANIC_SPECIES_TITLE]], [[encyclopedia TELEPATHIC_TITLE]]
+'''
 
 #*SP_TAEGHIRUS_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -11364,11 +11604,11 @@ Humana
 #*SP_MUURSH
 #* <not translated 1970-01-01 01:00:00>
 
-#*SP_MUURSH_GAMEPLAY_DESC
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+SP_MUURSH_GAMEPLAY_DESC
+'''Herbívoros de un pacifismo militante.
+Planetas preferidos: [[PT_DESERT]].
+[[encyclopedia ORGANIC_SPECIES_TITLE]]
+'''
 
 #*SP_MUURSH_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -11378,11 +11618,11 @@ Humana
 #*SP_GEORGE
 #* <not translated 1970-01-01 01:00:00>
 
-#*SP_GEORGE_GAMEPLAY_DESC
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+SP_GEORGE_GAMEPLAY_DESC
+'''Una única entidad telepática e infantil formada por montones de seres parecidos a ciempiés.
+Planetas preferidos: [[PT_TUNDRA]].
+[[encyclopedia LITHIC_SPECIES_TITLE]], [[encyclopedia TELEPATHIC_TITLE]]
+'''
 
 #*SP_GEORGE_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -11395,11 +11635,11 @@ Humana
 #*SP_CRAY
 #* <not translated 1970-01-01 01:00:00>
 
-#*SP_CRAY_GAMEPLAY_DESC
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+SP_CRAY_GAMEPLAY_DESC
+'''Robots alegres y entusiastas.
+Planetas preferidos: [[PT_BARREN]].
+[[encyclopedia ROBOTIC_SPECIES_TITLE]], [[encyclopedia ARTISTIC]]
+'''
 
 #*SP_CRAY_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -11413,11 +11653,11 @@ Humana
 #*SP_ETTY
 #* <not translated 1970-01-01 01:00:00>
 
-#*SP_ETTY_GAMEPLAY_DESC
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+SP_ETTY_GAMEPLAY_DESC
+'''Plantas cibernéticas.
+Planetas preferidos: [[PT_DESERT]].
+[[encyclopedia ROBOTIC_SPECIES_TITLE]]
+'''
 
 #*SP_ETTY_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -11432,10 +11672,10 @@ Humana
 #*SP_CYNOS
 #* <not translated 1970-01-01 01:00:00>
 
-#*SP_CYNOS_GAMEPLAY_DESC
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+SP_CYNOS_GAMEPLAY_DESC
+'''Plantas andantes que viven de una gigantesca planta madre no inteligente.
+[[encyclopedia PHOTOTROPHIC_SPECIES_TITLE]], [[encyclopedia ARTISTIC]]
+'''
 
 #*SP_CYNOS_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -11453,11 +11693,11 @@ Humana
 #*SP_PHINNERT
 #* <not translated 1970-01-01 01:00:00>
 
-#*SP_PHINNERT_GAMEPLAY_DESC
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+SP_PHINNERT_GAMEPLAY_DESC
+'''<img src="species/preview/phinnert.png"></img>
+Monos voladores laboriosos.
+[[encyclopedia ORGANIC_SPECIES_TITLE]]
+'''
 
 #*SP_PHINNERT_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -11474,11 +11714,11 @@ Humana
 #*SP_REPLICON
 #* <not translated 1970-01-01 01:00:00>
 
-#*SP_REPLICON_GAMEPLAY_DESC
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+SP_REPLICON_GAMEPLAY_DESC
+'''Robots apenas inteligentes que se replican a sí mismos.
+Planetas preferidos: [[PT_RADIATED]].
+[[encyclopedia ROBOTIC_SPECIES_TITLE]], [[encyclopedia ADAPTIVE_TITLE]]
+'''
 
 #*SP_REPLICON_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -11494,11 +11734,11 @@ Humana
 #*SP_EGASSEM
 #* <not translated 1970-01-01 01:00:00>
 
-#*SP_EGASSEM_GAMEPLAY_DESC
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+SP_EGASSEM_GAMEPLAY_DESC
+'''Amebas cristalinas y nucleares, de masa enorme, que viven en la lava.
+Planetas preferidos: [[PT_INFERNO]].
+[[encyclopedia LITHIC_SPECIES_TITLE]], [[encyclopedia ARTISTIC]]
+'''
 
 #*SP_EGASSEM_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -11514,11 +11754,11 @@ Humana
 #*SP_SSLITH
 #* <not translated 1970-01-01 01:00:00>
 
-#*SP_SSLITH_GAMEPLAY_DESC
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+SP_SSLITH_GAMEPLAY_DESC
+'''Criaturas acuáticas planas y flexibles.
+Planetas preferidos: [[PT_OCEAN]].
+[[encyclopedia ORGANIC_SPECIES_TITLE]], [[encyclopedia ARTISTIC]], [[encyclopedia TELEPATHIC_TITLE]]
+'''
 
 #*SP_SSLITH_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -11531,10 +11771,10 @@ Humana
 SP_FIFTYSEVEN
 Cincuenta y Siete
 
-#*SP_FIFTYSEVEN_GAMEPLAY_DESC
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+SP_FIFTYSEVEN_GAMEPLAY_DESC
+'''Serpientes del cielo obsesionadas con las matemáticas, que cantan canciones fractales por todo el planeta.
+[[encyclopedia ORGANIC_SPECIES_TITLE]], [[encyclopedia ARTISTIC]]
+'''
 
 #*SP_FIFTYSEVEN_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -11553,11 +11793,11 @@ Cincuenta y Siete
 #*SP_SETINON
 #* <not translated 1970-01-01 01:00:00>
 
-#*SP_SETINON_GAMEPLAY_DESC
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+SP_SETINON_GAMEPLAY_DESC
+'''Células microscópicas inteligentes e individualistas.
+Planetas preferidos: [[PT_SWAMP]].
+[[encyclopedia ORGANIC_SPECIES_TITLE]]
+'''
 
 #*SP_SETINON_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -11570,20 +11810,52 @@ Cincuenta y Siete
 #* <not translated 1970-01-01 01:00:00>
 #* <not translated 1970-01-01 01:00:00>
 
+SP_THENIAN_GAMEPLAY_DESC
+'''Bolsas de gas pensativas.
+[[encyclopedia GASEOUS_SPECIES_TITLE]], [[encyclopedia ARTISTIC]]
+'''
+
+SP_CELESTEPHYTE_GAMEPLAY_DESC
+'''
+Líquenes telépatas de crecimiento lento. Bastante frágiles y casi inofensivos.
+[[encyclopedia PHOTOTROPHIC_SPECIES_TITLE]], vive solo en unos pocos asteroides.
+'''
+
 SP_KHAKTURIAN
 Khakturiano
+
+SP_KHAKTURIAN_GAMEPLAY_DESC
+'''
+Espinosos y resistentes. Mala hierba bienal e invasora, inmune a los herbicidas.
+En su primera fase, sésil, dispara espinas abrasivas y venenosas; después forma para reproducirse unos brotes imponentes, parecidos a plantas rodadoras.
+[[encyclopedia PHOTOTROPHIC_SPECIES_TITLE]]
+'''
+
+SP_SLEEPERS_GAMEPLAY_DESC
+'''
+Excavadores aburridos con plumas en los pies. Duermen mucho.
+A veces sueñan con lugares lejanos que nunca podrán visitar.
+[[encyclopedia ORGANIC_SPECIES_TITLE]]
+'''
 
 SP_NIGHTSIDERS
 Nightsiders
 
+SP_NIGHTSIDERS_GAMEPLAY_DESC
+'''
+Chupasangres sombríos con un sentido del humor oscuro. Literalmente.
+Muy bien adaptados a la eterna noche infernal, que es su hogar.
+[[encyclopedia ORGANIC_SPECIES_TITLE]]
+'''
+
 #*SP_NYMNMN
 #* <not translated 1970-01-01 01:00:00>
 
-#*SP_NYMNMN_GAMEPLAY_DESC
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+SP_NYMNMN_GAMEPLAY_DESC
+'''Ondas magnéticas inteligentes que abarcan todo el planeta.
+Planetas preferidos: [[PT_DESERT]].
+[[encyclopedia SELF_SUSTAINING_SPECIES_TITLE]]
+'''
 
 #*SP_NYMNMN_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -11591,12 +11863,12 @@ Nightsiders
 #*SP_TRENCHERS
 #* <not translated 1970-01-01 01:00:00>
 
-#*SP_TRENCHERS_GAMEPLAY_DESC
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+SP_TRENCHERS_GAMEPLAY_DESC
+'''<img src="species/preview/trenchers.png"></img>
+Enigmáticos robots con ruedas, dedicados a tallar en su planeta las curvas y espirales más elaboradas.
+Planetas preferidos: [[PT_BARREN]].
+[[encyclopedia ROBOTIC_SPECIES_TITLE]]
+'''
 
 #*SP_TRENCHERS_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -11604,11 +11876,11 @@ Nightsiders
 #*SP_RAAAGH
 #* <not translated 1970-01-01 01:00:00>
 
-#*SP_RAAAGH_GAMEPLAY_DESC
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+SP_RAAAGH_GAMEPLAY_DESC
+'''Felinoides muy territoriales.
+Planetas preferidos: [[PT_TERRAN]].
+[[encyclopedia ORGANIC_SPECIES_TITLE]]
+'''
 
 #*SP_RAAAGH_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -11626,11 +11898,11 @@ Nightsiders
 #*SP_BEIGEGOO
 #* <not translated 1970-01-01 01:00:00>
 
-#*SP_BEIGEGOO_GAMEPLAY_DESC
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+SP_BEIGEGOO_GAMEPLAY_DESC
+'''Enjambre de nanitos demente y muy celoso de su intimidad, que engulle planetas.
+Planetas preferidos: [[PT_RADIATED]].
+[[encyclopedia ROBOTIC_SPECIES_TITLE]]
+'''
 
 #*SP_BEIGEGOO_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -11639,11 +11911,11 @@ Nightsiders
 #*SP_SILEXIAN
 #* <not translated 1970-01-01 01:00:00>
 
-#*SP_SILEXIAN_GAMEPLAY_DESC
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+SP_SILEXIAN_GAMEPLAY_DESC
+'''Relucientes robots jardineros, abandonados a su suerte.
+Planetas preferidos: [[PT_TERRAN]].
+[[encyclopedia ROBOTIC_SPECIES_TITLE]], [[encyclopedia ARTISTIC]]
+'''
 
 #*SP_SILEXIAN_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -11662,11 +11934,11 @@ Nightsiders
 #*SP_KOBUNTURA
 #* <not translated 1970-01-01 01:00:00>
 
-#*SP_KOBUNTURA_GAMEPLAY_DESC
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+SP_KOBUNTURA_GAMEPLAY_DESC
+'''Formaciones inteligentes de polvo magnético, fascinadas por la construcción.
+Planetas preferidos: [[PT_BARREN]].
+[[encyclopedia SELF_SUSTAINING_SPECIES_TITLE]]
+'''
 
 #*SP_KOBUNTURA_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -11679,12 +11951,12 @@ Nightsiders
 #*SP_UGMORS
 #* <not translated 1970-01-01 01:00:00>
 
-#*SP_UGMORS_GAMEPLAY_DESC
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+SP_UGMORS_GAMEPLAY_DESC
+'''<img src="species/preview/ugmors.png"></img>
+Montones de levadura que viven en la lava y forman gólems temporales.
+Planetas preferidos: [[PT_INFERNO]].
+[[encyclopedia LITHIC_SPECIES_TITLE]]
+'''
 
 #*SP_UGMORS_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -11705,11 +11977,11 @@ Nightsiders
 #*SP_GISGUFGTHRIM
 #* <not translated 1970-01-01 01:00:00>
 
-#*SP_GISGUFGTHRIM_GAMEPLAY_DESC
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+SP_GISGUFGTHRIM_GAMEPLAY_DESC
+'''Herbívoros con caparazón que viven de un único gel colonial del tamaño de un planeta.
+Planetas preferidos: [[PT_TOXIC]].
+[[encyclopedia ORGANIC_SPECIES_TITLE]]
+'''
 
 #*SP_GISGUFGTHRIM_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -11718,11 +11990,11 @@ Nightsiders
 SP_HIDDENGARDENER
 Jardinero Oculto
 
-#*SP_HIDDENGARDENER_GAMEPLAY_DESC
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+SP_HIDDENGARDENER_GAMEPLAY_DESC
+'''Una red de hongos inteligente que cuida desde abajo las plantas de las que se alimenta.
+Planetas preferidos: [[PT_TERRAN]].
+[[encyclopedia ORGANIC_SPECIES_TITLE]]
+'''
 
 #*SP_HIDDENGARDENER_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -11736,12 +12008,12 @@ Jardinero Oculto
 #*SP_ABADDONI
 #* <not translated 1970-01-01 01:00:00>
 
-#*SP_ABADDONI_GAMEPLAY_DESC
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+SP_ABADDONI_GAMEPLAY_DESC
+'''<img src="species/preview/abaddoni.png"></img>
+Habitantes de cavernas, por lo general buena gente, que viven en esclavitud permanente bajo un ordenador sobreprotector creado por ellos mismos.
+Planetas preferidos: [[PT_INFERNO]].
+[[encyclopedia LITHIC_SPECIES_TITLE]]
+'''
 
 #*SP_ABADDONI_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -11757,11 +12029,11 @@ Jardinero Oculto
 #*SP_ACIREMA
 #* <not translated 1970-01-01 01:00:00>
 
-#*SP_ACIREMA_GAMEPLAY_DESC
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+SP_ACIREMA_GAMEPLAY_DESC
+'''Un pueblo de poder casi ilimitado que no puede sobrevivir en este universo.
+Planetas preferidos: [[PT_RADIATED]].
+[[encyclopedia SELF_SUSTAINING_SPECIES_TITLE]]
+'''
 
 #*SP_ACIREMA_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -11781,11 +12053,11 @@ Jardinero Oculto
 #*SP_OURBOOLS
 #* <not translated 1970-01-01 01:00:00>
 
-#*SP_OURBOOLS_GAMEPLAY_DESC
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+SP_OURBOOLS_GAMEPLAY_DESC
+'''Nadadores gigantes y ciegos que «ven» la gravedad.
+Planetas preferidos: [[PT_OCEAN]].
+[[encyclopedia ORGANIC_SPECIES_TITLE]], [[encyclopedia ARTISTIC]]
+'''
 
 #*SP_OURBOOLS_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -11805,11 +12077,11 @@ Jardinero Oculto
 #*SP_VOLP
 #* <not translated 1970-01-01 01:00:00>
 
-#*SP_VOLP_GAMEPLAY_DESC
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+SP_VOLP_GAMEPLAY_DESC
+'''Excavadores muy burocráticos que viven hacinados.
+Planetas preferidos: [[PT_BARREN]].
+[[encyclopedia LITHIC_SPECIES_TITLE]]
+'''
 
 #*SP_VOLP_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -11828,11 +12100,11 @@ Jardinero Oculto
 #*SP_FULVER
 #* <not translated 1970-01-01 01:00:00>
 
-#*SP_FULVER_GAMEPLAY_DESC
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+SP_FULVER_GAMEPLAY_DESC
+'''Hormigas insatisfechas que ven el futuro.
+Planetas preferidos: [[PT_TUNDRA]].
+[[encyclopedia LITHIC_SPECIES_TITLE]], [[encyclopedia TELEPATHIC_TITLE]]
+'''
 
 #*SP_FULVER_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -11854,11 +12126,11 @@ Jardinero Oculto
 #*SP_FURTHEST
 #* <not translated 1970-01-01 01:00:00>
 
-#*SP_FURTHEST_GAMEPLAY_DESC
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+SP_FURTHEST_GAMEPLAY_DESC
+'''Herbívoros paranoicos de tres cabezas y tres patas.
+Planetas preferidos: [[PT_TUNDRA]].
+[[encyclopedia ORGANIC_SPECIES_TITLE]]
+'''
 
 #*SP_FURTHEST_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -11877,12 +12149,12 @@ Jardinero Oculto
 #*SP_BANFORO
 #* <not translated 1970-01-01 01:00:00>
 
-#*SP_BANFORO_GAMEPLAY_DESC
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+SP_BANFORO_GAMEPLAY_DESC
+'''<img src="species/preview/banforo.png"></img>
+Observadores de estrellas, adorables y diligentes.
+Planetas preferidos: [[PT_BARREN]].
+[[encyclopedia LITHIC_SPECIES_TITLE]]
+'''
 
 #*SP_BANFORO_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -11899,11 +12171,11 @@ Jardinero Oculto
 #*SP_KILANDOW
 #* <not translated 1970-01-01 01:00:00>
 
-#*SP_KILANDOW_GAMEPLAY_DESC
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+SP_KILANDOW_GAMEPLAY_DESC
+'''Experimentadores espinosos y pausados que absorben radiación.
+Planetas preferidos: [[PT_RADIATED]].
+[[encyclopedia PHOTOTROPHIC_SPECIES_TITLE]]
+'''
 
 #*SP_KILANDOW_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -11920,11 +12192,11 @@ Jardinero Oculto
 #*SP_MISIORLA
 #* <not translated 1970-01-01 01:00:00>
 
-#*SP_MISIORLA_GAMEPLAY_DESC
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+SP_MISIORLA_GAMEPLAY_DESC
+'''Caóticos y liberales, pilotos natos.
+Planetas preferidos: [[PT_TOXIC]].
+[[encyclopedia ORGANIC_SPECIES_TITLE]], [[encyclopedia ARTISTIC]]
+'''
 
 #*SP_MISIORLA_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -11940,10 +12212,10 @@ Jardinero Oculto
 SP_EXOBOT
 Exobot
 
-#*SP_EXOBOT_GAMEPLAY_DESC
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+SP_EXOBOT_GAMEPLAY_DESC
+'''Robots semiautónomos, construidos para trabajar en planetas con cualquier entorno.
+[[encyclopedia ROBOTIC_SPECIES_TITLE]]
+'''
 
 #*SP_EXOBOT_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -11952,11 +12224,11 @@ Exobot
 SP_ANCIENT_GUARDIANS
 Guardianes Ancestrales
 
-#*SP_ANCIENT_GUARDIANS_GAMEPLAY_DESC
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+SP_ANCIENT_GUARDIANS_GAMEPLAY_DESC
+'''Robots guardianes construidos hace eones por una civilización precursora.
+[[encyclopedia ROBOTIC_SPECIES_TITLE]]
+Al ser conquistados se autodestruyen y dejan un puesto avanzado que pertenece al conquistador.
+'''
 
 #*SP_ANCIENT_GUARDIANS_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -11965,10 +12237,10 @@ Guardianes Ancestrales
 SP_EXPERIMENTOR
 Experimentador
 
-#*SP_EXPERIMENTOR_GAMEPLAY_DESC
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+SP_EXPERIMENTOR_GAMEPLAY_DESC
+'''Científicos locos de los Precursores.
+[[encyclopedia SELF_SUSTAINING_SPECIES_TITLE]], [[encyclopedia TELEPATHIC_TITLE]]
+'''
 
 #*SP_EXPERIMENTOR_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -11976,11 +12248,11 @@ Experimentador
 #*SP_SUPER_TEST
 #* <not translated 1970-01-01 01:00:00>
 
-#*SP_SUPER_TEST_GAMEPLAY_DESC
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
-#* <not translated 1970-01-01 01:00:00>
+SP_SUPER_TEST_GAMEPLAY_DESC
+'''Los superprobadores son injustos y rompen todo equilibrio. Son casi omniscientes y prosperan en todos los planetas. (Su poder para anular la [[metertype METER_STEALTH]] solo funciona cuando están en una capital.)
+[[encyclopedia ORGANIC_SPECIES_TITLE]], [[encyclopedia LITHIC_SPECIES_TITLE]], [[encyclopedia ROBOTIC_SPECIES_TITLE]], [[encyclopedia PHOTOTROPHIC_SPECIES_TITLE]]
+[[encyclopedia ARTISTIC]], [[encyclopedia TELEPATHIC_TITLE]]
+'''
 
 #*SP_SUPER_TEST_DESC
 #* <not translated 1970-01-01 01:00:00>
@@ -19853,13 +20125,13 @@ BAD_SHIP_SHIELD_DESC
 -	[[metertype METER_SHIELD]] de nave (nivel malo): escudos de nave más débiles
 
 GOOD_SHIP_SHIELD_DESC
-+	[[metertype METER_SHIELD]] de nave (nivel bueno): Stronger ship shields
++	[[metertype METER_SHIELD]] de nave (nivel bueno): escudos de nave más fuertes
 
 GREAT_SHIP_SHIELD_DESC
-++	[[metertype METER_SHIELD]] de nave (nivel muy bueno): Stronger ship shields
+++	[[metertype METER_SHIELD]] de nave (nivel muy bueno): escudos de nave aún más fuertes
 
 ULTIMATE_SHIP_SHIELD_DESC
-+++	[[metertype METER_SHIELD]] de nave (nivel supremo): Strongest ship shields
++++	[[metertype METER_SHIELD]] de nave (nivel supremo): los escudos de nave más fuertes
 
 GOOD_PLANETARY_SHIELD_DESC
 +	[[metertype METER_SHIELD]] planetario (nivel bueno): +40

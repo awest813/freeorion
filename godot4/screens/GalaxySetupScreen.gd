@@ -417,7 +417,8 @@ func _rule_row(rule: Dictionary) -> Control:
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.mouse_filter = Control.MOUSE_FILTER_PASS
 	if not str(rule.get("description", "")).is_empty():
-		label.tooltip_text = tr(rule["description"])
+		# A tooltip shows no markup.
+		label.tooltip_text = FORichText.plain_text(tr(rule["description"]))
 	row.add_child(label)
 	var value: Variant = _rule_values.get(rule_name, rule["value"])
 	var editor: Control

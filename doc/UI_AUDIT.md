@@ -1395,3 +1395,18 @@ links to, in all six languages.
 
 A game of about 23 turns in Spanish, German and Italian showed no broken reference. A rule that a text
 tells without any link or number can still be out of date. No native speaker has reviewed this.
+
+## Game rules and species traits
+
+The rules page of galaxy setup was read tab by tab, in German, Spanish, French and Russian.
+
+| Found | Fix |
+|-------|-----|
+| In every language, the tooltips of some rules showed raw markup, such as `<u>If On</u>`. So did the tooltip of End Turn. | They show plain text. |
+| Most rules, and the short profiles of the species, were in English in Spanish and German. | Translated: about 160 Spanish and 200 German texts. |
+| German species traits were half in English ("Good Influence: 125%"). | About 200 German texts added: traits, fields, specials, luxury goods, hull and part categories. |
+| German used two or three names for infrastructure, stability and detection range. | One name each. |
+| A Spanish rule said that ships outside systems are detected. It means that they detect. | Corrected. |
+
+Long species stories, client options and texts that only the original client shows are still in English
+in both languages.

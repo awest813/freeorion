@@ -213,7 +213,9 @@ func _update_turn_controls() -> void:
 		_end_turn.theme_type_variation = "GhostButton"
 	else:
 		_end_turn.text = tr("TOPBAR_END_TURN")
-		_end_turn.tooltip_text = FOHotkeys.with_key(tr("MAP_BTN_TURN_TOOLTIP_DESC_SP"), "end_turn")
+		_end_turn.tooltip_text = FOHotkeys.with_key(
+			FORichText.plain_text(tr("MAP_BTN_TURN_TOOLTIP_DESC_SP")).strip_edges(), "end_turn"
+		)
 		_end_turn.disabled = _turn_number < 1
 		_end_turn.theme_type_variation = "PrimaryButton"
 	# As wide as the widest label it has had, so Menu beside it stays put.
@@ -579,7 +581,7 @@ func _build() -> void:
 	row.add_child(spacer)
 	_end_turn = Button.new()
 	_end_turn.theme_type_variation = "PrimaryButton"
-	_end_turn.tooltip_text = tr("MAP_BTN_TURN_TOOLTIP_DESC_SP")
+	_end_turn.tooltip_text = FORichText.plain_text(tr("MAP_BTN_TURN_TOOLTIP_DESC_SP")).strip_edges()
 	_end_turn.shortcut = FOHotkeys.shortcut("end_turn")
 	_end_turn.shortcut_in_tooltip = false
 	_end_turn.set_meta("sound", "turn")

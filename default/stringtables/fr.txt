@@ -1322,7 +1322,7 @@ RULE_UNSEEN_STEALTHY_PLANETS_INVISIBLE
 Planètes Furtives Indétectables
 
 RULE_UNSEEN_STEALTHY_PLANETS_INVISIBLE_DESC
-'''<u>Si activé/u>: Les planètes ayant une Furtivité supérieure à la Capacité de Détection d'un empire ne peuvent pas être détectées par cet empire, même si celui-ci possède un objet dans le même système, à moins que l'empire n'ait détecté cette planète précédemment.
+'''<u>Si activé</u>: Les planètes ayant une Furtivité supérieure à la Capacité de Détection d'un empire ne peuvent pas être détectées par cet empire, même si celui-ci possède un objet dans le même système, à moins que l'empire n'ait détecté cette planète précédemment.
 
 <u>Si désactivé</u>: Les planètes ayant une Furtivité supérieure à la Capacité de Détection d'un empire sont détectables par cet empire, si celui-ci possède un autre objet dans le même système.'''
 

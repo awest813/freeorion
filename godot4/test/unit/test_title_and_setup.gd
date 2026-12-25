@@ -105,6 +105,26 @@ func test_game_rules_page():
 	assert_eq(setup.source.rules_set, setup.changed_rules(), "Only changed rules are sent")
 
 
+func test_rule_tooltips_show_no_markup():
+	var setup: GalaxySetupScreen = autofree(GalaxySetupScreen.new())
+	var row: Control = autofree(
+		(
+			setup
+			. _rule_row(
+				{
+					"name": "RULE",
+					"type": "toggle",
+					"value": true,
+					"default": true,
+					"description": "<u>If On</u>: see <tech SHP_ZORTRIUM_ARMOR>Zortrium</tech>.",
+				}
+			)
+		)
+	)
+	assert_eq(row.get_child(0).tooltip_text, "If On: see Zortrium.")
+	assert_eq(row.get_child(1).tooltip_text, "If On: see Zortrium.")
+
+
 func test_refused_rules_keep_the_screen():
 	var setup := GalaxySetupScreen.new()
 	var fake := _setup_options()
