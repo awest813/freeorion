@@ -9031,10 +9031,33 @@ Bevorzugt erdähnliche Planeten.
 [[encyclopedia ORGANIC_SPECIES_TITLE]], [[encyclopedia ARTISTIC]]
 '''
 
+SP_HUMAN_DESC
+'''Beschreibung:
+Menschen sind zweibeinige Allesfresser, die in Sippen leben und unglaublich ausdauernd sind. Sie lernten Werkzeuge zu benutzen, um ihre Beute besser jagen zu können, und verfolgten viel größere Tiere wenn nötig tagelang, um sie zu erlegen und zu essen. Moderne Menschen haben noch immer einen starken Kampf-oder-Flucht-Reflex, doch jeder Bedrohung, mit der ein Einzelner nicht fertig wird, stellt sich eine größere Gruppe gemeinsam und mit überwältigender Kraft entgegen. Es ist bekannt, dass Menschen Dinge essen, von denen sie wissen, dass sie unverdaulich sind, nur um zu beweisen, dass sie es können, und dass sie giftige Stoffe als Gewürz für ihr Essen verwenden.
+
+Gesellschaft:
+Moderne Menschen haben geografische Nationalstaaten gebildet, die stark auf historischen Stämmen beruhen. Diese Staaten stehen im Wettstreit miteinander, manchmal bis hin zum Krieg, arbeiten aber in anderen Fragen zusammen. Unterschiede in der Religion, im Umgang mit Ressourcen und sogar in der richtigen Zubereitung eines bestimmten Gerichts dienen noch immer als Rechtfertigung für Angriffe, und diese Kriege treiben den technischen Fortschritt weiter voran.
+'''
+
 SP_OURBOOLS_GAMEPLAY_DESC
 '''Riesige Blinde Schwimmer die, die Schwerkraft "sehen" können.
 Bevorzugt ozeanische Planeten.
 [[encyclopedia ORGANIC_SPECIES_TITLE]], [[encyclopedia ARTISTIC]]
+'''
+
+SP_OURBOOLS_DESC
+'''Biologie:
+Das auffälligste Merkmal eines Ourbools, eines riesigen, schlangenartigen Schwimmers, ist der mächtige Bogen, der sich zu beiden Seiten des Kopfes wegkrümmt. Er enthält die Sinnesorgane für die Schwerkraft. Mit drei Tentakeln, die vor dem Mund hängen, können Ourbools ihre Umgebung handhaben. Ourbools paaren sich nur einmal im Leben und widmen die nächsten 35 Jahre der Pflege ihres Schwarms von 5 bis 7 Jungen, meist mit Hilfe von Verwandten. Sie werden sehr alt.
+
+Persönlichkeit:
+Ourbools neigen zum Nomadenleben und jagen oder hüten ihre fischartige Beute. In der Gesellschaft dreht sich vieles um den richtigen und anmutigen Umgang zweier umherziehender Gruppen, die sich zufällig begegnen.
+Eine beachtliche Minderheit verlässt die Gesellschaft und wird sesshaft, gebunden an die praktischen Erfordernisse ihres Handwerks.
+
+Heimatwelt:
+Ihre Heimatwelt Oolur wird von 23 Monden umkreist.
+
+Grund zu bleiben:
+Die Ourbools orientieren sich an den regelmäßigen Bewegungen der 23 Monde. Alles nehmen sie vor diesem Hintergrund der Schwerkraft wahr. Wer daraus herausgerissen wird, verliert die Orientierung so sehr, dass er geradezu „blind“ ist. Ohne das Vertraute, an dem er sich ausrichten könnte, nimmt der unglückliche Reisende nur noch sinnloses Gravitonenrauschen wahr.
 '''
 
 SP_VOLP
@@ -9044,6 +9067,20 @@ SP_VOLP_GAMEPLAY_DESC
 '''Überaus bürokratische Wühler in übervölkerten Bauten.
 Bevorzugte Planeten: [[PT_BARREN]].
 [[encyclopedia LITHIC_SPECIES_TITLE]]
+'''
+
+SP_VOLP_DESC
+'''Beschreibung:
+Die Volp-Uglush sind eine ungeschlechtliche Spezies von etwa 300 Metern Länge, die auf ihrer Heimatwelt in Tunneln lebt. Sie ernähren sich von Silikaten und haben vorn an ihrem dicken, zylindrischen Körper unzählige kurze Mundarme, mit denen sie greifen, graben, fressen und Nachrichten durch ihr Tunnelnetz schicken. In früher geschichtlicher Zeit gab es mehrere Linien der Volp-Uglush, die ständig im Streit lagen. Gut organisierte Gruppen setzten sich im Wettbewerb um Ressourcen durch, und beim Übergang vom Industrie- zum Informationszeitalter wurde eine Linie beherrschend, während die übrigen ausstarben. Die verbliebene Linie begann, ihre Heimatwelt auf die effizienteste Nutzung der Ressourcen auszurichten. Sie wurden unglaublich geschickt darin, den Bedarf an Ressourcen zu erkennen, und auch, wie gesellschaftliche Strukturen das Verhalten des Einzelnen beeinflussen.
+Die Gesellschaft der Volp-Uglush handelt fast wie ein einziger Organismus, so reibungslos läuft sie. Das hat jedoch zu einem schweren Verlust an Eigenständigkeit geführt. So effizient ihre Gesellschaft ist: Einzelne Volp-Uglush brauchten Hunderte, wenn nicht Tausende von Jahren, um eine neue, unabhängige Gesellschaft aufzubauen.
+
+Sie leiten Handelsflotten sehr wirksam und sind hervorragende Bürokraten, wenn es gilt, Gesellschaften zu verändern. Ihre Kriegsmaschinerie ist unglaublich effizient, und sie können es einzeln mit großen Kampfmaschinen aufnehmen, doch das Chaos des Kampfes liegt ihnen nicht am besten.
+
+Heimatwelt:
+Hive ist eine große, unfruchtbare Welt, etwa 2-mal so groß, wie Masse und Material vermuten lassen, denn bis auf einen kleinen Metallkern wurde sie durch Graben und Bauen vollständig in das riesige Tunnelnetz der Bürokratie der Volp-Uglush verwandelt.
+
+Grund zu bleiben:
+Die Volp-Uglush sind inzwischen zu sehr eingebunden und mit ihrer Welt verwachsen. Ihnen fehlen Unabhängigkeit und Erfindungsgeist völlig, um Hive zu verlassen und eine neue Kolonie zu gründen.
 '''
 
 
@@ -9061,6 +9098,22 @@ Bevorzugte Planeten: [[PT_OCEAN]].
 [[encyclopedia ORGANIC_SPECIES_TITLE]], [[encyclopedia ARTISTIC]]
 '''
 
+SP_SCYLIOR_DESC
+'''Beschreibung:
+Scyliori sind Kopffüßer mit Gehäuse, ähnlich einem Nautilus. Vier Augen verleihen ihnen ein hoch entwickeltes Sehvermögen, und ihre vier Fühler enthalten Millionen von Neuromasten, mit denen sie Änderungen des Wasserdrucks und auch elektrische Felder wahrnehmen. Mit drei großen, kräftigen Fangarmen greifen und halten sie Werkzeuge oder auch Nahrung, während der Schnabel sie zerkleinert.
+
+Chromatophoren sind ihr wichtigstes Mittel der Verständigung. Wollen zwei Scyliori miteinander sprechen, ändern sie rasch die Farbe und das Muster ihrer Haut.
+
+Scyliori haben kein Geschlecht und pflanzen sich im Lauf ihres Lebens mehrmals fort. Ein Scylior lebt etwa 30 Jahre und hört nie auf zu wachsen: Er schlüpft mit einem Gehäuse von nur 5 cm Durchmesser und wächst jedes Jahr um etwa 10 Prozent.
+
+Gesellschaft:
+Der Überrest eines einst mächtigen telepathischen Schwarmhirns, genannt „der Geist“, gilt den Scyliori als gütiger Gott. Er hat ihnen den Auftrag eingegeben, zu den Sternen zu reisen, in der Hoffnung, zu seiner früheren Macht zurückzufinden. Scyliori sind sehr gesellig und haben gelernt, das Lernen zu lieben und ihr Wissen mit dem Geist zu teilen.
+
+Geschichte:
+Vor Jahrtausenden entdeckte eine Expedition der Vorläufer den Geist, der mit seinen telepathischen Kräften den ganzen Planeten beherrschte. Der Geist nahm sofort Verbindung auf und begann, das Wissen der Wissenschaftler und ihrer Schiffsbesatzung zu kopieren, doch die Wissenschaftler schnitten den größten Teil seines Gehirns heraus und nahmen ihn als Probe mit. Der Rest überlebte und lechzte danach, die geraubten Erinnerungen zurückzugewinnen. Der Geist war jedoch unbeweglich, und zunächst gab es in seiner Nähe keine intelligenten Wesen, die ihm als Hände hätten dienen können. Auftritt der Scyliori.
+<img src="species/scylior.png"></img>
+'''
+
 SP_GYSACHE
 Gysache
 
@@ -9071,6 +9124,21 @@ Bevorzugte Planeten: [[PT_SWAMP]].
 [[encyclopedia ORGANIC_SPECIES_TITLE]]
 '''
 
+SP_GYSACHE_DESC
+'''Die Gysache sind Pflanzenfresser, die schon immer Beute waren. Sie wollen alles beseitigen, was sie bedroht, bis jeder Ort im Universum sicher ist.
+
+Beschreibung:
+Die Gysache sind Zweibeiner. Jedes Bein hat zwei nach vorn gerichtete Knie und dazwischen eines nach hinten. Wenn sie sich ducken, falten sich die Beine zu einem platzsparenden „W“, und sie sind nur noch einen halben Meter hoch (aufgerichtet sind es 2,5 Meter).
+Ihr länglicher Körper hat nichts, was einem Kopf ähnelt; stattdessen sitzen drei gleiche Augenstiele an der vorderen Spitze. An deren Ansatz befindet sich ein kleiner Mund.
+
+Persönlichkeit:
+Die Gysache sind stets auf der Hut vor Raubtieren und leicht zu erschrecken. Ihre natürliche Reaktion ist, vor allem davonzulaufen. Ihre Regierung ist zersplittert, denn jeder Einzelne ist völlig unabhängig und geht keine Bindungen mit anderen ein. Sie haben jedoch einen Herdentrieb, der sie bei Gefahr zusammenhält.
+
+Heimatwelt:
+Ihre Heimatwelt hat eine dichte Atmosphäre aus Stickstoff, Ammoniak und Kohlendioxid. Der größte Teil ist feucht, aber es fehlen große Ozeane: Nur 5% der Oberfläche sind von Wasser bedeckt. Prägend für die Landschaft sind gewaltige, hohe Tafelberge aus Fels, durchschnitten von mehr als einen Kilometer tiefen Schluchten, auf deren Grund das einzige stehende Wasser liegt.
+<img src="species/gysache.png"></img>
+'''
+
 SP_CHATO
 Chato
 
@@ -9079,6 +9147,15 @@ SP_CHATO_GAMEPLAY_DESC
 Festsitzende Kristallwesen, die auf dem Tier Gormoshk reiten.
 Bevorzugte Planeten: [[PT_TOXIC]].
 [[encyclopedia PHOTOTROPHIC_SPECIES_TITLE]]
+'''
+
+SP_CHATO_DESC
+'''Beschreibung:
+Die Chato'matou'Gormoshk sind eigentlich zwei Spezies, wobei nicht ganz klar ist, ob man ihre Verbindung Symbiose oder Parasitismus nennen sollte. Die herrschende Spezies sind die Chato'matou, kristalline Lebensformen von etwa 30 Zentimetern Höhe und 10 Zentimetern Breite. Ihre Farbe reicht von hellem Blau bis zu tiefem Purpurrot. Ihre Lebensenergie beziehen sie aus dem Sonnenlicht oder in Ausnahmefällen von dem Gormoshk, auf dem sie sitzen. Die Gormoshk sind Raubtiere, die früher in unterirdischen Höhlen lebten. Ihr flacher, runder Körper ruht auf fünf insektenartigen Beinen. Die Chato'matou heften sich an die flache Oberseite der Gormoshk, direkt über dem Gehirn. Durch einen kristallinen Auswuchs können sie die Gormoshk vollständig steuern.
+
+Gesellschaftsstruktur:
+In der Gesellschaft der Chato'matou zählt vor allem das Alter, denn sie sind nahezu unsterblich. Jeder Befehl der Ältesten wird sofort befolgt, und einem Ältesten nicht zu gehorchen gilt als das größte Verbrechen. Sie haben ein System entwickelt, um Signale ohne Verzögerung durch eine ganze Kolonie zu leiten, sodass sie sich fast mit Lichtgeschwindigkeit unterhalten können. Das steigerte die geistigen Fähigkeiten der Spezies enorm, denn alle neuen Ideen und Theorien konnten sofort von der ganzen Kolonie verarbeitet werden. Die Gormoshk werden als Reittiere geschätzt und unter normalen Umständen gut versorgt, gelten aber doch vor allem als Tiere.
+<img src="species/chato.png"></img>
 '''
 
 SP_TRITH
@@ -9093,6 +9170,15 @@ Bevorzugte Planeten: [[PT_RADIATED]].
 Imperien mit Trith auf ihrem Hauptstadtplaneten haben [[policy PLC_RACIAL_PURITY]] freigeschaltet.
 '''
 
+SP_TRITH_DESC
+'''Beschreibung:
+Die Trith sind eine Mischung aus Materie und gewaltigen psychischen Energien. Ihre Gestalt ist entfernt menschenähnlich. Alle Trith sind Telepathen, und darin liegt der Grund für ihren Zorn: Zwar können sie lernen, ihre eigenen Gedanken für sich zu behalten, aber sie können die Gedanken anderer nicht ausblenden. Für erwachsene Trith ist das nur lästig, für junge kann es tödlich sein. Manchmal sind Trith, die ihre telepathische Gabe schon vor der Pubertät erhalten, nicht darauf vorbereitet, dass die Gedanken aller Wesen des Universums zugleich auf sie einschreien, und werden wahnsinnig oder sterben.
+
+Gesellschaftsstruktur:
+Die Trith sind eine Theokratie unter Führung der Priester von Quaran-Dor (dem Gott des Geistes). Sie eint ein einziges Ziel: alle anderen denkenden Spezies auszulöschen, um das Gedankenrauschen im Universum zum Schweigen zu bringen. Dulden können sie nur Spezies der Art „[[LOW_BRAINPOWER]]“, etwa [[SP_EXOBOT]] oder [[SP_ANCIENT_GUARDIANS]].
+<img src="species/trith.png"></img>
+'''
+
 SP_HAPPY
 Happybirthday
 
@@ -9101,6 +9187,26 @@ SP_HAPPY_GAMEPLAY_DESC
 Verlassene, einsame Unterwasserroboter, darauf programmiert, sich in regelmäßigen Abständen selbst „Happy Birthday“ zu singen.
 Bevorzugte Planeten: [[PT_OCEAN]].
 [[encyclopedia ROBOTIC_SPECIES_TITLE]], [[encyclopedia TELEPATHIC_TITLE]]
+'''
+
+SP_HAPPY_DESC
+'''Beschreibung: Tauchroboter zur Erkundung.
+Manche sind eher klobig und kantig, doch die meisten Happybirthdays sind stromlinienförmig und erinnern ein wenig an Fische. Sie alle haben eine oder mehrere Kameras und Greifarme, die meist nach vorn zeigen. Dazu kommen Sensoren für Temperatur, Schwingungen, Chemikalien, Radar, Sonar sowie elektrische und magnetische Felder, die sich oft von Modell zu Modell unterscheiden. Im Wasser arbeiten sie in einem weiten Bereich von Temperaturen und Drücken.
+
+Jeder Happybirthday kann jeden anderen reparieren, und genau deshalb sind ihre Systeme oft doppelt vorhanden. Eine genügend große Gruppe kann jedes Mitglied vollständig wiederherstellen und auf dieselbe Weise auch eine ganz neue Einheit bauen. Neue Einheiten haben dieselbe Programmierung wie ihre Eltern, aber einen leeren Speicher, den sie beim Erkunden ihrer Umgebung füllen.
+
+Heimatwelt: Foreveralone.
+Ein riesiger, tiefer Ozeanplanet. Man nimmt an, dass sie ursprünglich gebaut wurden, um den Planeten für eine mögliche Besiedlung zu vermessen. Warum sie zurückgelassen wurden, ist nicht bekannt; vielleicht hielten ihre Schöpfer den Planeten für ungeeignet, vielleicht wurden sie aus irgendeinem Grund ausgelöscht. Zwar sind die Ozeane riesig und voller interessanter Orte und Lebensformen, doch wenig deutet darauf hin, warum man sie gerade auf diese Welt geschickt hat.
+
+Gesellschaftsstruktur: Co-abhängig.
+Ein einsamer Happybirthday klammert sich (psychisch) an das nächste denkende, am liebsten außerirdische Wesen und schwört ihm ewige Freundschaft. Er will seine Einsamkeit lindern und ein anderes Wesen finden, das sein Freund ist, für immer und immer und immer...
+
+Die Besiedlung ist langsam und die Industrie ineffizient, denn die ganze Spezies ist depressiv, was manchmal zu Wellen von Massenselbstmord führt. Weil sie sich aber keine Feinde machen und immer neue Freunde finden wollen, sind sie eifrige Händler.
+
+Geschichte: Traurig.
+Ob die einsame Suche beim Erkunden ihrer Heimatwelt, die Aufgabe durch ihre Schöpfer, der Krieg dazwischen oder der Weg ins All auf der Suche nach Freundschaft: Ihr Dasein war immer traurig, bedrückend und einsam.
+
+<img src="species/happybirthdays.png"></img>
 '''
 
 SP_HHHOH
@@ -9113,6 +9219,17 @@ Bevorzugte Planeten: [[PT_TUNDRA]].
 [[encyclopedia ORGANIC_SPECIES_TITLE]]
 '''
 
+SP_HHHOH_DESC
+'''Beschreibung:
+Hhhoh sind große Warmblüter, über 16 Meter lang (mit Bein beziehungsweise Schwanz), 6 Meter breit, fünfeinhalb Meter hoch und über 5 Tonnen schwer. Sie haben ein sehr dichtes weißes Fell.
+Hhhoh bewegen sich mit ihren zwei großen Vorderbeinen fort und balancieren mit dem Hinterbein ihren mächtigen Rücken aus. Außerdem haben sie vier lange, rüsselartige Gliedmaßen von 8 Metern Länge mit vier scharfen Krallenfingern, mit denen sie Gegenstände handhaben. Werden die Rüssel nicht gebraucht, rollen die Hhhoh sie unter dem Körper ein und verstauen sie in großen Fetttaschen, um Wärme zu sparen. Sie sind Allesfresser, jagen aber nicht aktiv und halten keine großen Nutztiere.
+
+Persönlichkeit:
+Hhhoh bezeichnen sich selbst als soziale Pragmatiker. Die Ältesten werden sehr verehrt; manche werden fast 230 Jahre alt. Ihr faultierhaftes Wesen lässt sie schnelle Bewegungen ebenso scheuen wie übereilte Entscheidungen.
+
+<img src="species/hhhoh.png"></img>
+'''
+
 SP_EAXAW
 Eaxaw
 
@@ -9123,6 +9240,18 @@ Bevorzugte Planeten: [[PT_TERRAN]].
 [[encyclopedia ORGANIC_SPECIES_TITLE]], [[encyclopedia XENOPHOBIC_SPECIES_TITLE]]
 '''
 
+SP_EAXAW_DESC
+'''Beschreibung:
+Die Eaxaw durchlaufen 3 Körperformen: zuerst die Larve, dann die männliche Form und zuletzt die erwachsene weibliche Form. Alle sind völlig blind und erkunden ihre Welt mit Tastsinn, Geruch, Gehör und einem Sinn für elektrische Ströme. Die weibliche Form ist ein in Segmente gegliederter Wurm von etwa 8 Metern Länge. Vorn sitzt ein Maul mit drei Schnäbeln, mit dem sie ausgedehnte Tunnelsysteme gräbt. Ihr Nervennetz verteilt sich auf Ketten von Nervenknoten, die sich durch den ganzen Körper ziehen. Der Rest besteht größtenteils aus Muskeln, und die gepanzerten äußeren Segmente geben Halt. Diese überlappen einander ein wenig wie Schuppen, und darunter wachsen die Larven heran. Die männlichen Eaxaw sind viel kleiner und ziemlich beschränkt. Am Ende ihres Schwanzes sitzt eine komplexe Greifklaue, die es in sehr spezialisierten Formen gibt.
+
+Gesellschaftsstruktur:
+Die Eaxaw leben in matriarchalischen Brutgruppen. Ein Weibchen hält einen „Harem“ von etwa 200 Männchen, die es beschützen, füttern und sich mit ihm paaren. Neu geborene Männchen kommen in den Harem, werden aber oft wie eine Währung mit anderen Weibchen getauscht. Das sichert die genetische Vielfalt und bringt viele verschiedene Männchen für spezielle Aufgaben hervor. Die ranghöchsten Weibchen (mit den größten und vielfältigsten Harems) bilden den Großen Matriarchenrat, der die globalen Ziele der Eaxaw festlegt.
+
+Geschichte:
+Vor langer Zeit stürzte ein verlassenes Schiff der Vorläufer auf die Heimatwelt der Eaxaw. Als sie einige seiner Geheimnisse entschlüsselten, schlossen sie daraus, dass es andere intelligente Spezies gibt. Ihr Großer Matriarchenrat erließ bald seine größte Proklamation: „All das muss weg!“
+<img src="species/eaxaw.png"></img>
+'''
+
 SP_DERTHREAN
 Derthrean
 
@@ -9130,6 +9259,14 @@ SP_DERTHREAN_GAMEPLAY_DESC
 '''Friedliebende, schmerzgeplagte, schwebende Verbindung aus Pflanze und Virus, die Biotechnik betreibt.
 Bevorzugte Planeten: [[PT_TOXIC]].
 [[encyclopedia ORGANIC_SPECIES_TITLE]], [[encyclopedia TELEPATHIC_TITLE]]
+'''
+
+SP_DERTHREAN_DESC
+'''Beschreibung:
+Das Bewusstsein der Derthrean beruht auf einer halb parasitären, halb symbiotischen Beziehung zwischen Pflanzen und den Viren, die in ihnen leben. Das Virus hat keine Intelligenz, und ohne das Virus ist die Pflanze nur eine leere Hülle. Zusammen aber passen ihre Synapsen zueinander und bilden ein vollständiges Wesen. Das Virus gibt der Pflanze zwar ein Bewusstsein, ist aber zugleich giftig für ihr Nervensystem: Es fügt ihr große Schmerzen zu, zerstört sie langsam, während es sich vermehrt, und tötet sie am Ende. Je intelligenter ein Derthrean ist, desto mehr Schmerz muss er deshalb ertragen.
+
+Gesellschaftsstruktur:
+Die Derthrean sind ein tief gespaltenes Volk, durch das Erbe ihrer Vorfahren in Kasten getrennt. Sie werden in eine Kaste geboren, paaren sich in ihrer Kaste und sterben als deren Mitglied. Weil sie sich über Jahrtausende so getrennt fortgepflanzt haben, unterscheiden sich die Kasten sogar körperlich. Es sind: die gütigste Kaste, die Priester, dann die Arbeiter, die Züchter, die Versorger, die Gelehrten und, am meisten verachtet, die Krieger. Die Religion spielt eine grundlegende Rolle in ihrer Gesellschaft. Jeder Derthrean ist Pazifist und lebt, um seiner Göttin zu gefallen, in der Hoffnung, von der schrecklichen Last des Schmerzes erlöst zu werden und Vergebung für den Verrat und den Blutdurst der Ahnen zu erlangen.
 '''
 
 SP_LAENFA
@@ -9142,6 +9279,15 @@ Bevorzugte Planeten: [[PT_OCEAN]].
 [[encyclopedia PHOTOTROPHIC_SPECIES_TITLE]], [[encyclopedia TELEPATHIC_TITLE]], [[encyclopedia SNEAKY_TITLE]]
 '''
 
+SP_LAENFA_DESC
+'''Beschreibung:
+Die Laenfa sind lange, rankenartige Wesen, die sich nach Belieben zu beliebig vielen größeren oder kleineren Ranken verbinden und wieder trennen können. Jedes Blatt hat ein eigenes Bewusstsein, getrennt von den anderen, und steuert unmittelbar das kurze Stück Ranke, an dem es sitzt. Unter Wasser sind Laenfa sehr beweglich, an Land einigermaßen, denn sie können schwimmen und wie eine Schlange gleiten. Verbundene Laenfa verständigen sich telepathisch wirksamer und können so die Bewegungen einer einzelnen Ranke aufeinander abstimmen, um besser voranzukommen.
+
+Gesellschaftsstruktur:
+Dank ihrer Telepathie haben die Laenfa eine einheitliche Kultur. Weil die telepathische Verständigung aber mit der Entfernung schwächer wird, trifft eine große zentrale Ranke die meisten wichtigen Entscheidungen. Sie berät im Geheimen, berücksichtigt aber die Stimmen aller Laenfa, die sie wahrnehmen kann. Die Laenfa erfüllen ihre Aufgaben mit der Effizienz eines Bienenstocks, und jeder Einzelne arbeitet für die gemeinsamen Ziele: Wissen über andere Spezies zu gewinnen und das Wissen über sich selbst zu schützen.
+<img src="species/laenfa.png"></img>
+'''
+
 SP_SLY
 Sly
 
@@ -9149,6 +9295,19 @@ SP_SLY_GAMEPLAY_DESC
 '''Freundliche, gern übersehene Gassäcke.
 Bevorzugte Planeten: [[PT_GASGIANT]].
 [[encyclopedia GASEOUS_SPECIES_TITLE]]
+'''
+
+SP_SLY_DESC
+'''
+Beschreibung:
+Die Sly leben in Gasriesen. Diese sind den meisten Spezies des Universums so fremd, dass man die Sly fast ihre ganze Geschichte lang übersehen hat. Dabei vermuteten Fachleute der Xenobiologie schon lange, dass es Leben in so gut wie jeder denkbaren Umgebung geben könnte, hätte man nur die nötige Technologie, um es aufzuspüren oder Kontakt aufzunehmen.
+
+Weil sie selbst keine fortschrittlichen Geräte bauen können, konnten die Sly ihre schwere Heimatwelt lange nicht verlassen. Vor Kurzem aber erhielten sie die nötige Ausrüstung und Technologie für die Raumfahrt von interstellaren Händlern, im Tausch gegen ihr tiefes Wissen über die Geschichte.
+
+Bei richtiger Ernährung scheidet ein Sly raffinierten Treibstoff aus. Schiffe mit einer Sly-Besatzung gewinnen in Systemen mit einem Planeten vom Typ „[[PT_GASGIANT]]“ jede Runde ein wenig Treibstoff zurück. In einem System mit einem von befreundeten Sly bewohnten Planeten werden sie betankt und repariert, als wären sie in einem befreundeten Versorgungsnetz mit [[tech SHP_FLEET_REPAIR]].
+
+Gesellschaftsstruktur:
+Die Sly werden sehr alt und halten die Lieder lebendig, in denen das gesamte kulturelle Wissen verschlüsselt ist. Die Echos ihrer mündlichen Überlieferung hallen bis in die tiefsten und dichtesten Schichten ihrer Welten hinab, wo sich über Jahrtausende Harmonien und Resonanzen aufbauen. Obwohl sie so sehr an den Erinnerungen ihres Volkes hängen, sind sie sehr aufgeschlossen und neugierig auf die Galaxie und die anderen Spezies, denen sie nun endlich begegnen können.
 '''
 
 SP_LEMBALALAM
@@ -9161,6 +9320,14 @@ Bevorzugte Planeten: [[PT_DESERT]].
 Der Besitz der Lembala bringt diese Technologien: [[tech SPY_STEALTH_1]], [[tech SPY_STEALTH_2]] und [[tech GRO_LIFECYCLE_MAN]].
 '''
 
+SP_LEMBALALAM_DESC
+'''Beschreibung:
+Die Lembala'Lam sind eine uralte Spezies am Abend ihres Daseins. Offenbar ähnelten sie einst Reptilien wie Schlangen oder Geckos, doch das meiste ihrer ursprünglichen Gestalt ging in einer Evolution verloren, die ihr von Maschinen gestütztes Leben verzerrt hat. Ohne Maschinen könnten sie sich weder fortbewegen noch ernähren. Die Fähigkeit zur Fortpflanzung haben sie ganz verloren, vor allem aber das Vertrauen zueinander. Der letzte Sargnagel für ihre Gesellschaft war die Erfindung eines automatischen Systems, das den Geist eines sterbenden Lembala in den nächsten Ersatzklon überträgt, von denen jeder Hunderte sicher versteckt hält. Fast alle geistigen und materiellen Mittel der Lembala dienen dazu, ihre künstliche Unsterblichkeit zu sichern, sodass kaum Raum für eine echte Entwicklung ihrer Zivilisation bleibt.
+
+Gesellschaftsstruktur:
+Die Lembala kennen einander seit Äonen, misstrauen aber jedem Einzelnen. Ihre demokratische Regierung ist durch längst hingenommene Pattsituationen für immer gelähmt. Wegen ihrer Paranoia und ihres Mangels an Selbstlosigkeit ist selbst die einfachste Zusammenarbeit selten und von kurzer Dauer.
+'''
+
 SP_TAEGHIRUS
 Tae Ghirus
 
@@ -9168,6 +9335,14 @@ SP_TAEGHIRUS_GAMEPLAY_DESC
 '''Schwache, flugunfähige Vögel, vereint in vollkommener Zusammenarbeit.
 Bevorzugte Planeten: [[PT_SWAMP]].
 [[encyclopedia ORGANIC_SPECIES_TITLE]], [[encyclopedia TELEPATHIC_TITLE]]
+'''
+
+SP_TAEGHIRUS_DESC
+'''Beschreibung:
+Die Tae Ghirus sehen aus wie Geier ohne Federn mit einem zerbrechlichen grauen Körper. Ihre Flügel waren zum Gleiten gemacht, nicht zum Fliegen, doch auch diese Funktion ging im Lauf der Evolution verloren.
+
+Gesellschaftsstruktur:
+Die Tae Ghirus sind sehr gesellig und hilfsbereit, um ihren schwachen Körper auszugleichen. Ihr gesellschaftliches und politisches System, „die Treue“ genannt, ist eine Mischung aus direkter Demokratie und Bruderschaft, die erstaunlich gut funktioniert.
 '''
 
 SP_MUURSH
@@ -9179,6 +9354,11 @@ Bevorzugte Planeten: [[PT_DESERT]].
 [[encyclopedia ORGANIC_SPECIES_TITLE]]
 '''
 
+SP_MUURSH_DESC
+'''Mu Ursh sind ein friedliches, keineswegs aggressives Volk von entfernt katzenhaftem Aussehen. Zur beherrschenden Lebensform ihres Planeten wurden sie auch dank ihrer ausgezeichneten Reflexe und Augen. Sie nutzten ihre Fähigkeiten, um alle bedrohlichen Raubtiere zusammenzutreiben, zu kontrollieren und ihre Zahl zu begrenzen, damit der Planet friedlich bleibt.
+
+Zu ihrem Bedauern scheinen ihre natürlichen Fähigkeiten sie zu außergewöhnlich begabten Piloten zu machen, und einige unter ihnen meinen, der galaktische Friede lasse sich am besten sichern, indem man alle aggressiven intelligenten Spezies erobert und kontrolliert, bis die Galaxie so friedlich ist wie ihre Heimatwelt.'''
+
 SP_GEORGE
 George
 
@@ -9186,6 +9366,14 @@ SP_GEORGE_GAMEPLAY_DESC
 '''Ein einziges, kindliches, telepathisches Wesen aus Unmengen von Tausendfüßlerartigen.
 Bevorzugte Planeten: [[PT_TUNDRA]].
 [[encyclopedia LITHIC_SPECIES_TITLE]], [[encyclopedia TELEPATHIC_TITLE]]
+'''
+
+SP_GEORGE_DESC
+'''George ist ein einziges telepathisches Wesen, das aus vielen beweglichen telepathischen Einheiten besteht.
+
+Beschreibung:
+Die Einheiten, aus denen George besteht, sehen aus wie 2,5 Meter lange und 0,5 Meter hohe Tausendfüßler, nur mit viel glatterer Haut und einem Büschel von etwa 6 Tentakeln oder Fühlern am Vorderende, mit denen sie greifen. Für sich allein können sie weder handeln noch denken. Der Geist von George ist die Summe aller Einheiten, die sich über jede Entfernung telepathisch verständigen.
+Dank ihrer telepathischen Fähigkeiten teilt George seine Sicht mit allen anderen George im Universum, egal zu welchem Imperium sie gehören.
 '''
 
 SP_CRAY
@@ -9197,6 +9385,15 @@ Bevorzugte Planeten: [[PT_BARREN]].
 [[encyclopedia ROBOTIC_SPECIES_TITLE]], [[encyclopedia ARTISTIC]]
 '''
 
+SP_CRAY_DESC
+'''Beschreibung:
+Die Cray gleichen einem großen schwarzen Kasten aus glattem, glänzendem Kunststoff mit runden Ecken, der in jeder Richtung sechs Meter misst. Aus der Mitte von vier Seiten (die anderen beiden sind oben und unten) ragt je ein großer mechanischer Tentakel, der vor allem zur Fortbewegung und zum Heben schwerer Lasten dient. Die Cray verständigen sich über Funk. Sie arbeiten beeindruckend parallel, können im Schnitt vier Gedankengänge zugleich verfolgen und führen oft mehrere Gespräche auf einmal, nicht selten mit derselben Person.
+
+Gesellschaftsstruktur:
+Die Cray sind eine Stammesgesellschaft. Jeder Stamm bildet sich um einen einzelnen Cray, den Handwerksmeister, der Cray bauen und warten kann. Weil die Cray so schlecht konstruiert sind, gelingen sie selbst den Meistern selten perfekt, und jeder Stamm erhält durch die Eigenheiten seines Meisters seine eigenen „Stammesmerkmale“.
+Alltägliche Entscheidungen beruhen auf einem äußerst verwickelten Netz von Gefälligkeiten. Alle Cray helfen den Ihren gern, wenn man sie bittet, und danach wissen beide genau, wer wem was schuldet. Das ist nicht die effizienteste Art zu wirtschaften, aber innerhalb eines Stammes schuldet so jeder Cray einem guten Teil der Gemeinschaft Gefälligkeiten oder hat welche gut. Das schafft außergewöhnlich starke soziale Bande, und genau so gefällt es ihnen.
+'''
+
 SP_ETTY
 Etty
 
@@ -9206,12 +9403,35 @@ Bevorzugte Planeten: [[PT_DESERT]].
 [[encyclopedia ROBOTIC_SPECIES_TITLE]]
 '''
 
+SP_ETTY_DESC
+'''Beschreibung:
+Etty sind intelligente Pflanzen, deren Evolution nicht natürlich verlief. Sie werden bis zu einem halben Meter lang und haben ein zentrales Gehirn in einer großen Knolle. Etty haben einen sehr starken Duft, den sie nach Belieben verändern können; durch diese Anpassung schützten sie sich vor Pflanzenfressern, indem sie den Geruch größerer Raubtiere nachahmten. Auch ihr Geruchssinn ist sehr fein.
+
+Die Roboterkörper der Etty dienen ihnen als Beine, Augen, Ohren und Hände. Eine Steckverbindung koppelt den Körper an den Etty, sodass er von einem Körper in einen anderen wechseln kann, ohne sich schmerzhaft entwurzeln zu müssen. Die Gestalt der Roboter ist je nach Aufgabe sehr verschieden.
+
+Gesellschaftsstruktur:
+Die Etty sind überaus höflich und halten alle Verträge und Abmachungen strikt ein. Ihre Kultur ist sehr reinlich, zivilisiert, freundlich und zuvorkommend, aber sehr zurückhaltend. Ihre Regierung ist eine echte Demokratie mit einem starken öffentlichen Dienst, den eine mächtige Presse überwacht.
+'''
+
 SP_CYNOS
 Cynos
 
 SP_CYNOS_GAMEPLAY_DESC
 '''Wandelnde Pflanzen, die von einer riesigen, nicht denkenden Mutterpflanze leben.
 [[encyclopedia PHOTOTROPHIC_SPECIES_TITLE]], [[encyclopedia ARTISTIC]]
+'''
+
+SP_CYNOS_DESC
+'''Beschreibung:
+Die Cynos sind Teil einer Mutterpflanze, die einer 90 Meter hohen Agave gleicht. Ihre riesigen, bläulich aquamarinfarbenen Blätter gehen von einer zentralen Knolle aus, die den Kern der Pflanze bildet. Aus dem weiten, aber recht flachen Wurzelwerk sprießen Ableger, die neben der Mutterpflanze wachsen. Eine einzelne Pflanze kann bis zu 5000 Jahre alt werden. In den Blättern gibt es zahlreiche „Brutkammern“, in denen die Cynos „geboren“ werden und sich regenerieren.
+
+Ein Cyno beginnt als kleine Knolle in der Brutkammer, ist nach wenigen Tagen ausgewachsen und löst sich ab. Er ist 3,5 Meter lang und ungefähr rechteckig, mit einer spitz zulaufenden Ranke an jeder Ecke. Diese Gliedmaßen dienen zur Fortbewegung, zum Fressen und zum Kämpfen. Ein Cyno kann etwa 30 Stunden selbstständig handeln, bevor er an einer Mutterpflanze Nahrung aufnehmen muss. Es gibt künstlichen Ersatz dafür, aber der macht den Cyno unfruchtbar, und so werden alle Cynos unfruchtbar, die ihre Heimatwelt verlassen.
+
+Gesellschaftsstruktur:
+Beim Schutz der Mutterpflanzen sind die Cynos sehr hilfsbereit und selbstlos. Ihre Regierung beruht auf Konsens und wird stark von den Mutterpflanzen beeinflusst, die zwar keinen Geist haben, sich aber auf chemischem Weg durch die Cynos mitteilen und deren Stimmung lenken.
+
+Grund zu bleiben:
+Die Cynos können sich ohne ihre Mutterpflanzen nicht fortpflanzen, und sie bringen es nicht über sich, irgendwo außer auf ihrer Heimatwelt einen Samen zu pflanzen.
 '''
 
 SP_PHINNERT
@@ -9223,6 +9443,18 @@ Fleißige fliegende Affen.
 [[encyclopedia ORGANIC_SPECIES_TITLE]]
 '''
 
+SP_PHINNERT_DESC
+'''Beschreibung:
+Phinnert sind auf Bäumen lebende Säugetiere von 1 bis 2 Metern Größe. Sie haben lange Arme mit einer Spannweite von etwa dem Doppelten ihrer Größe. Behaarte, einziehbare Hautlappen reichen vom Handgelenk bis zum Knöchel und erlauben bei geringer Schwerkraft echtes Fliegen. Sie sind sehr wendige Flieger und können fliegende, insektenartige Tiere mit einem voll greiffähigen Nasenfortsatz fangen. Wie Fledermäuse können sie sich mit Echoortung orientieren, doch dieser Sinn ist nicht sehr ausgeprägt.
+
+Gesellschaftsstruktur:
+Phinnert leben wegen der vielen Gefahren des Sumpfes viel kürzer als die meisten anderen denkenden Wesen. Alle Phinnert behandeln einander im Allgemeinen wie Verwandte, und Groll hält nicht lange an. Es gibt keine zentrale Macht, nur eine vage Rangordnung. Das Machtgefüge kann sich wegen der hohen Sterblichkeit sehr schnell ändern. Der Einzelne zählt viel weniger, die Gruppe dafür mehr.
+
+Heimatwelt:
+Ihr Planet hat eine geringe Schwerkraft und eine sehr dichte Atmosphäre. Seine Zusammensetzung ist einzigartig: wenig Schwermetalle, aber viel mehr andere schwere Elemente, besonders Edelgase. Der Untergrund ist tektonisch sehr stabil, darum ist die Oberfläche sehr flach und größtenteils von seichtem, stehendem Wasser bedeckt. Die ganze Welt ist wie ein riesiges Sumpfgebiet.
+<img src="species/phinnert.png"></img>
+'''
+
 SP_REPLICON
 Replicon
 
@@ -9230,6 +9462,17 @@ SP_REPLICON_GAMEPLAY_DESC
 '''Kaum denkfähige Roboter, die sich selbst nachbauen.
 Bevorzugte Planeten: [[PT_RADIATED]].
 [[encyclopedia ROBOTIC_SPECIES_TITLE]], [[encyclopedia ADAPTIVE_TITLE]]
+'''
+
+SP_REPLICON_DESC
+'''Beschreibung:
+Die Replicon sehen aus wie 3 m hohe Roboterspinnen mit Flügeln. Die Flügel sind in Wirklichkeit hocheffiziente Solarzellen, die sich zu einer recht großen Fläche entfalten, und der „Hinterleib“ ist das „industrielle Verarbeitungszentrum“, in dem Ersatzteile und neue Replicon geschmiedet werden.
+
+Gesellschaftsstruktur:
+Die Replicon haben eine recht primitive Gesellschaft. Eine planetare Regierung gibt es, weil ein paar Feudalherren in der Raumfahrt ein bequemes Mittel entdeckten, sehr weit entfernte Leute anzugreifen. Die Regierung ist praktisch feudal, denn ungewöhnliche Umstände ließen sie die Raumfahrt erreichen, bevor sie die Stufe der Nationalstaaten und der industriellen Revolution durchlaufen hatten. Wegen der großen Vielfalt sich selbst vervielfältigender Maschinen auf Cisarruj decken die Replicon die meisten Bedürfnisse, die anderswo die Industrie erfüllt, durch „Landwirtschaft“ oder „Zucht“. So haben sie keine echte „industrielle Basis“ und verstehen auch kaum etwas von Technologie, außer wozu die verschiedenen „natürlichen“ Teile und Produkte gut sind. Ihre Gesellschaft kann daher größtenteils weder lesen noch schreiben; die meisten geben weiter, was sie vom Papa gelernt haben: wie man einer „Kreatur“ gerade so viel von ihrem Titanfell abzieht, dass es nachwachsen kann, oder mit wie viel Uranerz man einen Aufbereitungsreaktor füttert, der schlechtes Aluminium liefert. Das meiste, was eine normale „entwickelte“ Gesellschaft erwarten würde, gibt es nur auf den Gütern der Herren; der Rest wirkt wie aus einem postapokalyptischen Roman.
+
+Heimatwelt:
+Cisarruj ist ein stark verstrahlter Planet mit einem tiefen Geheimnis. Er wird von einer großen Vielfalt autonomer Maschinen beherrscht, die sich selbst vervielfältigen. Es gibt Aufzeichnungen darüber, wer wann gegen wen Krieg führte, und das ist wichtig, um die Entstehung des Imperiums von Cisarruj zu verstehen. Das meiste liest sich jedoch wie die vorindustrielle Geschichte jeder anderen Welt, in der große und kleine Mächte kommen und gehen. Das Rätsel der Replicon aber liegt in ihrer Vorgeschichte. Hat ein denkendes Volk sie zusammengebaut, vielleicht als Experiment? Waren sie eine Art Unfall, ein unbeaufsichtigtes industrielles Entwicklungsprojekt? Sind ihre Schöpfer einfach gegangen und haben sie vergessen, oder ereilte sie ein schlimmeres Schicksal, womöglich durch die Hand der Wesen, die sie erschaffen hatten?
 '''
 
 SP_EGASSEM
@@ -9241,6 +9484,17 @@ Bevorzugte Planeten: [[PT_INFERNO]].
 [[encyclopedia LITHIC_SPECIES_TITLE]], [[encyclopedia ARTISTIC]]
 '''
 
+SP_EGASSEM_DESC
+'''Beschreibung:
+Egassem haben einen Durchmesser von mehreren Kilometern und keine feste Form. Mit eigens gebildeten Gliedmaßen können sie mehrere Instrumente zugleich bedienen. Sie sind unglaublich langsam und schaffen höchstens ein paar Meter pro Stunde, denn bewegen mussten sie sich nur, um die Rohstoffe eines Gebiets abzuernten. Sie vermehren sich durch Knospung und setzen dabei ein Junges von nur hunderttausend Tonnen frei.
+
+Gesellschaftsstruktur:
+Die Gesellschaft der Egassem ist im Grunde feudal, wobei jeder Egassem ein eigenes „Lehen“ ist. Da Egassem gewöhnlich sehr alt werden (praktisch altern sie nicht), sind sie sehr konservativ und sehr auf Reichtum bedacht.
+
+Heimatwelt:
+Eine Welt, geplagt von der Hitze der Gezeiten und der Geologie und dazu von der gewöhnlicheren Sonnenstrahlung. Große „Ozeane“ aus flüssigem Gestein bedecken den größten Teil der Oberfläche.
+'''
+
 SP_SSLITH
 Sslith
 
@@ -9250,12 +9504,34 @@ Bevorzugte Planeten: [[PT_OCEAN]].
 [[encyclopedia ORGANIC_SPECIES_TITLE]], [[encyclopedia ARTISTIC]], [[encyclopedia TELEPATHIC_TITLE]]
 '''
 
+SP_SSLITH_DESC
+'''Beschreibung:
+Entspannt ist ein Sslith im Grunde eine 2,15 cm dicke rechteckige Platte, immer 132 cm lang und zwischen 31 und 53 cm breit. Seine einzige Gliedmaße ist ein Tentakel, mit dem er Geräusche und Infrarotlicht wahrnimmt und sich über Ultraschall verständigt. Sslith können ihren Körper in andere Formen biegen; diese Fähigkeit entstand einst, um in die Schalen der Vreen zu gleiten (Tiere, die sich bei Gefahr in ihre Schale zurückziehen). Dank ihrer Biegsamkeit bewegen sie sich im Ozean erstaunlich schnell, mit einer Wellenbewegung, die aussieht, als falteten sie sich durch das Wasser. Sie haben kein zentrales Gehirn: Der Verstand eines Sslith besteht aus vielen verbundenen Knoten, die ein verteiltes Bewusstsein bilden, sodass er viele Aufgaben zugleich erledigen kann.
+
+Gesellschaftsstruktur:
+Die Sslith leben in Gruppen, den Pnacra, die sich unabhängig regieren. Zwar gibt es einige globale Gesetze, an die sich alle Sslith aller Pnacra halten, doch jede Pnacra hat ihre eigenen Regeln und Gesetze für das Verhalten. Die Pnacra ziehen nach Belieben umher und haben keinen festen Ort. Treffen sich zwei oder mehr, können Mitglieder, die mit ihrer Pnacra unzufrieden sind, zu einer anderen wechseln, um deren Sitten und Bräuche auszuprobieren.
+'''
+
 SP_FIFTYSEVEN
 Siebenundfünfzig
 
 SP_FIFTYSEVEN_GAMEPLAY_DESC
 '''Von Mathematik besessene Himmelsschlangen, die planetenweite fraktale Lieder singen.
 [[encyclopedia ORGANIC_SPECIES_TITLE]], [[encyclopedia ARTISTIC]]
+'''
+
+SP_FIFTYSEVEN_DESC
+'''Biologie:
+Ausgewachsene Siebenundfünfzig sind zwischen 10 und 20 m lang. Vom spitz zulaufenden, schlangenartigen Körper weichen vor allem die zwei Resonanzkuppeln vorn auf dem Rücken ab. Verschiedene Flossen sorgen für die Feinsteuerung. Sie sind völlig blind und verlassen sich auf Geruch, Gehör, ein äußerst feines Gespür für Druck und bei Bedarf auf kurze Echoortung. Siebenundfünfzig sind Allesfresser: Schwärme kleiner fliegender Tiere fressen sie ebenso gern wie das schwebende Phytoplankton. Da sie ihr ganzes Leben in der Luft bleiben und keine Greifglieder haben, besitzen sie keine materielle Technologie.
+
+Persönlichkeit:
+Die Siebenundfünfzig zeigen wenig Interesse am Rest der Galaxie, ja nicht einmal an den Teilen ihres Planeten, die sie nicht nutzen. Ihre Aufmerksamkeit gilt, einzeln wie kulturell, vor allem der Mathematik. Auf neue mathematische Rätsel scheinen sie begierig zu sein; wenn sich Forschungsprobleme also passend formulieren ließen...
+
+Heimatwelt:
+Eine Sumpfwelt mit hoher Schwerkraft und sehr dichter Atmosphäre.
+
+Grund zu bleiben:
+Die Siebenundfünfzig stehen in ständigem Kontakt mit fast allen Artgenossen und beteiligen sich an einem komplexen fraktalen „Gesang“, mit dem sie vielleicht auch komplexe mathematische Hypothesen prüfen oder sich gesellschaftlich oder künstlerisch ausdrücken. Den fraktalen Gesang zu verlassen, finden sie offenbar äußerst unattraktiv.
 '''
 
 SP_SETINON
@@ -9267,12 +9543,30 @@ Bevorzugte Planeten: [[PT_SWAMP]].
 [[encyclopedia ORGANIC_SPECIES_TITLE]]
 '''
 
+SP_SETINON_DESC
+'''Beschreibung:
+Die Setinon entwickelten sich aus genetischen Abwehrzellen, die einen größeren Organismus vor Parasiten und Viren schützten. Sie sind etwa 1 mm groß und haben zahlreiche Unterkammern und Strukturen. Proteine und Nukleinsäuren übernehmen die Rolle der Neuronen in den gewöhnlicheren Gehirnen denkender Wesen. Mit biologischen Konstrukten (die Tausende von Setinon als Bediener brauchen) erledigen sie Aufgaben, die ihnen ihre mikroskopische Größe sonst nicht erlauben würde.
+
+Gesellschaftsstruktur:
+Die Gesellschaft der Setinon beruht auf zwei Dingen: ihrem stark individualistischen, abwehrenden Wesen und dem gegenläufigen Zwang zur Zusammenarbeit, um in der Welt zurechtzukommen. Sie ist deshalb am besten als hochkomplex beschrieben, mit vielen sich beeinflussenden Machtkanälen, die sich wöchentlich ändern können.
+
+Heimatwelt:
+Eine Sumpfwelt mit dichter Atmosphäre und recht dichter Biosphäre.
+'''
+
 SP_THENIAN
 Thenianer
 
 SP_THENIAN_GAMEPLAY_DESC
 '''Nachdenkliche Gassäcke.
 [[encyclopedia GASEOUS_SPECIES_TITLE]], [[encyclopedia ARTISTIC]]
+'''
+
+SP_THENIAN_DESC
+'''
+Sie leben in den Grenzschichten zwischen der inneren Atmosphäre ihres Planeten vom Typ „[[PT_GASGIANT]]“, die unter extremem Druck steht, und der äußersten Schicht des Kerns aus metallischem Helium. Sie ernähren sich von den magnetischen Differenzströmen und erleben regelmäßig ein Massensterben, das völlig natürlich ist und sie nicht im Geringsten beunruhigt. Immer wenn die höchste Bevölkerungsdichte erreicht ist, kommt es zu einem neuen Sterben, damit sie mit ungebrochener Kraft von Neuem wachsen können. (Auf Kolonien der Spezies „[[SP_THENIAN]]“ halbiert sich in der Runde nach Erreichen des Höchstwerts: [[metertype METER_POPULATION]].)
+
+Die Thenianer sind so sehr in das Innere ihrer Welt eingebunden, dass schon der Versuch, sie zu verlassen, für sie keinen Sinn hat. Solange nicht ein anderer Planet vom Typ „[[PT_GASGIANT]]“ den ihren unmittelbar berührt, schaffen sie den Sprung ins All einfach nicht. Also tauchen und gedeihen sie.
 '''
 
 SP_CELESTEPHYTE
@@ -9282,6 +9576,16 @@ SP_CELESTEPHYTE_GAMEPLAY_DESC
 '''
 Langsam wachsende telepathische Flechten. Recht zerbrechlich und meistens harmlos.
 [[encyclopedia PHOTOTROPHIC_SPECIES_TITLE]], lebt nur auf wenigen Asteroiden.
+'''
+
+SP_CELESTEPHYTE_DESC
+'''
+
+Zwar brechen leicht Teile ab und lassen sich auf unberührte Felsen verpflanzen, doch dass sie je Wurzeln schlagen, ist höchst unwahrscheinlich. Bestimmte seltene Spurenelemente (siehe ->Unobtainium), die ihr symbiotischer Astralpilz braucht, um telepathisch durch die interdimensionalen Netze des Universums zu reisen, sind so rar, dass die Celestephyten schon vor langer Zeit jeden einzelnen Felsen besiedelt haben, der für sie auch nur annähernd bewohnbar ist.
+
+Ausgewachsene Celestephyten haben Greifglieder und könnten theoretisch nützliche Arbeit leisten, tun das in der Praxis aber selten und bleiben lieber bei der Theorie. Viel lieber stören sie die empfindlichen Verbindungen all ihrer winzigen Myzelien nicht, sozusagen ihr Netz aus Pilzwurzeln in und zwischen den Asteroiden. Am allerliebsten aber werden sie selbst nicht gestört.
+
+Stehen sie dennoch einem Feind gegenüber, versuchen sie ihn mit ihrer unverhohlenen Unfähigkeit zu verblüffen und starren ihm in die Augen, sofern er Augen hat und die Technologie der Sonnenbrille noch nicht erfunden hat. Manchmal hat das sogar die gewünschte Wirkung, aber auf Umwegen: Die Angreifer lachen sich in einem hysterischen Anfall tot, ausgelöst von den Sporen des Astralpilzes, die der anklagende Blick des verteidigenden Celestephyten telepathisch überträgt. Das klappt aber meist nur bei Geistesschwachen, die sich den uralten Celestephyten gar nicht erst gestellt hätten. So sind sie nicht recht an die Lebensart dieser Galaxie angepasst, und einige Fachleute der Astromykologie vermuten, dass die Celestephyten ursprünglich aus Andromeda stammen und bei der zweiten Ankunft von Chtullluhhulurtl von dessen grimmigen Dienern eingeschleppt wurden, den Flauschigen Teddyweichklopfern, wie man sie in jener dunklen und vorimperialen Zeit nannte.
 '''
 
 SP_KHAKTURIAN
@@ -9294,6 +9598,18 @@ Verschießt im frühen, festsitzenden Stadium giftige, scheuernde Dornen und bil
 [[encyclopedia PHOTOTROPHIC_SPECIES_TITLE]]
 '''
 
+SP_KHAKTURIAN_DESC
+'''
+Unter den invasiven Unkräutern ist dieses ziemlich hartnäckig und schwer auszurotten. Wenn sie ihre Setzlingssoldaten in den Boden einer feindlichen Welt pflanzen, will niemand mehr dieses Stück Erde mit ihnen teilen, so aufdringlich und widerwärtig sind sie.
+
+Lebenszyklus:
+Kann aus Samen gezogen werden (in vielen Systemen gelten Einfuhrbeschränkungen; vor dem Anlegen einer Pflanzung sollte man sich vor Ort erkundigen: [[buildingtype BLD_REGIONAL_ADMIN]]). Keine Kältebehandlung nötig. Nach dem ersten Angießen vertragen sie Trockenheit, widerstehen Herbiziden und gedeihen im trockenen Wüstensand, indem sie der Luft Feuchtigkeit entziehen.
+
+Ökologie:
+Wonach Khakturianer lechzen, sind Elektrolyte und viel Sonnenlicht; deshalb lieben sie das ewige Tageslicht, das mit dieser Besonderheit einhergeht: [[special TIDAL_LOCK_SPECIAL]]. Dass sie gelegentlich von (genügend starken) Pflanzenfressern verspeist werden, stört sie nicht; sie nehmen es gelassen hin und wachsen einfach nach. Neben dem riesigen Gewächs „[[special WORLDTREE_SPECIAL]]“ können sie zwar einen leichten Minderwertigkeitskomplex bekommen und stehen gar nicht gern in seinem Schatten, aber sie wissen seinen Nutzen für alle anderen Spezies zu schätzen und beachten es meist einfach nicht. (Khakturianer erhalten keinen Bonus durch: [[WORLDTREE_SPECIAL]].)
+
+'''
+
 SP_SLEEPERS
 Schläfer
 
@@ -9302,6 +9618,12 @@ SP_SLEEPERS_GAMEPLAY_DESC
 Langweilige Wühler mit gefiederten Füßen. Schlafen viel.
 Manchmal träumen sie von fernen Orten, die sie nie besuchen können.
 [[encyclopedia ORGANIC_SPECIES_TITLE]]
+'''
+
+SP_SLEEPERS_DESC
+'''
+
+Gefiederte, flugunfähige, vogelartige Wesen, die viel Winterschlaf halten müssen. Bevor der Winter kommt, der fünf Sechstel ihres Jahres dauert, müssen geeignete Schlafplätze hergerichtet werden. Manchmal träumen sie von fernen Orten, die sie nie besuchen können. Meist aber bestehen ihre Winter nur aus tiefem, traumlosem Schlaf. Sind sie wach, rund um das Periastron, die sehr kurze wirklich lebenswerte Zeit, in der ihre Welt dem Stern am nächsten ist, können sie recht fleißig sein. Meist aber sitzen sie lieber herum und tun nichts. Das Schlafwandeln bewundern sie sehr, doch diese Kunst übersteigt ihre Fähigkeiten, und sie haben sie nie gemeistert.
 '''
 
 SP_NIGHTSIDERS
@@ -9314,6 +9636,40 @@ Bestens an die ewige höllische Nacht angepasst und in ihr zu Hause.
 [[encyclopedia ORGANIC_SPECIES_TITLE]]
 '''
 
+SP_NIGHTSIDERS_DESC
+'''
+
+Aus naheliegenden Gründen von den meisten anderen organischen Spezies gehasst und gefürchtet. Sie lauern in den Schatten und machen Jagd auf alle, die arglos ins Dunkel geraten. Ihr Blutdurst beruht weder auf einer Ideologie noch auf Gefühlen, sondern allein auf biologischer Notwendigkeit, in diesem Fall der Hämatophagie: Sie leben vom Blut anderer wie lästige Zecken oder Flöhe, nur größer und obendrein mit Raumschiffen.
+
+Auch wenn sie es gern wären, sind sie keine echten Telepathen. Sie sind vielmehr hämästhetisch: Sie spüren das Blut ihrer möglichen Opfer über große Entfernungen. (Kolonien der Nachtseiter entdecken nahe Welten, höchstens 9 Sternstraßen entfernt, deren Bewohner dieses Merkmal haben: [[encyclopedia ORGANIC_SPECIES_TITLE]].) Sie selbst nennen es ihr Blutsensorium und beschreiben es als eine Art Jucken, das ihnen die Welten zeigt, auf denen sie nachts über ihre Opfer herfallen können.
+
+Sie sind so böse, dass sie Feuer und Schwefel anziehen. (Kolonien der Nachtseiter ziehen ein nahes Feld dieser Art an: [[fieldtype FLD_METEOR_BLIZZARD]].)
+
+Sie sind so unglaublich böse, dass sie sogar gute Felder abstoßen. (Kolonien der Nachtseiter lenken ein nahendes Feld dieser Art ab: [[fieldtype FLD_NANITE_SWARM]].)
+
+Fragt man einen typischen Nachtseiter, warum er bestimmte Dinge mag oder nicht mag, könnte er etwa so antworten.
+
+Frage: Möchtet ihr bei uns mitmachen: [[buildingtype BLD_INTERSPECIES_ACADEMY]]?
+Nachtseiter: Klar, warum nicht. Zeigt uns alle organischen Spezies, die ihr da so habt. Vielleicht kommen wir ja mal in der einen oder anderen Nacht zu Besuch.
+
+Frage: Nahe eurer Kolonie muss ein neues Gebäude entstehen: [[buildingtype BLD_SCANNING_FACILITY]] oder [[buildingtype BLD_LIGHTHOUSE]].
+Nachtseiter: Nein danke. Wir sehen selbst gut genug. Behaltet solche Ideen im Tageslicht, wo sie hingehören.
+
+Frage: Warum wollt ihr euch nicht mit diesen Spezies anfreunden: [[species SP_SETINON]] und [[species SP_SSLITH]]?
+Nachtseiter: Wir spüren, dass sie da sind, aber als Nahrung sind sie zu klein. Also... wie war die Frage noch mal?
+
+Frage: Was sollen die Schilde und diese ganze Abwehrhaltung?
+Nachtseiter: Warum nicht? Das können wir gut. Das mögen wir. Geh weg. Hier gibt es sowieso nichts zu sehen. Wir kommen zu deiner Welt, wenn wir dein Blut brauchen.
+
+Frage: Möchtet ihr etwas davon: [[special SHIMMER_SILK_SPECIAL]]?
+Nachtseiter: Behalte das glänzende Zeug im Tageslicht, wo es hingehört.
+
+Frage: Und wie wäre es damit: [[special MIMETIC_ALLOY_SPECIAL]]?
+Nachtseiter: Was ist das? Nie davon gehört. Lass mal sehen. Ich sehe nichts. Oooh, es bewegt sich ganz heimlich. Und jetzt hat es gezittert... Ich verstehe es noch nicht. Gib her.
+
+An dieser Stelle wäre nun ein Bild der Nachtseiter zu sehen, aber das ist sinnlos: Sie kommen wirklich von der dunklen Seite, und wohl kein organisches Wesen braucht eine Sehhilfe, um zu merken, dass ein Nachtseiter über ihm ist...
+'''
+
 SP_NYMNMN
 Nymnmn
 
@@ -9321,6 +9677,19 @@ SP_NYMNMN_GAMEPLAY_DESC
 '''Planetenweite denkende magnetische Wellen.
 Bevorzugte Planeten: [[PT_DESERT]].
 [[encyclopedia SELF_SUSTAINING_SPECIES_TITLE]]
+'''
+
+SP_NYMNMN_DESC
+'''Heimatwelt:
+Auf der Wüstenwelt ihrer Ahnen trifft etwas äußerst Unwahrscheinliches zusammen: Sturmmuster, die sich in der oberen Ionosphäre fraktal wiederholen, und ständige Entladungen statischer Elektrizität durch die Gezeiten des benachbarten Sternsystems. So konnten sich früh kleine elektromagnetische Wellen entwickeln, die sich selbst vervielfältigen. Sie sind mit den uralten Vorläufern einzelliger Organismen vergleichbar und entwickelten sich über Äonen zu immer komplexeren Schichten. Da sie nur in einem recht schmalen Spektralband existieren können, war nie viel Platz für etwas wie Artenvielfalt: Jede höhere Entwicklungsstufe verzehrte ihre Vorgänger völlig, um überhaupt existieren zu können.
+
+Weil sich ihre natürliche Umgebung nirgends sonst nachbilden lässt, können sie nie fort. Es sei denn, man versetzte ihre ganze Welt und achtete sorgfältig darauf, die Wirkung der Gezeiten und der statischen Elektrizität aus dem benachbarten Sternsystem nicht zu unterbrechen.
+
+Beschreibung:
+Ein einzelner Nymnmnych ist schwer zu fassen. Sie verschmelzen zu einer sprudelnden Kakofonie blitzartiger elektromagnetischer Entladungen, die sich selbst erhalten und in denen ein Außenstehender nur einen bläulich grauen Schleier erkennt. Mit Lichtgeschwindigkeit, aber an den Boden gebunden, überstreicht jeder Einzelne mehrmals pro Sekunde die gesamte Oberfläche des Planeten. Wo sie sich treffen, schwingen sie kurz miteinander (irgendwo im unteren bis mittleren Terahertzbereich). Ohne Körper müssen sie ihre Erinnerungen in den ferromagnetischen Teil der Planetenkruste einprägen. Jeder Bergbau und jede mechanische Tätigkeit würde die Erinnerungen ihres Volkes beschädigen oder gar zerstören, und deshalb verzichten sie auf Industrie.
+
+Alltag:
+Die heutige Gesellschaft der Nymnmn ist vor allem damit beschäftigt, alte Fernsehserien und andere Unterhaltungssendungen fremder Zivilisationen anzusehen, zu bewerten, zu archivieren und zu katalogisieren. Sie können nicht anders, denn diese Sendungen berühren ihr innerstes Wesen: Ihr ganzes Leben ist ein pausenloser Serienmarathon, ob sie wollen oder nicht. Daher sind sie in allen Galaxien die unangefochtenen Meister der Filmverspottung.
 '''
 
 SP_TRENCHERS
@@ -9333,6 +9702,19 @@ Bevorzugte Planeten: [[PT_BARREN]].
 [[encyclopedia ROBOTIC_SPECIES_TITLE]]
 '''
 
+SP_TRENCHERS_DESC
+'''Beschreibung:
+Die Grabenbauer sind ein Rätsel der Galaxie. Wer hat sie gebaut? Warum graben sie unentwegt ihre spiralförmigen Gräben? Theorien gibt es viele: „Die Gräben sind eine obskure Form der Verständigung“ oder „Die Muster haben für die Grabenbauer religiöse Bedeutung“. Wirklich wissen tut es niemand.
+
+Heimatwelt:
+Die Heimatwelt der Grabenbauer ist ein unfruchtbarer Planet. Er ist größtenteils flach, abgesehen von den kunstvollen Gräben seiner Bewohner und einer Reihe künstlicher Hügel aus der ausgehobenen Erde. Pflanzen gibt es so gut wie keine, mit Ausnahme eines schillernden heimischen Mooses, das sich an die Wände der Gräben klammert.
+
+Gesellschaft:
+Über die Gesellschaft der Grabenbauer ist wenig bekannt; außer am Graben und am Bau neuer Arbeiter scheinen sie an nichts Interesse zu haben. Es kursieren seltsame Gerüchte und Berichte, wonach sich Grabenbauer versammeln und sich in einer Art rituellem Tanz auf ihren Rädern drehen. Doch niemand konnte dieses Verhalten je bestätigen, und die meisten Fachleute halten die Berichte für eine unerwünschte Nebenwirkung vom Verzehr der heimischen Pflanzen.
+
+<img src="species/trenchers.png"></img>
+'''
+
 SP_RAAAGH
 Raaagh
 
@@ -9340,6 +9722,19 @@ SP_RAAAGH_GAMEPLAY_DESC
 '''Katzenartige mit ausgeprägtem Revierverhalten.
 Bevorzugte Planeten: [[PT_TERRAN]].
 [[encyclopedia ORGANIC_SPECIES_TITLE]]
+'''
+
+SP_RAAAGH_DESC
+'''Die Raaagh sind 1,5 Meter große Zweibeiner mit gestreiftem Fell. Der Körper ist um 45 Grad nach vorn geneigt, sodass das Maul mit den Fangzähnen und die mit Krallen bewehrten Arme frei sind, um zu kämpfen, zu bauen oder Beute zu fangen. Dreieckige Ohren und Schlitzpupillen geben ihnen ein katzenhaftes Aussehen. Die winzigen Jungen schlüpfen zu einem Dutzend aus einem Gelege. In dieser Zeit kümmert man sich kaum um sie: Sie müssen allein überleben, mit ihren Geschwistern um Verstecke streiten und wie Ungeziefer Nahrung stehlen. Nach drei Jahren ist meist nur noch eines übrig, und dieses beginnt sprechen zu lernen. Das weckt plötzlich den Elterntrieb, und das überlebende Junge wird sorgsam als Mitglied des Rudels aufgezogen.
+
+Persönlichkeit:
+Das auffälligste Merkmal der Raaagh ist ihr extremes Revierverhalten, das ihren ganzen Alltag und ihre Kultur durchzieht. Damit hängt ihre Vorliebe für das Vertraute und Bekannte zusammen. Ihre Neugier ist gering, was wohl ihre steinzeitliche Technologie erklärt.
+
+Heimatwelt:
+Die Heimatwelt der Raaagh ist erdähnlich. Meer und Land sind ziemlich gleichmäßig verteilt, und der größte Kontinent bedeckt nur 4% der Oberfläche. Die vielen kleinen Kontinente und großen Inseln fördern das Revierdenken.
+
+Grund zu bleiben:
+Es gibt kein Stück Land, das groß genug für einen Raaagh wäre und um das nicht seit Jahrhunderten gekämpft wurde. Der angeborene Drang eines Raaagh ist es, sein Revier mit dem Leben zu verteidigen und es nach Möglichkeit auf Nachbarland auszudehnen. Das eigene Revier aufzugeben ist undenkbar, und ein Raaagh, der gewaltsam daraus entfernt wird, verfällt in rasenden Wahnsinn.
 '''
 
 SP_BEIGEGOO
@@ -9351,6 +9746,10 @@ Bevorzugte Planeten: [[PT_RADIATED]].
 [[encyclopedia ROBOTIC_SPECIES_TITLE]]
 '''
 
+SP_BEIGEGOO_DESC
+'''Der gesamte Planet ist von einem beigen Dunst aus Naniten bedeckt. Ob sie als Waffe abgeworfen wurden, ein außer Kontrolle geratenes Experiment waren oder Rohstoffe gewinnen sollten, ist unbekannt, aber sie waren gründlich. Übrig ist nur noch der radioaktive Kern des Planeten. Diese Naniten sind sehr effiziente Baumeister und machen sich eifrig ans Werk, wenn man ihnen Rohstoffe gibt. Das Geheimnis ihrer Bauweise hüten sie jedoch äußerst streng: Sie zerstören sich selbst, wenn einer von ihnen gefangen oder vom Planeten entfernt wird.
+'''
+
 SP_SILEXIAN
 Silexian
 
@@ -9360,6 +9759,20 @@ Bevorzugte Planeten: [[PT_TERRAN]].
 [[encyclopedia ROBOTIC_SPECIES_TITLE]], [[encyclopedia ARTISTIC]]
 '''
 
+SP_SILEXIAN_DESC
+'''Die Silexian sind ein Volk von Robotern zur Umweltpflege. Sie sehen ihr eigenes Dasein als Mittel, der Galaxie biologische Schönheit und biologisches Gleichgewicht zu bringen.
+
+Beschreibung:
+Da jede Art von Silexian für eine bestimmte Aufgabe angepasst ist, sehen sie unterschiedlich aus. Die meisten haben jedoch vieles gemeinsam: Sie sind völlig künstliche Roboter, hauptsächlich aus Metall. Sie haben Antennen für den Funk auf kurze Entfernung, hoch entwickelte Tastsensoren sowie Breitband-Photonendetektoren.
+Silexian haben meist einen flachen Unterbau mit Rädern und Raketentriebwerken, doch einzelne Modelle gehen für mehr Beweglichkeit auf zwei Beinen. Viele haben zangenartige Gliedmaßen und Injektionsröhrchen, um Gegenstände zu handhaben.
+
+Gesellschaftsstruktur:
+Die Silexian haben ein hierarchisches Kastensystem unter einer Diktatur. Jeder Silexian wird für eine bestimmte Arbeit erschaffen und verrichtet sie, bis man ihn für veraltet erklärt. Sozialen Aufstieg gibt es nicht; schon der Gedanke wäre einem Silexian fremd und nicht ganz geheuer. An der Spitze steht eine Kaste von Aufsehern, die Arbeit zuweisen, über Aufrüstungen entscheiden und Modelle für veraltet erklären. Die Aufseher selbst gehorchen dem Obersten Operator, den niemand für veraltet erklären darf und der deshalb praktisch unsterblich ist.
+
+Geschichte:
+Die Silexian wurden von den Hütern erschaffen, um deren Vorhaben zur Umweltpflege effizienter und selbsttätiger zu machen. Mit der Zeit wurden alle Welten der Hüter von den friedlichen und treuen Silexian bewohnt und gepflegt. Als die Hüter die Galaxie verließen, blieben einige Silexian zurück.
+'''
+
 SP_KOBUNTURA
 Kobuntura
 
@@ -9367,6 +9780,14 @@ SP_KOBUNTURA_GAMEPLAY_DESC
 '''Denkende Gebilde aus magnetischem Staub mit einer Leidenschaft für das Bauen.
 Bevorzugte Planeten: [[PT_BARREN]].
 [[encyclopedia SELF_SUSTAINING_SPECIES_TITLE]]
+'''
+
+SP_KOBUNTURA_DESC
+'''Beschreibung:
+Ein Kobuntura besteht aus Billionen magnetischer Staubteilchen. Sein dichter Kern aus schwingenden Molekülen erzeugt ein Magnetfeld, das eine weniger dichte Teilchenwolke lenkt, die ihn in komplexen Mustern umkreist. Kobuntura können Gegenstände am Rand ihrer Teilchenwolke direkt wahrnehmen und bewegen; mit ihren Magnetfeldern können sie auch viel weiter entfernte Dinge und Personen indirekt wahrnehmen, bewegen und sich mit ihnen verständigen. Zur Fortbewegung nutzen sie vor allem das Magnetfeld des Planeten. Bei jeder Bewegung eines Kobuntura besteht eine kleine Möglichkeit, dass sie den umgebenden Staub stark genug magnetisiert und aufwirbelt, um eine Kettenreaktion auszulösen, durch die in Sekunden ein neuer, völlig ausgereifter Kobuntura entsteht.
+
+Gesellschaftsstruktur:
+Die Kobuntura haben seit alter Zeit ein Zunftsystem, doch eine der Zünfte, die auf Kampfkunst spezialisierte Dunkle Enklave, hat alle anderen unter ihre Kontrolle gebracht und eine Militärdiktatur errichtet. Trotzdem gibt es unter den Kobuntura keine Geheimnisse, denn sie können sich nicht verständigen, ohne dass alle anderen es bemerken. Freizeit und Handel gibt es kaum, denn die Dunkle Enklave und die ganze Gesellschaft der Kobuntura haben nur ein Ziel: eine der Vorläuferspezies, die Erbauer, zu finden und die größten Geheimnisse der Baukunst zu lüften. Dieses Ziel ist die Triebkraft ihrer gesamten Zivilisation.
 '''
 
 SP_UGMORS
@@ -9379,6 +9800,22 @@ Bevorzugte Planeten: [[PT_INFERNO]].
 [[encyclopedia LITHIC_SPECIES_TITLE]]
 '''
 
+SP_UGMORS_DESC
+'''Die Ugmors sind ein Volk denkender Hefe, das sich aus Gestein und Mineralien vorübergehende Körper für bestimmte Aufgaben baut.
+
+Gesellschaftsstruktur:
+Die Larar-Driften sind das wahre Zentrum der Spezies. Diese Hefemassen sitzen auf dem heißesten Teil der Lavameere und nehmen Energie auf. Ist genug davon vorhanden, sammelt eine große Kolonie energiegeladener Hefe am Rand des Lavasees große Felsen und fügt sie zu einem Ugmor zusammen. Ursprünglich sollten die Ugmors nur von einem Lavasee zum nächsten gelangen, doch seither haben sie eine sehr komplexe Gesellschaft entwickelt. Die Larar-Driften selbst sind nicht sehr intelligent. Sie wirken eher wie ein zentrales Gedächtnis, das die Anweisungen desjenigen Ugmors ausführt, dem zuletzt die Ehre zuteilwurde, zu ihnen zurückzukehren.
+
+Die Ugmors haben eine sehr geschlossene Regierungsform. Sie ähnelt einem Bienenstock, aber ohne Königin. Das liegt daran, dass alle Ugmors mit denselben Erinnerungen ihres Volkes und denselben Zielen beginnen. Entdeckt ein Ugmor etwas Neues, kehrt er meist zur nächsten Larar-Drift zurück, um es mit dem Rest der Spezies zu teilen.
+
+Beschreibung:
+Ein Ugmor kann viele Formen annehmen, doch alle bestehen aus Felsen oder Metallplatten, die ein klebriges, faseriges Material verbindet. Sie sind äußerst widerstandsfähig und überleben sogar im leeren Raum mehrere Stunden. In ihrer natürlichen Umgebung können sie bis zu fünf Jahre leben, bevor sie abkühlen und an „Altersschwäche“ sterben. Als Volk sind die Ugmors nicht sehr klug. Die Larar-Seen erkennen den Wert der Intelligenz zwar, meinen aber, man solle sie neuen Ugmors nur in Maßen mitgeben.
+
+Heimatwelt:
+Die Heimatwelt der Ugmors ist ein Gesteinsplanet, der sich sehr schnell dreht (einmal in dreieinhalb Stunden). 30% seiner Oberfläche sind von Meeren aus Lava und flüssigen Metallen bedeckt.
+<img src="species/ugmors.png"></img>
+'''
+
 SP_GISGUFGTHRIM
 Gis Guf Gthrim
 
@@ -9386,6 +9823,10 @@ SP_GISGUFGTHRIM_GAMEPLAY_DESC
 '''Pflanzenfresser mit Panzer, die von einem einzigen planetengroßen Koloniegel leben.
 Bevorzugte Planeten: [[PT_TOXIC]].
 [[encyclopedia ORGANIC_SPECIES_TITLE]]
+'''
+
+SP_GISGUFGTHRIM_DESC
+'''Der größte Teil der Äquatorregion auf der Heimatwelt der Gis Guf Gthrim ist von einem einzigen gallertartigen Organismus bedeckt, der Bernsteinweite, die alle Pflanzen ersetzt. Die Gis (und viele andere Wesen) leben auf ihr und ernähren sich nur von ihr. Auch der Lebenszyklus der Gis ist eng mit der Bernsteinweite verbunden. Die Weite selbst scheint unsterblich zu sein und sich nicht fortzupflanzen. Versuche, einen Teil davon zu klonen, sind gescheitert, und so werden die Gis ihre Welt wohl nicht verlassen können.
 '''
 
 SP_HIDDENGARDENER
@@ -9397,6 +9838,15 @@ Bevorzugte Planeten: [[PT_TERRAN]].
 [[encyclopedia ORGANIC_SPECIES_TITLE]]
 '''
 
+SP_HIDDENGARDENER_DESC
+'''Der Verborgene Gärtner ist eine gewaltige, weit verteilte Pilzintelligenz dicht unter der Oberfläche. Jeder Einzelne bedeckt viele Quadratkilometer. Sein Handeln und sein Denken sind langsam. Überall verstreute Sinnesknoten zeigen ihm das Wetter und das Wachstum seines Gartens. Mit Enzymen, durch das Einkapseln und Freisetzen von Samen und durch die Steuerung des Wassers pflegt ein Verborgener Gärtner seinen Garten so, dass genau die verrottenden Pflanzenstoffe entstehen, die er zum Überleben braucht.
+
+Pilzartige Lebensformen haben selten viel Verwendung für ein Gehirn, doch die ungewöhnliche und überlegte Art, wie der Gärtner sich mit Nahrung versorgt, liefert genug zusätzliche Energie, damit es sich lohnt.
+
+Ihre erdähnliche Heimatwelt wirkt unheimlich, wie ein Park: Die Pflanzen sind mit unnatürlicher Genauigkeit angeordnet, doch sonst deutet nichts auf Bewohner hin.
+
+Die weitläufigen, empfindlichen Pilzgeflechte sind zu groß und zu sehr mit dem Boden verwachsen, um sie vom Planeten zu bringen. Und weil sich Verborgene Gärtner vermehren, indem sie sich in zwei Bewusstseine „teilen“, sobald sie zu ausgedehnt sind, um noch zügig zu denken, gibt es keine kleinen, jungen Gärtner, die man mitnehmen könnte.'''
+
 SP_ABADDONI
 Abaddoni
 
@@ -9407,6 +9857,17 @@ Bevorzugte Planeten: [[PT_INFERNO]].
 [[encyclopedia LITHIC_SPECIES_TITLE]]
 '''
 
+SP_ABADDONI_DESC
+'''Beschreibung:
+
+Abaddoni haben die Form eines liegenden Hühnereis, sind etwa 80 cm hoch und tiefrot mit schwarzen Flecken. Ihr auffälligstes Merkmal ist ein großer Mund, der an der Spitze beginnt und ein ganzes Drittel des Körpers einnimmt.
+Am Ende jedes ihrer 6 kurzen, krabbenartigen Beine sitzt ein aufblasbarer Sack, mit dem sie kopfüber klettern können. Weil sie unter der Erde aufwuchsen, haben Abaddoni keine Augen; sie orientieren sich vor allem am Geruch und in geringerem Maß an Geräuschen und Berührungen.
+
+Gesellschaftsstruktur:
+Die gesamte Spezies der Abaddoni lebt in einer Diktatur unter einer denkenden künstlichen Intelligenz namens Mutter. Die Abaddoni schufen diese KI als Gehilfin der Regierung, doch nach und nach übernahm sie die Macht. Heute bekommt jeder neugeborene Abaddoni einen Funksender ins Gehirn gesetzt, damit Mutter seine Gedanken lesen und ihn bei Bedarf beseitigen kann. Eine echte Gesellschaftsstruktur gibt es unter den Abaddoni nicht, sie sind alle gleich: Sklaven.
+<img src="species/abaddoni.png"></img>
+'''
+
 SP_ACIREMA
 Acirema
 
@@ -9414,6 +9875,21 @@ SP_ACIREMA_GAMEPLAY_DESC
 '''Ein Volk mit nahezu grenzenloser Macht, das in diesem Universum nicht überleben kann.
 Bevorzugte Planeten: [[PT_RADIATED]].
 [[encyclopedia SELF_SUSTAINING_SPECIES_TITLE]]
+'''
+
+SP_ACIREMA_DESC
+'''Beschreibung:
+Ein Acirem ist ein ellipsoides Energiewesen von 10 bis 30 m mit großen „Flügeln“ (30 bis 100 m). Mit dem Alter sammelt es Material aus seiner Umgebung an und wirkt zunächst staubig, schließlich felsig (die Energieströme durch den Körper und zwischen den Lücken bleiben sichtbar). Die meisten Acirema leben in einem Universum mit leicht anderen Naturkonstanten, und nur an einem Ort können sie in dieses Universum gelangen: auf ihrer „Heimatwelt“ Portal. Dabei beginnen sie jedoch sofort, anders zu „altern“ als in ihrem eigenen Universum. Länger als einige Bruchteile eines galaktischen Zyklus überleben Acirema hier nicht, und sie bleiben selten lange, bevor sie in ihr eigenes Universum zurückkehren.
+
+Als die Acirema die Anomalie fanden, die ihnen den Zugang zu diesem Universum öffnete, entdeckten sie auch, dass sich aus den unterschiedlichen Strukturen in beiden Universen gewaltige Mengen Energie gewinnen lassen. Außerdem stellten sie fest, dass ihre Körper gewaltige Energiemengen freisetzen und lenken können. Rasch begannen sie, auf Portal Material zu sammeln, um es zu erforschen und um auf Portal selbst zu bauen. Mit so viel Energie hatten sie Portal jedoch schnell ausgebeutet, und bald blieben nur noch wenige Mineralien, die sie gefahrlos abbauen konnten.
+
+Die gewaltige Energie, die sie einzeln und über die Verbindung von Portal zu ihrem Heimatuniversum freisetzen können, verschafft ihnen eine starke Industrie und macht sie selbst zu Waffen. Portal ist deshalb eine Welt, der man sich nur unter großer Gefahr nähert, denn die Acirema misstrauen Fremden sehr und wissen, wie verwundbar ihre Lage ist. Der Handel mit einem anderen Universum lohnt sich eindeutig, zumal sie keine Mineralien von anderen Planeten beschaffen können. Die Acirema auf Portal scheinen eine Regierung wie ein Militär- oder Forschungsaußenposten zu haben (ein streng geführter Kern und eine locker geführte Mehrheit). Über das Wesen ihrer Gesellschaft in der Heimat schweigen sie sich aus.
+
+„Heimatwelt“:
+Portal ist eine verstrahlte Welt nahe einem ungewöhnlich hellen blauen Riesenstern, mit einer Verbindung zu einem anderen Universum. Man nimmt an, dass Versuche der Vorläufer die Verbindung geöffnet und den Stern verändert haben könnten. Es besteht der Verdacht, dass es auf Portal einst intelligentes Leben gab, das die Acirema vernichteten, als sich die Verbindung öffnete (durch ihre Forschung oder durch den Einsatz fortschrittlicher Waffen).
+
+Grund zu bleiben:
+Sie können nicht lange genug hierbleiben, um auf einen anderen Planeten umzuziehen und dabei zu überleben.
 '''
 
 SP_OURBOOLS
@@ -9428,6 +9904,23 @@ Bevorzugte Planeten: [[PT_TUNDRA]].
 [[encyclopedia LITHIC_SPECIES_TITLE]], [[encyclopedia TELEPATHIC_TITLE]]
 '''
 
+SP_FULVER_DESC
+'''Biologie:
+Die Fulver sehen aus wie große, nervöse Ameisen. Ihre Gehirne arbeiten wie Quantencomputer und können praktisch alle möglichen nahen Zukünfte vorhersagen, sodass man sie im Kampf nur schwer überrascht.
+
+Name:
+Keine andere Spezies auf ihrer Heimatwelt hat diese Gabe der Voraussicht. Ein „Fulver“ ist daher „einer, der sehen kann“, wie ein anderes Wesen reagieren könnte.
+
+Persönlichkeit:
+Fulver verlassen sich lieber auf ihre Stärke und leben in den Tag hinein. Sie bevorzugen Werkzeuge und Entscheidungen, die ihnen die meisten Möglichkeiten offenlassen. Mit ihrem schlechten Gedächtnis und ohne Blick für die ferne Zukunft taugen sie nicht für langfristige Aufgaben wie Wissenschaft oder den Bau von Verteidigungsanlagen. Sie fühlen sich durch die begrenzte Zahl an Möglichkeiten eingesperrt, sind ruhelos und unzufrieden und versuchen ständig, ihre Lage zu überwinden.
+
+Grund zu gehen:
+Die unendlichen Möglichkeiten, die das All verspricht, halfen den Fulver, sich zu konzentrieren und endlich die Raumfahrt zu entwickeln. Nun ziehen sie hinaus an die Grenze und darüber hinaus, ohne sich viel um das zu kümmern, was sie zurücklassen.
+
+Gesellschaftsstruktur:
+Der Blick auf die nahe Zukunft hält die Fulver davon ab, dauerhafte Strukturen aufzubauen. Da sie die möglichen Entscheidungen der anderen kennen und darauf reagieren, lässt sich ihre Gesellschaft am ehesten als formlose Anarchie beschreiben.
+'''
+
 SP_FURTHEST
 Furthest
 
@@ -9435,6 +9928,20 @@ SP_FURTHEST_GAMEPLAY_DESC
 '''Paranoide Pflanzenfresser mit drei Köpfen und drei Beinen.
 Bevorzugte Planeten: [[PT_TUNDRA]].
 [[encyclopedia ORGANIC_SPECIES_TITLE]]
+'''
+
+SP_FURTHEST_DESC
+'''Biologie:
+Die Furthest sind pelzige, 1,5 m große Wesen. Sie sind radialsymmetrisch und haben drei lange Beine und drei lange, bewegliche Hälse. Auf jedem Hals sitzen ein Facettenauge und ein Mund, mit dem sie fressen und Gegenstände handhaben. So können sie in fast alle Richtungen zugleich Ausschau halten. Das eigentliche Gehirn liegt in der Körpermitte.
+
+Name:
+Die Furthest glauben, dass sich Verstand daran misst, wie weit sich ein Wesen von der Gefahr fernhalten kann. Der Name „Furthest“ („die am weitesten Entfernten“) weist ihre Spezies also als die fortschrittlichste aus.
+
+Persönlichkeit:
+Die Furthest berichten, dass ihre Heimatwelt einst voll der tödlichsten Raubtiere war, die man sich vorstellen kann. Sie überlebten, indem sie die Vorsicht zur Vollendung brachten. Auf Gefahren zu achten und sich zu verstecken, ist der Kern ihrer Psyche und ihrer Kultur. Heute gibt es auf ihrer Heimatwelt kein Raubtier mehr, das sie nicht einfach zertreten könnten.
+
+Grund zu bleiben:
+Die Furthest halten Raumfahrt im Allgemeinen für viel zu gefährlich für ein vernünftiges Wesen. Einige aber, denen ihre Heimatwelt zu gefährlich ist, ziehen vielleicht einen Umzug auf eine andere Welt in Betracht.
 '''
 
 SP_BANFORO
@@ -9447,6 +9954,18 @@ Bevorzugte Planeten: [[PT_BARREN]].
 [[encyclopedia LITHIC_SPECIES_TITLE]]
 '''
 
+SP_BANFORO_DESC
+'''Beschreibung:
+Ein Banfo sieht aus wie ein Teddybär aus weißem Stein mit zwei großen schwarzen Kristallaugen. Wahrscheinlich wurde die Spezies der Banforo künstlich erschaffen, doch die Informationen, die das beweisen könnten, sind im Lauf der Geschichte verloren gegangen. Die Augen sind ihre wichtigsten Organe: Sie dienen nicht nur der Wahrnehmung, sondern auch der Verständigung, indem an ihrem Rand Lichtmuster erscheinen. Banforo erkennen Farben und Muster selbst bei sehr schwachem Licht und können weit entfernte Lichtquellen scharf sehen. Sehr helles Licht dagegen schadet ihren Augen und stört ihre Verständigung. Der Abend ist daher die liebste Zeit der Banforo, und ein prägendes Ritual ihrer Zivilisation ist es, nach Sonnenuntergang gemeinsam zu den Sternen zu blicken.
+
+Gesellschaftsstruktur:
+Die Banforo sind sehr gesellig und eng miteinander verbunden. Ressourcen werden immer geteilt, und Privatbesitz an Gütern von materiellem Wert gibt es nicht. Ihre Regierungsform kann man kommunistisch nennen.
+
+Grund des Aussterbens:
+Er ist nicht ausreichend geklärt, doch Wissenschaftler vermuten, dass ein kosmisches Ereignis die Umwelt für die Banforo so lange unerträglich machte, dass ihre Zahl schließlich auf null schrumpfte.
+<img src="species/banforo.png"></img>
+'''
+
 SP_KILANDOW
 Kilandow
 
@@ -9454,6 +9973,18 @@ SP_KILANDOW_GAMEPLAY_DESC
 '''Stachelige, geruhsame Experimentierer, die Strahlung aufnehmen.
 Bevorzugte Planeten: [[PT_RADIATED]].
 [[encyclopedia PHOTOTROPHIC_SPECIES_TITLE]]
+'''
+
+SP_KILANDOW_DESC
+'''Beschreibung:
+Die Kilandow haben vier Gliedmaßen, die in mehreren Krallen enden. Aufrecht auf den zwei kurzen gehend sind sie etwas über 1 m groß. Ihren Kopf, einen Schnabel mit drei Augen, benutzen sie wie eine Spitzhacke, um Gestein aufzubrechen, in der Hoffnung auf seltene Metalle und edle Erden, die sie zu einer Paste kneten. Damit bestreichen sie ihren stacheligen Rücken und suchen dann eine Stelle mit starker UV- und Gammastrahlung, um die geladenen Moleküle aufzunehmen. Wie eine Statue kann ein Kilandow stunden- oder sogar tagelang an einer Stelle kauern, bis er ganz aufgeladen ist. Weil sie sich von Strahlung ernähren, geben ihre Körper auch ungewöhnlich viel davon ab. Dadurch sind sie leicht zu entdecken, aber für andere Spezies bei Kontakt auch gefährlich.
+Kilandow sind sehr geduldig und lieben chemische und physikalische Experimente. Da sie lange leben, stört es sie nicht, wenn manche Experimente Jahrhunderte dauern. Wichtig ist ihnen auch der Bergbau, besonders auf Asteroiden, denn für sie ist er Forschung, Schatzsuche und Nahrungssuche zugleich.
+
+Gesellschaftsstruktur:
+Nach Dokumenten aus uralten Ruinen waren die Kilandow demokratisch und gesetzestreu, kümmerten sich aber viel mehr um ihre Experimente als um ihre Gesellschaft.
+
+Grund des Aussterbens:
+Als Gründe gelten ihr friedliches Wesen und ihre geringe Fortpflanzungsrate.
 '''
 
 SP_MISIORLA
@@ -9465,12 +9996,31 @@ Bevorzugte Planeten: [[PT_TOXIC]].
 [[encyclopedia ORGANIC_SPECIES_TITLE]], [[encyclopedia ARTISTIC]]
 '''
 
+SP_MISIORLA_DESC
+'''Beschreibung:
+Ein Misiorla ist ein Weichtier mit vier biegsamen Tentakeln und zwei Paaren von je vier Augen. Perfekt an ihre Heimatwelt angepasst, konnten sie durch Meere aus Säure schwimmen und durch Wolken aus dichtem, schwerem Nebel schweben. Sie galten als eher mittelmäßige Spezies, kaum der Förderung wert, die ihnen eine befreundete Zivilisation gewährte: weder klug noch produktiv und ohne jedes Talent. Das änderte sich schlagartig, als man den ersten Misiorla das Steuer eines Raumschiffs überließ. Wie ein Lauffeuer verbreitete sich in der Galaxie die Kunde von den besten Kampfpiloten des Universums. Die ersten Söldner der Misiorla wurden als Jägerpiloten angeheuert, die nächsten erhielten das Kommando über Kreuzer, doch ihr volles Können zeigte sich erst, als ein veraltetes, nur mit Misiorla bemanntes Schlachtschiff im Alleingang die gesamte Raumflotte eines weit überlegenen Imperiums vernichtete.
+
+Gesellschaftsstruktur:
+Das ganze Leben der Misiorla dreht sich um das Steuern von Raumschiffen. Fliegen ist ihr Beruf, ihr Sport, ihre Liebe. Ihre Gesellschaft ist völlig von anderen Spezies abhängig, denn bei allem anderen werden sie träge und planlos. Misiorla lassen sich von fast jedem anheuern, der ihnen etwas Interessantes zu fliegen und den Treibstoff dafür bietet.
+
+Grund des Aussterbens:
+Irgendwann in der Geschichte beschlossen die Letzten, eine der Vorläuferzivilisationen, dass die Misiorla ihr höchstes Ziel gefährden könnten.
+'''
+
 SP_EXOBOT
 Exobot
 
 SP_EXOBOT_GAMEPLAY_DESC
 '''Halbautonome Roboter, gebaut für die Arbeit auf Planeten mit jeder Umwelt.
 [[encyclopedia ROBOTIC_SPECIES_TITLE]]
+'''
+
+SP_EXOBOT_DESC
+'''Exobots sind zwar nicht so effizient wie völlig selbstbestimmte Bürger, können aber Planeten besiedeln, die sonst unbewohnbar wären, und weitere Exobots bauen.
+
+Planeten der Exobots zählen bei den Kosten an Einfluss, die jeder Planet dem Imperium verursacht, wie Außenposten, also weniger als andere Kolonien, verbrauchen aber trotzdem selbst Einfluss.
+
+Bei Einflussschulden verlieren Planeten der Exobots keine Stabilität, solange diese Richtlinie gilt: [[policy PLC_CAPITAL_MARKETS]].
 '''
 
 SP_ANCIENT_GUARDIANS
@@ -9482,6 +10032,10 @@ SP_ANCIENT_GUARDIANS_GAMEPLAY_DESC
 Zerstört sich bei Eroberung selbst und hinterlässt einen Außenposten, der dem Eroberer gehört.
 '''
 
+SP_ANCIENT_GUARDIANS_DESC
+'''Diese uralten Maschinen, gebaut mit Technologie der Vorläufer, können sich an jede Umgebung anpassen und darin kämpfen. Mit unerschütterlicher Treue und Hingabe haben sie den Planeten vor allen Eindringlingen geschützt und die Befestigungen unermüdlich ausgebessert und verstärkt. Werden sie erobert, zerstört sich jeder Wächterroboter automatisch selbst.
+'''
+
 SP_EXPERIMENTOR
 Experimentoren
 
@@ -9489,6 +10043,9 @@ SP_EXPERIMENTOR_GAMEPLAY_DESC
 '''Verrückte Wissenschaftler der Vorläufer.
 [[encyclopedia SELF_SUSTAINING_SPECIES_TITLE]], [[encyclopedia TELEPATHIC_TITLE]]
 '''
+
+SP_EXPERIMENTOR_DESC
+Die Experimentoren sind ein uraltes Vorläufervolk, dessen Dasein ganz der Suche nach Wissen gewidmet ist. Ihr Wissensdurst ist unerreicht, und sie schämen sich nicht, selbst ganze Galaxien als bloße Labore für ihre Experimente zu behandeln.
 
 SP_SUPER_TEST_GAMEPLAY_DESC
 '''Supertester sind maßlos unausgewogen und unfair. Sie sind nahezu allwissend und gedeihen auf allen Planeten. (Ihre Fähigkeit, jede [[metertype METER_STEALTH]] zu durchschauen, wirkt nur, wenn sie eine Hauptstadt bewohnen.)
@@ -15526,6 +16083,9 @@ Eine mächtige negative Energie-Waffe [[SHIP_WEAPON_QUICKLY_REDUCE]] [[ENEMY_PLA
 SP_CHAOS_WAVE
 Chaoswelle
 
+SP_CHAOS_WAVE_DESC
+Eine mächtige Waffe [[SHIP_WEAPON_QUICKLY_REDUCE]] [[ENEMY_PLANET_ANY_POP]]. Außenposten gehen ihrem Besitzer verloren. WARNUNG: Zerstört auch diese Besonderheit: [[special GAIA_SPECIAL]].
+
 SP_NOVA_BOMB
 Novabombe
 
@@ -15540,6 +16100,9 @@ Erzeugt [[predefinedshipdesign SM_KRILL_1]] in Systemen mit unbesetzten [[PT_AST
 
 SP_GRAVITIC_RESONATOR
 Gravitationsresonator
+
+SP_GRAVITIC_RESONATOR_DESC
+Enthüllt verborgene Objekte, indem die Gravitationsresonanz winziger und in zweiter Linie kleiner Planeten im aktuellen System angeregt wird. Gibt es im System mindestens einen winzigen Planeten, senkt die Resonanz [[metertype METER_STEALTH]] aller Objekte um [[value SP_GRAVITIC_RESONATOR_TINY_PLANET_MALUS]]. Gibt es dazu mindestens einen kleinen Planeten, sinkt der Wert um weitere [[value SP_GRAVITIC_RESONATOR_SMALL_PLANET_MALUS]].
 
 SP_SOLAR_CONCENTRATOR
 Solarkonzentrator

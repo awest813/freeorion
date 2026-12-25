@@ -1408,8 +1408,11 @@ The rules page of galaxy setup was read tab by tab, in German, Spanish, French a
 | German used two or three names for infrastructure, stability and detection range. | One name each. |
 | A Spanish rule said that ships outside systems are detected. It means that they detect. | Corrected. |
 
-Long species stories, client options and texts that only the original client shows are still in English
-in both languages.
+The long species stories followed: about 50 texts in each language, with the last ship parts that were
+still in English. All 50 species articles were opened in a game in both languages. The Hidden Gardener is
+switched off in the game rules, so its text was not seen. No native speaker has reviewed the stories.
+
+Client options and texts that only the original client shows are still in English in both languages.
 
 ## Spelling and one name per thing
 
