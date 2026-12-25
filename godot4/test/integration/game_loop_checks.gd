@@ -271,6 +271,8 @@ func _check_pedia_extras() -> void:
 	_test.assert_string_contains(supply.get("text", ""), "click industry", "Shared by its maximum")
 	var rules := FOPedia.get_article("encyclopedia", "ENC_GAME_RULES")
 	_test.assert_string_contains(rules.get("text", ""), ":", "Game rules article")
+	_test.assert_false(rules.get("text", "").contains(".000000"), "Rules' numbers are short")
+	_test.assert_false(rules.get("text", "").contains("VIS_"), "Rules' settings in words")
 	var shipyard := FOPedia.get_article("buildingtype", "BLD_GAS_GIANT_GEN")
 	var groups: Array = shipyard.get("links", []).map(func(l): return l["group"])
 	_test.assert_has(groups, "unlocked_by", "Generator says what unlocks it")

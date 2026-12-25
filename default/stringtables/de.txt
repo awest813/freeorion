@@ -426,7 +426,7 @@ SD_LARGE_MARK_2
 Kreuzer Lz
 
 SD_LARGE_MARK2_DESC
-Kriegsschiff, dss für unabhängige Einsätze ausgerüstet wurde. Bewaffnung und Panzerung wurden verbessert. [[BLD_SHIPYARD_BASE_REQUIRED]]
+Kriegsschiff, das für unabhängige Einsätze ausgerüstet wurde. Bewaffnung und Panzerung wurden verbessert. [[BLD_SHIPYARD_BASE_REQUIRED]]
 
 SD_LARGE_MARK_3
 Zerstörer Ms
@@ -438,7 +438,7 @@ SD_LARGE_MARK_4
 Zerstörer Lz
 
 SD_LARGE_MARK4_DESC
-Kriegsschiff, dass für den Einsatz in Flotten ausgerüstet wurde. Bewaffnung und Panzerung wurden verbessert. [[BLD_SHIPYARD_BASE_REQUIRED]]
+Kriegsschiff, das für den Einsatz in Flotten ausgerüstet wurde. Bewaffnung und Panzerung wurden verbessert. [[BLD_SHIPYARD_BASE_REQUIRED]]
 
 SD_ROBOTIC_OUTPOST
 Robotik-Außenpostenschiff
@@ -543,7 +543,7 @@ SD_OUTPOST_SHIP
 Außenpostenschiff
 
 SD_OUTPOST_SHIP_DESC
-Unbewaffnetes Schiff [[SHIPDESIGN_OUTPOSTS_CAPACITY]].  [[BLD_SHIPYARD_BASE_REQUIRED]]
+Unbewaffnetes Schiff [[SHIPDESIGN_OUTPOSTS_CAPACITY]]. [[BLD_SHIPYARD_BASE_REQUIRED]]
 
 SD_ORG_OUTPOST_SHIP
 Organisches Außenpostenschiff
@@ -591,13 +591,13 @@ SD_SMALL_TROOP_SHIP
 Kleiner Truppentransporter
 
 SD_SMALL_TROOP_SHIP_DESC
-Transportiert einen Verband von [[SHIPDESIGN_PLANET_INVASION]]. [[BLD_SHIPYARD_BASE_REQUIRED]].
+Transportiert einen Verband von [[SHIPDESIGN_PLANET_INVASION]]. [[BLD_SHIPYARD_BASE_REQUIRED]]
 
 SD_TROOP_SHIP
 Truppentransporter
 
 SD_TROOP_SHIP_DESC
-Transportiert drei Verbände von [[SHIPDESIGN_PLANET_INVASION]]. [[BLD_SHIPYARD_BASE_REQUIRED]].
+Transportiert drei Verbände von [[SHIPDESIGN_PLANET_INVASION]]. [[BLD_SHIPYARD_BASE_REQUIRED]]
 
 SD_DRAGON_TOOTH
 Drachenzahn
@@ -16085,6 +16085,12 @@ Tarnung vor dem Abzug
 BASE_STEALTH_SPECIAL_DESC
 Tarnungswert, bevor die Auffälligkeit großer Flotten verrechnet wird. Hilfswert für [[encyclopedia FLEET_UNSTEALTHINESS_TITLE]].
 
+UNSTEALTHED_STEALTH_SPECIAL
+Tarnung nach dem Abzug
+
+UNSTEALTHED_STEALTH_SPECIAL_DESC
+Tarnungswert, nachdem die Auffälligkeit großer Flotten verrechnet wurde. Hilfswert für [[encyclopedia FLEET_UNSTEALTHINESS_TITLE]].
+
 
 ##
 ## Technology refinement
@@ -18400,7 +18406,7 @@ BLD_COL_PART_2
 Die Mindestbauzeit variiert abhängig vom Abstand in Sternstraßensprüngen zur nächstgelegenen
 
 BLD_COL_PART_3
-des Imperiums; ein größerer Abstand führt zu längerer Bauzeit. Diese Varianz lässt sich durch Technologien reduzieren, die schnellere Kolonisierungsschiffe ermöglichen, wie z.B. Triebwerke und schnellere Rümpfe.
+des Imperiums; ein größerer Abstand führt zu längerer Bauzeit. Diese Varianz lässt sich durch Technologien reduzieren, die schnellere Kolonisierungsschiffe ermöglichen, wie z.B. Triebwerke und schnellere Rümpfe
 
 
 # Macro keys formatting for ship designs, hulls or parts:
@@ -18443,7 +18449,7 @@ LIVING_HULL_AUTO_REGEN
 Ein lebender Rumpf stellt zwischen Kämpfen [[value SHP_LIVING_HULL_REPAIR]] [[metertype METER_STRUCTURE]] wieder her und im Stillstand [[value SHP_LIVING_HULL_FUEL_REGEN]] [[metertype METER_FUEL]].
 
 BLD_SHIPYARD_BASE_ORG_ORB_INC_REQUIRED
-Zum Bau müssen vor Ort eine [[buildingtype BLD_SHIPYARD_BASE]] und ein[[buildingtype BLD_SHIPYARD_ORG_ORB_INC]] vorhanden sein.
+Zum Bau müssen vor Ort eine [[buildingtype BLD_SHIPYARD_BASE]] und ein [[buildingtype BLD_SHIPYARD_ORG_ORB_INC]] vorhanden sein.
 
 BLD_SHIPYARD_BASE_ORG_ORB_INC_ORG_XENO_FAC_REQUIRED
 Zum Bau müssen vor Ort eine [[buildingtype BLD_SHIPYARD_BASE]], ein [[buildingtype BLD_SHIPYARD_ORG_ORB_INC]] und eine [[buildingtype BLD_SHIPYARD_ORG_XENO_FAC]] vorhanden sein.
@@ -18452,7 +18458,7 @@ MIN_POPULATION_REQUIRED
 Zum Bau muss vor Ort [[metertype METER_POPULATION]] mindestens [[value MIN_COLONY_SIZE]] betragen
 
 BLD_SHIPYARD_BASE_ORG_ORB_INC_ORG_CELL_GRO_CHAMB_REQUIRED
-Zum Bau müssen vor Ort eine [[buildingtype BLD_SHIPYARD_BASE]], ein [[buildingtype BLD_SHIPYARD_ORG_ORB_INC]]und eine [[buildingtype BLD_SHIPYARD_ORG_CELL_GRO_CHAMB]] vorhanden sein.
+Zum Bau müssen vor Ort eine [[buildingtype BLD_SHIPYARD_BASE]], ein [[buildingtype BLD_SHIPYARD_ORG_ORB_INC]] und eine [[buildingtype BLD_SHIPYARD_ORG_CELL_GRO_CHAMB]] vorhanden sein.
 
 BLD_SHIPYARD_BASE_ORG_ORB_INC_ORG_XENO_FAC_ORG_CELL_GRO_CHAMB_REQUIRED
 Zum Bau müssen vor Ort eine [[buildingtype BLD_SHIPYARD_BASE]], ein [[buildingtype BLD_SHIPYARD_ORG_ORB_INC]], eine [[buildingtype BLD_SHIPYARD_ORG_XENO_FAC]] und eine [[buildingtype BLD_SHIPYARD_ORG_CELL_GRO_CHAMB]] vorhanden sein.

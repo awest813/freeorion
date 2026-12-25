@@ -18127,6 +18127,12 @@ Furtivité avant malus
 BASE_STEALTH_SPECIAL_DESC
 Furtivité avant l'application du malus de flotte. Valeur auxiliaire de [[encyclopedia FLEET_UNSTEALTHINESS_TITLE]].
 
+UNSTEALTHED_STEALTH_SPECIAL
+Furtivité après malus
+
+UNSTEALTHED_STEALTH_SPECIAL_DESC
+Furtivité après l'application du malus de flotte. Valeur auxiliaire de [[encyclopedia FLEET_UNSTEALTHINESS_TITLE]].
+
 
 ##
 ## Technology refinement

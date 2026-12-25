@@ -18140,6 +18140,12 @@ BASE_STEALTH_SPECIAL
 BASE_STEALTH_SPECIAL_DESC
 Значение скрытность до применения эффекта увеличения заметности. Используется при расчёте [[encyclopedia FLEET_UNSTEALTHINESS_TITLE]].
 
+UNSTEALTHED_STEALTH_SPECIAL
+Скрытность после штрафа
+
+UNSTEALTHED_STEALTH_SPECIAL_DESC
+Значение скрытности после применения эффекта увеличения заметности. Используется при расчёте [[encyclopedia FLEET_UNSTEALTHINESS_TITLE]].
+
 
 ##
 ## Technology refinement
@@ -18806,7 +18812,7 @@ BLD_COLONY_BASE
 Основа колонии
 
 BLD_COLONY_BASE_DESC
-Создает корабль [[predefinedshipdesign SD_COLONY_BASE]], который может использоваться для колонизации другой планеты в той же системе. [[MIN_POPULATION_REQUIRED]]
+Создает корабль [[predefinedshipdesign SD_COLONY_BASE]], который может использоваться для колонизации другой планеты в той же системе. [[MIN_POPULATION_REQUIRED]].
 
 BLD_EXPERIMENTOR_OUTPOST
 Форпост Экспериментаторов
@@ -20427,7 +20433,7 @@ SH_DAMPENING_CLOUD_BODY_DESC
 ##
 
 SM_KRILL_MACRO_1
-Маленькие, незаметные насекомовидные организмы, питающиеся пылью и камнями, блуждающие вдали от любой гравитации. Простые по отдельности, они общаются друг с другом с помощью когерентного света, координируя движения роя и вычисляя траектории.
+Маленькие, незаметные насекомовидные организмы, питающиеся пылью и камнями, блуждающие вдали от любой гравитации. Простые по отдельности, они общаются друг с другом с помощью когерентного света, координируя движения роя и вычисляя траектории
 
 SM_KRILL_MACRO_2
 Большое количество низкогравитационных ресурсов, имеющееся в поясах астероидов, обеспечивает планктону идеальные условия для быстрого размножения.
@@ -20516,7 +20522,7 @@ BLD_SHIPYARD_BASE_ORG_ORB_INC_ORG_XENO_FAC_REQUIRED
 Может быть построен только при наличии [[buildingtype BLD_SHIPYARD_BASE]] и [[buildingtype BLD_SHIPYARD_ORG_ORB_INC]] и [[buildingtype BLD_SHIPYARD_ORG_XENO_FAC]] в системе.
 
 MIN_POPULATION_REQUIRED
-Может быть построен только при [[metertype METER_POPULATION]] не менее [[value MIN_COLONY_SIZE]].
+Может быть построен только при [[metertype METER_POPULATION]] не менее [[value MIN_COLONY_SIZE]]
 
 BLD_SHIPYARD_BASE_ORG_ORB_INC_ORG_CELL_GRO_CHAMB_REQUIRED
 Может быть построен только при наличии [[buildingtype BLD_SHIPYARD_BASE]], [[buildingtype BLD_SHIPYARD_ORG_ORB_INC]] и [[buildingtype BLD_SHIPYARD_ORG_CELL_GRO_CHAMB]] в системе.

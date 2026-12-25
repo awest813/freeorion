@@ -37,7 +37,7 @@ OR
 o
 
 YES
-Si
+Sí
 
 #*NO
 #* <not translated 1970-01-01 01:00:00>
@@ -17858,6 +17858,12 @@ Ocultación antes de la penalización
 
 BASE_STEALTH_SPECIAL_DESC
 Valor de ocultación antes de aplicar la penalización por el tamaño de la flota. Valor auxiliar de [[encyclopedia FLEET_UNSTEALTHINESS_TITLE]].
+
+UNSTEALTHED_STEALTH_SPECIAL
+Ocultación después de la penalización
+
+UNSTEALTHED_STEALTH_SPECIAL_DESC
+Valor de ocultación después de aplicar la penalización por el tamaño de la flota. Valor auxiliar de [[encyclopedia FLEET_UNSTEALTHINESS_TITLE]].
 
 
 ##

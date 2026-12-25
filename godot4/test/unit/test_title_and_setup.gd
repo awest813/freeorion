@@ -253,6 +253,20 @@ func test_a_tiny_galaxy_looks_tiny():
 	preview.free()
 
 
+# The engine reads a visibility level by its name only.
+func test_every_rule_can_be_set_to_what_it_lists():
+	var rules := FOGameRules.list_rules()
+	if rules.is_empty():
+		pending("no game rules without content")
+		return
+	for rule: Dictionary in rules:
+		var name: String = rule["name"]
+		assert_true(FOGameRules.set_rules({name: rule["default"]}), name + " default")
+		for choice: String in rule.get("choices", []):
+			assert_true(FOGameRules.set_rules({name: choice}), name + " " + choice)
+	assert_true(FOGameRules.set_rules({}))
+
+
 # The title resets the rules a played or loaded game left behind this way.
 func test_empty_rules_restore_the_defaults():
 	var toggles := FOGameRules.list_rules().filter(func(r): return r["type"] == "toggle")

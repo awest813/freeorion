@@ -34,12 +34,38 @@ namespace ConditionText {
                            boost::replace_all_copy(start, "%1%", wanted));
     }
 
+    /** \a text with its numbers without trailing zeros. */
+    inline std::string ShortNumbers(const std::string& text) {
+        static const std::regex zeros{R"((\d)\.0+(?!\d)|(\.\d*[1-9])0+(?!\d))"};
+        return std::regex_replace(text, zeros, "$1$2");
+    }
+
+    /** \a text with game rules by their titles rather than their names. */
+    inline std::string WithRuleTitles(const std::string& text) {
+        static const std::regex names{R"(\bRULE_[A-Z0-9_]+\b)"};
+        std::string retval;
+        auto last = text.cbegin();
+        for (std::sregex_iterator it{text.begin(), text.end(), names}, end; it != end; ++it) {
+            retval.append(last, (*it)[0].first);
+            const auto name = it->str();
+            retval += UserStringExists(name) ? "\"" + UserString(name) + "\"" : name;
+            last = (*it)[0].second;
+        }
+        return retval.append(last, text.cend());
+    }
+
     /** \a text with numbers without trailing zeros, nothing said twice, and
       * the player's empire where the game says "source's owner" (the empire
       * that wants to build) or leaves the empire out. */
     inline std::string Readable(std::string text) {
-        static const std::regex zeros{R"((\d)\.0+(?!\d)|(\.\d*[1-9])0+(?!\d))"};
-        text = std::regex_replace(text, zeros, "$1$2");
+        text = WithRuleTitles(ShortNumbers(text));
+        // The game's texts are put together with stray spaces.
+        static const std::regex doubled{R"((\S) {2,})"};
+        static const std::regex after_bracket{R"(([(\[]) +)"};
+        static const std::regex before_bracket{R"((\S) +([)\]]))"};
+        text = std::regex_replace(text, doubled, "$1 ");
+        text = std::regex_replace(text, before_bracket, "$1$2");
+        text = std::regex_replace(text, after_bracket, "$1");
         const auto source_owner =
             ValueRef::Variable<int>(ValueRef::ReferenceType::SOURCE_REFERENCE, "Owner").Description();
         const auto say = [](const char* key, const auto& value)

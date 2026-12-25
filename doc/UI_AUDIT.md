@@ -1438,6 +1438,10 @@ language lacks:
 | In the breakdowns names ran into the text in German, French and Russian ("Menschen Forschung Fokus"), and in Spanish a planet with a building others like was said to like it itself. | "Menschen: Forschungsfokus", "Le gusta el edificio … (…)". |
 | The breakdown of an empire's ship whose name isn't known said "Ship  Hull …". | It names the design. |
 | Combat reports in Russian ("X damages Y receives 54 damage") and two in French were ungrammatical. | Put right. |
+| Changing the "Stealthy Blockader Visibility" rule in galaxy setup was refused: it was offered as a number, and the engine reads only its name. | A choice of visibility levels; a test sets every rule to all it lists. |
+| The Pedia's game rules read "1", "6.000000", "VIS_PARTIAL_VISIBILITY". | "Yes", "6", "Partial". |
+| Build requirements named a rule "RULE_ENABLE_SUPER_TESTER" and had stray spaces. | The rule's title, single spaces. |
+| A special's Pedia article said "ERROR: UNSTEALTHED_STEALTH_SPECIAL_DESC"; German and Russian texts ended with two full stops. | Text written in five languages; one full stop. |
 
 The Pedia articles and the AI's replies to a greeting and to a peace offer were read in a game. All 74
 reports sent by the game rules were then shown in the client in German, Spanish, French and Russian, with a

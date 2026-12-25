@@ -4,6 +4,8 @@
 #include <godot_cpp/variant/packed_string_array.hpp>
 
 #include "../../../universe/EnumsFwd.h"
+#include "../../../util/Enum.h"
+#include "../../../universe/Visibility.h"
 #include "../../../util/GameRules.h"
 #include "../../../util/Logger.h"
 #include "../../../util/OptionValidators.h"
@@ -27,8 +29,9 @@ namespace {
             switch (rule.type) {
             case GameRule::Type::TOGGLE: return boost::any_cast<bool>(value);
             case GameRule::Type::INT:
+                // Read by its name only, as set_rules() gives it back.
                 if (value.type() == typeid(Visibility))
-                    return static_cast<int>(boost::any_cast<Visibility>(value));
+                    return ToGodot(to_string(boost::any_cast<Visibility>(value)));
                 return boost::any_cast<int>(value);
             case GameRule::Type::DOUBLE: return boost::any_cast<double>(value);
             case GameRule::Type::STRING: return ToGodot(boost::any_cast<std::string>(value));
@@ -78,8 +81,12 @@ godot::Array FOGameRules::list_rules() {
             if (rule->type == GameRule::Type::INT) {
                 AddLimits<int>(entry, validator);
                 if (const auto* vis = dynamic_cast<const RangedValidator<Visibility>*>(validator)) {
-                    entry["min"] = static_cast<int>(vis->m_min);
-                    entry["max"] = static_cast<int>(vis->m_max);
+                    godot::PackedStringArray choices;
+                    for (const auto& [level, name] : VisibilityValues())
+                        if (level >= vis->m_min && level <= vis->m_max)
+                            choices.push_back(ToGodot(name));
+                    entry["type"] = "string";
+                    entry["choices"] = choices;
                 }
             } else if (rule->type == GameRule::Type::DOUBLE) {
                 AddLimits<double>(entry, validator);

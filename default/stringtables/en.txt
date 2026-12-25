@@ -12305,7 +12305,7 @@ Questioner: A new [[buildingtype BLD_SCANNING_FACILITY]] or [[buildingtype BLD_L
 Nightsider: No thank you. We can see quite well enough ourselves. Keep these ideas in the daylight where they belong.
 
 Questioner: Why won't you be friends with our [[species SP_SETINON]] and [[species SP_SSLITH]]?
-Nightsider: We can feel they are there, but too small to be of any use as food. So.. what was the question again?
+Nightsider: We can feel they are there, but too small to be of any use as food. So... what was the question again?
 
 Questioner: What with the shields up and all that defensive posture?
 Nightsider: Why not. We're good at it. We like it. Go away. Nothing to see here anyway. We will come to your world when we need your blood.
@@ -18285,6 +18285,12 @@ Pre-Unstealthiness Stealth
 
 BASE_STEALTH_SPECIAL_DESC
 Stealth meter before applying fleet unstealthiness effect. Used in implementation of [[encyclopedia FLEET_UNSTEALTHINESS_TITLE]].
+
+UNSTEALTHED_STEALTH_SPECIAL
+Post-Unstealthiness Stealth
+
+UNSTEALTHED_STEALTH_SPECIAL_DESC
+Stealth meter after applying fleet unstealthiness effect. Used in implementation of [[encyclopedia FLEET_UNSTEALTHINESS_TITLE]].
 
 
 ##

@@ -48,6 +48,16 @@ namespace {
     godot::String Text(const std::string& key)
     { return key.empty() ? godot::String() : ToGodot(UserString(key)); }
 
+    // A game rule's setting in words, and numbers without trailing zeros.
+    std::string RuleValue(const GameRule& rule) {
+        const auto value = rule.ValueToString();
+        if (rule.type == GameRule::Type::TOGGLE)
+            return UserString(value == "1" ? "YES" : "NO");
+        if (rule.type == GameRule::Type::DOUBLE)
+            return ConditionText::ShortNumbers(value);
+        return UserStringExists(value) ? UserString(value) : value;
+    }
+
     // [[browsepath PATH_CONFIG]] names a folder and brings no text: put in its
     // path, as the GG client's link text does.
     std::string WithPaths(std::string text) {
@@ -777,7 +787,7 @@ namespace {
                     last_category = rule->category;
                     text += "\n<b>" + UserString(last_category.empty() ? "GENERAL" : last_category) + "</b>\n";
                 }
-                const std::string line = UserString(rule->name) + ": " + rule->ValueToString();
+                const std::string line = UserString(rule->name) + ": " + RuleValue(*rule);
                 text += rule->ValueIsDefault() ? line + "\n" : "<u>" + line + "</u>\n";
             }
             a["title"] = ToGodot(name);
