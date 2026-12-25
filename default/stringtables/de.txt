@@ -635,7 +635,7 @@ SM_KRILL_4
 Krillplage
 
 SM_KRILL_4_DESC
-[[SM_KRILL_MACRO_1]]. Das Verhalten der des Krill ändert sich radikal, sobald ein kritischer Bestand von ungefähr 10 Millionen Individuen überschritten wurde. Die normalerweise scheuen Krill attackieren nun Schiffe und orbitale Strukturen. [[SM_KRILL_MACRO_2]]
+[[SM_KRILL_MACRO_1]]. Das Verhalten des Krills ändert sich radikal, sobald ein kritischer Bestand von einigen zehn Millionen Individuen erreicht ist. Der normalerweise scheue Krill attackiert nun Schiffe und orbitale Strukturen. [[SM_KRILL_MACRO_2]]
 
 SM_TREE
 Dysonwald
@@ -15701,7 +15701,7 @@ SH_LOGISTICS_FACILITATOR
 Logistikvermittler
 
 SH_LOGISTICS_FACILITATOR_DESC
-'''Flaggschiff zur Organisation von Besatzungen und anderen Objekten inmitten von Gefechten. Verfügt über sieben externe, zwei interne und einen Kernsteckplatz. Die eingebaute Flotte getarnter Frachter ermöglicht den Transport von Personal und Material während eines Kampfes, so dass alle verbündeten Schiffe sich auch in Zügen, in denen sie an einem Kampf teilgenommen haben, reparieren können; in Zügen zwischen Kämpfen stellen alle Schiffe ihre [[metertype METER_STRUCTURE]] um ihren aktuellen Betrag wieder her, bis sie ganz repariert sind.
+'''Flaggschiff zur Organisation von Besatzungen und anderen Objekten inmitten von Gefechten. Verfügt über sechs externe, zwei interne und einen Kernsteckplatz. Die eingebaute Flotte getarnter Frachter ermöglicht den Transport von Personal und Material während eines Kampfes, so dass alle verbündeten Schiffe sich auch in Zügen, in denen sie an einem Kampf teilgenommen haben, reparieren können; in Zügen zwischen Kämpfen stellen alle Schiffe ihre [[metertype METER_STRUCTURE]] um ihren aktuellen Betrag wieder her, bis sie ganz repariert sind.
 
 [[metertype METER_STEALTH]] ist durchschnittlich, [[metertype METER_DETECTION]] ist durchschnittlich und [[metertype METER_SPEED]] ist durchschnittlich.
 

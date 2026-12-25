@@ -2415,7 +2415,7 @@ Si de multiples empires sont en compétition pour l'approvisionnement d'un syst�
 S'il résulte toujours une égalité, et que tous les empires à égalité sont alliés, un des empires alliés est choisi au hasard. Si au moins un des empires à égalité n'est pas allié avec les autres, aucun empire ne l'emporte et le système ne fera partie d'aucun Groupe Ressource.'''
 
 METER_DETECTION_VALUE_DESC_GODOT
-'''L'indicateur 'Champ de Détection' indique, en nombre d'uus (unité universelle), la portée des capteurs. Un empire ne peut voir que les objets ayant une [[metertype METER_STEALTH]] inférieure ou égale à sa [[encyclopedia DETECTION_TITLE]], et qui se trouvent dans le Champ de Détection d'un astronef ou d'une planète qu'il contrôle.
+'''L'indicateur 'Champ de Détection' indique, en nombre d'uu (unité universelle), la portée des capteurs. Un empire ne peut voir que les objets ayant une [[metertype METER_STEALTH]] inférieure ou égale à sa [[encyclopedia DETECTION_TITLE]], et qui se trouvent dans le Champ de Détection d'un astronef ou d'une planète qu'il contrôle.
 
 Les astronefs et les planètes ont un indicateur 'Champ de Détection'. La carte peut montrer ces champs sous forme de cercles : faites un clic droit dans l'espace vide et choisissez Champs de détection. Pour évaluer une distance, le même menu offre une barre d'échelle, et un cercle d'échelle de même longueur autour du système sélectionné.
 
@@ -7535,7 +7535,7 @@ METER_DETECTION_VALUE_LABEL
 Champ de Détection
 
 METER_DETECTION_VALUE_DESC
-'''L'indicateur 'Champ de Détection' indique, en nombre d'uus (unité universelle), la portée des capteurs. Un empire ne peut voir que les objets ayant une [[metertype METER_STEALTH]] inférieure ou égale à sa [[encyclopedia DETECTION_TITLE]], et qui se trouvent dans le Champ de Détection d'un astronef ou d'une planète qu'il contrôle.
+'''L'indicateur 'Champ de Détection' indique, en nombre d'uu (unité universelle), la portée des capteurs. Un empire ne peut voir que les objets ayant une [[metertype METER_STEALTH]] inférieure ou égale à sa [[encyclopedia DETECTION_TITLE]], et qui se trouvent dans le Champ de Détection d'un astronef ou d'une planète qu'il contrôle.
 
 Les astronefs et les planètes ont un indicateur 'Champ de Détection'. Dans le Menu d'Options, le réglage 'Cercles de détection' permet d'afficher sur la carte galactique les zones circulaires (en uu) figurant les Champs de Détection. Afin de faciliter la mesure de ce qui se trouve à l'intérieur d'un Champ de Détection, le réglage 'Barre d'échelle des distances' permet d'afficher l'échelle de la carte (en uu) tandis que le réglage 'Cercle d'échelle des distances' permet de figurer la même distance que la barre d'échelle lorsqu'un système stellaire est sélectionné. Ces deux indicateurs d'échelle s'adaptent au niveau de zoom sur la carte et peuvent être activés/désactivés via des raccourcis claviers.
 
@@ -12373,7 +12373,7 @@ Préfèrent les Planètes [[PT_RADIATED]]s.
 
 SP_ACIREMA_DESC
 '''Description:
-Les Acirema sont des organismes purement énergétiques, d'une forme elliptique d'environ 30m de diamètre, mais dont l'envergure peut atteindre les 100m une fois leurs ''ailes'' dépliées. Avec le temps, ils accumulent la matière environnante et revêtent une apparence poussiéreuse puis rocheuse (les effluves d'énergie restant toujours visibles). La plupart des Acirema vivent dans un univers aux propriétés physiques légèrement différentes. Ils ne peuvent ainsi se matérialiser qu'en un unique endroit dans notre univers: leur "Monde Natal" Portal. Cependant, cela a une incidence sur leur physiologie, qui s'accélère alors grandement. Un Acirema ne peut pas survivre plus de quelques fractions de cycle galactique dans notre univers, et par conséquent, n'y demeure que très peu de temps, avant de retourner dans son propre univers.
+Les Acirema sont des organismes purement énergétiques, d'une forme elliptique de 10 à 30m de diamètre, mais dont l'envergure atteint de 30 à 100m une fois leurs ''ailes'' dépliées. Avec le temps, ils accumulent la matière environnante et revêtent une apparence poussiéreuse puis rocheuse (les effluves d'énergie restant toujours visibles). La plupart des Acirema vivent dans un univers aux propriétés physiques légèrement différentes. Ils ne peuvent ainsi se matérialiser qu'en un unique endroit dans notre univers: leur "Monde Natal" Portal. Cependant, cela a une incidence sur leur physiologie, qui s'accélère alors grandement. Un Acirema ne peut pas survivre plus de quelques fractions de cycle galactique dans notre univers, et par conséquent, n'y demeure que très peu de temps, avant de retourner dans son propre univers.
 
 Tout comme les Acirema ont trouvé l'anomalie leur permettant de passer d'un univers à l'autre, ils ont également découvert qu'exploiter leur différence structurelle permet de produire des quantités colossales d'énergie au sein des deux univers. Ils se sont également rendus compte que leurs propres corps pouvaient manipuler l'énergie produite. En accumulant des matériaux pour mener de nombreuses études sur Portal et y construire diverses structures, la quantité phénoménale d'énergie produite a rapidement épuisé les ressources de Portal. Les Acirema ne disposaient bientôt plus que de matériaux limités pouvant être exploités en toute sécurité.
 
@@ -18172,7 +18172,7 @@ Le bonus de Recherche requiert une [[metertype METER_HAPPINESS]] de [[value BLD_
 
 Apprendre à concevoir des dispositifs utilisables par différentes espèces est crucial afin de développer des outils universellement exploitables.
 
-Chaque empire peut abriter une académie sur une à six planètes peuplées par différentes espèces. Pour bâtir une académie, la [[metertype METER_HAPPINESS]] planétaire doit être d'au moins [[value BLD_INTERSPECIES_ACADEMY_MIN_STABILITY_BUILD]], et la planète doit se trouver à plus de trois Voies spatiales de l'académie existante la plus proche.'''
+Chaque empire peut abriter une académie sur sept planètes au plus, peuplées par différentes espèces. Pour bâtir une académie, la [[metertype METER_HAPPINESS]] planétaire doit être d'au moins [[value BLD_INTERSPECIES_ACADEMY_MIN_STABILITY_BUILD]], et la planète doit se trouver à plus de trois Voies spatiales de l'académie existante la plus proche.'''
 
 BLD_STOCKPILING_CENTER
 Centre d'Intrication Impériale
