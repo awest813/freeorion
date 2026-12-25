@@ -1,4 +1,5 @@
 #include "FOPlanetActions.h"
+#include "../ConditionText.h"
 #include "../../../util/i18n.h"
 #include "../../../universe/BuildingType.h"
 
@@ -400,7 +401,8 @@ namespace {
                     buildings += type->ProductionCost(empire_id, planet.ID(), source_context);
             std::string conditions;
             if (const auto* condition = species.AnnexationCondition(); condition && source_context.source)
-                conditions = ConditionDescription(std::vector{condition}, source_context, &planet);
+                conditions = ConditionText::Readable(
+                    ConditionDescription(std::vector{condition}, source_context, &planet));
             const auto text = boost::io::str(FlexibleFormat(UserString("ANNEX_BUTTON_TOOLTIP"))
                 % UserString(name) % (empire ? empire->Name() : UserString("UNOWNED"))
                 % DoubleToString(sm.SpeciesEmpireOpinion(name, empire_id, false, true), 3, false)

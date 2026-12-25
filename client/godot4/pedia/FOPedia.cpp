@@ -8,6 +8,7 @@
 #include <regex>
 
 #include "../../ClientApp.h"
+#include "../ConditionText.h"
 #include "../../../Empire/Empire.h"
 #include "../../../Empire/Government.h"
 #include "../../../universe/BuildingType.h"
@@ -154,7 +155,7 @@ namespace {
         if (!condition)
             return {};
         try {
-            return ToGodot(condition->Description());
+            return ToGodot(ConditionText::Lines(*condition));
         } catch (const std::exception&) {
             return {};
         }

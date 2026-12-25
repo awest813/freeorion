@@ -11228,7 +11228,7 @@ INTERSPECIES_ACADEMY_LABEL
 Species InterDesign Academy
 
 CONDITION_INTERSPECIES_ACADEMY_SPECIES_ALREADY_EXISTS
-Academies of this planet's species already exist in the empire
+''' that is an academy being built elsewhere for this planet's species'''
 
 EFFECT_INTERSPECIES_ACADEMY
 Additional effect by the %species% on %planet% joining the InterDesign design academy. Each design academy adds 0.05 to %rawtext%.
@@ -14728,6 +14728,22 @@ DESC_EMPIRE_AFFILIATION_SELF
 # %1% name of the empire this condition does not apply to.
 DESC_EMPIRE_AFFILIATION_SELF_NOT
 ''' that does not belong to %1% empire'''
+
+# Said instead of DESC_EMPIRE_AFFILIATION_SELF when the empire is the player's own.
+DESC_OWN_EMPIRE
+''' that belongs to your empire'''
+
+DESC_OWN_EMPIRE_NOT
+''' that does not belong to your empire'''
+
+DESC_NO_OBJECTS
+''' if there are no objects'''
+
+DESC_NEVER_BUILT
+This can never be built
+
+NO_OFFENSE_TROOPS
+unable to attack with troops
 
 # %1% the affiliation the empire should have to the object.
 # %2% name of the empire this condition applies to.

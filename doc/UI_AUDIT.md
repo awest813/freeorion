@@ -1428,6 +1428,11 @@ language lacks:
 | The report of an arriving fleet the server no longer knows had no text in any language. | It has one. |
 | The 55 reports the server writes itself, shown the same way: English words in a German one, and many German and Russian ones put an empire's name where the grammar needs another form. | Reworded so that names stand on their own. |
 | A planet whose population died out was headed "Planet Destroyed", in English too. | "Planet Depopulated". |
+| In German and Spanish the explanations of the options, and what the Advanced page says of each setting, were in English. | Translated, 61 texts in German and 39 in Spanish. |
+| "Where it can be built" and the reasons an item can't be built were partly in English in German and Spanish, and here and there in French and Russian. Much of the German was no sentence ("was ein Einfache Werftsbau ist"). | All the texts conditions are made of exist in the four languages, and the German ones are written so names fit in. |
+| "Where it can be built" was one long sentence in brackets, with "source's owner empire", "Population of at most 0.000000", an empire left out ("where empire  has between 1 and ∞") and "in the universe" for parts that can be built anywhere. | One line for each thing that must hold, "your empire", plain numbers, the empire's name, "no objects" for none, and nothing where nothing is asked. The same words in the reasons an item can't be built and in what annexing needs. (`client/godot4/ConditionText.h`) |
+| The Spanish "more than 3 jumps from" said the opposite, and failed conditions were green like the ones that hold. | Put right. |
+| The German Pedia articles on supply and detection range, and two refusals to concede, were in English. | Translated. |
 
 The Pedia articles and the AI's replies to a greeting and to a peace offer were read in a game. All 74
 reports sent by the game rules were then shown in the client in German, Spanish, French and Russian, with a

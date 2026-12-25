@@ -1062,8 +1062,14 @@ Es sind zu viele menschliche Spieler nicht verbunden.
 ERROR_CONNECTION_WAS_REPLACED
 Die Verbindung wurde durch eine andere ersetzt.
 
+ERROR_NONPLAYER_CANNOT_CONCEDE
+Nur Spieler können aufgeben.
+
 ERROR_CONCEDE_DISABLED
 Aufgeben ist nicht erlaubt.
+
+ERROR_CONCEDE_EXCEED_COLONIES
+Aufgeben ist nicht möglich: Das Imperium besitzt zu viele Kolonien.
 
 ERROR_CONCEDE_LAST_HUMAN_PLAYER
 In einem Spiel mit nur einem menschlichen Spieler kannst du nicht aufgeben.
@@ -1756,6 +1762,12 @@ Automatisch
 OPTIONS_UI_THEME
 Farbschema
 
+OPTIONS_THEME_DEFAULT
+Standard
+
+OPTIONS_THEME_HIGH_CONTRAST
+Hoher Kontrast
+
 OPTIONS_REDUCE_MOTION
 Weniger Bewegung
 
@@ -1764,6 +1776,9 @@ Ton
 
 OPTIONS_VOLUME
 Lautstärke
+
+OPTIONS_SAVE_DESC
+Änderungen gelten sofort; „Speichern“ behält sie für den nächsten Start.
 
 OPTIONS_REDUCE_MOTION_DESC
 Zeigt Änderungen sofort, ohne Gleiten, Überblenden oder Hochzählen.
@@ -1843,6 +1858,12 @@ Alles, was das Spiel abspielt, Musik und Geräusche zusammen.
 OPTIONS_NO_MATCH
 Keine erweiterte Einstellung passt zu „%1%“. Einstellungen für Anzeige, Oberfläche, Ton und Spielablauf haben eigene Seiten.
 
+OPTIONS_MUSIC_DESC
+Die Musik des Spiels; in Runden mit Kämpfen wird sie spannungsvoller.
+
+OPTIONS_SOUNDS_DESC
+Klicks, Warnungen und das Signal zur neuen Runde.
+
 OPTIONS_NEW_TURN_CHIME
 Rundensignal
 
@@ -1870,8 +1891,14 @@ Tipps
 OPTIONS_GLASS
 Durchscheinende Fenster
 
+OPTIONS_GLASS_DESC
+Durchscheinende Felder, hinter denen die Galaxie verschwommen zu sehen ist. Aus: undurchsichtige Felder.
+
 OPTIONS_EMPIRE_ACCENT
 Farben des Imperiums
+
+OPTIONS_EMPIRE_ACCENT_DESC
+Färbt im Spiel Knöpfe und Hervorhebungen in der Farbe deines Imperiums.
 
 OPTIONS_GROUP_TURNS
 Runden
@@ -1888,29 +1915,56 @@ Automatisches Speichern
 OPTIONS_GAME_READINESS
 Vor dem Rundenende prüfen
 
+OPTIONS_GAME_READINESS_DESC
+Weist vor dem Ende einer Runde auf nicht ausgegebene Punkte und Schiffe ohne Befehle hin.
+
 OPTIONS_GAME_SCOUTS
 Erkundungsschiffe erkunden selbstständig
+
+OPTIONS_GAME_SCOUTS_DESC
+Deine ersten Erkundungsschiffe und alle neu gebauten gehen ohne Befehl auf Erkundung.
 
 OPTIONS_GAME_NEW_FLEET_STANCE
 Haltung neuer Flotten
 
+OPTIONS_GAME_NEW_FLEET_STANCE_DESC
+Die Haltung einer Flotte, die entsteht, wenn du Schiffe abteilst.
+
 OPTIONS_GAME_SAVED_DESIGNS
 Meine gespeicherten Entwürfe mitnehmen
+
+OPTIONS_GAME_SAVED_DESIGNS_DESC
+Neue Spiele beginnen mit den Schiffsentwürfen, die du gespeichert hast.
 
 OPTIONS_GAME_PREMADE_DESIGNS
 Vorgefertigte Entwürfe aufnehmen
 
+OPTIONS_GAME_PREMADE_DESIGNS_DESC
+Neue Spiele beginnen mit den fertigen Schiffsentwürfen des Spiels.
+
 OPTIONS_GAME_AUTOSAVE_TURN
 Am Rundenbeginn automatisch speichern
+
+OPTIONS_GAME_AUTOSAVE_TURN_DESC
+Speichert das Spiel zu Beginn einer Runde (Einzelspieler).
 
 OPTIONS_GAME_AUTOSAVE_EVERY
 Runden zwischen Speicherungen
 
+OPTIONS_GAME_AUTOSAVE_EVERY_DESC
+Bei 1 wird jede Runde gespeichert.
+
 OPTIONS_GAME_AUTOSAVE_KEEP
 Behaltene automatische Spielstände
 
+OPTIONS_GAME_AUTOSAVE_KEEP_DESC
+Gibt es mehr davon, werden die ältesten gelöscht.
+
 OPTIONS_GAME_AUTOSAVE_EXIT
 Beim Beenden automatisch speichern
+
+OPTIONS_GAME_AUTOSAVE_EXIT_DESC
+Speichert das Spiel, wenn du es verlässt oder das Fenster schließt.
 
 OPTIONS_SEARCH
 Optionen suchen …
@@ -2484,14 +2538,35 @@ Vertikaler Abstand zwischen Technologien im Technologiebildschirm, gemessen in V
 OPTIONS_DB_SAVE_DIR
 Das Verzeichnis in welchem die Spielstände gespeichert und geladen werden.
 
+OPTIONS_DB_SERVER_SAVE_DIR
+Der öffentlich zugängliche Ordner für Spielstände auf dem Server.
+
 OPTIONS_DB_RESOURCE_DIR
 Setzt das Stammverzeichnis für die Spielressoucen (Spielinhalte und Daten).
 
 OPTIONS_DB_LOG_LEVEL
 Setzt den Grad ab dem Meldungen im Log aufgezeichnet werden. (Grade in abfallender Gesprächigkeit: DEBUG, INFO, NOTICE, WARN, ERROR, CRIT, ALERT, FATAL, EMERG)
 
+OPTIONS_DB_LOG_FILE
+Speicherort der Protokolldatei, anstelle des üblichen.
+
+OPTIONS_DB_LOGGER_FILE_SINK_LEVEL
+Ab welcher Stufe Meldungen aus der Standardquelle dieses Programms ins Protokoll kommen.
+
+OPTIONS_DB_LOGGER_SOURCE_LEVEL
+Ab welcher Stufe Meldungen aus dieser Quelle ins Protokoll kommen.
+
 OPTIONS_DB_STRINGTABLE_FILENAME
 Setzt die sprachspezifischen Übersetzungsdateien.
+
+OPTIONS_DB_AI_FOLDER_PATH
+Ordner mit den KI-Skripten, relativ zum Ordner der Spieldaten, nur für diesen Programmlauf; Standard ist „AI“. Soll das Testen der KI erleichtern.
+
+OPTIONS_DB_AI_CONFIG
+Steht der KI über die freeorion-Schnittstelle zur Verfügung und gilt nur für diesen Programmlauf. Gedacht ist es derzeit, um eine KI-Konfigurationsdatei im Ordner der KI-Skripte zu nennen; standardmäßig leer. Soll das Testen der KI erleichtern.
+
+OPTIONS_DB_AI_LOG_DIR
+Ordner, in den die KI-Clients ihre Protokolldateien schreiben.
 
 OPTIONS_DB_AUTOSAVE_SINGLE_PLAYER_TURN_START
 Speichert Einzelspielerspiele automatisch am Rundenbeginn.
@@ -2510,6 +2585,15 @@ Setzt die Höchstzahl von zu behaltenden Spielständen.
 
 OPTIONS_DB_AUTOSAVE_GALAXY_CREATION
 Speichert automatisch nach dem Erzeugen der Galaxie, bevor gespielt wird.
+
+OPTIONS_DB_AUTOSAVE_HOSTLESS
+Automatisches Speichern auf Servern ohne Gastgeber.
+
+OPTIONS_DB_AUTOSAVE_HOSTLESS_EACH_PLAYER
+Auf Servern ohne Gastgeber jedes Mal automatisch speichern, wenn jemand seine Befehle abschickt. So gehen bei einem Absturz des Servers keine Befehle verloren.
+
+OPTIONS_DB_AUTOSAVE_INTERVAL
+Sekunden vom letzten Rundenbeginn oder automatischen Speichern bis zum nächsten automatischen Speichern. Verhindert, dass bei einem Absturz des Servers Befehle verloren gehen. 0 schaltet es ab.
 
 OPTIONS_DB_UI_MOUSE_LR_SWAP
 Tauscht die Funktion der linken und rechten Maustasten.
@@ -2538,11 +2622,29 @@ Entscheidet ob ein Abbild der Effektgruppen in die Beschreibung von Technologien
 OPTIONS_DB_VERBOSE_SITREP_DESC
 Schaltet das Einfügen der Situationsberichte mit Fehlerausgabe ein.
 
+OPTIONS_DB_EFFECT_ACCOUNTING
+Bei Änderungen am Spielstand mitführen, welcher Effekt welchen Wert verändert.
+
 OPTIONS_DB_LOAD
 Lädt einen angegebenen Einzelspielerspielstand.
 
+OPTIONS_DB_EFFECTS_THREADS_UI_DESC
+Anzahl der Threads, mit denen die Benutzeroberfläche Effekte berechnet. Mehr als einer kann zu unvorhersehbaren Abstürzen führen.
+
+OPTIONS_DB_EFFECTS_THREADS_AI_DESC
+Anzahl der Threads, mit denen die KI-Spieler Effekte berechnen. Mehr als einer kann zu unvorhersehbaren Abstürzen führen.
+
+OPTIONS_DB_EFFECTS_THREADS_SERVER_DESC
+Anzahl der Threads, mit denen der Server Effekte berechnet. Mehr als einer kann zu unvorhersehbaren Abstürzen führen.
+
 OPTIONS_DB_AUTO_QUIT
 Beendet das Spiel automatisch, sobald die mit --auto-advance-n-turns angegebenen Runden (Standard ist null) vorbei sind; nützlich zum Testen, besonders mit --quickstart oder --load.
+
+OPTIONS_DB_BINARY_SERIALIZATION
+Spielstände im Binärformat speichern. Das geht beim Speichern und Laden schneller, aber auf einem anderen Betriebssystem lassen sich die Spielstände vielleicht nicht laden.
+
+OPTIONS_DB_XML_ZLIB_SERIALIZATION
+Beim Speichern im XML-Format den größten Teil des XML vor dem Schreiben komprimieren. Die Dateien werden dadurch viel kleiner, lassen sich aber vielleicht nicht mehr laden, weil das Entpacken zu viel Speicher braucht.
 
 OPTIONS_DB_UI_WINDOWS_WIDTH
 Die Weite des Fenster im Vollbildmodus.
@@ -2562,8 +2664,89 @@ Ausgeblendete Arten von Ereignissen
 OPTIONS_DB_FLEET_WND_AGGRESSION
 Voreingestellte Haltung im Flottenfenster
 
+OPTIONS_DB_NETWORK_DISCOVERY_PORT
+Netzwerkport für die Suche nach Servern.
+
+OPTIONS_DB_NETWORK_MESSAGE_PORT
+Netzwerkport für den Austausch zwischen Client und Server.
+
 OPTIONS_DB_FREEORIOND_PATH
 Pfad zum Serverprogramm freeoriond.
+
+OPTIONS_DB_SECTION_ALL
+Alle Optionen
+
+OPTIONS_DB_SECTION_AUDIO
+Ton
+
+OPTIONS_DB_SECTION_AUDIO_MUSIC
+Hintergrundmusik
+
+OPTIONS_DB_SECTION_AUDIO_EFFECTS
+Soundeffekte
+
+OPTIONS_DB_SECTION_AUDIO_EFFECTS_PATHS
+Dateipfade der Soundeffekte
+
+OPTIONS_DB_SECTION_EFFECTS
+Effekte
+
+OPTIONS_DB_SECTION_LOGGING
+Protokolle
+
+OPTIONS_DB_SECTION_MISC
+Verschiedenes
+
+OPTIONS_DB_SECTION_NETWORK
+Netzwerk und Server
+
+OPTIONS_DB_SECTION_RAW
+Alle Optionen, deren Beschreibung nur ein Schlüssel ist
+
+OPTIONS_DB_SECTION_RESOURCE
+Spieldaten
+
+OPTIONS_DB_SECTION_SAVE
+Spiel speichern
+
+OPTIONS_DB_SECTION_SETUP
+Einstellungen für neue Spiele
+
+OPTIONS_DB_SECTION_UI
+Benutzeroberfläche
+
+OPTIONS_DB_SECTION_UI_COLORS
+Farben
+
+OPTIONS_DB_SECTION_UI_CONTROL
+Bedienelemente (allgemein)
+
+OPTIONS_DB_SECTION_UI_HOTKEYS
+Tastaturkürzel
+
+OPTIONS_DB_SECTION_UI_MAP
+Hauptkarte
+
+OPTIONS_DB_SECTION_UI_MAP_FLEET
+Flotten (Karte)
+
+OPTIONS_DB_SECTION_UI_FLEET
+Flottenfenster
+
+OPTIONS_DB_SECTION_VERSION
+Version
+
+OPTIONS_DB_SECTION_VIDEO
+Grafik
+
+OPTIONS_DB_SECTION_VIDEO_FPS
+Bilder pro Sekunde
+
+OPTIONS_DB_SECTION_VIDEO_FULLSCREEN
+Vollbildmodus
+
+OPTIONS_DB_SECTION_VIDEO_WINDOWED
+Fenstermodus
 
 
 ##
@@ -5674,6 +5857,28 @@ Der Verteidigungswert eines Planeten stellt die Feuerkraft der installierten Bod
 METER_SUPPLY_VALUE_LABEL
 Versorgung
 
+METER_SUPPLY_VALUE_DESC
+'''Der Versorgungswert eines Planeten gibt an, über wie viele Sternstraßen seine Versorgung reicht. Kleine Planeten versorgen größere Entfernungen, große Planeten kürzere.
+
+Versorgte Sternstraßen erscheinen in der Farbe des Imperiums. Durch Versorgung verbundene Planeten bilden eine „Ressourcengruppe“ und können materielle Ressourcen teilen. Produktionspunkte (PP) eines Planeten lassen sich auf jedem verbundenen Planeten zum Bau von Schiffen oder Gebäuden nutzen.
+
+Die wichtigsten Sternstraßen eines Imperiums (die kürzesten Verbindungen zwischen den Systemen einer Ressourcengruppe, die Ressourcen erzeugen) sind dicker gezeichnet als die übrigen. Bleiben in einer Ressourcengruppe PP ungenutzt, haben die Ränder dieser Sternstraßen eine abweichende Farbe.
+
+Über die Versorgung füllen Schiffe auch ihren [[metertype METER_FUEL]] auf.
+
+Imperien mit einem Bündnis ([[encyclopedia ALLIANCE_TITLE]]) nutzen gegenseitig ihre Versorgung.
+Bewaffnete feindliche Schiffe können verhindern, dass sich Versorgung in ein System ausbreitet, wenn sie dort sind und ihre Flotte auf [[FLEET_OBSTRUCTIVE]] oder [[FLEET_AGGRESSIVE]] steht. Feindlich sind Schiffe von Imperien, mit denen Krieg herrscht ([[encyclopedia WAR_TITLE]]), sowie herrenlose Schiffe und Monster.
+
+Konkurrieren mehrere Imperien um die Versorgung eines Systems (und wird keines behindert), versorgt es das Imperium mit der dort größten verbleibenden Reichweite. Damit es keinen Gleichstand gibt, erhält jedes Imperium vor dem Vergleich einen Bonus auf diese Reichweite.
+
+• Hat eine Kolonie im System: +0.5
+• Hat einen Außenposten (aber keine Kolonie) im System: +0.3
+* Hat Versorgungsquellen im System: +(0.001 * Summe der eigenen Versorgung im System)
+* Entfernung zu der Versorgungsquelle, die das System erreicht und an ihrem Ursprung am stärksten ist. Eine Quelle der Stärke 4 in 4 Sprüngen Entfernung ist also stärker als eine der Stärke 3 in 3 Sprüngen Entfernung: +(0.0001 * Entfernung zum stärksten versorgenden System)
+* Hat Versorgungsquellen im System: +(0.00001 * Summe der eigenen Höchstversorgung im System)
+* Gesamte Versorgung: +(0.00000001 * Summe der eigenen Versorgung im Imperium)
+Herrscht dann immer noch Gleichstand und sind alle beteiligten Imperien verbündet, entscheidet unter ihnen der Zufall. Ist mindestens eines nicht verbündet, gewinnt keines, und das System gehört zu keiner Versorgungsgruppe.'''
+
 METER_STOCKPILE_VALUE_LABEL
 Vorratsverteilung
 
@@ -5699,6 +5904,15 @@ Rebellentruppen
 
 METER_DETECTION_VALUE_LABEL
 Ortungsreichweite
+
+METER_DETECTION_VALUE_DESC
+'''Die Ortungsreichweite ist die Entfernung in uu, bis zu der Sensoren reichen. Ein Imperium sieht nur Objekte, deren Wert für [[metertype METER_STEALTH]] höchstens so hoch ist wie der eigene Wert für [[encyclopedia DETECTION_TITLE]] und die in Ortungsreichweite eines eigenen Schiffs oder Planeten liegen.
+
+Schiffe und Planeten haben einen Wert für die Ortungsreichweite. In den Optionen lassen sich unter „Galaxiekarte“ Kreise für die Ortungsreichweite (in uu) einblenden. Um abzuschätzen, was in Reichweite läge, gibt es dort außerdem einen Maßstab für die Karte sowie einen Kreis um das ausgewählte System, der dieselbe Entfernung anzeigt wie der Maßstab. Beide passen sich dem Zoom an und lassen sich mit Tasten ein- und ausschalten.
+
+Manches erlaubt den Blick über diese Reichweite hinaus: Fähigkeiten der Spezies [[species SP_FULVER]], [[species SP_GEORGE]], [[SP_NIGHTSIDERS]] und [[species SP_TRITH]], das Gebäude [[buildingtype BLD_SCRYING_SPHERE]] oder eine Karte, die beim Erkunden neuer Systeme in einem verlassenen Aufklärer gefunden wird.
+
+[[DETECTION_STAR_MODIFIERS]]'''
 
 DETECTION_STAR_MODIFIERS
 '''Die Art des Sterns in einem System ändert Ortungsreichweite und Tarnung der Schiffe:
@@ -6402,6 +6616,9 @@ Bewaffnet
 
 CONDITION_CAPITAL
 Hauptstadt
+
+CONDITION_MONSTER
+Monster
 
 #CONDITION_MONSTER
 #Monster
@@ -8062,6 +8279,9 @@ GAME_MENU_LOAD_HINT
 MAP_BTN_PEDIA_HINT
 Lies nach über Spezies, Technologien, Gebäude, Schiffe und wie das Spiel funktioniert.
 
+OPTIONS_TITLE_HINT
+Einstellungen für Oberfläche, Ton, Spielablauf und Tastatur.
+
 TITLE_ABOUT_HINT
 Wer FreeOrion gemacht hat, seine Vision und Lizenz.
 
@@ -9008,7 +9228,7 @@ INTERSPECIES_ACADEMY_LABEL
 Spezies-InterDesign-Akademie
 
 CONDITION_INTERSPECIES_ACADEMY_SPECIES_ALREADY_EXISTS
-Im Imperium gibt es bereits eine Akademie mit der Spezies dieses Planeten
+''' das eine Akademie ist, die anderswo für die Spezies dieses Planeten gebaut wird'''
 
 EFFECT_INTERSPECIES_ACADEMY
 Zusätzlicher Effekt: %species% auf %planet% treten der InterDesign-Akademie bei. Jede Akademie erhöht %rawtext% um 0.05.
@@ -11833,10 +12053,22 @@ DESC_VAR_FLEET
 Flotte
 
 DESC_VAR_SOURCE
-Ur-
+Quelle
 
 DESC_VAR_TARGET
 Ziel
+
+DESC_VAR_LOCAL_CANDIDATE
+Kandidat
+
+DESC_VAR_ROOT_CANDIDATE
+ursprünglicher Kandidat
+
+DESC_STAT_TYPE
+Art der Statistik
+
+DESC_SAMPLING_CONDITION
+Auswahlbedingung
 
 DESC_VAR_PLANETSIZE
 Planetengröße
@@ -11847,6 +12079,18 @@ Planetengröße
 DESC_VAR_PLANETTYPE
 Planetenklasse
 
+DESC_VAR_ORIGINALTYPE
+ursprüngliche Planetenart
+
+DESC_VAR_NEXTBESTPLANETTYPE
+beste Planetenart für die Spezies des Planeten
+
+DESC_VAR_NEXTBETTERPLANETTYPE
+nächstbessere Planetenart für die Spezies des Planeten
+
+DESC_VAR_DISTANCEFROMORIGINALTYPE
+Abstand von der ursprünglichen Planetenart
+
 DESC_VAR_PLANETENVIRONMENT
 Planetare Umwelt
 
@@ -11855,6 +12099,132 @@ Objektklasse
 
 DESC_VAR_STARTYPE
 Sternenklasse
+
+DESC_VAR_VALUE
+vorheriger Wert
+
+DESC_VAR_GALAXYMAXAIAGGRESSION
+Höchststufe der KI-Aggression
+
+DESC_VAR_GALAXYSIZE
+Größe der Galaxie (Anzahl der Systeme)
+
+DESC_VAR_GALAXYPLANETDENSITY
+Planetendichte der Galaxie
+
+DESC_VAR_GALAXYAGE
+Alter der Galaxie
+
+DESC_VAR_GALAXYMONSTERFREQUENCY
+Häufigkeit von Monstern
+
+DESC_VAR_GALAXYNATIVEFREQUENCY
+Häufigkeit von Einheimischen
+
+DESC_VAR_GALAXYSHAPE
+Form der Galaxie
+
+DESC_VAR_GALAXYSPECIALFREQUENCY
+Häufigkeit von Besonderheiten
+
+DESC_VAR_GALAXYSTARLANEFREQUENCY
+Häufigkeit von Sternstraßen
+
+DESC_VAR_NON_OBJECT_REFERENCE
+freie Variable
+
+DESC_VAR_TARGETPOPULATION
+[[METER_TARGET_POPULATION]]
+
+DESC_VAR_TARGETINDUSTRY
+[[METER_TARGET_INDUSTRY]]
+
+DESC_VAR_TARGETRESEARCH
+[[METER_TARGET_RESEARCH]]
+
+DESC_VAR_TARGETINFLUENCE
+[[METER_TARGET_INFLUENCE]]
+
+DESC_VAR_TARGETCONSTRUCTION
+[[METER_TARGET_CONSTRUCTION]]
+
+DESC_VAR_MAXFUEL
+[[METER_MAX_FUEL]]
+
+DESC_VAR_MAXSHIELD
+[[METER_MAX_SHIELD]]
+
+DESC_VAR_MAXSTRUCTURE
+[[METER_MAX_STRUCTURE]]
+
+DESC_VAR_MAXDEFENSE
+[[METER_MAX_DEFENSE]]
+
+DESC_VAR_MAXTROOPS
+[[METER_MAX_TROOPS]]
+
+DESC_VAR_MAXCAPACITY
+[[METER_MAX_CAPACITY]]
+
+DESC_VAR_MAX_SECONDARY_STAT
+[[METER_MAX_SECONDARY_STAT]]
+
+DESC_VAR_POPULATION
+[[METER_POPULATION]]
+
+DESC_VAR_INDUSTRY
+[[METER_INDUSTRY]]
+
+DESC_VAR_RESEARCH
+[[METER_RESEARCH]]
+
+DESC_VAR_INFLUENCE
+[[METER_INFLUENCE]]
+
+DESC_VAR_CONSTRUCTION
+[[METER_CONSTRUCTION]]
+
+DESC_VAR_FUEL
+[[METER_FUEL]]
+
+DESC_VAR_SHIELD
+[[METER_SHIELD]]
+
+DESC_VAR_STRUCTURE
+[[METER_STRUCTURE]]
+
+DESC_VAR_DEFENSE
+[[METER_DEFENSE]]
+
+DESC_VAR_TROOPS
+[[METER_TROOPS]]
+
+DESC_VAR_SUPPLY
+[[METER_SUPPLY]]
+
+DESC_VAR_STEALTH
+[[METER_STEALTH]]
+
+DESC_VAR_DETECTION
+[[METER_DETECTION]]
+
+DESC_VAR_SPEED
+[[METER_SPEED]]
+
+DESC_VAR_CAPACITY
+[[METER_CAPACITY]]
+
+DESC_VAR_SECONDARY_STAT
+[[METER_SECONDARY_STAT]]
+
+DESC_VAR_SIZE
+[[METER_SIZE]]
+
+DESC_VAR_INFLUENCESTOCKPILE
+Einflussvorrat
+
+DESC_VAR_INFLUENCEOUTPUT
+Einflussertrag
 
 #DESC_VAR_TARGETPOPULATION
 #[[METER_TARGET_POPULATION]]
@@ -11952,11 +12322,29 @@ Forschungsproduktion
 DESC_VAR_OWNER
 Besitzer
 
+DESC_VAR_ID
+ID
+
 #DESC_VAR_ID
 #ID
 
 DESC_VAR_AGE
 Alter in Zügen
+
+DESC_VAR_TURNSSINCEFOCUSCHANGE
+Runden seit dem Fokuswechsel
+
+DESC_VAR_TURNSSINCEANNEXATION
+Runden seit der Angliederung
+
+DESC_VAR_TURNSSINCECOLONIZATION
+Runden seit der Besiedlung
+
+DESC_VAR_TURNSSINCELASTCONQUERED
+Runden seit der Eroberung
+
+DESC_VAR_PRODUCEDBYEMPIREID
+Imperium, das es gebaut hat
 
 DESC_VAR_CREATIONTURN
 Runde der Erschaffung
@@ -11973,8 +12361,29 @@ ID des Planeten
 DESC_VAR_SYSTEMID
 ID des Systems
 
+DESC_VAR_FINALDESTINATIONID
+ID des Reiseziels
+
+DESC_VAR_NEXTSYSTEMID
+ID des nächsten Systems
+
+DESC_VAR_PREVIOUSSYSTEMID
+ID des vorherigen Systems
+
+DESC_VAR_PREVIOUSTOFINALDESTINATIONID
+ID des vorherigen Reiseziels
+
+DESC_VAR_ARRIVALSTARLANEID
+ID der Sternstraße bei der Ankunft
+
+DESC_VAR_LASTTURNMOVEORDERED
+Runde des letzten Flugbefehls
+
 DESC_VAR_NUMSHIPS
 Anzahl der Schiffe
+
+DESC_VAR_NUMSTARLANES
+Anzahl der Sternstraßen
 
 DESC_VAR_CURRENTTURN
 Aktuelle Runde
@@ -11985,8 +12394,227 @@ Name
 DESC_VAR_SPECIES
 Spezies
 
+DESC_VAR_BUILDINGTYPE
+Gebäudetyp
+
 DESC_VAR_FOCUS
 Fokus
+
+DESC_VAR_AVAILABLE_FOCI
+verfügbare Fokusse
+
+DESC_VAR_OWNERLEASTEXPENSIVEENQUEUEDTECH
+billigste geplante Technologie des Besitzers
+
+DESC_VAR_OWNERMOSTEXPENSIVEENQUEUEDTECH
+teuerste geplante Technologie des Besitzers
+
+DESC_VAR_OWNERMOSTRPCOSTLEFTENQUEUEDTECH
+geplante Technologie des Besitzers mit den höchsten Restkosten
+
+DESC_VAR_OWNERMOSTRPSPENTENQUEUEDTECH
+geplante Technologie des Besitzers mit den meisten bereits investierten FP
+
+DESC_VAR_OWNERTOPPRIORITYENQUEUEDTECH
+oberste geplante Technologie des Besitzers
+
+DESC_VAR_LASTTURNBATTLEHERE
+Runde des letzten Kampfs hier
+
+DESC_VAR_LASTTURNATTACKEDBYSHIP
+Runde des letzten Angriffs durch ein Schiff
+
+DESC_VAR_LASTTURNCOLONIZED
+Runde der letzten Besiedlung
+
+DESC_VAR_LASTTURNCONQUERED
+Runde der letzten Eroberung
+
+DESC_VAR_LASTTURNANNEXED
+Runde der letzten Angliederung
+
+DESC_VAR_ORDEREDGIVENTOEMPIRE
+Imperium, das es als Geschenk erhalten soll
+
+DESC_VAR_OWNERBEFORELASTCONQUERED
+Besitzer vor der letzten Eroberung
+
+DESC_VAR_LASTINVADEDBYEMPIRE
+Imperium der letzten Invasion
+
+DESC_VAR_LASTCOLONIZEDBYEMPIRE
+Imperium der letzten Besiedlung
+
+DESC_VAR_NUMPARTCLASSESINSHIPDESIGN
+Anzahl der Teileklassen im Schiffsentwurf mit der ID %1%
+
+DESC_VAR_TURNTECHRESEARCHED
+Runde, in der Imperium %1% diese Technologie erforscht hat: %2%
+
+DESC_VAR_BUILDINGTYPESOWNED
+Gebäude dieser Art im Besitz von Imperium %1%: %2%
+
+DESC_VAR_BUILDINGTYPESPRODUCED
+Gebäude dieser Art, gebaut von Imperium %1%: %2%
+
+DESC_VAR_BUILDINGTYPESSCRAPPED
+Gebäude dieser Art, abgerissen von Imperium %1%: %2%
+
+DESC_VAR_SPECIESCOLONIESOWNED
+Planeten von Imperium %1% mit dieser Spezies: %2%
+
+DESC_VAR_SPECIESPLANETSBOMBED
+von Imperium %1% bombardierte Planeten mit dieser Spezies: %2%
+
+DESC_VAR_SPECIESPLANETSDEPOPED
+entvölkerte Planeten von Imperium %1% mit dieser Spezies: %2%
+
+DESC_VAR_SPECIESPLANETSINVADED
+von Imperium %1% überfallene Planeten mit dieser Spezies: %2%
+
+DESC_VAR_SPECIESSHIPSDESTROYED
+von Imperium %1% zerstörte Schiffe mit dieser Spezies: %2%
+
+DESC_VAR_SPECIESSHIPSLOST
+verlorene Schiffe von Imperium %1% mit dieser Spezies: %2%
+
+DESC_VAR_SPECIESSHIPSOWNED
+Schiffe von Imperium %1% mit dieser Spezies: %2%
+
+DESC_VAR_SPECIESSHIPSPRODUCED
+von Imperium %1% gebaute Schiffe mit dieser Spezies: %2%
+
+DESC_VAR_SPECIESSHIPSSCRAPPED
+von Imperium %1% verschrottete Schiffe mit dieser Spezies: %2%
+
+DESC_VAR_SHIPPARTSOWNED
+Schiffsteile dieser Art im Besitz von Imperium %1%: %2%
+
+DESC_VAR_TURNSSINCEPOLICYADOPTED
+Runden, seit Imperium %1% diese Richtlinie eingeführt hat: %2%
+
+DESC_VAR_CUMULATIVETURNSPOLICYADOPTED
+Runden, die Imperium %1% diese Richtlinie insgesamt hatte: %2%
+
+DESC_VAR_LATESTTURNPOLICYADOPTED
+letzte Runde, in der Imperium %1% diese Richtlinie hatte: %2%
+
+DESC_VAR_EMPIRESHIPSDESTROYED
+Schiffe von Imperium %2%, zerstört von Imperium %1%
+
+DESC_VAR_SHIPDESIGNSDESTROYED
+von Imperium %1% zerstörte Schiffe dieses Entwurfs: %2%
+
+DESC_VAR_SHIPDESIGNSLOST
+verlorene Schiffe von Imperium %1% dieses Entwurfs: %2%
+
+DESC_VAR_SHIPDESIGNSOWNED
+Schiffe von Imperium %1% dieses Entwurfs: %2%
+
+DESC_VAR_SHIPDESIGNSINPRODUCTION
+Schiffe dieses Entwurfs, die Imperium %1% gerade baut: %2%
+
+DESC_VAR_SHIPDESIGNSPRODUCED
+von Imperium %1% gebaute Schiffe dieses Entwurfs: %2%
+
+DESC_VAR_SHIPDESIGNSSCRAPPED
+von Imperium %1% verschrottete Schiffe dieses Entwurfs: %2%
+
+DESC_VAR_TURNSYSTEMEXPLORED
+Runde, in der Imperium %1% dieses System erkundet hat: %2%
+
+DESC_VAR_OUTPOSTSOWNED
+Anzahl der Außenposten von Imperium %1%
+
+DESC_VAR_GAMERULE
+Einstellung der Spielregel %1%
+
+DESC_VAR_PARTSINSHIPDESIGN
+Anzahl der Teile im Schiffsentwurf %1%
+
+DESC_VAR_PARTOFCLASSINSHIPDESIGN
+Anzahl der Teile der Klasse %2% im Schiffsentwurf %1%
+
+DESC_VAR_JUMPSBETWEEN
+Sprünge auf dem kürzesten Weg zwischen %1% und %2%
+
+DESC_VAR_JUMPSBETWEENBYEMPIRESUPPLYCONNECTIONS
+(nicht umgesetzt)
+
+DESC_VAR_SLOTSINHULL
+Anzahl der Steckplätze im Rumpf %1%
+
+DESC_VAR_SLOTSINSHIPDESIGN
+Anzahl der Steckplätze im Schiffsentwurf %1%
+
+DESC_VAR_SPECIALADDEDONTURN
+Runde, in der %1% diese Besonderheit erhalten hat: %2%
+
+DESC_VAR_TURNPOLICYADOPTED
+Runden, in denen Imperium %1% diese Richtlinie eingeführt hat: %2%
+
+DESC_VAR_NUMPOLICIESADOPTED
+Anzahl der eingeführten Richtlinien von Imperium %1%
+
+DESC_VAR_PLANETTYPEDIFFERENCE
+Abstand zwischen den Planetenarten %1% und %2%
+
+DESC_VAR_EMPIREOBJECTVISIBILITYTURN
+Runde, in der dies für Imperium %1% sichtbar war: %2%
+
+DESC_VAR_STATISTIC
+Statistik
+
+DESC_VAR_REDUCE_VECTOR
+Zusammenfassung einer Liste
+
+DESC_VAR_IF
+1, wenn es ein Objekt gibt, sonst 0:%2%
+
+DESC_VAR_COUNT
+Anzahl der Objekte%2%
+
+DESC_VAR_UNIQUE_COUNT
+Anzahl der verschiedenen Werte%1% der Objekte%2%
+
+DESC_VAR_HISTO_MAX
+Anzahl des häufigsten Werts%1% der Objekte%2%
+
+DESC_VAR_HISTO_MIN
+Anzahl des seltensten Werts%1% der Objekte%2%
+
+DESC_VAR_HISTO_SPREAD
+Abstand zwischen der Anzahl des häufigsten und des seltensten Werts%1% der Objekte%2%
+
+DESC_VAR_SUM
+Summe%1% der Objekte%2%
+
+DESC_VAR_MEAN
+Mittelwert%1% der Objekte%2%
+
+DESC_VAR_RMS
+quadratisches Mittel%1% der Objekte%2%
+
+DESC_VAR_MODE
+häufigster Wert%1% der Objekte%2%
+
+DESC_VAR_MAX
+Höchstwert%1% der Objekte%2%
+
+DESC_VAR_MIN
+Mindestwert%1% der Objekte%2%
+
+DESC_VAR_SPREAD
+Spannweite%1% der Objekte%2%
+
+DESC_VAR_STDEV
+Standardabweichung%1% der Objekte%2%
+
+DESC_VAR_PRODUCT
+Produkt%1% der Objekte%2%
+
+DESC_VALUE_REF_MULTIPART_VARIABLE0
+%1%
 
 # FOCS variable reference description text.
 # %1% reference type of the FOCS variable.
@@ -11997,7 +12625,25 @@ Fokus
 # %1% reference type of the FOCS variable.
 # %2% base property referenced by the FOCS variable.
 DESC_VALUE_REF_MULTIPART_VARIABLE1
-%1% %2%
+%2% (%1%)
+
+DESC_VALUE_REF_MULTIPART_VARIABLE2
+%3% (%1%, %2%)
+
+DESC_VALUE_REF_MULTIPART_VARIABLE3
+%4% (%1%, %2%, %3%)
+
+DESC_VALUE_REF_MULTIPART_VARIABLE4
+%5% (%1%, %2%, %3%, %4%)
+
+DESC_VALUE_REF_MULTIPART_VARIABLE5
+%6% (%1%, %2%, %3%, %4%, %5%)
+
+DESC_VALUE_REF_MULTIPART_VARIABLE6
+%7% (%1%, %2%, %3%, %4%, %5%, %6%)
+
+DESC_VALUE_REF_MULTIPART_VARIABLEMANY
+%7% (%1%, %2%, %3%, %4%, %5%, %6%) ...
 
 # FOCS variable reference description text.
 # %1% reference type of the FOCS variable.
@@ -12055,6 +12701,21 @@ DESC_ALL
 DESC_ALL_NOT
 ''' nicht im Universum'''
 
+DESC_NONE
+[[DESC_ALL_NOT]]
+
+DESC_NONE_NOT
+[[DESC_ALL]]
+
+DESC_NOOP
+''' (ohne Wirkung)'''
+
+DESC_EMPIRE_HAS_ADOPTED_POLICY
+''' das einem Imperium gehört, das diese Richtlinie eingeführt hat: %1%'''
+
+DESC_EMPIRE_HAS_ADOPTED_POLICY_NOT
+''' das einem Imperium gehört, das diese Richtlinie nicht eingeführt hat: %1%'''
+
 #DESC_NONE
 #[[DESC_ALL_NOT]]
 
@@ -12063,119 +12724,230 @@ DESC_ALL_NOT
 
 # %1% name of the empire this condition applies to.
 DESC_EMPIRE_AFFILIATION_SELF
-''' dass es zum %1% des Imperiums gehört'''
+''' das zu diesem Imperium gehört: %1%'''
 
 # %1% name of the empire this condition does not apply to.
 DESC_EMPIRE_AFFILIATION_SELF_NOT
-''' dass es nicht zum %1% des Imperiums gehört'''
+''' das nicht zu diesem Imperium gehört: %1%'''
+
+DESC_OWN_EMPIRE
+''' das zu deinem Imperium gehört'''
+
+DESC_OWN_EMPIRE_NOT
+''' das nicht zu deinem Imperium gehört'''
+
+DESC_NO_OBJECTS
+''' wenn es kein Objekt gibt,'''
+
+DESC_NEVER_BUILT
+Das kann nie gebaut werden
+
+NO_OFFENSE_TROOPS
+kein Angriff mit Truppen möglich
+
+CONDITION_ANY
+beliebig
 
 # %1% the affiliation the empire should have to the object.
 # %2% name of the empire this condition applies to.
 DESC_EMPIRE_AFFILIATION
-''' die zu einem %1% des Imperiums %2% gehören'''
+''' das einem Imperium gehört, das zu %2% so steht: %1%'''
 
 # %1% the affiliation the empire should not have to the object.
 # %2% name of the empire this condition does not apply to.
 DESC_EMPIRE_AFFILIATION_NOT
-''' die nicht zu einem %1% des Imperiums %2% gehören'''
+''' das keinem Imperium gehört, das zu %2% so steht: %1%'''
 
 DESC_EMPIRE_AFFILIATION_ANY
-''' die zu irgendeinem Imperium gehören'''
+''' das irgendeinem Imperium gehört'''
 
 DESC_EMPIRE_AFFILIATION_ANY_NOT
-''' die nicht zu einem Imperium gehören'''
+''' das keinem Imperium gehört'''
+
+DESC_SOURCE
+''' das die Quelle selbst ist'''
+
+DESC_SOURCE_NOT
+''' das nicht die Quelle selbst ist'''
+
+DESC_ROOT_CANDIDATE
+''' das der ursprüngliche Kandidat ist'''
+
+DESC_ROOT_CANDIDATE_NOT
+''' das nicht der ursprüngliche Kandidat ist'''
+
+DESC_TARGET
+''' das das Ziel ist'''
+
+DESC_TARGET_NOT
+''' das nicht das Ziel ist'''
 
 # %1% name of the species.
 DESC_HOMEWORLD
-''' der eine Heimatwelt der Spezies %1% ist'''
+''' das eine Heimatwelt dieser Spezies ist: %1%'''
 
 # %1% name of the species.
 DESC_HOMEWORLD_NOT
-''' der keine Heimatwelt der Spezies %1% ist'''
+''' das keine Heimatwelt dieser Spezies ist: %1%'''
 
 DESC_CAPITAL
-''' der die Hauptstadt eines Imperiums ist'''
+''' das die Hauptstadt eines Imperiums ist'''
 
 DESC_CAPITAL_NOT
-''' der nicht die Hauptstadt eines Imperiums ist'''
+''' das nicht die Hauptstadt eines Imperiums ist'''
 
 DESC_MONSTER
-das ein Weltraummonster ist
+''' das ein Weltraummonster ist'''
 
 DESC_MONSTER_NOT
-das kein Weltraummonster ist
+''' das kein Weltraummonster ist'''
 
 DESC_ARMED
-das ein bewaffnetes Schiff ist
+''' das ein bewaffnetes Schiff ist'''
 
 DESC_ARMED_NOT
-das kein bewaffnetes Schiff ist
+''' das kein bewaffnetes Schiff ist'''
 
 # %1% name of an object type.
 DESC_TYPE
-''' dass es ein %1% ist'''
+''' das ein %1% ist'''
 
 # %1% name of an object type.
 DESC_TYPE_NOT
-''' dass es kein %1% ist'''
+''' das kein %1% ist'''
 
 # %1% name of a building type.
 DESC_BUILDING
-''' was ein %1%sbau ist'''
+''' das dieses Gebäude ist: %1%'''
 
 # %1% name of a building type.
 DESC_BUILDING_NOT
-''' was kein %1%sbau ist'''
+''' das nicht dieses Gebäude ist: %1%'''
+
+DESC_FIELD
+''' das dieses Feld ist: %1%'''
+
+DESC_FIELD_NOT
+''' das nicht dieses Feld ist: %1%'''
 
 # %1% name of the special the object should have.
 DESC_SPECIAL
-''' mit der Besonderheit %1%'''
+''' das diese Besonderheit hat: %1%'''
 
 # %1% name of the special the object should not have.
 DESC_SPECIAL_NOT
-''' ohne die Besonderheit %1%'''
+''' das diese Besonderheit nicht hat: %1%'''
+
+DESC_SPECIAL_CAPACITY_RANGE
+''' das die Besonderheit %1% mit einer Kapazität zwischen %2% und %3% hat'''
+
+DESC_SPECIAL_CAPACITY_RANGE_NOT
+''' das die Besonderheit %1% nicht mit einer Kapazität zwischen %2% und %3% hat'''
+
+DESC_SPECIAL_TURN_RANGE
+''' das die Besonderheit %1% zwischen den Runden %2% und %3% erhalten hat'''
+
+DESC_SPECIAL_TURN_RANGE_NOT
+''' das die Besonderheit %1% nicht zwischen den Runden %2% und %3% erhalten hat'''
+
+DESC_CREATED_ON_TURN
+''' das zwischen den Runden %1% und %2% entstanden ist'''
+
+DESC_CREATED_ON_TURN_NOT
+''' das nicht zwischen den Runden %1% und %2% entstanden ist'''
 
 # %1% textual description of an object contained inside another object.
 DESC_CONTAINS
-''' dass es ein Objekt,%1%, enthält'''
+''' das ein Objekt enthält,%1%'''
 
 # %1% textual description of an object not contained inside another object.
 DESC_CONTAINS_NOT
-''' dass es kein Objekt,%1%, enthält'''
+''' das kein Objekt enthält,%1%'''
 
 # %1% planet type that should match the condition.
 DESC_PLANET_TYPE
-''' der ein %1% Planet ist'''
+''' das ein Planet dieser Art ist: %1%'''
 
 # %1% planet type that should not match the condition.
 DESC_PLANET_TYPE_NOT
-''' der kein %1% Planet ist'''
+''' das kein Planet dieser Art ist: %1%'''
 
 # %1% planet size that should match the condition.
 DESC_PLANET_SIZE
-''' der ein %1% Planet ist'''
+''' das ein Planet dieser Größe ist: %1%'''
 
 # %1% planet size that should not match the condition.
 DESC_PLANET_SIZE_NOT
-''' der kein %1% Planet ist'''
+''' das kein Planet dieser Größe ist: %1%'''
 
 # %1% textual description of the environments for the species.
 # %2% name of the species.
 DESC_PLANET_ENVIRONMENT
-''' der für die Spezies %2% die Eignung %1% hat'''
+''' dessen Umwelt für die Spezies %2% so ist: %1%'''
 
 # %1% textual description of the environments for the species.
 # %2% name of the species.
 DESC_PLANET_ENVIRONMENT_NOT
-''' der für die Spezies %2% nicht die Eignung %1% hat'''
+''' dessen Umwelt für die Spezies %2% nicht so ist: %1%'''
+
+DESC_PLANET_ENVIRONMENT_CUR_SPECIES
+auf dem Planeten
+
+DESC_SPECIES
+''' mit der Spezies %1%'''
+
+DESC_SPECIES_NOT
+''' ohne die Spezies %1%'''
+
+DESC_SPECIES_LIKES
+''' wenn die Spezies %1% das mag: %2%'''
+
+DESC_SPECIES_LIKES_NOT
+''' wenn die Spezies %1% das nicht mag: %2%'''
+
+DESC_SPECIES_DISLIKES
+''' wenn die Spezies %1% das ablehnt: %2%'''
+
+DESC_SPECIES_DISLIKES_NOT
+''' wenn die Spezies %1% das nicht ablehnt: %2%'''
+
+DESC_ENQUEUED
+''' wo bei Imperium %1% zwischen %2% und %3% Aufträge in der Bauliste stehen'''
+
+DESC_ENQUEUED_NOT
+''' wo bei Imperium %1% nicht zwischen %2% und %3% Aufträge in der Bauliste stehen'''
+
+DESC_ENQUEUED_BUILDING
+''' wo bei Imperium %1% zwischen %2% und %3% Gebäude dieser Art in der Bauliste stehen: %4%'''
+
+DESC_ENQUEUED_BUILDING_NOT
+''' wo bei Imperium %1% nicht zwischen %2% und %3% Gebäude dieser Art in der Bauliste stehen: %4%'''
+
+DESC_ENQUEUED_BUILDING_SUBTYPE
+''' wo bei Imperium %1% zwischen %2% und %3% Gebäude dieser Gruppe in der Bauliste stehen: %5%'''
+
+DESC_ENQUEUED_BUILDING_SUBTYPE_NOT
+''' wo bei Imperium %1% nicht zwischen %2% und %3% Gebäude dieser Gruppe in der Bauliste stehen: %5%'''
+
+DESC_ENQUEUED_DESIGN
+''' wo bei Imperium %1% zwischen %2% und %3% Schiffe dieses Entwurfs in der Bauliste stehen: %4%'''
+
+DESC_ENQUEUED_DESIGN_NOT
+''' wo bei Imperium %1% nicht zwischen %2% und %3% Schiffe dieses Entwurfs in der Bauliste stehen: %4%'''
+
+DESC_FOCUS_TYPE
+''' mit diesem Fokus: %1%'''
+
+DESC_FOCUS_TYPE_NOT
+''' ohne diesen Fokus: %1%'''
 
 # %1% textual description of the star type.
 DESC_STAR_TYPE
-''' der ein System mit %1% Stern ist'''
+''' das zu einem System mit diesem Stern gehört: %1%'''
 
 # %1% textual description of the star type.
 DESC_STAR_TYPE_NOT
-''' der kein System mit %1% Stern ist'''
+''' das nicht zu einem System mit diesem Stern gehört: %1%'''
 
 # %1% textual description of the hull.
 DESC_DESIGN_HAS_HULL
@@ -12189,13 +12961,31 @@ DESC_DESIGN_HAS_HULL_NOT
 # %2% textual description of the upper limit for the number of ship parts.
 # %3% textual description of the ship part.
 DESC_DESIGN_HAS_PART
-''' mit zwischen %1% und %2% des %3% Teils'''
+''' mit %1% bis %2% Schiffsteilen dieser Art: %3%'''
 
 # %1% textual description of the lower limit for the number of ship parts.
 # %2% textual description of the upper limit for the number of ship parts.
 # %3% textual description of the ship part.
 DESC_DESIGN_HAS_PART_NOT
-''' ohne zwischen %1% und %2% des %3% Teils'''
+''' nicht mit %1% bis %2% Schiffsteilen dieser Art: %3%'''
+
+DESC_DESIGN_HAS_PART_CLASS
+''' mit %1% bis %2% Schiffsteilen dieser Klasse: %3%'''
+
+DESC_DESIGN_HAS_PART_CLASS_NOT
+''' nicht mit %1% bis %2% Schiffsteilen dieser Klasse: %3%'''
+
+DESC_PREDEFINED_SHIP_DESIGN
+''' das nach diesem Entwurf gebaut ist: %1%'''
+
+DESC_PREDEFINED_SHIP_DESIGN_NOT
+''' das nicht nach diesem Entwurf gebaut ist: %1%'''
+
+DESC_NUMBERED_SHIP_DESIGN
+''' das nach diesem Entwurf gebaut ist: %1%'''
+
+DESC_NUMBERED_SHIP_DESIGN_NOT
+''' das nicht nach diesem Entwurf gebaut ist: %1%'''
 
 # %1% percentage of a successful chance.
 DESC_CHANCE_PERCENTAGE
@@ -12213,154 +13003,433 @@ DESC_CHANCE
 DESC_CHANCE_NOT
 ''' mit einer Wahrscheinlichkeit von 1 - %1%'''
 
+DESC_PRODUCED_BY_EMPIRE
+''' das dieses Imperium gebaut hat: %1%'''
+
+DESC_PRODUCED_BY_EMPIRE_NOT
+''' das dieses Imperium nicht gebaut hat: %1%'''
+
 # %1% name of the meter.
 # %2% textual description of the lower limit for the meter value.
 # %3% textual description of the upper limit for the meter value.
 DESC_METER_VALUE_CURRENT
-''' dass es eine %1% zwischen %2% und %3% hat'''
+''' mit diesem Wert zwischen %2% und %3%: %1%'''
 
 # %1% name of the meter.
 # %2% textual description of the lower limit for the meter value.
 # %3% textual description of the upper limit for the meter value.
 DESC_METER_VALUE_CURRENT_NOT
-''' dass es keine %1% zwischen %2% und %3% hat'''
+''' mit diesem Wert nicht zwischen %2% und %3%: %1%'''
+
+DESC_METER_VALUE_CURRENT_MIN
+''' mit diesem Wert von mindestens %2%: %1%'''
+
+DESC_METER_VALUE_CURRENT_MIN_NOT
+''' mit diesem Wert unter %2%: %1%'''
+
+DESC_METER_VALUE_CURRENT_MAX
+''' mit diesem Wert von höchstens %2%: %1%'''
+
+DESC_METER_VALUE_CURRENT_MAX_NOT
+''' mit diesem Wert über %2%: %1%'''
+
+DESC_SHIP_PART_METER_VALUE_CURRENT
+''' dessen Schiffsteil %2% diesen Wert zwischen %3% und %4% hat: %1%'''
+
+DESC_SHIP_PART_METER_VALUE_CURRENT_NOT
+''' dessen Schiffsteil %2% diesen Wert nicht zwischen %3% und %4% hat: %1%'''
+
+DESC_EMPIRE_METER_VALUE_CURRENT
+''' wenn Imperium %4% diesen Wert zwischen %2% und %3% hat: %1%'''
+
+DESC_EMPIRE_METER_VALUE_CURRENT_NOT
+''' wenn Imperium %4% diesen Wert nicht zwischen %2% und %3% hat: %1%'''
 
 # %1% type of stockpile resource.
 # %2% textual description of the lower limit for the stockpile value.
 # %3% textual description of the upper limit for the stockpile value.
 DESC_EMPIRE_STOCKPILE_VALUE
-''' die zu einem Imperium gehört, mit einem %1% Vorrat zwischen %2% und %3% '''
+''' das einem Imperium gehört, dessen Vorrat an %1% zwischen %2% und %3% liegt'''
 
 # %1% type of stockpile resource.
 # %2% textual description of the lower limit for the stockpile value.
 # %3% textual description of the upper limit for the stockpile value.
 DESC_EMPIRE_STOCKPILE_VALUE_NOT
-''' die nicht zu einem Imperium gehört, mit einem %1% Vorrat zwischen %2% und %3% '''
+''' das keinem Imperium gehört, dessen Vorrat an %1% zwischen %2% und %3% liegt'''
 
 # %1% textual description of the empire.
 DESC_VISIBLE_TO_EMPIRE
-''' die für das Imperium %1% zurzeit mindestens mit der Sichtbarkeit %2% zu sehen sind'''
+''' das für Imperium %1% zurzeit mindestens so gut sichtbar ist: %2%'''
 
 # %1% textual description of the empire.
 DESC_VISIBLE_TO_EMPIRE_NOT
-''' die für das Imperium %1% zurzeit nicht mindestens mit der Sichtbarkeit %2% zu sehen sind'''
+''' das für Imperium %1% zurzeit schlechter sichtbar ist als: %2%'''
+
+DESC_VISIBLE_TO_EMPIRE_SINCE_TURN
+''' das für Imperium %1% seit Runde %2% mindestens einmal so gut sichtbar war: %3%'''
+
+DESC_VISIBLE_TO_EMPIRE_SINCE_TURN_NOT
+''' das für Imperium %1% seit Runde %2% nie so gut sichtbar war: %3%'''
+
+DESC_ANY_EMPIRE
+irgendein Imperium
 
 # %1% distance in universe units.
 # %2% textual description of the target object.
 DESC_WITHIN_DISTANCE
-''' die innerhalb %1% eines beliebigen %2% Objekts sind'''
+''' das höchstens %1% von einem Objekt entfernt ist,%2%'''
 
 # %1% distance in universe units.
 # %2% textual description of the target object.
 DESC_WITHIN_DISTANCE_NOT
-''' die nicht innerhalb %1% eines beliebigen %2% Objekts sind'''
+''' das mehr als %1% von jedem Objekt entfernt ist,%2%'''
 
 # %1% number of starlane jumps.
 # %2% textual description of the target object.
 DESC_WITHIN_STARLANE_JUMPS
-''' die innerhalb von %1% Sternstraßensprünge Objekt %2% erreichen'''
+''' das höchstens %1% Sprünge auf Sternstraßen von einem Objekt entfernt ist,%2%'''
 
 # %1% number of starlane jumps.
 # %2% textual description of the target object.
 DESC_WITHIN_STARLANE_JUMPS_NOT
-''' die nicht innerhalb von %1% Sternstraßensprünge Objekt %2% erreichen'''
+''' das mehr als %1% Sprünge auf Sternstraßen von jedem Objekt entfernt ist,%2%'''
+
+DESC_HAS_STARLANE_TO
+''' das über eine Sternstraße mit dem Ort eines Objekts verbunden ist,%1%'''
+
+DESC_HAS_STARLANE_TO_NOT
+''' das über keine Sternstraße mit dem Ort eines Objekts verbunden ist,%1%'''
+
+DESC_STARLANE_TO_WOULD_CROSS_EXISTING_LANE
+''' bei dem eine neue Sternstraße eine vorhandene kreuzen würde, wenn sie zum Ort eines Objekts führt, %1%'''
+
+DESC_STARLANE_TO_WOULD_CROSS_EXISTING_LANE_NOT
+''' bei dem eine neue Sternstraße keine vorhandene kreuzen würde, wenn sie zum Ort eines Objekts führt, %1%'''
+
+DESC_STARLANE_TO_WOULD_BE_ANGULARLY_CLOSE
+''' bei dem eine neue Sternstraße an einem Ende in fast gleicher Richtung wie eine vorhandene verliefe (Skalarprodukt > %2%), wenn sie zu einem Objekt führt, %1%'''
+
+DESC_STARLANE_TO_WOULD_BE_ANGULARLY_CLOSE_NOT
+''' bei dem eine neue Sternstraße an keinem Ende in fast gleicher Richtung wie eine vorhandene verliefe (Skalarprodukt > %2%), wenn sie zu einem Objekt führt, %1%'''
+
+DESC_STARLANE_TO_WOULD_BE_CLOSE
+''' zu dem eine neue Sternstraße von einem Objekt, %1%, nah (Abstand < %2%) an einem Objekt vorbeiführen würde, %3%'''
+
+DESC_STARLANE_TO_WOULD_BE_CLOSE_NOT
+''' zu dem eine neue Sternstraße von einem Objekt, %1%, nicht nah (Abstand < %2%) an einem Objekt vorbeiführen würde, %3%'''
 
 # %1% textual description of the empire.
 DESC_EXPLORED_BY_EMPIRE
-''' erkundet durch das %1% Imperium'''
+''' das dieses Imperium erkundet hat: %1%'''
 
 # %1% textual description of the empire.
 DESC_EXPLORED_BY_EMPIRE_NOT
-''' nicht erkundet durch das %1% Imperium'''
+''' das dieses Imperium nicht erkundet hat: %1%'''
 
 DESC_STATIONARY
-''' welches stationär ist'''
+''' das sich nicht bewegt'''
 
 DESC_STATIONARY_NOT
-''' welches sich bewegt'''
+''' das sich bewegt'''
+
+DESC_AGGRESSIVE
+''' das aggressiv ist'''
+
+DESC_AGGRESSIVE_NOT
+''' das nicht aggressiv ist'''
+
+DESC_PASSIVE
+''' das passiv ist'''
+
+DESC_PASSIVE_NOT
+''' das nicht passiv ist'''
 
 DESC_CAN_COLONIZE
-''' eine Spezies, die Kolonisieren kann'''
+''' mit einer Spezies, die Planeten besiedeln kann'''
 
 DESC_CAN_COLONIZE_NOT
-''' ohne eine Spezies, die Kolonisieren kann'''
+''' ohne eine Spezies, die Planeten besiedeln kann'''
 
 DESC_CAN_PRODUCE_SHIPS
-''' von einer Spezies, die Schiffe produzieren kann'''
+''' mit einer Spezies, die Schiffe bauen kann'''
 
 DESC_CAN_PRODUCE_SHIPS_NOT
-''' ohne eine Spezies, die Schiffe produzieren kann'''
+''' ohne eine Spezies, die Schiffe bauen kann'''
+
+DESC_SUPPLY_CONNECTED_FLEET
+''' in einem System, in dem dieses Imperium Flotten versorgen kann: %1%'''
+
+DESC_SUPPLY_CONNECTED_FLEET_NOT
+''' nicht in einem System, in dem dieses Imperium Flotten versorgen kann: %1%'''
+
+DESC_SUPPLY_CONNECTED_RESOURCE
+''' das für Imperium %1% durch Versorgung mit einem Objekt verbunden ist,%2%'''
+
+DESC_SUPPLY_CONNECTED_RESOURCE_NOT
+''' das für Imperium %1% nicht durch Versorgung mit einem Objekt verbunden ist,%2%'''
+
+DESC_ORDERED_BOMBARDED
+''' das von einem Objekt bombardiert wird, %1%'''
+
+DESC_ORDERED_BOMBARDED_NOT
+''' das nicht von einem Objekt bombardiert wird, %1%'''
+
+DESC_ORDERED_ANNEXED
+''' das gerade angegliedert wird'''
+
+DESC_ORDERED_ANNEXED_NOT
+''' das nicht gerade angegliedert wird'''
+
+DESC_LOCATION
+''' das die Ortsbedingung erfüllt von: %1% %2%'''
+
+DESC_LOCATION_NOT
+''' das die Ortsbedingung nicht erfüllt von: %1% %2%'''
+
+DESC_COMBAT_TARGET
+''' das die Bedingung für Kampfziele erfüllt von: %1% %2%'''
+
+DESC_COMBAT_TARGET_NOT
+''' das die Bedingung für Kampfziele nicht erfüllt von: %1% %2%'''
+
+DESC_AND_BEFORE_OPERANDS
+''' ['''
 
 DESC_AND_BETWEEN_OPERANDS
 ''' und'''
 
+DESC_AND_AFTER_OPERANDS
+''' ]'''
+
+DESC_AND_BEFORE_SINGLE_OPERAND
+''''''
+
+DESC_AND_AFTER_SINGLE_OPERAND
+''''''
+
+DESC_NOT_AND_BEFORE_OPERANDS
+[[DESC_NOT_OR_BEFORE_OPERANDS]]
+
+DESC_NOT_AND_BETWEEN_OPERANDS
+[[DESC_NOT_OR_BETWEEN_OPERANDS]]
+
+DESC_NOT_AND_AFTER_OPERANDS
+[[DESC_NOT_OR_AFTER_OPERANDS]]
+
+DESC_NOT_AND_BEFORE_SINGLE_OPERAND
+[[DESC_OR_BEFORE_SINGLE_OPERAND]]
+
+DESC_NOT_AND_AFTER_SINGLE_OPERAND
+[[DESC_OR_AFTER_SINGLE_OPERAND]]
+
+DESC_OR_BEFORE_OPERANDS
+''' (entweder'''
+
 DESC_OR_BETWEEN_OPERANDS
 ''' oder'''
+
+DESC_OR_AFTER_OPERANDS
+''' )'''
+
+DESC_OR_BEFORE_SINGLE_OPERAND
+''''''
+
+DESC_OR_AFTER_SINGLE_OPERAND
+''''''
+
+DESC_NOT_OR_BEFORE_OPERANDS
+[[DESC_AND_BEFORE_OPERANDS]]
+
+DESC_NOT_OR_BETWEEN_OPERANDS
+[[DESC_AND_BETWEEN_OPERANDS]]
+
+DESC_NOT_OR_AFTER_OPERANDS
+[[DESC_AND_AFTER_OPERANDS]]
+
+DESC_NOT_OR_BEFORE_SINGLE_OPERAND
+[[DESC_AND_BEFORE_SINGLE_OPERAND]]
+
+DESC_NOT_OR_AFTER_SINGLE_OPERAND
+[[DESC_AND_AFTER_SINGLE_OPERAND]]
+
+DESC_ORDERED_ALTERNATIVES_BEFORE_OPERANDS
+''' das die erste zutreffende Bedingung erfüllt {'''
+
+DESC_ORDERED_ALTERNATIVES_BETWEEN_OPERANDS
+, sonst
+
+DESC_ORDERED_ALTERNATIVES_AFTER_OPERANDS
+''' }'''
+
+DESC_ORDERED_ALTERNATIVES_BEFORE_SINGLE_OPERAND
+''' {'''
+
+DESC_ORDERED_ALTERNATIVES_AFTER_SINGLE_OPERAND
+''' (nur wenn sie nicht auf alles zutrifft)}'''
+
+DESC_NOT_ORDERED_ALTERNATIVES_BEFORE_OPERANDS
+''' das die erste zutreffende Bedingung nicht erfüllt: {'''
+
+DESC_NOT_ORDERED_ALTERNATIVES_BETWEEN_OPERANDS
+, sonst
+
+DESC_NOT_ORDERED_ALTERNATIVES_AFTER_OPERANDS
+''' }'''
+
+DESC_NOT_ORDERED_ALTERNATIVES_BEFORE_SINGLE_OPERAND
+''' {'''
+
+DESC_NOT_ORDERED_ALTERNATIVES_AFTER_SINGLE_OPERAND
+''' (nur wenn sie nicht auf alles zutrifft)}'''
 
 # %1% textual description of the lower turn limit.
 # %2% textual description of the upper turn limit.
 DESC_TURN
-''' wenn die aktuelle Runde zwischen %1% und %2% ist'''
+''' in den Runden %1% bis %2%'''
 
 # %1% textual description of the lower turn limit.
 # %2% textual description of the upper turn limit.
 DESC_TURN_NOT
-''' wenn die aktuelle Runde nicht zwischen %1% und %2% ist'''
+''' außer in den Runden %1% bis %2%'''
+
+DESC_TURN_MIN_ONLY
+''' ab Runde %1%'''
+
+DESC_TURN_MIN_ONLY_NOT
+''' vor Runde %1%'''
+
+DESC_TURN_MAX_ONLY
+''' bis Runde %1%'''
+
+DESC_TURN_MAX_ONLY_NOT
+''' nach Runde %1%'''
+
+DESC_TURN_ANY
+''' in jeder Runde'''
+
+DESC_TURN_ANY_NOT
+''' in keiner Runde'''
 
 # %1% FIXME
 # %2% FIXME
 DESC_NUMBER_OF
-''' das eins von %1% zufällig ausgewählten Objekten ist%2%'''
+''' das eines von %1% zufällig ausgewählten Objekten ist,%2%'''
 
 # %1% FIXME
 # %2% FIXME
 DESC_NUMBER_OF_NOT
-''' keines der %1% zufällig ausgewählten Objekte ist%2%'''
+''' das keines von %1% zufällig ausgewählten Objekten ist,%2%'''
+
+DESC_MAX_NUMBER_OF
+''' das eines von %1% Objekten mit dem höchsten Wert ist:%2% und%3%'''
+
+DESC_MAX_NUMBER_OF_NOT
+''' das keines von %1% Objekten mit dem höchsten Wert ist:%2% und%3%'''
+
+DESC_MIN_NUMBER_OF
+''' das eines von %1% Objekten mit dem niedrigsten Wert ist:%2% und%3%'''
+
+DESC_MIN_NUMBER_OF_NOT
+''' das keines von %1% Objekten mit dem niedrigsten Wert ist:%2% und%3%'''
+
+DESC_MODE_NUMBER_OF
+''' das eines von %1% Objekten mit dem häufigsten Wert ist:%2% und%3%'''
+
+DESC_MODE_NUMBER_OF_NOT
+''' das keines von %1% Objekten mit dem häufigsten Wert ist:%2% und%3%'''
+
+DESC_UNIQUE_OF
+''' das eines von %1% Objekten mit verschiedenen Werten ist:%2% und%3%'''
+
+DESC_UNIQUE_OF_NOT
+''' das keines von %1% Objekten mit verschiedenen Werten ist:%2% und%3%'''
+
+DESC_VALUE_TEST
+''' wenn %1%'''
+
+DESC_VALUE_TEST_NOT
+''' außer wenn %1%'''
 
 # %1% FIXME
 DESC_CONTAINED_BY
-''' Teil eines Objekts %1% ist'''
+''' das in einem Objekt enthalten ist,%1%'''
 
 # %1% FIXME
 DESC_CONTAINED_BY_NOT
-''' nicht Teil eines Objekts %1% ist'''
+''' das nicht in einem Objekt enthalten ist,%1%'''
+
+DESC_IN_SYSTEM
+''' das im System mit der ID %1% ist'''
+
+DESC_IN_SYSTEM_NOT
+''' das nicht im System mit der ID %1% ist'''
+
+DESC_IN_SYSTEM_SIMPLE
+''' das in einem System ist'''
+
+DESC_IN_SYSTEM_SIMPLE_NOT
+''' das nicht in einem System ist'''
+
+DESC_ON_PLANET
+''' das auf dem Planeten mit der ID %1% ist'''
+
+DESC_ON_PLANET_NOT
+''' das nicht auf dem Planeten mit der ID %1% ist'''
+
+DESC_ON_PLANET_SIMPLE
+''' das auf einem Planeten ist'''
+
+DESC_ON_PLANET_SIMPLE_NOT
+''' das nicht auf einem Planeten ist'''
+
+DESC_OBJECT_ID
+''' das das Objekt mit der ID %1% ist'''
+
+DESC_OBJECT_ID_NOT
+''' das nicht das Objekt mit der ID %1% ist'''
 
 # %1% FIXME
 DESC_OWNER_HAS_TECH
-''' die zu einem Imperium gehören, dass die Technologie %1% besitzt'''
+''' das einem Imperium gehört, das diese Technologie hat: %1%'''
 
 # %1% FIXME
 DESC_OWNER_HAS_TECH_NOT
-''' die zu einem Imperium gehören, dass nicht die Technologie %1% besitzt'''
+''' das einem Imperium gehört, das diese Technologie nicht hat: %1%'''
 
 DESC_OWNER_HAS_BUILDING_TYPE
-''' Gebäude ist freigegeben für das Imperium'''
+''' Gebäude ist für das Imperium freigeschaltet'''
 
 DESC_OWNER_HAS_BUILDING_TYPE_NOT
-''' Gebäude ist nicht freigegeben für das Imperium'''
+''' Gebäude ist für das Imperium nicht freigeschaltet'''
 
 DESC_OWNER_HAS_SHIP_DESIGN
-''' Schiffsentwurf ist freigegeben für das Imperium'''
+''' Schiffsentwurf ist für das Imperium freigeschaltet'''
 
 DESC_OWNER_HAS_SHIP_DESIGN_NOT
-''' Schiffsentwurf ist nicht freigegeben für das Imperium'''
+''' Schiffsentwurf ist für das Imperium nicht freigeschaltet'''
+
+DESC_OWNER_HAS_SHIP_PART
+''' Schiffsteil ist für das Imperium freigeschaltet'''
+
+DESC_OWNER_HAS_SHIP_PART_NOT
+''' Schiffsteil ist für das Imperium nicht freigeschaltet'''
 
 # %1% FIXME
 # %2% FIXME
 # %3% FIXME
 DESC_NUMBER
-''' wenn es zwischen %1% und %2% Objekte%3%'''
+''' wenn es zwischen %1% und %2% Objekte gibt,%3%'''
 
 DESC_NUMBER_NOT
-''' wenn es nicht zwischen %1% und %2% Objekte%3%'''
+''' wenn es nicht zwischen %1% und %2% Objekte gibt,%3%'''
 
 # %1% an object tag string.
 DESC_HAS_TAG
-''' das ist %1%'''
+''' das dieses Merkmal hat: %1%'''
 
 # %1% an object tag string.
 DESC_HAS_TAG_NOT
-''' das ist nicht %1%'''
+''' das dieses Merkmal nicht hat: %1%'''
 
 PLC_NO_GROWTH
 Kein Wachstum

@@ -11097,7 +11097,7 @@ INTERSPECIES_ACADEMY_LABEL
 Académie InterDesign d'Espèce
 
 CONDITION_INTERSPECIES_ACADEMY_SPECIES_ALREADY_EXISTS
-Des académies pour l'espèce de cette planète existent déjà dans l'empire
+''' étant une académie en construction ailleurs pour l'espèce de cette planète'''
 
 EFFECT_INTERSPECIES_ACADEMY
 Effet additionnel pour l'espèce %species% sur la planète %planet% rejoignant l'Académie InterDesign. Chaque académie de design ajoute 0.05 à %rawtext%.
@@ -14054,6 +14054,9 @@ type de la planète
 DESC_VAR_ORIGINALTYPE
 type d'origine de la planète
 
+DESC_VAR_NEXTBESTPLANETTYPE
+meilleur type de planète pour l'espèce de la planète
+
 DESC_VAR_NEXTBETTERPLANETTYPE
 meilleur type de planète suivant pour l'espèce
 
@@ -14204,6 +14207,9 @@ capacité recherche
 DESC_VAR_OWNER
 propriétaire
 
+DESC_VAR_ID
+ID
+
 #DESC_VAR_ID
 #ID
 
@@ -14324,11 +14330,128 @@ dern. invasion par empire
 DESC_VAR_LASTCOLONIZEDBYEMPIRE
 dern. colonisation par empire
 
+DESC_VAR_NUMPARTCLASSESINSHIPDESIGN
+nombre de classes de modules dans le modèle d'id %1%
+
+DESC_VAR_TURNTECHRESEARCHED
+tour où l'empire %1% a découvert cette technologie : %2%
+
+DESC_VAR_BUILDINGTYPESOWNED
+structures de ce type de l'empire %1% : %2%
+
+DESC_VAR_BUILDINGTYPESPRODUCED
+structures de ce type construites par l'empire %1% : %2%
+
+DESC_VAR_BUILDINGTYPESSCRAPPED
+structures de ce type démantelées par l'empire %1% : %2%
+
+DESC_VAR_SPECIESCOLONIESOWNED
+planètes de l'empire %1% avec cette espèce : %2%
+
+DESC_VAR_SPECIESPLANETSBOMBED
+planètes de cette espèce bombardées par l'empire %1% : %2%
+
+DESC_VAR_SPECIESPLANETSDEPOPED
+planètes de l'empire %1% dépeuplées de cette espèce : %2%
+
+DESC_VAR_SPECIESPLANETSINVADED
+planètes de cette espèce envahies par l'empire %1% : %2%
+
+DESC_VAR_SPECIESSHIPSDESTROYED
+vaisseaux de cette espèce détruits par l'empire %1% : %2%
+
+DESC_VAR_SPECIESSHIPSLOST
+vaisseaux de cette espèce perdus par l'empire %1% : %2%
+
+DESC_VAR_SPECIESSHIPSOWNED
+vaisseaux de cette espèce de l'empire %1% : %2%
+
+DESC_VAR_SPECIESSHIPSPRODUCED
+vaisseaux de cette espèce construits par l'empire %1% : %2%
+
+DESC_VAR_SPECIESSHIPSSCRAPPED
+vaisseaux de cette espèce démantelés par l'empire %1% : %2%
+
+DESC_VAR_SHIPPARTSOWNED
+modules de ce type de l'empire %1% : %2%
+
+DESC_VAR_TURNSSINCEPOLICYADOPTED
+tours depuis que l'empire %1% a adopté cette politique : %2%
+
+DESC_VAR_CUMULATIVETURNSPOLICYADOPTED
+nombre total de tours où l'empire %1% a eu cette politique : %2%
+
+DESC_VAR_LATESTTURNPOLICYADOPTED
+dernier tour où l'empire %1% a eu cette politique : %2%
+
+DESC_VAR_EMPIRESHIPSDESTROYED
+vaisseaux de l'empire %2% détruits par l'empire %1%
+
+DESC_VAR_SHIPDESIGNSDESTROYED
+vaisseaux de ce modèle détruits par l'empire %1% : %2%
+
+DESC_VAR_SHIPDESIGNSLOST
+vaisseaux de ce modèle perdus par l'empire %1% : %2%
+
+DESC_VAR_SHIPDESIGNSOWNED
+vaisseaux de ce modèle de l'empire %1% : %2%
+
+DESC_VAR_SHIPDESIGNSINPRODUCTION
+vaisseaux de ce modèle en construction par l'empire %1% : %2%
+
+DESC_VAR_SHIPDESIGNSPRODUCED
+vaisseaux de ce modèle construits par l'empire %1% : %2%
+
+DESC_VAR_SHIPDESIGNSSCRAPPED
+vaisseaux de ce modèle démantelés par l'empire %1% : %2%
+
+DESC_VAR_TURNSYSTEMEXPLORED
+tour où l'empire %1% a exploré ce système : %2%
+
+DESC_VAR_OUTPOSTSOWNED
+nombre d'avant-postes de l'empire %1%
+
+DESC_VAR_GAMERULE
+valeur de la règle du jeu %1%
+
+DESC_VAR_PARTSINSHIPDESIGN
+nombre de modules dans le modèle %1%
+
+DESC_VAR_PARTOFCLASSINSHIPDESIGN
+nombre de modules de classe %2% dans le modèle %1%
+
 DESC_VAR_JUMPSBETWEEN
 voies spatiales entre systèmes contenant objets avec ids %1% et %2%
 
+DESC_VAR_JUMPSBETWEENBYEMPIRESUPPLYCONNECTIONS
+(non implémenté)
+
+DESC_VAR_SLOTSINHULL
+nombre d'emplacements dans la coque %1%
+
+DESC_VAR_SLOTSINSHIPDESIGN
+nombre d'emplacements dans le modèle %1%
+
+DESC_VAR_SPECIALADDEDONTURN
+tour où %1% a reçu cette particularité : %2%
+
+DESC_VAR_TURNPOLICYADOPTED
+tours où l'empire %1% a adopté cette politique : %2%
+
+DESC_VAR_NUMPOLICIESADOPTED
+nombre de politiques adoptées par l'empire %1%
+
+DESC_VAR_PLANETTYPEDIFFERENCE
+distance entre les types de planète %1% et %2%
+
+DESC_VAR_EMPIREOBJECTVISIBILITYTURN
+tour où l'empire %1% a pu voir ceci : %2%
+
 DESC_VAR_STATISTIC
 Statistique
+
+DESC_VAR_REDUCE_VECTOR
+résumé d'une liste
 
 DESC_VAR_IF
 0, ou 1 s'il existe tout objet%2%
@@ -14375,6 +14498,9 @@ l'écart-type de%1% des objets%2%
 DESC_VAR_PRODUCT
 le produit de%1% des objets%2%
 
+DESC_VALUE_REF_MULTIPART_VARIABLE0
+%1%
+
 # FOCS variable reference description text.
 # %1% reference type of the FOCS variable.
 #DESC_VALUE_REF_MULTIPART_VARIABLE0
@@ -14384,14 +14510,14 @@ le produit de%1% des objets%2%
 # %1% reference type of the FOCS variable.
 # %2% base property referenced by the FOCS variable.
 DESC_VALUE_REF_MULTIPART_VARIABLE1
-%1% %2%
+%2% (%1%)
 
 # FOCS variable reference description text.
 # %1% reference type of the FOCS variable.
 # %2% base property referenced by the FOCS variable.
 # %3% first dependent property referenced by the FOCS variable.
 DESC_VALUE_REF_MULTIPART_VARIABLE2
-%1% %2% %3%
+%3% (%1%, %2%)
 
 # FOCS variable reference description text.
 # %1% reference type of the FOCS variable.
@@ -14399,7 +14525,7 @@ DESC_VALUE_REF_MULTIPART_VARIABLE2
 # %3% first dependent property referenced by the FOCS variable.
 # %4% second dependent property referenced by the FOCS variable.
 DESC_VALUE_REF_MULTIPART_VARIABLE3
-%1% %2% %3% %4%
+%4% (%1%, %2%, %3%)
 
 # FOCS variable reference description text.
 # %1% reference type of the FOCS variable.
@@ -14408,7 +14534,7 @@ DESC_VALUE_REF_MULTIPART_VARIABLE3
 # %4% second dependent property referenced by the FOCS variable.
 # %5% third dependent property referenced by the FOCS variable.
 DESC_VALUE_REF_MULTIPART_VARIABLE4
-%1% %2% %3% %4% %5%
+%5% (%1%, %2%, %3%, %4%)
 
 # FOCS variable reference description text.
 # %1% reference type of the FOCS variable.
@@ -14418,7 +14544,7 @@ DESC_VALUE_REF_MULTIPART_VARIABLE4
 # %5% third dependent property referenced by the FOCS variable.
 # %6% fourth dependent property referenced by the FOCS variable.
 DESC_VALUE_REF_MULTIPART_VARIABLE5
-%1% %2% %3% %4% %5% %6%
+%6% (%1%, %2%, %3%, %4%, %5%)
 
 # FOCS variable reference description text.
 # %1% reference type of the FOCS variable.
@@ -14429,7 +14555,7 @@ DESC_VALUE_REF_MULTIPART_VARIABLE5
 # %6% fourth dependent property referenced by the FOCS variable.
 # %7% fifth dependent property referenced by the FOCS variable.
 DESC_VALUE_REF_MULTIPART_VARIABLE6
-%1% %2% %3% %4% %5% %6% %7%
+%7% (%1%, %2%, %3%, %4%, %5%, %6%)
 
 # FOCS variable reference description text.
 # %1% reference type of the FOCS variable.
@@ -14440,7 +14566,7 @@ DESC_VALUE_REF_MULTIPART_VARIABLE6
 # %6% fourth dependent property referenced by the FOCS variable.
 # %7% fifth dependent property referenced by the FOCS variable.
 DESC_VALUE_REF_MULTIPART_VARIABLEMANY
-%1% %2% %3% %4% %5% %6% %7% ...
+%7% (%1%, %2%, %3%, %4%, %5%, %6%) ...
 
 
 ##
@@ -14475,6 +14601,21 @@ DESC_EMPIRE_AFFILIATION_SELF
 # %1% name of the empire this condition does not apply to.
 DESC_EMPIRE_AFFILIATION_SELF_NOT
 ''' n'appartenant pas à l'empire %1%'''
+
+DESC_OWN_EMPIRE
+''' appartenant à votre empire'''
+
+DESC_OWN_EMPIRE_NOT
+''' n'appartenant pas à votre empire'''
+
+DESC_NO_OBJECTS
+''' s'il n'existe aucun objet'''
+
+DESC_NEVER_BUILT
+Ceci ne peut jamais être construit
+
+NO_OFFENSE_TROOPS
+une espèce incapable d'attaquer avec des troupes
 
 # %1% the affiliation the empire should have to the object.
 # %2% name of the empire this condition applies to.
@@ -14694,6 +14835,12 @@ DESC_ENQUEUED_BUILDING
 # %4% textual description fo the buildings enqueued.
 DESC_ENQUEUED_BUILDING_NOT
 ''' lieu où l'empire %1% n'a pas entre %2% et %3% structures %4% dans la file d'attente de production'''
+
+DESC_ENQUEUED_BUILDING_SUBTYPE
+''' où l'empire %1% a entre %2% et %3% structures de ce groupe dans la file de production : %5%'''
+
+DESC_ENQUEUED_BUILDING_SUBTYPE_NOT
+''' où l'empire %1% n'a pas entre %2% et %3% structures de ce groupe dans la file de production : %5%'''
 
 # %1% name of the empire that enqueued ships.
 # %2% textual description of the lower limit for the number of enqueued ships.

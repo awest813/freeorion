@@ -11097,7 +11097,7 @@ INTERSPECIES_ACADEMY_LABEL
 Академия ИнтерПроект
 
 CONDITION_INTERSPECIES_ACADEMY_SPECIES_ALREADY_EXISTS
-Академии вида, живущего на этой планете, уже есть в империи
+''' это — академия, которую строят в другом месте для вида этой планеты'''
 
 EFFECT_INTERSPECIES_ACADEMY
 Дополнительный эффект от присоединения %species% на %planet% к академии ИнтерПроект. Каждая академия добавляет 0,05 к %rawtext%.
@@ -14052,6 +14052,9 @@ DESC_VAR_PLANETTYPE
 DESC_VAR_ORIGINALTYPE
 ориг. тип планеты
 
+DESC_VAR_NEXTBESTPLANETTYPE
+лучший тип планеты для её вида
+
 DESC_VAR_NEXTBETTERPLANETTYPE
 следующий лучший тип планеты для её вида
 
@@ -14322,11 +14325,128 @@ DESC_VAR_LASTINVADEDBYEMPIRE
 DESC_VAR_LASTCOLONIZEDBYEMPIRE
 последняя колонизация империи
 
+DESC_VAR_NUMPARTCLASSESINSHIPDESIGN
+число классов модулей в проекте с id %1%
+
+DESC_VAR_TURNTECHRESEARCHED
+ход, когда империя %1% изучила технологию: %2%
+
+DESC_VAR_BUILDINGTYPESOWNED
+число таких строений у империи %1%: %2%
+
+DESC_VAR_BUILDINGTYPESPRODUCED
+число таких строений, построенных империей %1%: %2%
+
+DESC_VAR_BUILDINGTYPESSCRAPPED
+число таких строений, снесённых империей %1%: %2%
+
+DESC_VAR_SPECIESCOLONIESOWNED
+число планет империи %1% с этим видом: %2%
+
+DESC_VAR_SPECIESPLANETSBOMBED
+число планет этого вида, которые бомбила империя %1%: %2%
+
+DESC_VAR_SPECIESPLANETSDEPOPED
+число планет империи %1%, где вымер этот вид: %2%
+
+DESC_VAR_SPECIESPLANETSINVADED
+число планет этого вида, захваченных империей %1%: %2%
+
+DESC_VAR_SPECIESSHIPSDESTROYED
+число кораблей этого вида, уничтоженных империей %1%: %2%
+
+DESC_VAR_SPECIESSHIPSLOST
+число кораблей этого вида, потерянных империей %1%: %2%
+
+DESC_VAR_SPECIESSHIPSOWNED
+число кораблей этого вида у империи %1%: %2%
+
+DESC_VAR_SPECIESSHIPSPRODUCED
+число кораблей этого вида, построенных империей %1%: %2%
+
+DESC_VAR_SPECIESSHIPSSCRAPPED
+число кораблей этого вида, разобранных империей %1%: %2%
+
+DESC_VAR_SHIPPARTSOWNED
+число таких модулей у империи %1%: %2%
+
+DESC_VAR_TURNSSINCEPOLICYADOPTED
+число ходов с принятия империей %1% политики: %2%
+
+DESC_VAR_CUMULATIVETURNSPOLICYADOPTED
+общее число ходов, когда у империи %1% действовала политика: %2%
+
+DESC_VAR_LATESTTURNPOLICYADOPTED
+последний ход, когда у империи %1% действовала политика: %2%
+
+DESC_VAR_EMPIRESHIPSDESTROYED
+число кораблей империи %2%, уничтоженных империей %1%
+
+DESC_VAR_SHIPDESIGNSDESTROYED
+число кораблей этого проекта, уничтоженных империей %1%: %2%
+
+DESC_VAR_SHIPDESIGNSLOST
+число кораблей этого проекта, потерянных империей %1%: %2%
+
+DESC_VAR_SHIPDESIGNSOWNED
+число кораблей этого проекта у империи %1%: %2%
+
+DESC_VAR_SHIPDESIGNSINPRODUCTION
+число кораблей этого проекта, которые строит империя %1%: %2%
+
+DESC_VAR_SHIPDESIGNSPRODUCED
+число кораблей этого проекта, построенных империей %1%: %2%
+
+DESC_VAR_SHIPDESIGNSSCRAPPED
+число кораблей этого проекта, разобранных империей %1%: %2%
+
+DESC_VAR_TURNSYSTEMEXPLORED
+ход, когда империя %1% исследовала систему: %2%
+
+DESC_VAR_OUTPOSTSOWNED
+число аванпостов империи %1%
+
+DESC_VAR_GAMERULE
+значение правила игры %1%
+
+DESC_VAR_PARTSINSHIPDESIGN
+число модулей в проекте корабля %1%
+
+DESC_VAR_PARTOFCLASSINSHIPDESIGN
+число модулей класса %2% в проекте корабля %1%
+
 DESC_VAR_JUMPSBETWEEN
 звёздные прыжки между системами, содержащими объекты № %1% и %2%
 
+DESC_VAR_JUMPSBETWEENBYEMPIRESUPPLYCONNECTIONS
+(не реализовано)
+
+DESC_VAR_SLOTSINHULL
+число слотов в корпусе %1%
+
+DESC_VAR_SLOTSINSHIPDESIGN
+число слотов в проекте корабля %1%
+
+DESC_VAR_SPECIALADDEDONTURN
+ход, когда %1% получает особенность: %2%
+
+DESC_VAR_TURNPOLICYADOPTED
+ходы, когда империя %1% приняла политику: %2%
+
+DESC_VAR_NUMPOLICIESADOPTED
+число политик, принятых империей %1%
+
+DESC_VAR_PLANETTYPEDIFFERENCE
+расстояние между типами планет %1% и %2%
+
+DESC_VAR_EMPIREOBJECTVISIBILITYTURN
+ход, когда империя %1% видела объект: %2%
+
 DESC_VAR_STATISTIC
 Статистика
+
+DESC_VAR_REDUCE_VECTOR
+сводка по списку
 
 DESC_VAR_IF
 0, или 1 если есть объект%2%
@@ -14382,14 +14502,14 @@ DESC_VALUE_REF_MULTIPART_VARIABLE0
 # %1% reference type of the FOCS variable.
 # %2% base property referenced by the FOCS variable.
 DESC_VALUE_REF_MULTIPART_VARIABLE1
-%1% %2%
+%2% (%1%)
 
 # FOCS variable reference description text.
 # %1% reference type of the FOCS variable.
 # %2% base property referenced by the FOCS variable.
 # %3% first dependent property referenced by the FOCS variable.
 DESC_VALUE_REF_MULTIPART_VARIABLE2
-%1% %2% %3%
+%3% (%1%, %2%)
 
 # FOCS variable reference description text.
 # %1% reference type of the FOCS variable.
@@ -14397,7 +14517,7 @@ DESC_VALUE_REF_MULTIPART_VARIABLE2
 # %3% first dependent property referenced by the FOCS variable.
 # %4% second dependent property referenced by the FOCS variable.
 DESC_VALUE_REF_MULTIPART_VARIABLE3
-%1% %2% %3% %4%
+%4% (%1%, %2%, %3%)
 
 # FOCS variable reference description text.
 # %1% reference type of the FOCS variable.
@@ -14406,7 +14526,7 @@ DESC_VALUE_REF_MULTIPART_VARIABLE3
 # %4% second dependent property referenced by the FOCS variable.
 # %5% third dependent property referenced by the FOCS variable.
 DESC_VALUE_REF_MULTIPART_VARIABLE4
-%1% %2% %3% %4% %5%
+%5% (%1%, %2%, %3%, %4%)
 
 # FOCS variable reference description text.
 # %1% reference type of the FOCS variable.
@@ -14416,7 +14536,7 @@ DESC_VALUE_REF_MULTIPART_VARIABLE4
 # %5% third dependent property referenced by the FOCS variable.
 # %6% fourth dependent property referenced by the FOCS variable.
 DESC_VALUE_REF_MULTIPART_VARIABLE5
-%1% %2% %3% %4% %5% %6%
+%6% (%1%, %2%, %3%, %4%, %5%)
 
 # FOCS variable reference description text.
 # %1% reference type of the FOCS variable.
@@ -14427,7 +14547,7 @@ DESC_VALUE_REF_MULTIPART_VARIABLE5
 # %6% fourth dependent property referenced by the FOCS variable.
 # %7% fifth dependent property referenced by the FOCS variable.
 DESC_VALUE_REF_MULTIPART_VARIABLE6
-%1% %2% %3% %4% %5% %6% %7%
+%7% (%1%, %2%, %3%, %4%, %5%, %6%)
 
 # FOCS variable reference description text.
 # %1% reference type of the FOCS variable.
@@ -14438,7 +14558,7 @@ DESC_VALUE_REF_MULTIPART_VARIABLE6
 # %6% fourth dependent property referenced by the FOCS variable.
 # %7% fifth dependent property referenced by the FOCS variable.
 DESC_VALUE_REF_MULTIPART_VARIABLEMANY
-%1% %2% %3% %4% %5% %6% %7% ...
+%7% (%1%, %2%, %3%, %4%, %5%, %6%) ...
 
 
 ##
@@ -14473,6 +14593,21 @@ DESC_EMPIRE_AFFILIATION_SELF
 # %1% name of the empire this condition does not apply to.
 DESC_EMPIRE_AFFILIATION_SELF_NOT
 ''' не принадлежащий империи %1%'''
+
+DESC_OWN_EMPIRE
+''' принадлежит вашей империи'''
+
+DESC_OWN_EMPIRE_NOT
+''' не принадлежит вашей империи'''
+
+DESC_NO_OBJECTS
+''' если нет объектов:'''
+
+DESC_NEVER_BUILT
+Это нельзя построить
+
+NO_OFFENSE_TROOPS
+вид, неспособный к десанту
 
 # %1% the affiliation the empire should have to the object.
 # %2% name of the empire this condition applies to.
@@ -14692,6 +14827,12 @@ DESC_ENQUEUED_BUILDING
 # %4% textual description fo the buildings enqueued.
 DESC_ENQUEUED_BUILDING_NOT
 ''' где у империи %1% нет от %2% до %3% строений %4% в производственной очереди'''
+
+DESC_ENQUEUED_BUILDING_SUBTYPE
+''' где у империи %1% в очереди производства от %2% до %3% строений этой группы: %5%'''
+
+DESC_ENQUEUED_BUILDING_SUBTYPE_NOT
+''' где у империи %1% в очереди производства не от %2% до %3% строений этой группы: %5%'''
 
 # %1% name of the empire that enqueued ships.
 # %2% textual description of the lower limit for the number of enqueued ships.
@@ -15319,10 +15460,10 @@ DESC_OWNER_HAS_SHIP_PART_NOT
 # %2% maximum number of mnatching objects
 # %3% description of which objects to count
 DESC_NUMBER
-''' если есть объекты %3% между %1% и %2%'''
+''' если число объектов от %1% до %2%:%3%'''
 
 DESC_NUMBER_NOT
-''' если нет объектов %3% между %1% и %2%'''
+''' если число объектов не от %1% до %2%:%3%'''
 
 # %1% an object tag string.
 DESC_HAS_TAG

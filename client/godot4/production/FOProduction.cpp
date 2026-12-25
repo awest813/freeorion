@@ -1,4 +1,5 @@
 #include "FOProduction.h"
+#include "../ConditionText.h"
 #include "../designer/FODesigner.h"
 
 #include <vector>
@@ -233,7 +234,8 @@ namespace {
         const auto empire = context.GetEmpire(empire_id);
         const ScriptingContext source_context(context, ScriptingContext::Source{},
                                               empire ? empire->Source(context.ContextObjects()).get() : nullptr);
-        return ConditionFailedDescription(conditions, source_context, context.ContextObjects().getRaw(candidate_id));
+        return ConditionText::Readable(
+            ConditionFailedDescription(conditions, source_context, context.ContextObjects().getRaw(candidate_id)));
     }
 
     std::string ShipFailedConditions(int design_id, int candidate_id, int empire_id) {
@@ -251,7 +253,8 @@ namespace {
         const auto empire = context.GetEmpire(empire_id);
         const ScriptingContext source_context(context, ScriptingContext::Source{},
                                               empire ? empire->Source(context.ContextObjects()).get() : nullptr);
-        return ConditionFailedDescription(conditions, source_context, context.ContextObjects().getRaw(candidate_id));
+        return ConditionText::Readable(
+            ConditionFailedDescription(conditions, source_context, context.ContextObjects().getRaw(candidate_id)));
     }
 }
 

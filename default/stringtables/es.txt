@@ -225,10 +225,10 @@ MONSTER
 Monstruo
 
 PASSED
-<rgba 0 255 0 255>(cumplida)</rgba>
+<rgba 0 255 0 255>(CUMPLIDA)</rgba>
 
 FAILED
-<rgba 0 255 0 255>(INCUMPLIDA)</rgba>
+<rgba 255 0 0 255>(INCUMPLIDA)</rgba>
 
 ALL_OF
 Todos de entre
@@ -4725,8 +4725,8 @@ Ajusta el tamaño de los controles de la pantalla de investigación, escalado co
 OPTIONS_DB_SAVE_DIR
 El directorio en donde las partidas guardadas se guardan y desde donde son cargadas. Los nombres de directorio suelen ser relativos a la localización del ejecutable.
 
-#*OPTIONS_DB_SERVER_SAVE_DIR
-#* <not translated 1970-01-01 01:00:00>
+OPTIONS_DB_SERVER_SAVE_DIR
+Carpeta de acceso público para las partidas guardadas en el servidor.
 
 OPTIONS_DB_RESOURCE_DIR
 Establece el directorio de root para los archivos de recursos.
@@ -4734,23 +4734,26 @@ Establece el directorio de root para los archivos de recursos.
 OPTIONS_DB_LOG_LEVEL
 Establece el nivel arriba o abajo donde los mensajes de log son extraídos (niveles en orden decreciente ordenados: DEBUG, INFO, NOTICE, WARN, ERROR, CRIT, ALERT, FATAL, EMERG)
 
-#*OPTIONS_DB_LOG_FILE
-#* <not translated 1970-01-01 01:00:00>
+OPTIONS_DB_LOG_FILE
+Ubicación del archivo de registro, en lugar de la habitual.
 
-#*OPTIONS_DB_LOGGER_FILE_SINK_LEVEL
-#* <not translated 1970-01-01 01:00:00>
+OPTIONS_DB_LOGGER_FILE_SINK_LEVEL
+Nivel a partir del cual se registran los mensajes de la fuente principal de este programa.
 
-#*OPTIONS_DB_LOGGER_SOURCE_LEVEL
-#* <not translated 1970-01-01 01:00:00>
+OPTIONS_DB_LOGGER_SOURCE_LEVEL
+Nivel a partir del cual se registran los mensajes de esta fuente.
 
 OPTIONS_DB_STRINGTABLE_FILENAME
 Establece el archivo de tablas de cadenas de idioma.
 
-#*OPTIONS_DB_AI_FOLDER_PATH
-#* <not translated 1970-01-01 01:00:00>
+OPTIONS_DB_AI_FOLDER_PATH
+Carpeta de los scripts de la IA, relativa a la carpeta de datos del juego y solo para esta ejecución; por defecto es «AI». Pensado para facilitar las pruebas de la IA.
 
-#*OPTIONS_DB_AI_CONFIG
-#* <not translated 1970-01-01 01:00:00>
+OPTIONS_DB_AI_CONFIG
+La IA puede leerlo por la interfaz freeorion y solo vale para esta ejecución. Por ahora sirve para indicar un archivo de configuración de la IA dentro de la carpeta de sus scripts; por defecto está vacío. Pensado para facilitar las pruebas de la IA.
+
+OPTIONS_DB_AI_LOG_DIR
+Carpeta en la que los clientes de la IA escriben sus archivos de registro.
 
 #*OPTIONS_DB_AI_CONFIG_TRAIT_AGGRESSION_FORCED
 #* <not translated 1970-01-01 01:00:00>
@@ -4788,11 +4791,14 @@ Habilitar el autoguardado al crear la galaxia.
 OPTIONS_DB_AUTOSAVE_GAME_CLOSE
 Habilitar el autoguardado al salir del juego
 
-#*OPTIONS_DB_AUTOSAVE_HOSTLESS
-#* <not translated 1970-01-01 01:00:00>
+OPTIONS_DB_AUTOSAVE_HOSTLESS
+Guardado automático en servidores sin anfitrión.
 
-#*OPTIONS_DB_AUTOSAVE_INTERVAL
-#* <not translated 1970-01-01 01:00:00>
+OPTIONS_DB_AUTOSAVE_HOSTLESS_EACH_PLAYER
+En servidores sin anfitrión, guardar automáticamente cada vez que alguien envía sus órdenes. Así no se pierden órdenes si el servidor falla.
+
+OPTIONS_DB_AUTOSAVE_INTERVAL
+Segundos desde el último inicio de turno o guardado automático hasta el siguiente guardado automático. Evita perder órdenes si el servidor falla. 0 lo desactiva.
 
 OPTIONS_DB_UI_MOUSE_LR_SWAP
 Intercambia los resultados de clickar los botones derecho e izquierdo del ratón.
@@ -4824,8 +4830,8 @@ Habilita el volcado del grupo de efectos en tecnologías, construcciones o descr
 OPTIONS_DB_VERBOSE_SITREP_DESC
 Habilita la inclusión de informes de situación con errores.
 
-#*OPTIONS_DB_EFFECT_ACCOUNTING
-#* <not translated 1970-01-01 01:00:00>
+OPTIONS_DB_EFFECT_ACCOUNTING
+Llevar la cuenta de qué efecto cambia cada valor cuando cambia el estado de la partida.
 
 #*OPTIONS_DB_UI_SITREP_ICONSIZE
 #* <not translated 1970-01-01 01:00:00>
@@ -4935,11 +4941,11 @@ Actitud predeterminada de la ventana de flotas
 #*OPTIONS_DB_UI_COMBAT_SUMMARY_HEALTH_COLOR
 #* <not translated 1970-01-01 01:00:00>
 
-#*OPTIONS_DB_NETWORK_DISCOVERY_PORT
-#* <not translated 1970-01-01 01:00:00>
+OPTIONS_DB_NETWORK_DISCOVERY_PORT
+Puerto de red para buscar servidores.
 
-#*OPTIONS_DB_NETWORK_MESSAGE_PORT
-#* <not translated 1970-01-01 01:00:00>
+OPTIONS_DB_NETWORK_MESSAGE_PORT
+Puerto de red para la comunicación entre cliente y servidor.
 
 OPTIONS_DB_FREEORIOND_PATH
 Ruta del ejecutable del servidor freeoriond.
@@ -4949,83 +4955,83 @@ Ruta del ejecutable del servidor freeoriond.
 ## Option sections
 ##
 
-#*OPTIONS_DB_SECTION_ALL
-#* <not translated 1970-01-01 01:00:00>
+OPTIONS_DB_SECTION_ALL
+Todas las opciones
 
-#*OPTIONS_DB_SECTION_AUDIO
-#* <not translated 1970-01-01 01:00:00>
+OPTIONS_DB_SECTION_AUDIO
+Sonido
 
-#*OPTIONS_DB_SECTION_AUDIO_MUSIC
-#* <not translated 1970-01-01 01:00:00>
+OPTIONS_DB_SECTION_AUDIO_MUSIC
+Música de fondo
 
-#*OPTIONS_DB_SECTION_AUDIO_EFFECTS
-#* <not translated 1970-01-01 01:00:00>
+OPTIONS_DB_SECTION_AUDIO_EFFECTS
+Efectos de sonido
 
-#*OPTIONS_DB_SECTION_AUDIO_EFFECTS_PATHS
-#* <not translated 1970-01-01 01:00:00>
+OPTIONS_DB_SECTION_AUDIO_EFFECTS_PATHS
+Rutas de los efectos de sonido
 
-#*OPTIONS_DB_SECTION_EFFECTS
-#* <not translated 1970-01-01 01:00:00>
+OPTIONS_DB_SECTION_EFFECTS
+Efectos
 
-#*OPTIONS_DB_SECTION_LOGGING
-#* <not translated 1970-01-01 01:00:00>
+OPTIONS_DB_SECTION_LOGGING
+Registros
 
-#*OPTIONS_DB_SECTION_MISC
-#* <not translated 1970-01-01 01:00:00>
+OPTIONS_DB_SECTION_MISC
+Varios
 
-#*OPTIONS_DB_SECTION_NETWORK
-#* <not translated 1970-01-01 01:00:00>
+OPTIONS_DB_SECTION_NETWORK
+Red y servidor
 
-#*OPTIONS_DB_SECTION_RAW
-#* <not translated 1970-01-01 01:00:00>
+OPTIONS_DB_SECTION_RAW
+Todas las opciones cuya descripción es solo una clave
 
-#*OPTIONS_DB_SECTION_RESOURCE
-#* <not translated 1970-01-01 01:00:00>
+OPTIONS_DB_SECTION_RESOURCE
+Datos del juego
 
-#*OPTIONS_DB_SECTION_SAVE
-#* <not translated 1970-01-01 01:00:00>
+OPTIONS_DB_SECTION_SAVE
+Guardar la partida
 
-#*OPTIONS_DB_SECTION_SETUP
-#* <not translated 1970-01-01 01:00:00>
+OPTIONS_DB_SECTION_SETUP
+Ajustes para partidas nuevas
 
-#*OPTIONS_DB_SECTION_UI
-#* <not translated 1970-01-01 01:00:00>
+OPTIONS_DB_SECTION_UI
+Interfaz de usuario
 
-#*OPTIONS_DB_SECTION_UI_COLORS
-#* <not translated 1970-01-01 01:00:00>
+OPTIONS_DB_SECTION_UI_COLORS
+Colores
 
-#*OPTIONS_DB_SECTION_UI_CONTROL
-#* <not translated 1970-01-01 01:00:00>
+OPTIONS_DB_SECTION_UI_CONTROL
+Controles (general)
 
-#*OPTIONS_DB_SECTION_UI_HOTKEYS
-#* <not translated 1970-01-01 01:00:00>
+OPTIONS_DB_SECTION_UI_HOTKEYS
+Atajos de teclado
 
-#*OPTIONS_DB_SECTION_UI_MAP
-#* <not translated 1970-01-01 01:00:00>
+OPTIONS_DB_SECTION_UI_MAP
+Mapa principal
 
-#*OPTIONS_DB_SECTION_UI_MAP_FLEET
-#* <not translated 1970-01-01 01:00:00>
+OPTIONS_DB_SECTION_UI_MAP_FLEET
+Flotas (mapa)
 
-#*OPTIONS_DB_SECTION_UI_FLEET
-#* <not translated 1970-01-01 01:00:00>
+OPTIONS_DB_SECTION_UI_FLEET
+Ventana de flotas
 
 #*OPTIONS_DB_UI_WINDOW
 #* <not translated 1970-01-01 01:00:00>
 
-#*OPTIONS_DB_SECTION_VERSION
-#* <not translated 1970-01-01 01:00:00>
+OPTIONS_DB_SECTION_VERSION
+Versión
 
-#*OPTIONS_DB_SECTION_VIDEO
-#* <not translated 1970-01-01 01:00:00>
+OPTIONS_DB_SECTION_VIDEO
+Vídeo
 
-#*OPTIONS_DB_SECTION_VIDEO_FPS
-#* <not translated 1970-01-01 01:00:00>
+OPTIONS_DB_SECTION_VIDEO_FPS
+Fotogramas por segundo
 
-#*OPTIONS_DB_SECTION_VIDEO_FULLSCREEN
-#* <not translated 1970-01-01 01:00:00>
+OPTIONS_DB_SECTION_VIDEO_FULLSCREEN
+Modo de pantalla completa
 
-#*OPTIONS_DB_SECTION_VIDEO_WINDOWED
-#* <not translated 1970-01-01 01:00:00>
+OPTIONS_DB_SECTION_VIDEO_WINDOWED
+Modo ventana
 
 
 ##
@@ -5861,8 +5867,8 @@ Mínimo zoom del icono de flota media
 OPTIONS_UI_FLEET_SELECTION_INDICATOR_SIZE
 Tamaño relativo del indicador de selección de flota
 
-#*OPTIONS_GALAXY_MAP_GENERAL
-#* <not translated 1970-01-01 01:00:00>
+OPTIONS_GALAXY_MAP_GENERAL
+General
 
 OPTIONS_GALAXY_MAP_GAS
 Renderizado de gas del mapa de galaxia
@@ -10894,7 +10900,7 @@ INTERSPECIES_ACADEMY_LABEL
 Academia de interdiseño de especies
 
 CONDITION_INTERSPECIES_ACADEMY_SPECIES_ALREADY_EXISTS
-El imperio ya tiene academias de la especie de este planeta
+''' que es una academia en construcción en otro lugar para la especie de este planeta'''
 
 EFFECT_INTERSPECIES_ACADEMY
 Efecto adicional: la especie %species% de %planet% se une a la academia de interdiseño. Cada academia añade 0.05 a %rawtext%.
@@ -13786,8 +13792,8 @@ planeta
 DESC_VAR_SYSTEM
 sistema
 
-#*DESC_VAR_FLEET
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_FLEET
+flota
 
 DESC_VAR_SOURCE
 fuente
@@ -13795,17 +13801,17 @@ fuente
 DESC_VAR_TARGET
 objetivo
 
-#*DESC_VAR_LOCAL_CANDIDATE
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_LOCAL_CANDIDATE
+candidato
 
-#*DESC_VAR_ROOT_CANDIDATE
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_ROOT_CANDIDATE
+candidato raíz
 
-#*DESC_STAT_TYPE
-#* <not translated 1970-01-01 01:00:00>
+DESC_STAT_TYPE
+tipo de estadística
 
-#*DESC_SAMPLING_CONDITION
-#* <not translated 1970-01-01 01:00:00>
+DESC_SAMPLING_CONDITION
+condición de selección
 
 DESC_VAR_PLANETSIZE
 tamaño del planeta
@@ -13816,14 +13822,17 @@ tamaño del planeta
 DESC_VAR_PLANETTYPE
 tipo de planeta
 
-#*DESC_VAR_ORIGINALTYPE
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_ORIGINALTYPE
+tipo de planeta original
 
-#*DESC_VAR_NEXTBETTERPLANETTYPE
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_NEXTBESTPLANETTYPE
+mejor tipo de planeta para la especie del planeta
 
-#*DESC_VAR_DISTANCEFROMORIGINALTYPE
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_NEXTBETTERPLANETTYPE
+siguiente tipo de planeta mejor para la especie del planeta
+
+DESC_VAR_DISTANCEFROMORIGINALTYPE
+distancia al tipo de planeta original
 
 DESC_VAR_PLANETENVIRONMENT
 ambiente planetario
@@ -13837,116 +13846,128 @@ tipo de estrella
 DESC_VAR_VALUE
 valor previo para este medidor
 
-#*DESC_VAR_GALAXYMAXAIAGGRESSION
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_GALAXYMAXAIAGGRESSION
+agresividad máxima de la IA
 
-#*DESC_VAR_GALAXYSIZE
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_GALAXYSIZE
+tamaño de la galaxia (número de sistemas)
 
-#*DESC_VAR_GALAXYPLANETDENSITY
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_GALAXYPLANETDENSITY
+densidad de planetas de la galaxia
 
-#*DESC_VAR_GALAXYAGE
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_GALAXYAGE
+edad de la galaxia
 
-#*DESC_VAR_GALAXYMONSTERFREQUENCY
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_GALAXYMONSTERFREQUENCY
+frecuencia de monstruos
 
-#*DESC_VAR_GALAXYNATIVEFREQUENCY
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_GALAXYNATIVEFREQUENCY
+frecuencia de nativos
 
-#*DESC_VAR_GALAXYSHAPE
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_GALAXYSHAPE
+forma de la galaxia
 
-#*DESC_VAR_GALAXYSPECIALFREQUENCY
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_GALAXYSPECIALFREQUENCY
+frecuencia de particularidades
 
-#*DESC_VAR_GALAXYSTARLANEFREQUENCY
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_GALAXYSTARLANEFREQUENCY
+frecuencia de vías estelares
 
-#*DESC_VAR_NON_OBJECT_REFERENCE
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_NON_OBJECT_REFERENCE
+variable libre
 
-#*DESC_VAR_TARGETPOPULATION
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_TARGETPOPULATION
+[[METER_TARGET_POPULATION]]
 
-#*DESC_VAR_TARGETINDUSTRY
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_TARGETINDUSTRY
+[[METER_TARGET_INDUSTRY]]
 
-#*DESC_VAR_TARGETRESEARCH
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_TARGETRESEARCH
+[[METER_TARGET_RESEARCH]]
 
-#*DESC_VAR_TARGETCONSTRUCTION
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_TARGETINFLUENCE
+[[METER_TARGET_INFLUENCE]]
 
-#*DESC_VAR_MAXFUEL
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_TARGETCONSTRUCTION
+[[METER_TARGET_CONSTRUCTION]]
 
-#*DESC_VAR_MAXSHIELD
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_MAXFUEL
+[[METER_MAX_FUEL]]
 
-#*DESC_VAR_MAXSTRUCTURE
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_MAXSHIELD
+[[METER_MAX_SHIELD]]
 
-#*DESC_VAR_MAXDEFENSE
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_MAXSTRUCTURE
+[[METER_MAX_STRUCTURE]]
 
-#*DESC_VAR_MAXTROOPS
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_MAXDEFENSE
+[[METER_MAX_DEFENSE]]
 
-#*DESC_VAR_MAXCAPACITY
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_MAXTROOPS
+[[METER_MAX_TROOPS]]
 
-#*DESC_VAR_MAX_SECONDARY_STAT
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_MAXCAPACITY
+[[METER_MAX_CAPACITY]]
 
-#*DESC_VAR_POPULATION
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_MAX_SECONDARY_STAT
+[[METER_MAX_SECONDARY_STAT]]
 
-#*DESC_VAR_INDUSTRY
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_POPULATION
+[[METER_POPULATION]]
 
-#*DESC_VAR_RESEARCH
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_INDUSTRY
+[[METER_INDUSTRY]]
 
-#*DESC_VAR_CONSTRUCTION
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_RESEARCH
+[[METER_RESEARCH]]
 
-#*DESC_VAR_FUEL
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_INFLUENCE
+[[METER_INFLUENCE]]
 
-#*DESC_VAR_SHIELD
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_CONSTRUCTION
+[[METER_CONSTRUCTION]]
 
-#*DESC_VAR_STRUCTURE
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_FUEL
+[[METER_FUEL]]
 
-#*DESC_VAR_DEFENSE
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_SHIELD
+[[METER_SHIELD]]
 
-#*DESC_VAR_TROOPS
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_STRUCTURE
+[[METER_STRUCTURE]]
 
-#*DESC_VAR_SUPPLY
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_DEFENSE
+[[METER_DEFENSE]]
 
-#*DESC_VAR_STEALTH
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_TROOPS
+[[METER_TROOPS]]
 
-#*DESC_VAR_DETECTION
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_SUPPLY
+[[METER_SUPPLY]]
 
-#*DESC_VAR_SPEED
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_STEALTH
+[[METER_STEALTH]]
 
-#*DESC_VAR_CAPACITY
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_DETECTION
+[[METER_DETECTION]]
 
-#*DESC_VAR_SECONDARY_STAT
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_SPEED
+[[METER_SPEED]]
 
-#*DESC_VAR_SIZE
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_CAPACITY
+[[METER_CAPACITY]]
+
+DESC_VAR_SECONDARY_STAT
+[[METER_SECONDARY_STAT]]
+
+DESC_VAR_SIZE
+[[METER_SIZE]]
+
+DESC_VAR_INFLUENCESTOCKPILE
+reserva de influencia
+
+DESC_VAR_INFLUENCEOUTPUT
+producción de influencia
 
 DESC_VAR_INDUSTRYOUTPUT
 producción industrial
@@ -13957,115 +13978,319 @@ producción de investigación
 DESC_VAR_OWNER
 dueño
 
-#*DESC_VAR_ID
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_ID
+ID
 
 DESC_VAR_AGE
 edad en turnos
 
-#*DESC_VAR_PRODUCEDBYEMPIREID
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_TURNSSINCEFOCUSCHANGE
+turnos desde el cambio de foco
+
+DESC_VAR_TURNSSINCEANNEXATION
+turnos desde la anexión
+
+DESC_VAR_TURNSSINCECOLONIZATION
+turnos desde la colonización
+
+DESC_VAR_TURNSSINCELASTCONQUERED
+turnos desde la última conquista
+
+DESC_VAR_PRODUCEDBYEMPIREID
+imperio que lo construyó
 
 DESC_VAR_CREATIONTURN
 turno de creación
 
-#*DESC_VAR_DESIGNID
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_DESIGNID
+id del diseño
 
-#*DESC_VAR_FLEETID
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_FLEETID
+id de la flota
 
-#*DESC_VAR_PLANETID
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_PLANETID
+id del planeta
 
-#*DESC_VAR_SYSTEMID
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_SYSTEMID
+id del sistema
 
-#*DESC_VAR_FINALDESTINATIONID
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_FINALDESTINATIONID
+id del destino final
 
-#*DESC_VAR_NEXTSYSTEMID
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_NEXTSYSTEMID
+id del siguiente sistema
 
-#*DESC_VAR_PREVIOUSSYSTEMID
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_PREVIOUSSYSTEMID
+id del sistema anterior
 
-#*DESC_VAR_NUMSHIPS
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_PREVIOUSTOFINALDESTINATIONID
+id del destino final anterior
 
-#*DESC_VAR_NUMSTARLANES
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_ARRIVALSTARLANEID
+id de la vía estelar de llegada
+
+DESC_VAR_LASTTURNMOVEORDERED
+turno de la última orden de movimiento
+
+DESC_VAR_NUMSHIPS
+número de naves
+
+DESC_VAR_NUMSTARLANES
+número de vías estelares conectadas
 
 DESC_VAR_CURRENTTURN
 turno actual
 
-#*DESC_VAR_NAME
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_NAME
+nombre
 
-#*DESC_VAR_SPECIES
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_SPECIES
+especie
 
-#*DESC_VAR_BUILDINGTYPE
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_BUILDINGTYPE
+tipo de edificio
 
-#*DESC_VAR_FOCUS
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_FOCUS
+foco
 
-#*DESC_VAR_AVAILABLE_FOCI
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_AVAILABLE_FOCI
+focos disponibles
 
-#*DESC_VAR_OWNERLEASTEXPENSIVEENQUEUEDTECH
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_OWNERLEASTEXPENSIVEENQUEUEDTECH
+tecnología en cola más barata del dueño
 
-#*DESC_VAR_OWNERMOSTEXPENSIVEENQUEUEDTECH
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_OWNERMOSTEXPENSIVEENQUEUEDTECH
+tecnología en cola más cara del dueño
 
-#*DESC_VAR_OWNERMOSTRPCOSTLEFTENQUEUEDTECH
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_OWNERMOSTRPCOSTLEFTENQUEUEDTECH
+tecnología en cola del dueño a la que más PI le faltan
 
-#*DESC_VAR_OWNERMOSTRPSPENTENQUEUEDTECH
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_OWNERMOSTRPSPENTENQUEUEDTECH
+tecnología en cola del dueño con más PI gastados
 
-#*DESC_VAR_OWNERTOPPRIORITYENQUEUEDTECH
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_OWNERTOPPRIORITYENQUEUEDTECH
+primera tecnología en cola del dueño
 
-#*DESC_VAR_LASTTURNBATTLEHERE
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_LASTTURNBATTLEHERE
+turno del último combate aquí
 
-#*DESC_VAR_JUMPSBETWEEN
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_LASTTURNATTACKEDBYSHIP
+turno del último ataque de una nave
 
-#*DESC_VAR_COUNT
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_LASTTURNCOLONIZED
+turno de la última colonización
 
-#*DESC_VAR_IF
-#* <not translated 1970-01-01 01:00:00>
+DESC_VAR_LASTTURNCONQUERED
+turno de la última conquista
+
+DESC_VAR_LASTTURNANNEXED
+turno de la última anexión
+
+DESC_VAR_ORDEREDGIVENTOEMPIRE
+imperio que lo va a recibir como regalo
+
+DESC_VAR_OWNERBEFORELASTCONQUERED
+dueño antes de la última conquista
+
+DESC_VAR_LASTINVADEDBYEMPIRE
+imperio que lo invadió por última vez
+
+DESC_VAR_LASTCOLONIZEDBYEMPIRE
+imperio que lo colonizó por última vez
+
+DESC_VAR_NUMPARTCLASSESINSHIPDESIGN
+número de clases de piezas en el diseño con id %1%
+
+DESC_VAR_TURNTECHRESEARCHED
+turno en que el imperio %1% investigó esta tecnología: %2%
+
+DESC_VAR_BUILDINGTYPESOWNED
+edificios de este tipo del imperio %1%: %2%
+
+DESC_VAR_BUILDINGTYPESPRODUCED
+edificios de este tipo construidos por el imperio %1%: %2%
+
+DESC_VAR_BUILDINGTYPESSCRAPPED
+edificios de este tipo desguazados por el imperio %1%: %2%
+
+DESC_VAR_SPECIESCOLONIESOWNED
+planetas del imperio %1% con esta especie: %2%
+
+DESC_VAR_SPECIESPLANETSBOMBED
+planetas con esta especie bombardeados por el imperio %1%: %2%
+
+DESC_VAR_SPECIESPLANETSDEPOPED
+planetas del imperio %1% despoblados de esta especie: %2%
+
+DESC_VAR_SPECIESPLANETSINVADED
+planetas con esta especie invadidos por el imperio %1%: %2%
+
+DESC_VAR_SPECIESSHIPSDESTROYED
+naves con esta especie destruidas por el imperio %1%: %2%
+
+DESC_VAR_SPECIESSHIPSLOST
+naves con esta especie perdidas por el imperio %1%: %2%
+
+DESC_VAR_SPECIESSHIPSOWNED
+naves con esta especie del imperio %1%: %2%
+
+DESC_VAR_SPECIESSHIPSPRODUCED
+naves con esta especie construidas por el imperio %1%: %2%
+
+DESC_VAR_SPECIESSHIPSSCRAPPED
+naves con esta especie desguazadas por el imperio %1%: %2%
+
+DESC_VAR_SHIPPARTSOWNED
+piezas de nave de este tipo del imperio %1%: %2%
+
+DESC_VAR_TURNSSINCEPOLICYADOPTED
+turnos desde que el imperio %1% adoptó esta política: %2%
+
+DESC_VAR_CUMULATIVETURNSPOLICYADOPTED
+turnos en total que el imperio %1% ha tenido esta política: %2%
+
+DESC_VAR_LATESTTURNPOLICYADOPTED
+último turno en que el imperio %1% tuvo esta política: %2%
+
+DESC_VAR_EMPIRESHIPSDESTROYED
+naves del imperio %2% destruidas por el imperio %1%
+
+DESC_VAR_SHIPDESIGNSDESTROYED
+naves de este diseño destruidas por el imperio %1%: %2%
+
+DESC_VAR_SHIPDESIGNSLOST
+naves de este diseño perdidas por el imperio %1%: %2%
+
+DESC_VAR_SHIPDESIGNSOWNED
+naves de este diseño del imperio %1%: %2%
+
+DESC_VAR_SHIPDESIGNSINPRODUCTION
+naves de este diseño que construye el imperio %1%: %2%
+
+DESC_VAR_SHIPDESIGNSPRODUCED
+naves de este diseño construidas por el imperio %1%: %2%
+
+DESC_VAR_SHIPDESIGNSSCRAPPED
+naves de este diseño desguazadas por el imperio %1%: %2%
+
+DESC_VAR_TURNSYSTEMEXPLORED
+turno en que el imperio %1% exploró este sistema: %2%
+
+DESC_VAR_OUTPOSTSOWNED
+número de puestos avanzados del imperio %1%
+
+DESC_VAR_GAMERULE
+valor de la regla de juego %1%
+
+DESC_VAR_PARTSINSHIPDESIGN
+número de piezas en el diseño de nave %1%
+
+DESC_VAR_PARTOFCLASSINSHIPDESIGN
+número de piezas de clase %2% en el diseño de nave %1%
+
+DESC_VAR_JUMPSBETWEEN
+número de saltos por el camino más corto entre %1% y %2%
+
+DESC_VAR_JUMPSBETWEENBYEMPIRESUPPLYCONNECTIONS
+(no implementado)
+
+DESC_VAR_SLOTSINHULL
+número de huecos en el casco %1%
+
+DESC_VAR_SLOTSINSHIPDESIGN
+número de huecos en el diseño de nave %1%
+
+DESC_VAR_SPECIALADDEDONTURN
+turno en que %1% recibió esta particularidad: %2%
+
+DESC_VAR_TURNPOLICYADOPTED
+turnos en que el imperio %1% adoptó esta política: %2%
+
+DESC_VAR_NUMPOLICIESADOPTED
+número de políticas adoptadas por el imperio %1%
+
+DESC_VAR_PLANETTYPEDIFFERENCE
+distancia entre los tipos de planeta %1% y %2%
+
+DESC_VAR_EMPIREOBJECTVISIBILITYTURN
+turno en que el imperio %1% pudo ver esto: %2%
+
+DESC_VAR_STATISTIC
+Estadística
+
+DESC_VAR_REDUCE_VECTOR
+resumen de una lista
+
+DESC_VAR_COUNT
+el número de objetos%2%
+
+DESC_VAR_UNIQUE_COUNT
+el número de valores distintos de%1% de los objetos%2%
+
+DESC_VAR_HISTO_MAX
+el número de veces del valor más común de%1% de los objetos%2%
+
+DESC_VAR_HISTO_MIN
+el número de veces del valor menos común de%1% de los objetos%2%
+
+DESC_VAR_HISTO_SPREAD
+la diferencia entre las veces del valor más común y del menos común de%1% de los objetos%2%
+
+DESC_VAR_SUM
+la suma de%1% de los objetos%2%
+
+DESC_VAR_MEAN
+la media de%1% de los objetos%2%
+
+DESC_VAR_RMS
+la media cuadrática de%1% de los objetos%2%
+
+DESC_VAR_MODE
+la moda de%1% de los objetos%2%
+
+DESC_VAR_MAX
+el máximo de%1% de los objetos%2%
+
+DESC_VAR_MIN
+el mínimo de%1% de los objetos%2%
+
+DESC_VAR_SPREAD
+el intervalo de%1% de los objetos%2%
+
+DESC_VAR_STDEV
+la desviación típica de%1% de los objetos%2%
+
+DESC_VAR_PRODUCT
+el producto de%1% de los objetos%2%
+
+DESC_VAR_IF
+1 si hay algún objeto, si no 0:%2%
 
 # FOCS variable reference description text.
 # %1% reference type of the FOCS variable.
-#*DESC_VALUE_REF_MULTIPART_VARIABLE0
-#* <not translated 1970-01-01 01:00:00>
+DESC_VALUE_REF_MULTIPART_VARIABLE0
+%1%
 
 # FOCS variable reference description text.
 # %1% reference type of the FOCS variable.
 # %2% base property referenced by the FOCS variable.
-#*DESC_VALUE_REF_MULTIPART_VARIABLE1
-#* <not translated 1970-01-01 01:00:00>
+DESC_VALUE_REF_MULTIPART_VARIABLE1
+%2% (%1%)
 
 # FOCS variable reference description text.
 # %1% reference type of the FOCS variable.
 # %2% base property referenced by the FOCS variable.
 # %3% first dependent property referenced by the FOCS variable.
-#*DESC_VALUE_REF_MULTIPART_VARIABLE2
-#* <not translated 1970-01-01 01:00:00>
+DESC_VALUE_REF_MULTIPART_VARIABLE2
+%3% (%1%, %2%)
 
 # FOCS variable reference description text.
 # %1% reference type of the FOCS variable.
 # %2% base property referenced by the FOCS variable.
 # %3% first dependent property referenced by the FOCS variable.
 # %4% second dependent property referenced by the FOCS variable.
-#*DESC_VALUE_REF_MULTIPART_VARIABLE3
-#* <not translated 1970-01-01 01:00:00>
+DESC_VALUE_REF_MULTIPART_VARIABLE3
+%4% (%1%, %2%, %3%)
 
 # FOCS variable reference description text.
 # %1% reference type of the FOCS variable.
@@ -14073,8 +14298,8 @@ turno actual
 # %3% first dependent property referenced by the FOCS variable.
 # %4% second dependent property referenced by the FOCS variable.
 # %5% third dependent property referenced by the FOCS variable.
-#*DESC_VALUE_REF_MULTIPART_VARIABLE4
-#* <not translated 1970-01-01 01:00:00>
+DESC_VALUE_REF_MULTIPART_VARIABLE4
+%5% (%1%, %2%, %3%, %4%)
 
 # FOCS variable reference description text.
 # %1% reference type of the FOCS variable.
@@ -14083,8 +14308,8 @@ turno actual
 # %4% second dependent property referenced by the FOCS variable.
 # %5% third dependent property referenced by the FOCS variable.
 # %6% fourth dependent property referenced by the FOCS variable.
-#*DESC_VALUE_REF_MULTIPART_VARIABLE5
-#* <not translated 1970-01-01 01:00:00>
+DESC_VALUE_REF_MULTIPART_VARIABLE5
+%6% (%1%, %2%, %3%, %4%, %5%)
 
 # FOCS variable reference description text.
 # %1% reference type of the FOCS variable.
@@ -14094,8 +14319,8 @@ turno actual
 # %5% third dependent property referenced by the FOCS variable.
 # %6% fourth dependent property referenced by the FOCS variable.
 # %7% fifth dependent property referenced by the FOCS variable.
-#*DESC_VALUE_REF_MULTIPART_VARIABLE6
-#* <not translated 1970-01-01 01:00:00>
+DESC_VALUE_REF_MULTIPART_VARIABLE6
+%7% (%1%, %2%, %3%, %4%, %5%, %6%)
 
 # FOCS variable reference description text.
 # %1% reference type of the FOCS variable.
@@ -14105,8 +14330,8 @@ turno actual
 # %5% third dependent property referenced by the FOCS variable.
 # %6% fourth dependent property referenced by the FOCS variable.
 # %7% fifth dependent property referenced by the FOCS variable.
-#*DESC_VALUE_REF_MULTIPART_VARIABLEMANY
-#* <not translated 1970-01-01 01:00:00>
+DESC_VALUE_REF_MULTIPART_VARIABLEMANY
+%7% (%1%, %2%, %3%, %4%, %5%, %6%) ...
 
 
 ##
@@ -14119,11 +14344,20 @@ DESC_ALL
 DESC_ALL_NOT
 ''' nada del universo'''
 
-#*DESC_NONE
-#* <not translated 1970-01-01 01:00:00>
+DESC_NONE
+[[DESC_ALL_NOT]]
 
-#*DESC_NONE_NOT
-#* <not translated 1970-01-01 01:00:00>
+DESC_NONE_NOT
+[[DESC_ALL]]
+
+DESC_NOOP
+''' (sin efecto)'''
+
+DESC_EMPIRE_HAS_ADOPTED_POLICY
+''' que pertenece a un imperio que ha adoptado %1%'''
+
+DESC_EMPIRE_HAS_ADOPTED_POLICY_NOT
+''' que pertenece a un imperio que no ha adoptado %1%'''
 
 # %1% name of the empire this condition applies to.
 DESC_EMPIRE_AFFILIATION_SELF
@@ -14133,6 +14367,21 @@ DESC_EMPIRE_AFFILIATION_SELF
 DESC_EMPIRE_AFFILIATION_SELF_NOT
 ''' que no pertenece al imperio %1%'''
 
+DESC_OWN_EMPIRE
+''' que pertenece a tu imperio'''
+
+DESC_OWN_EMPIRE_NOT
+''' que no pertenece a tu imperio'''
+
+DESC_NO_OBJECTS
+''' si no hay ningún objeto'''
+
+DESC_NEVER_BUILT
+Esto no se puede construir nunca
+
+NO_OFFENSE_TROOPS
+incapaz de atacar con tropas
+
 # %1% the affiliation the empire should have to the object.
 # %2% name of the empire this condition applies to.
 DESC_EMPIRE_AFFILIATION
@@ -14141,7 +14390,7 @@ DESC_EMPIRE_AFFILIATION
 # %1% the affiliation the empire should not have to the object.
 # %2% name of the empire this condition does not apply to.
 DESC_EMPIRE_AFFILIATION_NOT
-''' que no pertenece a un %1% del %2% imperio'''
+''' que no pertenece a un %1% del imperio %2%'''
 
 DESC_EMPIRE_AFFILIATION_ANY
 ''' que pertenece a cualquier imperio'''
@@ -14208,6 +14457,12 @@ DESC_BUILDING
 # %1% name of a building type.
 DESC_BUILDING_NOT
 ''' que no es un edificio %1%'''
+
+DESC_FIELD
+''' que es un campo %1%'''
+
+DESC_FIELD_NOT
+''' que no es un campo %1%'''
 
 # %1% name of the special the object should have.
 DESC_SPECIAL
@@ -14296,47 +14551,65 @@ DESC_SPECIES
 DESC_SPECIES_NOT
 ''' que no contiene especies %1%'''
 
+DESC_SPECIES_LIKES
+''' cuando a la especie %1% le gusta %2%'''
+
+DESC_SPECIES_LIKES_NOT
+''' cuando a la especie %1% no le gusta %2%'''
+
+DESC_SPECIES_DISLIKES
+''' cuando a la especie %1% le disgusta %2%'''
+
+DESC_SPECIES_DISLIKES_NOT
+''' cuando a la especie %1% no le disgusta %2%'''
+
 # %1% name of the empire that enqueued items.
 # %2% textual description of the lower limit for the number of enqueued items.
 # %3% textual description of the upper limit for the number of enqueued items.
 # %4% textual description for the items enqueued.
 DESC_ENQUEUED
-''' donde el imperio %1% tiene entre %2% and %3% items en la cola de producción'''
+''' donde el imperio %1% tiene entre %2% y %3% elementos en la cola de producción'''
 
 # %1% name of the empire that enqueued items.
 # %2% textual description of the lower limit for the number of enqueued items.
 # %3% textual description of the upper limit for the number of enqueued items.
 # %4% textual description fo the items enqueued.
 DESC_ENQUEUED_NOT
-''' donde el imperio %1% no tiene entre %2% and %3% items en la cola de producción'''
+''' donde el imperio %1% no tiene entre %2% y %3% elementos en la cola de producción'''
 
 # %1% name of the empire that enqueued buildings.
 # %2% textual description of the lower limit for the number of enqueued buildings.
 # %3% textual description of the upper limit for the number of enqueued buildings.
 # %4% textual description fo the buildings enqueued.
 DESC_ENQUEUED_BUILDING
-''' donde el imperio %1% tiene entre %2% and %3% %4% edificios en la cola de producción'''
+''' donde el imperio %1% tiene entre %2% y %3% edificios %4% en la cola de producción'''
 
 # %1% name of the empire that enqueued buildings.
 # %2% textual description of the lower limit for the number of enqueued buildings.
 # %3% textual description of the upper limit for the number of enqueued buildings.
 # %4% textual description fo the buildings enqueued.
 DESC_ENQUEUED_BUILDING_NOT
-''' donde el imperio %1% no tiene entre %2% and %3% %4% edificios en la cola de producción'''
+''' donde el imperio %1% no tiene entre %2% y %3% edificios %4% en la cola de producción'''
+
+DESC_ENQUEUED_BUILDING_SUBTYPE
+''' donde el imperio %1% tiene entre %2% y %3% edificios de este grupo en la cola de producción: %5%'''
+
+DESC_ENQUEUED_BUILDING_SUBTYPE_NOT
+''' donde el imperio %1% no tiene entre %2% y %3% edificios de este grupo en la cola de producción: %5%'''
 
 # %1% name of the empire that enqueued ships.
 # %2% textual description of the lower limit for the number of enqueued ships.
 # %3% textual description of the upper limit for the number of enqueued ships.
 # %4% textual description fo the ships enqueued.
 DESC_ENQUEUED_DESIGN
-''' donde el imperio %1% tiene entre %2% and %3% %4% naves en la cola de producción'''
+''' donde el imperio %1% tiene entre %2% y %3% naves %4% en la cola de producción'''
 
 # %1% name of the empire that enqueued ships.
 # %2% textual description of the lower limit for the number of enqueued ships.
 # %3% textual description of the upper limit for the number of enqueued ships.
 # %4% textual description fo the ships enqueued.
 DESC_ENQUEUED_DESIGN_NOT
-''' donde el imperio %1% no tiene entre %2% and %3% %4% naves en la cola de producción'''
+''' donde el imperio %1% no tiene entre %2% y %3% naves %4% en la cola de producción'''
 
 # %1% textual description of the planetary focus.
 DESC_FOCUS_TYPE
@@ -14510,15 +14783,24 @@ DESC_VISIBLE_TO_EMPIRE
 DESC_VISIBLE_TO_EMPIRE_NOT
 ''' que ahora no es visible para el imperio %1% con visibilidad %2% o mejor'''
 
+DESC_VISIBLE_TO_EMPIRE_SINCE_TURN
+''' que ha sido visible para el imperio %1% con visibilidad %3% o mejor en el turno %2% o después'''
+
+DESC_VISIBLE_TO_EMPIRE_SINCE_TURN_NOT
+''' que no ha sido visible para el imperio %1% con visibilidad %3% o mejor en el turno %2% ni después'''
+
+DESC_ANY_EMPIRE
+cualquier imperio
+
 # %1% distance in universe units.
 # %2% textual description of the target object.
 DESC_WITHIN_DISTANCE
-''' que está como mucho a %1% de ningún objeto%2%'''
+''' que está como mucho a %1% de algún objeto%2%'''
 
 # %1% distance in universe units.
 # %2% textual description of the target object.
 DESC_WITHIN_DISTANCE_NOT
-''' que está a más de %1% de ningún objeto%2%'''
+''' que está a más de %1% de cualquier objeto%2%'''
 
 # %1% number of starlane jumps.
 # %2% textual description of the target object.
@@ -14528,7 +14810,31 @@ DESC_WITHIN_STARLANE_JUMPS
 # %1% number of starlane jumps.
 # %2% textual description of the target object.
 DESC_WITHIN_STARLANE_JUMPS_NOT
-''' que no está a más de %1% saltos de cualquier objeto%2%'''
+''' que está a más de %1% saltos de cualquier objeto%2%'''
+
+DESC_HAS_STARLANE_TO
+''' que tiene una vía estelar hacia el lugar de algún objeto%1%'''
+
+DESC_HAS_STARLANE_TO_NOT
+''' que no tiene una vía estelar hacia el lugar de ningún objeto%1%'''
+
+DESC_STARLANE_TO_WOULD_CROSS_EXISTING_LANE
+''' desde el que una nueva vía estelar cruzaría una existente si llegara al lugar de algún objeto %1%'''
+
+DESC_STARLANE_TO_WOULD_CROSS_EXISTING_LANE_NOT
+''' desde el que una nueva vía estelar no cruzaría una existente si llegara al lugar de algún objeto %1%'''
+
+DESC_STARLANE_TO_WOULD_BE_ANGULARLY_CLOSE
+''' desde el que una nueva vía estelar iría casi en la misma dirección (producto escalar > %2%) que una existente en alguno de sus extremos, si llegara a algún objeto %1%'''
+
+DESC_STARLANE_TO_WOULD_BE_ANGULARLY_CLOSE_NOT
+''' desde el que una nueva vía estelar no iría casi en la misma dirección (producto escalar > %2%) que una existente en ninguno de sus extremos, si llegara a algún objeto %1%'''
+
+DESC_STARLANE_TO_WOULD_BE_CLOSE
+''' hasta el que una nueva vía estelar desde un objeto %1% pasaría cerca (distancia < %2%) de un objeto %3%'''
+
+DESC_STARLANE_TO_WOULD_BE_CLOSE_NOT
+''' hasta el que una nueva vía estelar desde un objeto %1% no pasaría cerca (distancia < %2%) de un objeto %3%'''
 
 # %1% textual description of the empire.
 DESC_EXPLORED_BY_EMPIRE
@@ -14577,12 +14883,12 @@ DESC_SUPPLY_CONNECTED_FLEET_NOT
 # %1% textual description of the empire.
 # %2% textual description of the condition.
 DESC_SUPPLY_CONNECTED_RESOURCE
-''' que está conectado por líneas de suministros para el imperio %1% a un objecto%2%'''
+''' que está conectado por líneas de suministros para el imperio %1% a un objeto%2%'''
 
 # %1% textual description of the empire.
 # %2% textual description of the condition.
 DESC_SUPPLY_CONNECTED_RESOURCE_NOT
-''' que no está conectado por líneas de suministros para el imperio %1% a un objecto%2%'''
+''' que no está conectado por líneas de suministros para el imperio %1% a un objeto%2%'''
 
 # %1% textual description of the bombarding object.
 DESC_ORDERED_BOMBARDED
@@ -14591,6 +14897,12 @@ DESC_ORDERED_BOMBARDED
 # %1% textual description of the bombarding object.
 DESC_ORDERED_BOMBARDED_NOT
 ''' que no está siendo bombardeado por un objeto %1%'''
+
+DESC_ORDERED_ANNEXED
+''' que está siendo anexionado'''
+
+DESC_ORDERED_ANNEXED_NOT
+''' que no está siendo anexionado'''
 
 # %1% content type description, eg. species, building, focus, tech
 # %2% name of specific scripted content, eg. Human, Imperial Palace, Industry Focus, The Physicsal Brain
@@ -14613,40 +14925,40 @@ DESC_COMBAT_TARGET_NOT
 ''' que no cumple las condiciones de objetivos de combate de %1% %2%'''
 
 # AND Descriptions for expressions 'AND [ A B C ]'
-#*DESC_AND_BEFORE_OPERANDS
-#* <not translated 1970-01-01 01:00:00>
+DESC_AND_BEFORE_OPERANDS
+''' ['''
 
 DESC_AND_BETWEEN_OPERANDS
 ''' y'''
 
-#*DESC_AND_AFTER_OPERANDS
-#* <not translated 1970-01-01 01:00:00>
+DESC_AND_AFTER_OPERANDS
+''' ]'''
 
-#*DESC_AND_BEFORE_SINGLE_OPERAND
-#* <not translated 1970-01-01 01:00:00>
+DESC_AND_BEFORE_SINGLE_OPERAND
+''''''
 
-#*DESC_AND_AFTER_SINGLE_OPERAND
-#* <not translated 1970-01-01 01:00:00>
+DESC_AND_AFTER_SINGLE_OPERAND
+''''''
 
 # NOT AND Descriptions for expressions  'NOT AND [ A B C ]'
 # We actually describe the logically equivalent expression ( (not A) or (not B) or (not C) )
 # Note: the operands (not A), (not B).. are handled in the descriptions of A, B.. respectively
-#*DESC_NOT_AND_BEFORE_OPERANDS
-#* <not translated 1970-01-01 01:00:00>
+DESC_NOT_AND_BEFORE_OPERANDS
+[[DESC_NOT_OR_BEFORE_OPERANDS]]
 
-#*DESC_NOT_AND_BETWEEN_OPERANDS
-#* <not translated 1970-01-01 01:00:00>
+DESC_NOT_AND_BETWEEN_OPERANDS
+[[DESC_NOT_OR_BETWEEN_OPERANDS]]
 
-#*DESC_NOT_AND_AFTER_OPERANDS
-#* <not translated 1970-01-01 01:00:00>
+DESC_NOT_AND_AFTER_OPERANDS
+[[DESC_NOT_OR_AFTER_OPERANDS]]
 
 # Description for 'not ( AND [ A ] )' expressions
 # Actually instead we describe 'OR [ not A ]' and leave the description of negation to A
-#*DESC_NOT_AND_BEFORE_SINGLE_OPERAND
-#* <not translated 1970-01-01 01:00:00>
+DESC_NOT_AND_BEFORE_SINGLE_OPERAND
+[[DESC_OR_BEFORE_SINGLE_OPERAND]]
 
-#*DESC_NOT_AND_AFTER_SINGLE_OPERAND
-#* <not translated 1970-01-01 01:00:00>
+DESC_NOT_AND_AFTER_SINGLE_OPERAND
+[[DESC_OR_AFTER_SINGLE_OPERAND]]
 
 # OR Descriptions: for expressions of the form ( A or B or C )
 DESC_OR_BEFORE_OPERANDS
@@ -14655,34 +14967,34 @@ DESC_OR_BEFORE_OPERANDS
 DESC_OR_BETWEEN_OPERANDS
 ''' o'''
 
-#*DESC_OR_AFTER_OPERANDS
-#* <not translated 1970-01-01 01:00:00>
+DESC_OR_AFTER_OPERANDS
+''' )'''
 
-#*DESC_OR_BEFORE_SINGLE_OPERAND
-#* <not translated 1970-01-01 01:00:00>
+DESC_OR_BEFORE_SINGLE_OPERAND
+''''''
 
-#*DESC_OR_AFTER_SINGLE_OPERAND
-#* <not translated 1970-01-01 01:00:00>
+DESC_OR_AFTER_SINGLE_OPERAND
+''''''
 
 # NOT OR Descriptions; for expressions of the form 'NOT OR [ A B C ]'
 # We actually describe the logically equivalent expression 'AND [ (NOT A) (NOT B) (NOT C) ]'
 # Note: (NOT A), (NOT B).. are handled in the descriptions of A, B.. respectively
-#*DESC_NOT_OR_BEFORE_OPERANDS
-#* <not translated 1970-01-01 01:00:00>
+DESC_NOT_OR_BEFORE_OPERANDS
+[[DESC_AND_BEFORE_OPERANDS]]
 
-#*DESC_NOT_OR_BETWEEN_OPERANDS
-#* <not translated 1970-01-01 01:00:00>
+DESC_NOT_OR_BETWEEN_OPERANDS
+[[DESC_AND_BETWEEN_OPERANDS]]
 
-#*DESC_NOT_OR_AFTER_OPERANDS
-#* <not translated 1970-01-01 01:00:00>
+DESC_NOT_OR_AFTER_OPERANDS
+[[DESC_AND_AFTER_OPERANDS]]
 
 # for expressions of the form 'NOT OR [ A ]' we describe instead 'AND [ NOT A ]'
 # Note: (NOT A) is handled in the description of A
-#*DESC_NOT_OR_BEFORE_SINGLE_OPERAND
-#* <not translated 1970-01-01 01:00:00>
+DESC_NOT_OR_BEFORE_SINGLE_OPERAND
+[[DESC_AND_BEFORE_SINGLE_OPERAND]]
 
-#*DESC_NOT_OR_AFTER_SINGLE_OPERAND
-#* <not translated 1970-01-01 01:00:00>
+DESC_NOT_OR_AFTER_SINGLE_OPERAND
+[[DESC_AND_AFTER_SINGLE_OPERAND]]
 
 # OrderedAlternativesOf Descriptions for expressions 'OrderedAlternativesOf [ A B C ]'
 DESC_ORDERED_ALTERNATIVES_BEFORE_OPERANDS
@@ -14691,11 +15003,11 @@ que cumple con la primera condición {
 DESC_ORDERED_ALTERNATIVES_BETWEEN_OPERANDS
 , si no
 
-#*DESC_ORDERED_ALTERNATIVES_AFTER_OPERANDS
-#* <not translated 1970-01-01 01:00:00>
+DESC_ORDERED_ALTERNATIVES_AFTER_OPERANDS
+''' }'''
 
-#*DESC_ORDERED_ALTERNATIVES_BEFORE_SINGLE_OPERAND
-#* <not translated 1970-01-01 01:00:00>
+DESC_ORDERED_ALTERNATIVES_BEFORE_SINGLE_OPERAND
+''' {'''
 
 DESC_ORDERED_ALTERNATIVES_AFTER_SINGLE_OPERAND
 (si y solo si también tiene candidatos que no cumplen)}
@@ -14708,11 +15020,11 @@ que cumple la primera condición de los candidatos que no cumplen: {
 DESC_NOT_ORDERED_ALTERNATIVES_BETWEEN_OPERANDS
 , si no
 
-#*DESC_NOT_ORDERED_ALTERNATIVES_AFTER_OPERANDS
-#* <not translated 1970-01-01 01:00:00>
+DESC_NOT_ORDERED_ALTERNATIVES_AFTER_OPERANDS
+''' }'''
 
-#*DESC_NOT_ORDERED_ALTERNATIVES_BEFORE_SINGLE_OPERAND
-#* <not translated 1970-01-01 01:00:00>
+DESC_NOT_ORDERED_ALTERNATIVES_BEFORE_SINGLE_OPERAND
+''' {'''
 
 DESC_NOT_ORDERED_ALTERNATIVES_AFTER_SINGLE_OPERAND
 (si y solo si tiene casos que no cumplen)
@@ -14795,6 +15107,12 @@ DESC_MODE_NUMBER_OF
 DESC_MODE_NUMBER_OF_NOT
 ''' que no es uno de %1% objetos con el valor más común de%2% y%3%'''
 
+DESC_UNIQUE_OF
+''' que es uno de %1% objetos con valores distintos de%2% y%3%'''
+
+DESC_UNIQUE_OF_NOT
+''' que no es uno de %1% objetos con valores distintos de%2% y%3%'''
+
 # %1% FIXME
 DESC_VALUE_TEST
 ''' cuando %1%'''
@@ -14826,18 +15144,18 @@ DESC_IN_SYSTEM_SIMPLE_NOT
 ''' que no está en un sistema'''
 
 # %1% text description of what planet's ID the candidate object should be on
-#*DESC_ON_PLANET
-#* <not translated 1970-01-01 01:00:00>
+DESC_ON_PLANET
+''' que está en el planeta con id %1%'''
 
 # %1% text description of what planet's ID the candidate object should not be on
-#*DESC_ON_PLANET_NOT
-#* <not translated 1970-01-01 01:00:00>
+DESC_ON_PLANET_NOT
+''' que no está en el planeta con id %1%'''
 
-#*DESC_ON_PLANET_SIMPLE
-#* <not translated 1970-01-01 01:00:00>
+DESC_ON_PLANET_SIMPLE
+''' que está en un planeta'''
 
-#*DESC_ON_PLANET_SIMPLE_NOT
-#* <not translated 1970-01-01 01:00:00>
+DESC_ON_PLANET_SIMPLE_NOT
+''' que no está en un planeta'''
 
 # %1% FIXME
 DESC_OBJECT_ID
