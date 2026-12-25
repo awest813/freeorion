@@ -6502,13 +6502,13 @@ SITREP_GAS_GIANT_GENERATION_PRIME_REMINDER
 %planet% ist ein hervorragender Ort für %buildingtype%, aber dort wird keiner gebaut.
 
 SITREP_SHIP_BUILT
-In %system%: %ship% (%shipdesign%) wurde fertiggestellt.
+Bei %system%: %ship% (%shipdesign%) wurde fertiggestellt.
 
 SITREP_SHIP_BUILT_LABEL
 Schiff fertiggestellt
 
 SITREP_SHIP_BATCH_BUILT
-In %system%: %rawtext%x %shipdesign% wurde fertiggestellt.
+Bei %system%: %rawtext% × %shipdesign% fertiggestellt.
 
 SITREP_SHIP_BATCH_BUILT_LABEL
 Serie von Schiffen wurde fertiggestellt
@@ -6574,22 +6574,22 @@ SITREP_WEAPON_SHOTS_UPGRADED_LABEL
 Waffen verbessert
 
 SITREP_COMBAT_SYSTEM
-In %system%: Es hat ein %combat% stattgefunden.
+Bei %system%: Es hat ein %combat% stattgefunden.
 
 SITREP_COMBAT_SYSTEM_LABEL
 Kampf in System
 
 SITREP_COMBAT_SYSTEM_ENEMY
-In %system%: Es hat ein %combat% mit %empire% stattgefunden.
+Bei %system%: Es hat ein %combat% mit %empire% stattgefunden.
 
 SITREP_COMBAT_SYSTEM_ENEMY_LABEL
-Kampf in System
+Kampf in System: nur ein Imperium
 
 COMBAT
 Kampf
 
 SITREP_OBJECT_DESTROYED_AT_SYSTEM
-In %system%: Ein Objekt wurde zerstört.
+Bei %system%: Ein unbekanntes Objekt wurde zerstört.
 
 SITREP_OBJECT_DESTROYED_AT_SYSTEM_LABEL
 Objekt zerstört
@@ -6601,94 +6601,94 @@ SITREP_OWN_SHIP_DESTROYED_AT_SYSTEM_LABEL
 Eigenes Schiff zerstört
 
 SITREP_SHIP_DESTROYED_AT_SYSTEM
-%empire%: %shipdesign% '%ship%' wurde auf %system% zerstört.
+Bei %system%: %shipdesign% (Schiff „%ship%“ von %empire%) wurde zerstört.
 
 SITREP_SHIP_DESTROYED_AT_SYSTEM_LABEL
 Schiff des Imperiums zerstört
 
 SITREP_UNOWNED_SHIP_DESTROYED_AT_SYSTEM
-Ein %shipdesign% wurde auf %system% zerstört.
+Bei %system%: %shipdesign% wurde zerstört.
 
 SITREP_UNOWNED_SHIP_DESTROYED_AT_SYSTEM_LABEL
-Fremdes Schiff zerstört
+Herrenloses Schiff zerstört
 
 SITREP_FLEET_DESTROYED_AT_SYSTEM
-Die %empire% Flotte %fleet% wurde in %system% zerstört.
+Bei %system%: Die Flotte „%fleet%“ von %empire% wurde zerstört.
 
 SITREP_FLEET_DESTROYED_AT_SYSTEM_LABEL
 Imperiumsflotte wurde zerstört
 
 SITREP_UNOWNED_FLEET_DESTROYED_AT_SYSTEM
-Die Flotte %fleet% wurde in %system% zerstört.
+Bei %system%: Die Flotte „%fleet%“ wurde zerstört.
 
 SITREP_UNOWNED_FLEET_DESTROYED_AT_SYSTEM_LABEL
-Fremde Flotte zerstört
+Herrenlose Flotte zerstört
 
 SITREP_PLANET_DESTROYED_AT_SYSTEM
-Der zu %empire% gehörende Planet %planet% wurde in %system% zerstört.
+Bei %system%: Der Planet %planet% von %empire% wurde zerstört!
 
 SITREP_PLANET_DESTROYED_AT_SYSTEM_LABEL
 Imperiumsplanet wurde zerstört
 
 SITREP_UNOWNED_PLANET_DESTROYED_AT_SYSTEM
-Der Planet %planet% wurde in %system% zerstört.
+Bei %system%: Der Planet %planet% wurde zerstört!
 
 SITREP_UNOWNED_PLANET_DESTROYED_AT_SYSTEM_LABEL
-Fremder Planet zerstört
+Herrenloser Planet zerstört
 
 SITREP_BUILDING_DESTROYED_ON_PLANET_AT_SYSTEM
-Das %empire% gehörende Gebäude %building% auf dem Planeten %planet% wurde in %system% zerstört.
+Auf %planet% (%system%): Ein Gebäude von %empire% wurde zerstört: %building%.
 
 SITREP_BUILDING_DESTROYED_ON_PLANET_AT_SYSTEM_LABEL
 Imperiumsgebäude zerstört
 
 SITREP_UNOWNED_BUILDING_DESTROYED_ON_PLANET_AT_SYSTEM
-Das Gebäude %building% auf dem Planeten %planet% wurde in %system% zerstört.
+Auf %planet% (%system%): Ein Gebäude wurde zerstört: %building%.
 
 SITREP_UNOWNED_BUILDING_DESTROYED_ON_PLANET_AT_SYSTEM_LABEL
-Fremdes Gebäude zerstört
+Herrenloses Gebäude zerstört
 
 SITREP_OBJECT_DAMAGED_AT_SYSTEM
-In %system%: Ein unbekanntes Objekt wurde beschädigt.
+Bei %system%: Ein unbekanntes Objekt wurde beschädigt.
 
 SITREP_OBJECT_DAMAGED_AT_SYSTEM_LABEL
 Objekt beschädigt
 
 SITREP_SHIP_DAMAGED_AT_SYSTEM
-In %system%: Das %empire% %shipdesign% '%ship%' wurde beschädigt.
+Bei %system%: %shipdesign% (Schiff „%ship%“ von %empire%) wurde beschädigt.
 
 SITREP_SHIP_DAMAGED_AT_SYSTEM_LABEL
 Imperiumsschiff beschädigt
 
 SITREP_UNOWNED_SHIP_DAMAGED_AT_SYSTEM
-In %system%: Ein %shipdesign% wurde beschädigt.
+Bei %system%: %shipdesign% wurde beschädigt.
 
 SITREP_UNOWNED_SHIP_DAMAGED_AT_SYSTEM_LABEL
-Fremdes Schiff beschädigt
+Herrenloses Schiff beschädigt
 
 SITREP_PLANET_ATTACKED_AT_SYSTEM
-Der Planet %planet% im System %system% vom Imperium %empire% ist angegriffen worden.
+Bei %system%: Der Planet %planet% von %empire% wurde angegriffen.
 
 SITREP_PLANET_ATTACKED_AT_SYSTEM_LABEL
 Imperiumsplanet angegriffen
 
 SITREP_UNOWNED_PLANET_ATTACKED_AT_SYSTEM
-Der Planet %planet% von %system% ist angegriffen worden.
+Bei %system%: Der Planet %planet% wurde angegriffen.
 
 SITREP_UNOWNED_PLANET_ATTACKED_AT_SYSTEM_LABEL
-Unbekannter Planet angegriffen
+Herrenloser Planet angegriffen
 
 SITREP_GROUND_BATTLE
-Ein Bodenangriff fand auf %planet% statt.
+Auf %planet%: Es hat ein Bodenkampf stattgefunden.
 
 SITREP_GROUND_BATTLE_LABEL
-Bodenangriff
+Bodenkampf
 
 SITREP_GROUND_BATTLE_REBELS
 Auf %planet% kämpften Rebellen (%rawtext:rebels%) gegen die Garnison (%rawtext:garrison%).
 
 SITREP_GROUND_BATTLE_REBELS_LABEL
-Bodenkampf - Rebellen
+Bodenkampf: Rebellen
 
 AUTO_TURN_STOP_REBELS
 Rebellen haben auf einem Ihrer Planeten gegen die Garnison gekämpft.
@@ -8615,7 +8615,7 @@ SITREP_GROUND_BATTLE_ENEMY
 Auf %planet%: Es hat ein Bodenkampf mit %empire% stattgefunden.
 
 SITREP_GROUND_BATTLE_ENEMY_LABEL
-Bodenkampf
+Bodenkampf: nur ein Imperium
 
 SITREP_PLANET_CAPTURED
 %planet% wurde von %empire% erobert.
@@ -8630,10 +8630,10 @@ SITREP_PLANET_CAPTURED_NEUTRALS_LABEL
 Planet wird unabhängig
 
 SITREP_PLANET_DEPOPULATED
-Die Bevölkerung auf %planet% wurde komplett ausgelöscht!
+Die Bevölkerung von %planet% ist vollständig ausgestorben!
 
 SITREP_PLANET_DEPOPULATED_LABEL
-Planet zerstört
+Planet entvölkert
 
 SITREP_PLANET_ANNEXED
 %planet% wurde von %empire% angegliedert.
@@ -8657,7 +8657,7 @@ SITREP_PLANET_OUTPOSTED
 Auf %planet% wurde ein Außenposten eingerichtet.
 
 SITREP_PLANET_OUTPOSTED_LABEL
-Planet Außenposten errichtet
+Außenposten errichtet
 
 SITREP_PLANET_ESTABLISH_FAILED
 Das Schiff %ship% konnte auf %planet% keine Kolonie und keinen Außenposten errichten.
@@ -8717,22 +8717,22 @@ SITREP_NEW_COLONY_ESTABLISHED_LABEL
 Neue Kolonie errichtet
 
 SITREP_FLEET_GIFTED
-%fleet% ist ein Geschenk von %empire%
+%fleet% ist ein Geschenk von %empire%.
 
 SITREP_FLEET_GIFTED_LABEL
 Flotte verschenkt
 
 SITREP_PLANET_GIFTED
-%planet% ist ein Geschenk von %empire%
+%planet% ist ein Geschenk von %empire%.
 
 SITREP_PLANET_GIFTED_LABEL
 Planet verschenkt
 
 SITREP_FLEET_ARRIVED_AT_DESTINATION
-In %system%: %fleet% (%rawtext% ships) ist angekommen.
+Bei %system%: %fleet% (%rawtext% Schiffe) ist angekommen.
 
 SITREP_FLEET_ARRIVED_AT_DESTINATION_LABEL
-Gemischte Flotte ist angekommen
+Sonstige Flotte angekommen
 
 SITREP_MONSTER_SHIP_ARRIVED_AT_DESTINATION
 Bei %system%: %shipdesign% ist angekommen.
@@ -8744,7 +8744,7 @@ SITREP_MONSTER_FLEET_ARRIVED_AT_DESTINATION
 Bei %system%: %fleet% (%rawtext% Schiffe) ist angekommen.
 
 SITREP_MONSTER_FLEET_ARRIVED_AT_DESTINATION_LABEL
-Monster Flotte ist angekommen
+Monsterflotte ist angekommen
 
 SITREP_OWN_SHIP_ARRIVED_AT_DESTINATION
 Bei %system%: %shipdesign% (Schiff „%ship%“ von %empire%) ist angekommen.
@@ -16308,7 +16308,7 @@ FU_ZERO_FUEL_DESC
 Sammelt Energie aus Nullpunktgeneration und wandelt sie in [[metertype METER_FUEL]] um.
 
 FU_RAMSCOOP
-Bussardkollektor 
+Bussardkollektor
 
 FU_RAMSCOOP_DESC
 Erzeugt in Systemen langsam [[metertype METER_FUEL]], indem es Wasserstoff aus dem dünnen Gas im Raum sammelt. Erhöht [[metertype METER_FUEL]] um [[value FU_RAMSCOOP_REFUEL]], wenn das Schiff stillsteht.
@@ -16499,7 +16499,7 @@ SP_PLANET_BEACON
 Mobile Planetarbake
 
 SP_PLANET_BEACON_DESC
-Kennzeichnet das Ziel für den [[buildingtype BLD_PLANET_DRIVE]]. Zum Einsatz muss das Schiff einen Zug lang seine Position halten und der Planet muss in einem verbundenen System sein. 
+Kennzeichnet das Ziel für den [[buildingtype BLD_PLANET_DRIVE]]. Zum Einsatz muss das Schiff einen Zug lang seine Position halten und der Planet muss in einem verbundenen System sein.
 
 SP_DISTORTION_MODULATOR
 Verzerrungsmodulator

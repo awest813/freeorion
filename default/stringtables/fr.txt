@@ -1477,7 +1477,7 @@ RULE_GAS_GIANT_SIZE_STABILITY_DESC
 Modification de la [[METER_HAPPINESS]] si la planète est une géante gazeuse.
 
 RULE_MINIMUM_MONSTER_DISTANCE_CAPITAL
-Distance minimum entre monstres et Capitale 
+Distance minimum entre monstres et Capitale
 
 RULE_MINIMUM_MONSTER_DISTANCE_CAPITAL_DESC
 Distance minimum à laquelle débutent les monstres par rapport à la Capitale.
@@ -10743,10 +10743,10 @@ SITREP_PLANET_CAPTURED_NEUTRALS_LABEL
 Planète devenue indépendante
 
 SITREP_PLANET_DEPOPULATED
-La population de la planète %planet% a été totalement décimée!
+La population de la planète %planet% s'est totalement éteinte !
 
 SITREP_PLANET_DEPOPULATED_LABEL
-Planète détruite
+Planète dépeuplée
 
 SITREP_PLANET_ANNEXED
 La planète %planet% a été annexée par %empire%.
@@ -10845,7 +10845,7 @@ SITREP_FLEET_ARRIVED_AT_DESTINATION
 La flotte %fleet% (%rawtext% astronefs) a atteint le système %system%.
 
 SITREP_FLEET_ARRIVED_AT_DESTINATION_LABEL
-Flotte inconnue arrivée à destination
+Autre flotte arrivée à destination
 
 SITREP_MONSTER_SHIP_ARRIVED_AT_DESTINATION
 Un %shipdesign% a atteint le système %system%.
@@ -10854,7 +10854,7 @@ SITREP_MONSTER_SHIP_ARRIVED_AT_DESTINATION_LABEL
 Monstre arrivé à destination
 
 SITREP_MONSTER_FLEET_ARRIVED_AT_DESTINATION
-Des %fleet% (%rawtext%) ont atteint %system%.
+Dans %system% : %fleet% (%rawtext% astronefs), arrivée d'une flotte de monstres.
 
 SITREP_MONSTER_FLEET_ARRIVED_AT_DESTINATION_LABEL
 Monstres arrivés à destination
@@ -11331,7 +11331,7 @@ SITREP_VICTORY_LABEL
 Victoire
 
 SITREP_EMPIRE_ELIMINATED
-L'empire %empire% a été vaincu!
+%empire% a été vaincu !
 
 SITREP_EMPIRE_ELIMINATED_LABEL
 Empire vaincu
@@ -20855,12 +20855,12 @@ Déteste le Focus sur %1%
 # %1% name of planet
 # %2% name of special
 LIKES_SPECIAL_LABEL
-Aime %2% sur %1% 
+Aime %2% sur %1%
 
 # %1% name of planet
 # %2% name of special
 DISLIKES_SPECIAL_LABEL
-Déteste %2% sur %1% 
+Déteste %2% sur %1%
 
 # %1% name of planet
 # %2% name of species on planet

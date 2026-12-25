@@ -1426,6 +1426,8 @@ language lacks:
 | In French and Russian, the Gas Giant Generator reminder said none was being built there. | It says the planet is inhabited, as in English. |
 | Links to the Interstellar Lighthouse (French report) and to two focus articles (Russian specials) led nowhere. | They open their articles. |
 | The report of an arriving fleet the server no longer knows had no text in any language. | It has one. |
+| The 55 reports the server writes itself, shown the same way: English words in a German one, and many German and Russian ones put an empire's name where the grammar needs another form. | Reworded so that names stand on their own. |
+| A planet whose population died out was headed "Planet Destroyed", in English too. | "Planet Depopulated". |
 
 The Pedia articles and the AI's replies to a greeting and to a peace offer were read in a game. All 74
 reports sent by the game rules were then shown in the client in German, Spanish, French and Russian, with a

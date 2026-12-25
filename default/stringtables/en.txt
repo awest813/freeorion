@@ -10877,7 +10877,7 @@ SITREP_PLANET_DEPOPULATED
 The population of %planet% has died out entirely!
 
 SITREP_PLANET_DEPOPULATED_LABEL
-Planet Destroyed
+Planet Depopulated
 
 SITREP_PLANET_ANNEXED
 %planet% has been annexed by %empire%.
@@ -10961,13 +10961,13 @@ SITREP_NEW_COLONY_ESTABLISHED_LABEL
 New Colony Established
 
 SITREP_FLEET_GIFTED
-%fleet% was gifted by %empire%
+%fleet% was gifted by %empire%.
 
 SITREP_FLEET_GIFTED_LABEL
 Fleet Gifted
 
 SITREP_PLANET_GIFTED
-%planet% was gifted by %empire%
+%planet% was gifted by %empire%.
 
 SITREP_PLANET_GIFTED_LABEL
 Planet Gifted

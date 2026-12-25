@@ -10540,10 +10540,10 @@ SITREP_PLANET_CAPTURED_NEUTRALS_LABEL
 Un planeta se independiza
 
 SITREP_PLANET_DEPOPULATED
-La población entera en %planet% se muere de hambre. ¡El planeta está perdido!
+¡La población de %planet% se ha extinguido por completo!
 
 SITREP_PLANET_DEPOPULATED_LABEL
-Planeta destruido
+Planeta despoblado
 
 SITREP_PLANET_ANNEXED
 %planet% ha sido anexionado por %empire%.
@@ -10558,7 +10558,7 @@ SITREP_PLANET_ANNEXED_FROM_OTHER_EMPIRE_LABEL
 Planeta imperial anexionado
 
 SITREP_PLANET_COLONIZED
-%planet% ha sido colonizado con %species%.
+%planet% ha sido colonizado (especie: %species%).
 
 SITREP_PLANET_COLONIZED_LABEL
 Planeta colonizado
@@ -10627,19 +10627,19 @@ SITREP_NEW_COLONY_ESTABLISHED_LABEL
 Nueva colonia establecida
 
 SITREP_FLEET_GIFTED
-%fleet%: regalo de %empire%
+%fleet%: regalo de %empire%.
 
 SITREP_FLEET_GIFTED_LABEL
 Flota regalada
 
 SITREP_PLANET_GIFTED
-%planet%: regalo de %empire%
+%planet%: regalo de %empire%.
 
 SITREP_PLANET_GIFTED_LABEL
 Planeta regalado
 
 SITREP_FLEET_ARRIVED_AT_DESTINATION
-En %system%: ha llegado %fleet% (%rawtext% naves).
+En %system%: ha llegado %fleet% (naves: %rawtext%).
 
 SITREP_FLEET_ARRIVED_AT_DESTINATION_LABEL
 Llegada de otras flotas
@@ -11128,7 +11128,7 @@ SITREP_VICTORY_LABEL
 Victoria
 
 SITREP_EMPIRE_ELIMINATED
-El imperio %empire% ha sido eliminado.
+¡%empire% ha sido eliminado!
 
 SITREP_EMPIRE_ELIMINATED_LABEL
 Imperio eliminado

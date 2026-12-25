@@ -1390,7 +1390,7 @@ RULE_SHIPS_LOST_DESTROYED_PENALTY_SCALING
 Множитель мнения о потере или уничтожении корабля
 
 RULE_SHIPS_LOST_DESTROYED_PENALTY_SCALING_DESC
-Множитель штрафа мнения об империи, потерявшей или уничтожившей в битве корабль 
+Множитель штрафа мнения об империи, потерявшей или уничтожившей в битве корабль
 
 RULE_COLONIES_FOUNDED_BONUS_SCALING
 Множитель премии за основание колоний
@@ -1411,13 +1411,13 @@ RULE_IMPERIAL_PALACE_INFLUENCE_DESC
 [[METER_INFLUENCE]] даваемые Императорским Дворцом.
 
 RULE_GOOD_ENVIRONMENT_STABILITY
-Изменение устойчивости в благоприятной среде 
+Изменение устойчивости в благоприятной среде
 
 RULE_GOOD_ENVIRONMENT_STABILITY_DESC
 Изменение [[METER_HAPPINESS]] при наличии на планете благоприятной окружающей среды.
 
 RULE_ADEQUATE_ENVIRONMENT_STABILITY
-Изменение устойчивости в пригодной среде 
+Изменение устойчивости в пригодной среде
 
 RULE_ADEQUATE_ENVIRONMENT_STABILITY_DESC
 Изменение [[METER_HAPPINESS]] при жизни в пригодной для жизни окружающей среде.
@@ -4741,7 +4741,7 @@ PLANET_PANEL
 
 # %1% name of the system this asteroid belt is created in.
 PL_ASTEROID_BELT_OF_SYSTEM
-Пояс астероидов %1% 
+Пояс астероидов %1%
 
 # %1% cost in IP to annex this planet
 PL_ANNEX
@@ -5137,7 +5137,7 @@ FW_GENERIC_FLEETS
 # owned by an empire.
 # %1% empire name.
 FW_EMPIRE_FLEET
-Флот %1% 
+Флот %1%
 
 # the name that is used for ships the client's player does not control but is
 # owned by an empire.
@@ -5349,16 +5349,16 @@ PEACE
 Мир
 
 AT_PEACE_WITH
-Мир с 
+Мир с
 
 WAR
 Война
 
 AT_WAR_WITH
-Война с 
+Война с
 
 ALLIED_WITH
-Союз с 
+Союз с
 
 WAR_DECLARATION
 Объявить войну
@@ -5569,7 +5569,7 @@ RESEARCH_WND_TITLE
 
 # %1% name of the empire which owns this research queue.
 RESEARCH_QUEUE_EMPIRE
-Очередь исследований %1% 
+Очередь исследований %1%
 
 RESEARCH_INFO_RP
 ОИ
@@ -5763,7 +5763,7 @@ PRODUCTION_INFO_PP
 
 # %1% name of the empire that owns the production queue.
 PRODUCTION_QUEUE_EMPIRE
-Очередь производства %1% 
+Очередь производства %1%
 
 # %1% the amount of items that should be produced in a single batch.
 PRODUCTION_QUEUE_MULTIPLES
@@ -6752,10 +6752,10 @@ ENC_SHIP_DESIGN_DESCRIPTION_STATS_STR
 '''
 
 ENC_SDD_HANGAR
-[[METER_CAPACITY]] [[encyclopedia PC_FIGHTER_HANGAR]] 
+[[METER_CAPACITY]] [[encyclopedia PC_FIGHTER_HANGAR]]
 
 ENC_SDD_BAY
-[[METER_CAPACITY]] [[encyclopedia PC_FIGHTER_BAY]] 
+[[METER_CAPACITY]] [[encyclopedia PC_FIGHTER_BAY]]
 
 ENC_UNLOCKED_BY
 '''<u>Требуется:</u> '''
@@ -6855,7 +6855,7 @@ ENC_COMBAT_UNKNOWN_OBJECT
 # %2% species name
 # %3% fighter type name
 ENC_COMBAT_EMPIRE_FIGHTER_NAME
-%3% из %1% %2% 
+%3% из %1% %2%
 
 ENC_COMBAT_ROGUE
 Разбойник
@@ -6938,7 +6938,7 @@ ENC_COMBAT_STEALTH_DECLOAK_ATTACK_1_EVENTS
 # %1% unused
 # %2% name of empire detecting decloaking ships
 ENC_COMBAT_STEALTH_DECLOAK_ATTACK_MANY_EVENTS
-%2% обнаруживает: 
+%2% обнаруживает:
 
 # %1% unused
 # %2% name of ship causing damage
@@ -8081,7 +8081,7 @@ RESEARCH_TECH_GUIDE_TEXT
 Обычно, предметы, открытые исследованной [[encyclopedia ENC_TECH]] не требуют наличия доступных или активных линий [[metertype METER_SUPPLY]] (например, здания или планетарные улучшения). Однако, если исследована технология, улучшающая часть корабля (например, оружие), существующие корабли должны находиться в диапазоне снабжения, быть неподвижными и не участвовать в бою, чтобы данное обновление было для них доступно.'''
 
 AI_ERROR_MSG
-AI_Error: ошибки скрипта ИИ 
+AI_Error: ошибки скрипта ИИ
 
 SERVER_MESSAGE_NOT_UNDERSTOOD
 Сервер отправил сообщение, которое невозможно понять.
@@ -8612,19 +8612,19 @@ SITREP_GAS_GIANT_GENERATION_PRIME_REMINDER
 %planet% отлично подходит для постройки: %buildingtype%, но она там не ведётся.
 
 SITREP_SHIP_BUILT
-В %system%: построен %shipdesign% — %ship%.
+В %system%: построен корабль «%ship%» (%shipdesign%).
 
 SITREP_SHIP_BUILT_LABEL
 Построен корабль
 
 SITREP_SHIP_BATCH_BUILT
-В %system%: %rawtext% × %shipdesign% построены.
+В %system%: построены корабли: %rawtext% × %shipdesign%.
 
 SITREP_SHIP_BATCH_BUILT_LABEL
 Построена группа кораблей
 
 SITREP_BUILDING_BUILT
-На %planet% построен %building%.
+На %planet%: построено здание: %building%.
 
 SITREP_BUILDING_BUILT_LABEL
 Построено здание
@@ -8654,19 +8654,19 @@ SITREP_POLICY_UNLOCKED_LABEL
 Политика открыта
 
 SITREP_SHIP_PART_UNLOCKED
-%shippart% открыта и может использоваться в проектах кораблей.
+Доступна новая деталь для проектов кораблей: %shippart%.
 
 SITREP_SHIP_PART_UNLOCKED_LABEL
 Доступна новая деталь корабля
 
 SITREP_SHIP_HULL_UNLOCKED
-%shiphull% открыт и может использоваться в качестве корпуса кораблей.
+Доступен новый корпус для проектов кораблей: %shiphull%.
 
 SITREP_SHIP_HULL_UNLOCKED_LABEL
 Доступен новый корпус корабля
 
 SITREP_BUILDING_TYPE_UNLOCKED
-%buildingtype% открыт и может быть построен.
+Доступно новое здание: %buildingtype%.
 
 SITREP_BUILDING_TYPE_UNLOCKED_LABEL
 Доступно новое здание
@@ -8690,7 +8690,7 @@ SITREP_COMBAT_SYSTEM_LABEL
 Битва в системе
 
 SITREP_COMBAT_SYSTEM_ENEMY
-В %system%: произошло %combat% с %empire%.
+В %system%: произошло %combat% (противник: %empire%).
 
 SITREP_COMBAT_SYSTEM_ENEMY_LABEL
 Сражение в системе — одна империя
@@ -8705,37 +8705,37 @@ SITREP_OBJECT_DESTROYED_AT_SYSTEM_LABEL
 Объект уничтожен
 
 SITREP_OWN_SHIP_DESTROYED_AT_SYSTEM
-В %system%: %shipdesign% (%empire% корабль '%ship%') был уничтожен.
+В %system%: уничтожен корабль «%ship%» (%shipdesign%, %empire%).
 
 SITREP_OWN_SHIP_DESTROYED_AT_SYSTEM_LABEL
 Ваш корабль уничтожен
 
 SITREP_SHIP_DESTROYED_AT_SYSTEM
-В %system% уничтожен %shipdesign% %empire% '%ship%'.
+В %system%: уничтожен корабль «%ship%» (%shipdesign%, %empire%).
 
 SITREP_SHIP_DESTROYED_AT_SYSTEM_LABEL
 Уничтожен корабль империи
 
 SITREP_UNOWNED_SHIP_DESTROYED_AT_SYSTEM
-В %system% уничтожен %shipdesign%.
+В %system%: уничтожен корабль: %shipdesign%.
 
 SITREP_UNOWNED_SHIP_DESTROYED_AT_SYSTEM_LABEL
 Ничейный корабль уничтожен
 
 SITREP_FLEET_DESTROYED_AT_SYSTEM
-В %system% Уничтожен флот '%fleet%' %empire%.
+В %system%: уничтожен флот «%fleet%» (%empire%).
 
 SITREP_FLEET_DESTROYED_AT_SYSTEM_LABEL
 Уничтожен флот империи
 
 SITREP_UNOWNED_FLEET_DESTROYED_AT_SYSTEM
-В %system% уничтожен флот %fleet%.
+В %system%: уничтожен флот «%fleet%».
 
 SITREP_UNOWNED_FLEET_DESTROYED_AT_SYSTEM_LABEL
 Ничейный флот уничтожен
 
 SITREP_PLANET_DESTROYED_AT_SYSTEM
-В %system% уничтожена планета %planet% империи %empire%!
+В %system%: уничтожена планета %planet% (%empire%)!
 
 SITREP_PLANET_DESTROYED_AT_SYSTEM_LABEL
 Уничтожена планета империи
@@ -8747,13 +8747,13 @@ SITREP_UNOWNED_PLANET_DESTROYED_AT_SYSTEM_LABEL
 Уничтожена ничейная планета
 
 SITREP_BUILDING_DESTROYED_ON_PLANET_AT_SYSTEM
-В %system% на планете %planet% уничтожен %building% империи %empire%.
+На %planet% (%system%): уничтожено здание: %building% (%empire%).
 
 SITREP_BUILDING_DESTROYED_ON_PLANET_AT_SYSTEM_LABEL
 Уничтожено строение империи
 
 SITREP_UNOWNED_BUILDING_DESTROYED_ON_PLANET_AT_SYSTEM
-В %system% на планете %planet% уничтожено %building%.
+На %planet% (%system%): уничтожено здание: %building%.
 
 SITREP_UNOWNED_BUILDING_DESTROYED_ON_PLANET_AT_SYSTEM_LABEL
 Бесхозное строение уничтожено
@@ -8765,19 +8765,19 @@ SITREP_OBJECT_DAMAGED_AT_SYSTEM_LABEL
 Объект повреждён
 
 SITREP_SHIP_DAMAGED_AT_SYSTEM
-В %system% был поврежден %shipdesign% '%ship%' империи %empire%.
+В %system%: повреждён корабль «%ship%» (%shipdesign%, %empire%).
 
 SITREP_SHIP_DAMAGED_AT_SYSTEM_LABEL
-Поврежден корабль империи
+Повреждён корабль империи
 
 SITREP_UNOWNED_SHIP_DAMAGED_AT_SYSTEM
-В %system% был поврежден %shipdesign%.
+В %system%: повреждён корабль: %shipdesign%.
 
 SITREP_UNOWNED_SHIP_DAMAGED_AT_SYSTEM_LABEL
-Поврежден неопознанный корабль
+Повреждён ничейный корабль
 
 SITREP_PLANET_ATTACKED_AT_SYSTEM
-В %system%: планета %planet% %empire% была атакована.
+В %system%: атакована планета %planet% (%empire%).
 
 SITREP_PLANET_ATTACKED_AT_SYSTEM_LABEL
 Планета империи атакована
@@ -8789,7 +8789,7 @@ SITREP_UNOWNED_PLANET_ATTACKED_AT_SYSTEM_LABEL
 Ничейная планета атакована
 
 SITREP_GROUND_BATTLE
-Битва на поверхности %planet%.
+На %planet%: произошло наземное сражение.
 
 SITREP_GROUND_BATTLE_LABEL
 Битва на планете
@@ -10725,7 +10725,7 @@ AUTO_TURN_STOP_INVASION
 на вашей планете был наземный бой.
 
 SITREP_GROUND_BATTLE_ENEMY
-На поверхности %planet% произошло столкновение с %empire%.
+На %planet%: произошло наземное сражение (противник: %empire%).
 
 SITREP_GROUND_BATTLE_ENEMY_LABEL
 Наземное сражение — одна империя
@@ -10746,7 +10746,7 @@ SITREP_PLANET_DEPOPULATED
 Население планеты %planet% полностью вымерло!
 
 SITREP_PLANET_DEPOPULATED_LABEL
-Планета опустошена!
+Планета обезлюдела
 
 SITREP_PLANET_ANNEXED
 %planet% присоединена %empire%.
@@ -10830,19 +10830,19 @@ SITREP_NEW_COLONY_ESTABLISHED_LABEL
 Основана новая колония
 
 SITREP_FLEET_GIFTED
-%fleet% был передан %empire%
+Получен в дар флот: %fleet%. Даритель: %empire%.
 
 SITREP_FLEET_GIFTED_LABEL
 Передача флота
 
 SITREP_PLANET_GIFTED
-%planet% была передана %empire%
+Получена в дар планета: %planet%. Даритель: %empire%.
 
 SITREP_PLANET_GIFTED_LABEL
 Передача планеты
 
 SITREP_FLEET_ARRIVED_AT_DESTINATION
-В %system% прибыл %fleet% (%rawtext% кораблей).
+В %system%: прибыл %fleet% (кораблей: %rawtext%).
 
 SITREP_FLEET_ARRIVED_AT_DESTINATION_LABEL
 Флот прибыл
@@ -10854,34 +10854,34 @@ SITREP_MONSTER_SHIP_ARRIVED_AT_DESTINATION_LABEL
 Объявился монстр!
 
 SITREP_MONSTER_FLEET_ARRIVED_AT_DESTINATION
-В %system% прибыл флот %fleet% (%rawtext% кораблей).
+В %system%: прибыл флот %fleet% (кораблей: %rawtext%).
 
 SITREP_MONSTER_FLEET_ARRIVED_AT_DESTINATION_LABEL
 Флот монстров прибыл!
 
 SITREP_OWN_SHIP_ARRIVED_AT_DESTINATION
-В %system%: прибыл %shipdesign% (%empire% корабль '%ship%').
+В %system%: прибыл корабль «%ship%» (%shipdesign%, %empire%).
 
 SITREP_OWN_SHIP_ARRIVED_AT_DESTINATION_LABEL
 Ваш корабль прибыл
 
 SITREP_OWN_FLEET_ARRIVED_AT_DESTINATION
-В %system% прибыл %empire% флот %fleet% (%rawtext% кораблей).
+В %system%: прибыл флот «%fleet%» (%empire%, кораблей: %rawtext%).
 
 SITREP_OWN_FLEET_ARRIVED_AT_DESTINATION_LABEL
 Ваш флот прибыл
 
 SITREP_FOREIGN_SHIP_ARRIVED_AT_DESTINATION
-В %system%: прибыл %shipdesign% (%empire% корабль '%ship%').
+В %system%: прибыл корабль «%ship%» (%shipdesign%, %empire%).
 
 SITREP_FOREIGN_SHIP_ARRIVED_AT_DESTINATION_LABEL
-Инопланетный корабль прибыл
+Чужой корабль прибыл
 
 SITREP_FOREIGN_FLEET_ARRIVED_AT_DESTINATION
-В %system% прибыл флот %empire% %fleet% (%rawtext% кораблей).
+В %system%: прибыл флот «%fleet%» (%empire%, кораблей: %rawtext%).
 
 SITREP_FOREIGN_FLEET_ARRIVED_AT_DESTINATION_LABEL
-Инопланетный флот прибыл
+Чужой флот прибыл
 
 SITREP_FLEET_ARRIVED_AT_SYSTEM
 В %system%: прибыл флот.
@@ -10890,7 +10890,7 @@ SITREP_FLEET_ARRIVED_AT_SYSTEM_LABEL
 Прибыл неизвестный флот
 
 SITREP_FLEET_BLOCKADED
-В %system%: флот %empire:blockaded% %fleet% принужден остановиться блокадой %empire:blockader%.
+В %system%: флот %fleet% (%empire:blockaded%) остановлен блокадой (%empire:blockader%).
 
 SITREP_FLEET_BLOCKADED_BY_MONSTERS
 %system%: монстры остановили флот %fleet% (%empire:blockaded%).
@@ -18472,7 +18472,7 @@ BLD_NEST_RESERVE_DESC
 Парк, в котором жители космического пространства содержатся на поверхности планеты.  Виды из [[encyclopedia KRAKEN_NEST_SPECIAL]], [[encyclopedia SNOWFLAKE_NEST_SPECIAL]] и [[encyclopedia JUGGERNAUT_NEST_SPECIAL]] вылупляются на поверхности реже чем в космосе (×[[value BLD_NEST_RESERVE_WILD_SPAWN_FACTOR]]). [[BUILDING_AVAILABLE_ON_OUTPOSTS]].
 
 BLD_NEUTRONIUM_EXTRACTOR
-Извлекатель нейтрониума 
+Извлекатель нейтрониума
 
 BLD_NEUTRONIUM_EXTRACTOR_DESC
 '''Делает нейтрониум доступным для использования империей. Нейтрониум может использоваться в [[buildingtype BLD_NEUTRONIUM_FORGE]], чтобы сделать возможным строительство кораблей с деталями из него, например [[shippart AR_NEUTRONIUM_PLATE]].
@@ -19753,7 +19753,7 @@ SH_LOGISTICS_FACILITATOR_DESC
 Может быть построен только в месте с [[buildingtype BLD_SHIPYARD_BASE]], [[buildingtype BLD_SHIPYARD_ORBITAL_DRYDOCK]], [[buildingtype BLD_SHIPYARD_CON_NANOROBO]], [[buildingtype BLD_SHIPYARD_CON_GEOINT]] и [[buildingtype BLD_SHIPYARD_CON_ADV_ENGINE]].'''
 
 SH_ASTEROID
-Астероидный корпус 
+Астероидный корпус
 
 SH_ASTEROID_DESC
 '''Этот корпус изготовлен из астероида среднего размера, его постройка недорога. Он немного просторнее, чем [[shiphull SH_BASIC_LARGE]], в нем 4 внешних места и 2 внутренних.
@@ -19783,7 +19783,7 @@ SH_HEAVY_ASTEROID_DESC
 [[BLD_SHIPYARD_BASE_AST_REQUIRED]]'''
 
 SH_CAMOUFLAGE_ASTEROID
-Камуфлированный астероидный корпус 
+Камуфлированный астероидный корпус
 
 SH_CAMOUFLAGE_ASTEROID_DESC
 '''Этот корпус выглядит в точности как настоящий астероид. В нём 4 внутренних места, однако внешние отсутствуют.
@@ -19793,7 +19793,7 @@ SH_CAMOUFLAGE_ASTEROID_DESC
 [[BLD_SHIPYARD_BASE_AST_REQUIRED]]'''
 
 SH_SMALL_CAMOUFLAGE_ASTEROID
-Малый камуфлированный астероидный корпус 
+Малый камуфлированный астероидный корпус
 
 SH_SMALL_CAMOUFLAGE_ASTEROID_DESC
 '''Этот небольшой камуфляжный корпус астероида способен использовать маскировочные астероидные обломки на своей обшивке, при этом он должен быть значительно меньше, чтобы не потерять [[metertype METER_STEALTH]]. В нём имеются 1 внешнее и 1 внутреннее место.
