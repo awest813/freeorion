@@ -4933,12 +4933,12 @@ Inhérent
 # %1% name of the owning empire.
 # %2% name of tech
 TT_TECH
-%1% Technologie <i>%2%</i>
+%1% : technologie <i>%2%</i>
 
 # %1% name of the planet, where the building is located.
 # %2% name of building
 TT_BUILDING
-%1% Structure <i>%2%</i>
+%1% : structure <i>%2%</i>
 
 # %1% source of effect
 # %2% name of ship hull
@@ -4968,7 +4968,7 @@ Espèce <i>%2%</i>
 # %1% name of the adopting empire.
 # %2% name of policy
 TT_POLICY
-%1% Politique <i>%2%</i>
+%1% : politique <i>%2%</i>
 
 TT_FIGHTER_LAUNCH
 Lancement
@@ -6945,12 +6945,12 @@ ENC_COMBAT_PLATFORM_TARGET_AND_DAMAGE
 # %1% unused
 # %2% name of ship unable to do damage to other single ship in combat
 ENC_COMBAT_PLATFORM_NO_DAMAGE_1_EVENTS
-%2% n'a pas pu endommagé
+%2% n'a pas pu endommager
 
 # %1% number of targets
 # %2% name of ship unable to damage targets
 ENC_COMBAT_PLATFORM_NO_DAMAGE_MANY_EVENTS
-%2% n'a pas pu endommagé %1% cibles :
+%2% n'a pas pu endommager %1% cibles :
 
 ENC_METER_TYPE
 Type d'Indicateurs
@@ -12853,7 +12853,7 @@ Lune Ordinatrice
 
 # %1% is the origin planet's name
 COMPUTRONIUM_ACCOUNTING_LABEL
-%1% Particularité <i>Lune Ordinatrice</i>
+%1% : particularité <i>Lune Ordinatrice</i>
 
 COMPUTRONIUM_SPECIAL_DESC
 '''Lorsqu'une Lune Ordinatrice orbite autour d'une planète en [[encyclopedia RESEARCH_FOCUS_TITLE]], toutes les planètes de l'empire réglées sur le même Focus améliorent leur [[metertype METER_TARGET_RESEARCH]] de [[value COMPUTRONIUM_TARGET_RESEARCH_PERPOP]] par [[metertype METER_POPULATION]].
@@ -20990,12 +20990,12 @@ Aime les autres espèces artistiques dans le système
 # %1% name of empire
 # %2% name of policy
 LIKES_POLICY_LABEL
-Aime la Politique %2% de %1%
+Aime la politique %2% (%1%)
 
 # %1% name of empire
 # %2% name of policy
 DISLIKES_POLICY_LABEL
-Déteste la Politique %2% de %1%
+Déteste la politique %2% (%1%)
 
 # %1% name of planet
 # %2% name of building
@@ -21010,12 +21010,12 @@ Déteste la structure %2% sur %1%
 # %1% name of planet
 # %2% name of species on planet (not the focus!)
 LIKES_FOCUS_LABEL
-Aime le Focus sur %1%
+Aime le focus de %1%
 
 # %1% name of planet
 # %2% name of species on planet (not the focus!)
 DISLIKES_FOCUS_LABEL
-Déteste le Focus sur %1%
+Déteste le focus de %1%
 
 # %1% name of planet
 # %2% name of special
@@ -21030,7 +21030,7 @@ Déteste %2% sur %1%
 # %1% name of planet
 # %2% name of species on planet
 FOCUS_PROTECTION_LABEL
-%2% Focus Protection
+%2% : focus protection
 
 # %1% FIXME
 STANDARD_CONSTRUCTION_LABEL
@@ -21038,47 +21038,47 @@ STANDARD_CONSTRUCTION_LABEL
 
 # %1% FIXME
 GOOD_ENVIRONMENT_LABEL
-%1% Environnement Parfait
+%1% : environnement parfait
 
 # %1% FIXME
 ADEQUATE_ENVIRONMENT_LABEL
-%1% Environnement Convenable
+%1% : environnement convenable
 
 # %1% FIXME
 POOR_ENVIRONMENT_LABEL
-%1% Environnement Pauvre
+%1% : environnement pauvre
 
 # %1% FIXME
 HOSTILE_ENVIRONMENT_LABEL
-%1% Environnement Hostile
+%1% : environnement hostile
 
 # %1% FIXME
 UNINHABTIABLE_ENVIRONMENT_LABEL
-%1% Environnement Inhabitable
+%1% : environnement inhabitable
 
 # %1% FIXME
 GOOD_ENVIRONMENT_STABILITY_LABEL
-%1% Environnement Parfait
+%1% : environnement parfait
 
 # %1% FIXME
 ADEQUATE_ENVIRONMENT_STABILITY_LABEL
-%1% Environnement Convenable
+%1% : environnement convenable
 
 # %1% FIXME
 POOR_ENVIRONMENT_STABILITY_LABEL
-%1% Environnement Pauvre
+%1% : environnement pauvre
 
 # %1% FIXME
 HOSTILE_ENVIRONMENT_STABILITY_LABEL
-%1% Environnement Hostile
+%1% : environnement hostile
 
 # %1% FIXME
 UNINHABTIABLE_ENVIRONMENT_STABILITY_LABEL
-%1% Environnement Inhabitable
+%1% : environnement inhabitable
 
 # %1% FIXME
 ENV_ENCAPSUL_LABEL
-%1% Encapsulation de l'Environnement
+%1% : encapsulation de l'environnement
 
 SELF_SUSTAINING_LABEL
 Autosuffisant
@@ -21094,7 +21094,7 @@ Bonus Gaia
 
 # %1% Planet where the special is located
 WORLDTREE_LABEL
-%1% Particularité <i>Arbre Planétaire</i>
+%1% : particularité <i>Arbre Planétaire</i>
 
 TIDAL_LOCK_LABEL
 Rotation Synchrone
@@ -21134,192 +21134,192 @@ Dépendance à l'empire en raison Environnement %1%
 # %1% FIXME
 # %2% name of species on planet
 EXTREMELY_BAD_POPULATION_LABEL
-%2% Extrêmement Mauvais en Population
+%2% : extrêmement mauvais en population
 
 # %1% FIXME
 # %2% name of species on planet
 VERY_BAD_POPULATION_LABEL
-%2% Très Mauvais en Population
+%2% : très mauvais en population
 
 # %1% FIXME
 # %2% name of species on planet
 BAD_POPULATION_LABEL
-%2% Mauvais en Population
+%2% : mauvais en population
 
 # %1% FIXME
 # %2% name of species on planet
 GOOD_POPULATION_LABEL
-%2% Bon en Population
+%2% : bon en population
 
 # %1% FIXME
 # %2% name of species on planet
 GREAT_POPULATION_LABEL
-%2% Excellent en Population
+%2% : excellent en population
 
 # %1% FIXME
 # %2% name of species on planet
 FOCUS_INDUSTRY_LABEL
-%2% Focus Industrie
+%2% : focus industrie
 
 # %1% FIXME
 # %2% name of species on planet
 VERY_BAD_INDUSTRY_LABEL
-%2% Très Mauvais en Industrie
+%2% : très mauvais en industrie
 
 # %1% FIXME
 # %2% name of species on planet
 BAD_INDUSTRY_LABEL
-%2% Mauvais en Industrie
+%2% : mauvais en industrie
 
 # %1% FIXME
 # %2% name of species on planet
 GOOD_INDUSTRY_LABEL
-%2% Bon en Industrie
+%2% : bon en industrie
 
 # %1% FIXME
 # %2% name of species on planet
 GREAT_INDUSTRY_LABEL
-%2% Excellent en Industrie
+%2% : excellent en industrie
 
 # %1% FIXME
 # %2% name of species on planet
 ULTIMATE_INDUSTRY_LABEL
-%2% Parfait en Industrie
+%2% : parfait en industrie
 
 # %1% FIXME
 # %2% name of species on planet
 FOCUS_RESEARCH_LABEL
-%2% Focus Recherche
+%2% : focus recherche
 
 # %1% FIXME
 # %2% FIXME
 VERY_BAD_RESEARCH_LABEL
-%2% Très Mauvais en Recherche
+%2% : très mauvais en recherche
 
 # %1% FIXME
 # %2% FIXME
 BAD_RESEARCH_LABEL
-%2% Mauvais en Recherche
+%2% : mauvais en recherche
 
 # %1% FIXME
 # %2% FIXME
 GOOD_RESEARCH_LABEL
-%2% Bon en Recherche
+%2% : bon en recherche
 
 # %1% FIXME
 # %2% FIXME
 GREAT_RESEARCH_LABEL
-%2% Excellent en Recherche
+%2% : excellent en recherche
 
 # %1% FIXME
 # %2% FIXME
 ULTIMATE_RESEARCH_LABEL
-%2% Parfait en Recherche
+%2% : parfait en recherche
 
 # %1% FIXME
 # %2% FIXME
 FOCUS_INFLUENCE_LABEL
-%2% Focus Influence
+%2% : focus influence
 
 # %1% FIXME
 # %2% FIXME
 VERY_BAD_INFLUENCE_LABEL
-%2% Très Mauvais en Influence
+%2% : très mauvais en influence
 
 # %1% FIXME
 # %2% FIXME
 BAD_INFLUENCE_LABEL
-%2% Mauvais en Influence
+%2% : mauvais en influence
 
 # %1% FIXME
 # %2% FIXME
 GOOD_INFLUENCE_LABEL
-%2% Bon en Influence
+%2% : bon en influence
 
 # %1% FIXME
 # %2% FIXME
 GREAT_INFLUENCE_LABEL
-%2% Excellent en Influence
+%2% : excellent en influence
 
 # %1% FIXME
 # %2% FIXME
 ULTIMATE_INFLUENCE_LABEL
-%2% Parfait en Influence
+%2% : parfait en influence
 
 # %1% FIXME
 # %2% FIXME
 VERY_BAD_HAPPINESS_LABEL
-%2% Très Mauvais en Stabilité
+%2% : très mauvais en stabilité
 
 # %1% FIXME
 # %2% FIXME
 BAD_HAPPINESS_LABEL
-%2% Mauvais en Stabilité
+%2% : mauvais en stabilité
 
 # %1% FIXME
 # %2% FIXME
 GOOD_HAPPINESS_LABEL
-%2% Bon en Stabilité
+%2% : bon en stabilité
 
 # %1% FIXME
 # %2% FIXME
 GREAT_HAPPINESS_LABEL
-%2% Excellent en Stabilité
+%2% : excellent en stabilité
 
 # %1% FIXME
 # %2% FIXME
 ULTIMATE_HAPPINESS_LABEL
-%2% Parfait en Stabilité
+%2% : parfait en stabilité
 
 # %1% FIXME
 # %2% FIXME
 VERY_BAD_SUPPLY_LABEL
-%2% Très Mauvais en Approvisionnement
+%2% : très mauvais en approvisionnement
 
 # %1% FIXME
 # %2% FIXME
 BAD_SUPPLY_LABEL
-%2% Mauvais en Approvisionnement
+%2% : mauvais en approvisionnement
 
 # %1% FIXME
 # %2% FIXME
 AVERAGE_SUPPLY_LABEL
-%2% Normal en Approvisionnement
+%2% : normal en approvisionnement
 
 # %1% FIXME
 # %2% FIXME
 GREAT_SUPPLY_LABEL
-%2% Excellent en Approvisionnement
+%2% : excellent en approvisionnement
 
 # %1% FIXME
 # %2% FIXME
 ULTIMATE_SUPPLY_LABEL
-%2% Parfait en Approvisionnement
+%2% : parfait en approvisionnement
 
 # %1% FIXME
 # %2% FIXME
 BAD_STOCKPILE_LABEL
-%2% Mauvais en Distribution Stock
+%2% : mauvais en distribution stock
 
 # %1% FIXME
 # %2% FIXME
 AVERAGE_STOCKPILE_LABEL
-%2% Normal en Distribution Stock
+%2% : normal en distribution stock
 
 # %1% FIXME
 # %2% FIXME
 GOOD_STOCKPILE_LABEL
-%2% Bon en Distribution Stock
+%2% : bon en distribution stock
 
 # %1% FIXME
 # %2% FIXME
 GREAT_STOCKPILE_LABEL
-%2% Excellent en Distribution Stock
+%2% : excellent en distribution stock
 
 # %1% FIXME
 # %2% FIXME
 ULTIMATE_STOCKPILE_LABEL
-%2% Parfait en Distribution Stock
+%2% : parfait en distribution stock
 
 HOMEWORLD_STOCKPILE_FOCUS_BONUS_LABEL
 %2% : monde natal avec focalisation sur les réserves
@@ -21339,57 +21339,57 @@ GREAT_OFFENSIVE_TROOPS_LABEL
 # %1% FIXME
 # %2% FIXME
 NO_FUEL_LABEL
-%2% Sans Carburant
+%2% : sans carburant
 
 # %1% FIXME
 # %2% FIXME
 BAD_FUEL_LABEL
-%2% Mauvais en Carburant max
+%2% : mauvais en carburant max
 
 # %1% FIXME
 # %2% FIXME
 AVERAGE_FUEL_LABEL
-%2% Normal en Carburant max
+%2% : normal en carburant max
 
 # %1% FIXME
 # %2% FIXME
 GOOD_FUEL_LABEL
-%2% Bon en Carburant max
+%2% : bon en carburant max
 
 # %1% FIXME
 # %2% FIXME
 GREAT_FUEL_LABEL
-%2% Excellent en Carburant max
+%2% : excellent en carburant max
 
 # %1% FIXME
 # %2% FIXME
 ULTIMATE_FUEL_LABEL
-%2% Parfait en Carburant max
+%2% : parfait en carburant max
 
 # %1% FIXME
 # %2% FIXME
 BAD_TROOPS_LABEL
-%2% Mauvais en Infanterie
+%2% : mauvais en infanterie
 
 # %1% FIXME
 # %2% FIXME
 AVERAGE_TROOPS_LABEL
-%2% Normal en Infanterie
+%2% : normal en infanterie
 
 # %1% FIXME
 # %2% FIXME
 GOOD_TROOPS_LABEL
-%2% Bon en Infanterie
+%2% : bon en infanterie
 
 # %1% FIXME
 # %2% FIXME
 GREAT_TROOPS_LABEL
-%2% Excellent en Infanterie
+%2% : excellent en infanterie
 
 # %1% FIXME
 # %2% FIXME
 ULTIMATE_TROOPS_LABEL
-%2% Parfait en Infanterie
+%2% : parfait en infanterie
 
 INDEPENDENT_TROOP_LABEL
 Planète Natale indépendante
@@ -21409,17 +21409,17 @@ Avant-Poste
 # %1% FIXME
 # %2% FIXME
 NATIVE_PLANETARY_DETECTION_LABEL
-%2% Détection planétaire native
+%2% : détection planétaire native
 
 # %1% FIXME
 # %2% FIXME
 NATIVE_PLANETARY_DEFENSE_LABEL
-%2% Défense planétaire native
+%2% : défense planétaire native
 
 # %1% FIXME
 # %2% FIXME
 NATIVE_PLANETARY_SHIELDS_LABEL
-%2% Boucliers planétaires natifs
+%2% : boucliers planétaires natifs
 
 VERY_BRIGHT_STAR
 Étoile très lumineuse

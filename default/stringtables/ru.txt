@@ -4939,12 +4939,12 @@ TT_INHERENT
 # %1% name of the owning empire.
 # %2% name of tech
 TT_TECH
-%1% Технология <i>%2%</i>
+%1%: технология <i>%2%</i>
 
 # %1% name of the planet, where the building is located.
 # %2% name of building
 TT_BUILDING
-%1% Строение <i>%2%</i>
+%1%: строение <i>%2%</i>
 
 # %1% source of effect
 # %2% name of ship hull
@@ -4964,7 +4964,7 @@ TT_SPECIAL
 # %1% source of effect
 # %2% name of species
 TT_SPECIES
-Виды <i>%2%</i>
+Вид <i>%2%</i>
 
 # %1% name of this fields field type.
 # %2% name of field
@@ -4974,7 +4974,7 @@ TT_FIELD
 # %1% name of the adopting empire.
 # %2% name of policy
 TT_POLICY
-%1% Политика <i>%2%</i>
+%1%: политика <i>%2%</i>
 
 TT_FIGHTER_LAUNCH
 Запускает
@@ -6846,7 +6846,7 @@ ENC_COMBAT_LAUNCH_STR
 # %2% name of the fighters recovered.
 # %3% amount of fighters recovered.
 ENC_COMBAT_RECOVER_STR
-%1% возвращает %3% %2%
+%1% принимает на борт: %3% %2%
 
 ENC_COMBAT_UNKNOWN_OBJECT
 Неизвестный
@@ -6876,14 +6876,14 @@ ENC_COMBAT_MANY_DESTROYED_MISC
 # %1% name of the empire which owns the attacked unit.
 # %2% name of the attacked fighter.
 ENC_COMBAT_FIGHTER_INCAPACITATED_STR
-%1% %2% был уничтожен.
+Уничтожен: %2% (%1%)
 
 # A combat log report for multiple destroyed fighters from one empire
 # %1% count of number of repeated events
 # %2% name of the empire which owns the attacked unit.
 # %3% name of the attacked fighter.
 ENC_COMBAT_FIGHTER_INCAPACITATED_REPEATED_STR
-%1%× %2% были уничтожены %3%.
+Уничтожено: %1%× %3% (%2%)
 
 ENC_COMBAT_MANY_DESTROYED_FIGHTERS
 Уничтожено истребителей: %1%
@@ -6953,7 +6953,7 @@ ENC_COMBAT_PLATFORM_DAMAGE_MANY_EVENTS
 # %1 defender
 # %2 damage
 ENC_COMBAT_PLATFORM_TARGET_AND_DAMAGE
-%1% получает %2% урона
+%1%: %2% урона
 
 # %1% unused
 # %2% name of ship unable to do damage to other single ship in combat
@@ -12851,7 +12851,7 @@ COMPUTRONIUM_SPECIAL
 
 # %1% is the origin planet's name
 COMPUTRONIUM_ACCOUNTING_LABEL
-%1% особенность <i>Компьютрониумная луна</i>
+%1%: особенность <i>Компьютрониумная луна</i>
 
 COMPUTRONIUM_SPECIAL_DESC
 '''Когда планета с компьютрониумной луной нацелена на [[encyclopedia RESEARCH_FOCUS_TITLE]], все научно-ориентированные планеты империи получают бонус [[value COMPUTRONIUM_TARGET_RESEARCH_PERPOP]] [[metertype METER_TARGET_RESEARCH]] на единицу [[metertype METER_POPULATION]].
@@ -16973,10 +16973,10 @@ SPY_ROOT_DECEPTION_DESC
 Искусство обмана не является естественным для всех видов, но способность скрывать правду может быть весьма полезной.
 
 SPY_DECEPTION_EMPTY_SPACE_PENALTY
-Нечто подозрительное в космической пустоте
+Заметность в космической пустоте
 
 SPY_DECEPTION_DIM_STAR_PENALTY
-Нечто подозрительное недалеко от тусклой звезды
+Заметность рядом с тусклой звездой
 
 SPY_DECEPTION_SUBSTELLAR_INTERFERENCE
 Высокое фоновое излучение
@@ -18386,7 +18386,7 @@ BLD_LIGHTHOUSE_DESC
 Сам маяк незамедлительно обнаружается и заносится в каталог и очень заметен при [[metertype METER_STEALTH]] сниженном на  [[value BLD_LIGHTHOUSE_SELF_STEALTH_MALUS]].'''
 
 BLD_LIGHTHOUSE_CATALOG_STEALTH_LABEL
-Каталог системы маяков
+Каталог систем маяка
 
 BLD_SCANNING_FACILITY
 Сканирующий комплекс
@@ -21003,107 +21003,107 @@ ARTISAN_APPRECIATION
 # %1% name of empire
 # %2% name of policy
 LIKES_POLICY_LABEL
-Нравится политика %1%: %2%
+Нравится политика «%2%» (%1%)
 
 # %1% name of empire
 # %2% name of policy
 DISLIKES_POLICY_LABEL
-Не нравится политика %1%: %2%
+Не нравится политика «%2%» (%1%)
 
 # %1% name of planet
 # %2% name of building
 LIKES_BUILDING_LABEL
-Нравится постройка %1%: %2%
+Нравится постройка «%2%» (%1%)
 
 # %1% name of planet
 # %2% name of building
 DISLIKES_BUILDING_LABEL
-Не нравится постройка %1%: %2%
+Не нравится постройка «%2%» (%1%)
 
 # %1% name of planet
 # %2% name of species on planet (not the focus!)
 LIKES_FOCUS_LABEL
-Нравится фокус %1%
+Нравится фокус планеты %1%
 
 # %1% name of planet
 # %2% name of species on planet (not the focus!)
 DISLIKES_FOCUS_LABEL
-Не нравится фокус %1%
+Не нравится фокус планеты %1%
 
 # %1% name of planet
 # %2% name of special
 LIKES_SPECIAL_LABEL
-Нравится %1% %2%
+Нравится %2% (%1%)
 
 # %1% name of planet
 # %2% name of special
 DISLIKES_SPECIAL_LABEL
-Не нравится %1% %2%
+Не нравится %2% (%1%)
 
 # %1% name of planet
 # %2% name of species on planet
 FOCUS_PROTECTION_LABEL
-%2% на %1 фокус: защита
+%2%: фокус — защита
 
 # %1% FIXME
 STANDARD_CONSTRUCTION_LABEL
-%1% Средняя [[metertype METER_CONSTRUCTION]]
+%1%: средняя [[metertype METER_CONSTRUCTION]]
 
 # %1% FIXME
 GOOD_ENVIRONMENT_LABEL
-%1% Хорошая окружающая среда
+%1%: хорошая окружающая среда
 
 # %1% FIXME
 ADEQUATE_ENVIRONMENT_LABEL
-%1% Приемлемая окружающая среда
+%1%: приемлемая окружающая среда
 
 # %1% FIXME
 POOR_ENVIRONMENT_LABEL
-%1% Плохая окружающая среда
+%1%: плохая окружающая среда
 
 # %1% FIXME
 HOSTILE_ENVIRONMENT_LABEL
-%1% Враждебная окружающая среда
+%1%: враждебная окружающая среда
 
 # %1% FIXME
 UNINHABTIABLE_ENVIRONMENT_LABEL
-%1% Непригодная окружающая среда
+%1%: непригодная окружающая среда
 
 # %1% FIXME
 GOOD_ENVIRONMENT_STABILITY_LABEL
-%1% Хорошая окружающая среда
+%1%: хорошая окружающая среда
 
 # %1% FIXME
 ADEQUATE_ENVIRONMENT_STABILITY_LABEL
-%1% Приемлемая окружающая среда
+%1%: приемлемая окружающая среда
 
 # %1% FIXME
 POOR_ENVIRONMENT_STABILITY_LABEL
-%1% Плохая окружающая среда
+%1%: плохая окружающая среда
 
 # %1% FIXME
 HOSTILE_ENVIRONMENT_STABILITY_LABEL
-%1% Враждебная окружающая среда
+%1%: враждебная окружающая среда
 
 # %1% FIXME
 UNINHABTIABLE_ENVIRONMENT_STABILITY_LABEL
-%1% Непригодная окружающая среда
+%1%: непригодная окружающая среда
 
 # %1% FIXME
 ENV_ENCAPSUL_LABEL
-%1% Экологическая изоляция
+%1%: экологическая изоляция
 
 SELF_SUSTAINING_LABEL
 Самодостаточные
 
 IMMORTAL_LABEL
-Бессмертные и не воспроизводящийся
+Бессмертны и не размножаются
 
 SUBTERRANEAN_LABEL
 Подземная премия
 
 GAIA_LABEL
-Гайя премия
+Бонус Гайи
 
 # %1% Planet where the special is located
 WORLDTREE_LABEL
@@ -21132,7 +21132,7 @@ INSTABILITY_REBELLION
 # %1% name of planet
 # %2% name of species on planet
 PARTISANS_REBELLION
-%2% партизаны из-за долга влияния
+%2%: партизаны из-за долга влияния
 
 # %1% name of planet
 # %2% name of species on planet
@@ -21147,192 +21147,192 @@ DEPENDENCE_ON_IMPERIAL_SUPPORT_DUE_TO_ENVIRONMENT
 # %1% FIXME
 # %2% name of species on planet
 EXTREMELY_BAD_POPULATION_LABEL
-%2% крайне плохое население
+%2%: крайне плохое население
 
 # %1% FIXME
 # %2% name of species on planet
 VERY_BAD_POPULATION_LABEL
-%2% очень плохое население
+%2%: очень плохое население
 
 # %1% FIXME
 # %2% FIXME
 BAD_POPULATION_LABEL
-%2% Несчастное население
+%2%: несчастное население
 
 # %1% FIXME
 # %2% FIXME
 GOOD_POPULATION_LABEL
-%2% Довольное население
+%2%: довольное население
 
 # %1% FIXME
 # %2% name of species on planet
 GREAT_POPULATION_LABEL
-%2% Великое население
+%2%: великое население
 
 # %1% FIXME
 # %2% name of species on planet
 FOCUS_INDUSTRY_LABEL
-%2% Фокус — промышленность
+%2%: фокус — промышленность
 
 # %1% FIXME
 # %2% name of species on planet
 VERY_BAD_INDUSTRY_LABEL
-%2% очень плохая промышленность
+%2%: очень плохая промышленность
 
 # %1% FIXME
 # %2% name of species on planet
 BAD_INDUSTRY_LABEL
-%2% Плохая промышленность
+%2%: плохая промышленность
 
 # %1% FIXME
 # %2% name of species on planet
 GOOD_INDUSTRY_LABEL
-%2% Хорошая промышленность
+%2%: хорошая промышленность
 
 # %1% FIXME
 # %2% name of species on planet
 GREAT_INDUSTRY_LABEL
-%2% Превосходная промышленность
+%2%: превосходная промышленность
 
 # %1% FIXME
 # %2% name of species on planet
 ULTIMATE_INDUSTRY_LABEL
-%2% Беспрецедентная промышленность
+%2%: беспрецедентная промышленность
 
 # %1% FIXME
 # %2% name of species on planet
 FOCUS_RESEARCH_LABEL
-%2% Фокус — наука
+%2%: фокус — наука
 
 # %1% FIXME
 # %2% FIXME
 VERY_BAD_RESEARCH_LABEL
-%2% Очень плохая наука
+%2%: очень плохая наука
 
 # %1% FIXME
 # %2% FIXME
 BAD_RESEARCH_LABEL
-%2% Плохая наука
+%2%: плохая наука
 
 # %1% FIXME
 # %2% FIXME
 GOOD_RESEARCH_LABEL
-%2% Хорошая наука
+%2%: хорошая наука
 
 # %1% FIXME
 # %2% FIXME
 GREAT_RESEARCH_LABEL
-%2% Превосходная наука
+%2%: превосходная наука
 
 # %1% FIXME
 # %2% FIXME
 ULTIMATE_RESEARCH_LABEL
-%2% Совершенная наука
+%2%: совершенная наука
 
 # %1% FIXME
 # %2% FIXME
 FOCUS_INFLUENCE_LABEL
-%2% Фокус — влияние
+%2%: фокус — влияние
 
 # %1% FIXME
 # %2% FIXME
 VERY_BAD_INFLUENCE_LABEL
-%2% Очень плохое влияние
+%2%: очень плохое влияние
 
 # %1% FIXME
 # %2% FIXME
 BAD_INFLUENCE_LABEL
-%2% Плохое влияние
+%2%: плохое влияние
 
 # %1% FIXME
 # %2% FIXME
 GOOD_INFLUENCE_LABEL
-%2% Хорошее влияние
+%2%: хорошее влияние
 
 # %1% FIXME
 # %2% FIXME
 GREAT_INFLUENCE_LABEL
-%2% Отличное влияние
+%2%: отличное влияние
 
 # %1% FIXME
 # %2% FIXME
 ULTIMATE_INFLUENCE_LABEL
-%2% Совершенное влияние
+%2%: совершенное влияние
 
 # %1% FIXME
 # %2% FIXME
 VERY_BAD_HAPPINESS_LABEL
-%2% Очень плохая устойчивость
+%2%: очень плохая устойчивость
 
 # %1% FIXME
 # %2% FIXME
 BAD_HAPPINESS_LABEL
-%2% Плохая устойчивость
+%2%: плохая устойчивость
 
 # %1% FIXME
 # %2% FIXME
 GOOD_HAPPINESS_LABEL
-%2% Хорошая устойчивость
+%2%: хорошая устойчивость
 
 # %1% FIXME
 # %2% FIXME
 GREAT_HAPPINESS_LABEL
-%2% Отличная устойчивость
+%2%: отличная устойчивость
 
 # %1% FIXME
 # %2% FIXME
 ULTIMATE_HAPPINESS_LABEL
-%2% Совершенная устойчивость
+%2%: совершенная устойчивость
 
 # %1% FIXME
 # %2% FIXME
 VERY_BAD_SUPPLY_LABEL
-%2% Очень плохое снабжение
+%2%: очень плохое снабжение
 
 # %1% FIXME
 # %2% FIXME
 BAD_SUPPLY_LABEL
-%2% Плохое снабжение
+%2%: плохое снабжение
 
 # %1% FIXME
 # %2% FIXME
 AVERAGE_SUPPLY_LABEL
-%2% Обычное снабжение
+%2%: обычное снабжение
 
 # %1% FIXME
 # %2% FIXME
 GREAT_SUPPLY_LABEL
-%2% Хорошее снабжение
+%2%: хорошее снабжение
 
 # %1% FIXME
 # %2% FIXME
 ULTIMATE_SUPPLY_LABEL
-%2% Превосходное снабжение
+%2%: превосходное снабжение
 
 # %1% FIXME
 # %2% FIXME
 BAD_STOCKPILE_LABEL
-%2% Плохое распределение запасов
+%2%: плохое распределение запасов
 
 # %1% FIXME
 # %2% FIXME
 AVERAGE_STOCKPILE_LABEL
-%2% Нормальное распределение запасов
+%2%: нормальное распределение запасов
 
 # %1% FIXME
 # %2% FIXME
 GOOD_STOCKPILE_LABEL
-%2% Хорошее распределение запасов
+%2%: хорошее распределение запасов
 
 # %1% FIXME
 # %2% FIXME
 GREAT_STOCKPILE_LABEL
-%2% Отличное распределение запасов
+%2%: отличное распределение запасов
 
 # %1% FIXME
 # %2% FIXME
 ULTIMATE_STOCKPILE_LABEL
-%2% Совершенное распределение запасов
+%2%: совершенное распределение запасов
 
 HOMEWORLD_STOCKPILE_FOCUS_BONUS_LABEL
 %2%: родной мир с фокусом на запасы
@@ -21352,57 +21352,57 @@ GREAT_OFFENSIVE_TROOPS_LABEL
 # %1% FIXME
 # %2% FIXME
 NO_FUEL_LABEL
-%2% Нет топлива
+%2%: нет топлива
 
 # %1% FIXME
 # %2% FIXME
 BAD_FUEL_LABEL
-%2% Плохой максимум топлива
+%2%: плохой максимум топлива
 
 # %1% FIXME
 # %2% FIXME
 AVERAGE_FUEL_LABEL
-%2% Средний максимум топлива
+%2%: средний максимум топлива
 
 # %1% FIXME
 # %2% FIXME
 GOOD_FUEL_LABEL
-%2% Хороший максимум топлива
+%2%: хороший максимум топлива
 
 # %1% FIXME
 # %2% FIXME
 GREAT_FUEL_LABEL
-%2% Отличный максимум топлива
+%2%: отличный максимум топлива
 
 # %1% FIXME
 # %2% FIXME
 ULTIMATE_FUEL_LABEL
-%2% Наивысший максимум топлива
+%2%: наивысший максимум топлива
 
 # %1% FIXME
 # %2% FIXME
 BAD_TROOPS_LABEL
-%2% Плохие войска
+%2%: плохие войска
 
 # %1% FIXME
 # %2% FIXME
 AVERAGE_TROOPS_LABEL
-%2% Средние войска
+%2%: средние войска
 
 # %1% FIXME
 # %2% FIXME
 GOOD_TROOPS_LABEL
-%2% Хорошие войска
+%2%: хорошие войска
 
 # %1% FIXME
 # %2% FIXME
 GREAT_TROOPS_LABEL
-%2% Превосходные войска
+%2%: превосходные войска
 
 # %1% FIXME
 # %2% FIXME
 ULTIMATE_TROOPS_LABEL
-%2% Совершенные войска
+%2%: совершенные войска
 
 INDEPENDENT_TROOP_LABEL
 Независимый родной мир
@@ -21422,17 +21422,17 @@ OUTPOST_TROOP_LABEL
 # %1% FIXME
 # %2% FIXME
 NATIVE_PLANETARY_DETECTION_LABEL
-%2% Изначальное планетарное обнаружение
+%2%: изначальное планетарное обнаружение
 
 # %1% FIXME
 # %2% FIXME
 NATIVE_PLANETARY_DEFENSE_LABEL
-%2% Изначальная планетарная оборона
+%2%: изначальная планетарная оборона
 
 # %1% FIXME
 # %2% FIXME
 NATIVE_PLANETARY_SHIELDS_LABEL
-%2% Изначальные планетарные щиты
+%2%: изначальные планетарные щиты
 
 VERY_BRIGHT_STAR
 Очень яркая звезда
@@ -21495,7 +21495,7 @@ CAPITAL_POOR_CONNECTION_LABEL
 Слабая связь со столицей
 
 IMPERIAL_PALACE_SPECIES_HAPPINESS
-Столичные виды
+Вид столицы империи
 
 SELF_RELIANCE
 Уверенность в себе
@@ -21519,7 +21519,7 @@ INTERSTELLAR_ENTANGLEMENT_FACTORY_POPULATION_BONUS_LABEL
 Премия фабрики межзвёздной связности от населения
 
 INTERSTELLAR_ENTANGLEMENT_FACTORY_FIXED_BONUS_LABEL
-Постоянная премия фабрики межзвёздной связности от населения
+Постоянная премия фабрики межзвёздной связности
 
 ORBITAL_HAB_LABEL
 Орбитальные поселения
@@ -21610,7 +21610,7 @@ FUEL_REFUEL_EFFICIENCY_TEXT
 Корпуса кораблей имеют превосходную (400%), хорошую (200%), среднюю (100%) или плохую (60%) экономичность, которая также определяет экономичность установленных топливных и связанных с ним модулей и эффектов. Топливная экономичность обычно ухудшается с увеличением массы корпуса, то есть, только очень маленькие корабли имеют высокую экономичность, а огромные корабли испытывают трудности вне сети [[metertype METER_SUPPLY]]. Игра всегда указывает эффективные уровни топлива, после поправки на экономичность корпусов.'''
 
 BASE_FUEL_REGEN_LABEL
-Стационарный регенератор топлива
+Пополнение топлива на стоянке
 
 FUEL_EFFICIENCY_DESC
 [[FUEL_EFFICIENCY_TITLE]]
@@ -21652,7 +21652,7 @@ SPATIAL_FLUX_MALUS
 Помехи в потоке
 
 SPATIAL_FLUX_BONUS
-Премия потоковый двигатель
+Премия потокового двигателя
 
 DYING_POPULATION_LABEL
 Гибнущее население

@@ -6746,12 +6746,12 @@ Inherente
 # %1% name of the owning empire.
 # %2% name of tech
 TT_TECH
-%1% Tecnología <i>%2%</i>
+%1%: tecnología <i>%2%</i>
 
 # %1% name of the planet, where the building is located.
 # %2% name of building
 TT_BUILDING
-%1% Edificio <i>%2%</i>
+%1%: edificio <i>%2%</i>
 
 # %1% source of effect
 # %2% name of ship hull
@@ -6771,7 +6771,7 @@ Particularidad <i>%2%</i>
 # %1% source of effect
 # %2% name of species
 TT_SPECIES
-Especies <i>%2%</i>
+Especie <i>%2%</i>
 
 # %1% name of this fields field type.
 # %2% name of field
@@ -6779,7 +6779,7 @@ Especies <i>%2%</i>
 #* <not translated 1970-01-01 01:00:00>
 
 TT_POLICY
-Política de %1% <i>%2%</i>
+%1%: política <i>%2%</i>
 
 TT_FIGHTER_LAUNCH
 Lanzamiento
@@ -20706,28 +20706,28 @@ ARTISAN_APPRECIATION
 Le gustan otras especies artísticas del sistema
 
 LIKES_POLICY_LABEL
-A %1% le gusta la política %2%
+Le gusta la política %2% (%1%)
 
 DISLIKES_POLICY_LABEL
-A %1% le disgusta la política %2%
+Le disgusta la política %2% (%1%)
 
 LIKES_BUILDING_LABEL
-A %1% le gusta el edificio %2%
+Le gusta el edificio %2% (%1%)
 
 DISLIKES_BUILDING_LABEL
-A %1% le disgusta el edificio %2%
+Le disgusta el edificio %2% (%1%)
 
 LIKES_FOCUS_LABEL
-Le gusta el foco %1%
+Le gusta el foco de %1%
 
 DISLIKES_FOCUS_LABEL
-Le disgusta el foco %1%
+Le disgusta el foco de %1%
 
 LIKES_SPECIAL_LABEL
-A %1% le gusta %2%
+Le gusta %2% (%1%)
 
 DISLIKES_SPECIAL_LABEL
-A %1% le disgusta %2%
+Le disgusta %2% (%1%)
 
 
 ##

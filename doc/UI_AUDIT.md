@@ -1434,6 +1434,10 @@ language lacks:
 | The Spanish "more than 3 jumps from" said the opposite, and failed conditions were green like the ones that hold. | Put right. |
 | The German Pedia articles on supply and detection range, and two refusals to concede, were in English. | Translated. |
 | The tooltip of a planet that can't be annexed said its people won't join now, then listed eight conditions of the rules, met or not ("when candidate's turns since annexation > 1"), and the opinion of "Unowned". | It says only what is missing, in plain words: not connected by supply, not seen, only just settled, at peace with its owner, rebels, or that its people never join. No opinion of an owner that isn't there. |
+| A Russian planet with the protection focus had "ERROR" as a cause in the breakdown of its stability, defense and shields (a `%1` for `%1%`). | Put right; no other text of the breakdowns or combats has a broken placeholder. |
+| In the breakdowns names ran into the text in German, French and Russian ("Menschen Forschung Fokus"), and in Spanish a planet with a building others like was said to like it itself. | "Menschen: Forschungsfokus", "Le gusta el edificio … (…)". |
+| The breakdown of an empire's ship whose name isn't known said "Ship  Hull …". | It names the design. |
+| Combat reports in Russian ("X damages Y receives 54 damage") and two in French were ungrammatical. | Put right. |
 
 The Pedia articles and the AI's replies to a greeting and to a peace offer were read in a game. All 74
 reports sent by the game rules were then shown in the client in German, Spanish, French and Russian, with a

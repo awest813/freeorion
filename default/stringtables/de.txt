@@ -4093,12 +4093,12 @@ Inhärent
 # %1% name of the owning empire.
 # %2% FIXME
 TT_TECH
-%1% Technologie <i>%2%</i>
+%1%: Technologie <i>%2%</i>
 
 # %1% name of the planet, where the building is located.
 # %2% FIXME
 TT_BUILDING
-%1% Gebäude <i>%2%</i>
+%1%: Gebäude <i>%2%</i>
 
 # %1% FIXME
 # %2% FIXME
@@ -4124,7 +4124,7 @@ TT_FIELD
 <i>%2%</i>
 
 TT_POLICY
-%1% Richtlinie <i>%2%</i>
+%1%: Richtlinie <i>%2%</i>
 
 TT_FIGHTER_LAUNCH
 Startend
@@ -10957,7 +10957,7 @@ COMPUTRONIUM_SPECIAL
 Computroniummond
 
 COMPUTRONIUM_ACCOUNTING_LABEL
-%1% Besonderheit <i>Computronium-Mond</i>
+%1%: Besonderheit <i>Computronium-Mond</i>
 
 COMPUTRONIUM_SPECIAL_DESC
 '''Hat ein Planet mit Computroniummond [[encyclopedia RESEARCH_FOCUS_TITLE]], erhalten alle Planeten des Imperiums mit Forschungsfokus [[value COMPUTRONIUM_TARGET_RESEARCH_PERPOP]] [[metertype METER_TARGET_RESEARCH]] pro [[metertype METER_POPULATION]].
@@ -18924,31 +18924,31 @@ ARTISAN_APPRECIATION
 Mag andere künstlerische Spezies im System
 
 LIKES_POLICY_LABEL
-Mag %1% Richtlinie %2%
+Mag: Richtlinie %2% (%1%)
 
 DISLIKES_POLICY_LABEL
-Mag nicht: %1% Richtlinie %2%
+Mag nicht: Richtlinie %2% (%1%)
 
 LIKES_BUILDING_LABEL
-Mag %1% Gebäude %2%
+Mag: Gebäude %2% (%1%)
 
 DISLIKES_BUILDING_LABEL
-Mag nicht: %1% Gebäude %2%
+Mag nicht: Gebäude %2% (%1%)
 
 LIKES_FOCUS_LABEL
-Mag %1% Fokus
+Mag: Fokus von %1%
 
 DISLIKES_FOCUS_LABEL
-Mag nicht: %1% Fokus
+Mag nicht: Fokus von %1%
 
 LIKES_SPECIAL_LABEL
-Mag %1% %2%
+Mag: %2% (%1%)
 
 DISLIKES_SPECIAL_LABEL
-Mag nicht: %1% %2%
+Mag nicht: %2% (%1%)
 
 FOCUS_PROTECTION_LABEL
-%2% Schutzfokus
+%2%: Schutzfokus
 
 
 ##
@@ -18957,44 +18957,44 @@ FOCUS_PROTECTION_LABEL
 
 # %1% FIXME
 STANDARD_CONSTRUCTION_LABEL
-%1% Mittelmäßige [[metertype METER_CONSTRUCTION]]
+%1%: mittelmäßige [[metertype METER_CONSTRUCTION]]
 
 # %1% FIXME
 GOOD_ENVIRONMENT_LABEL
-%1% Gute Umwelt
+%1%: gute Umwelt
 
 # %1% FIXME
 ADEQUATE_ENVIRONMENT_LABEL
-%1% Adäquate Umwelt
+%1%: adäquate Umwelt
 
 # %1% FIXME
 POOR_ENVIRONMENT_LABEL
-%1% Armselige Umwelt
+%1%: armselige Umwelt
 
 # %1% FIXME
 HOSTILE_ENVIRONMENT_LABEL
-%1% Feindliche Umwelt
+%1%: feindliche Umwelt
 
 UNINHABTIABLE_ENVIRONMENT_LABEL
-%1% Unbewohnbare Umwelt
+%1%: unbewohnbare Umwelt
 
 GOOD_ENVIRONMENT_STABILITY_LABEL
-%1% Gute Umwelt
+%1%: gute Umwelt
 
 ADEQUATE_ENVIRONMENT_STABILITY_LABEL
-%1% Adäquate Umwelt
+%1%: adäquate Umwelt
 
 POOR_ENVIRONMENT_STABILITY_LABEL
-%1% Armselige Umwelt
+%1%: armselige Umwelt
 
 HOSTILE_ENVIRONMENT_STABILITY_LABEL
-%1% Feindliche Umwelt
+%1%: feindliche Umwelt
 
 UNINHABTIABLE_ENVIRONMENT_STABILITY_LABEL
-%1% Unbewohnbare Umwelt
+%1%: unbewohnbare Umwelt
 
 ENV_ENCAPSUL_LABEL
-%1% Umweltkapselung
+%1%: Umweltkapselung
 
 SELF_SUSTAINING_LABEL
 Autark
@@ -19009,7 +19009,7 @@ GAIA_LABEL
 Gaia-Bonus
 
 WORLDTREE_LABEL
-%1% Besonderheit <i>Weltenbaum</i>
+%1%: Besonderheit <i>Weltenbaum</i>
 
 TIDAL_LOCK_LABEL
 Gebundene Rotation
@@ -19030,7 +19030,7 @@ INSTABILITY_REBELLION
 Unruhen durch %1% Instabilität
 
 PARTISANS_REBELLION
-%2% Partisanen durch Einflussschulden
+%2%: Partisanen durch Einflussschulden
 
 INFLUENCE_DEBT_DECAY
 Verfall durch Einflussschulden
@@ -19060,7 +19060,7 @@ GREAT_POPULATION_LABEL
 # %1% FIXME
 # %2% FIXME
 FOCUS_INDUSTRY_LABEL
-%2% Industrie Fokus
+%2%: Industriefokus
 
 VERY_BAD_INDUSTRY_LABEL
 %2%: sehr schlechte Industrie
@@ -19088,7 +19088,7 @@ ULTIMATE_INDUSTRY_LABEL
 # %1% FIXME
 # %2% FIXME
 FOCUS_RESEARCH_LABEL
-%2% Forschung Fokus
+%2%: Forschungsfokus
 
 VERY_BAD_RESEARCH_LABEL
 %2%: sehr schlechte Forschung
@@ -19114,7 +19114,7 @@ ULTIMATE_RESEARCH_LABEL
 %2%: perfekte Forschung
 
 FOCUS_INFLUENCE_LABEL
-%2% Einflussfokus
+%2%: Einflussfokus
 
 VERY_BAD_INFLUENCE_LABEL
 %2%: sehr schlechter Einfluss
@@ -19177,7 +19177,7 @@ ULTIMATE_STOCKPILE_LABEL
 %2%: perfekte Vorratsverteilung
 
 HOMEWORLD_STOCKPILE_FOCUS_BONUS_LABEL
-%2% Heimatwelt mit Vorratsfokus
+%2%: Heimatwelt mit Vorratsfokus
 
 NO_OFFENSIVE_TROOPS_LABEL
 %2%: keine angreifenden Truppen
@@ -19247,13 +19247,13 @@ OUTPOST_TROOP_LABEL
 Außenposten
 
 NATIVE_PLANETARY_DETECTION_LABEL
-%2% Aufklärung der Eingeborenen
+%2%: Aufklärung der Eingeborenen
 
 NATIVE_PLANETARY_DEFENSE_LABEL
-%2% Verteidigung der Eingeborenen
+%2%: Verteidigung der Eingeborenen
 
 NATIVE_PLANETARY_SHIELDS_LABEL
-%2% Schilde der Eingeborenen
+%2%: Schilde der Eingeborenen
 
 VERY_BRIGHT_STAR
 Sehr heller Stern

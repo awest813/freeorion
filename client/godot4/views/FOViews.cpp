@@ -1606,6 +1606,10 @@ namespace {
             return boost::io::str(FlexibleFormat(templ(fallback)) % name % UserString(info.specific_cause));
         };
         const auto* source = context.ContextObjects().getRaw(info.source_id);
+        // Others' ships don't show their names: say what kind it is.
+        if (const auto* ship = dynamic_cast<const Ship*>(source); ship && name.empty())
+            if (const auto* design = context.ContextUniverse().GetShipDesign(ship->DesignID()))
+                name = design->Name();
         switch (info.cause_type) {
         case EffectsCauseType::ECT_TECH:
         case EffectsCauseType::ECT_POLICY: {
