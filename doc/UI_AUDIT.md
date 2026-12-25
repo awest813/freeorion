@@ -1421,8 +1421,10 @@ language lacks:
 | So were the messages of the AI empires, their ship and capital names, and in German the errors of a multiplayer server and ten Pedia articles. | Translated. |
 | French lacked 22 texts and Russian 4, among them three planet specials. | Translated. |
 | The German report of a finished ship had a stray quotation mark. | Corrected. |
+| In every language, the Configuration Guide left out the folder that holds the settings file. | It names the folder. |
 
-Few of these reports came up in games of about 20 turns, so most were only checked as texts.
+The Pedia articles and the AI's replies to a greeting and to a peace offer were read in a game. The turn
+reports did not come up in games of about 20 turns, so they were only checked as texts.
 
 Client options and texts that only the original client shows are still in English in both languages.
 

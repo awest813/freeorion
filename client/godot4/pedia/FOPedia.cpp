@@ -20,6 +20,7 @@
 #include "../../../universe/ShipDesign.h"
 #include "../../../universe/System.h"
 #include "../../../Empire/EmpireManager.h"
+#include "../../../util/Directories.h"
 #include "../../../util/GameRules.h"
 #include "../../../util/MultiplayerCommon.h"
 #include "../../../universe/NamedValueRefManager.h"
@@ -46,13 +47,39 @@ namespace {
     godot::String Text(const std::string& key)
     { return key.empty() ? godot::String() : ToGodot(UserString(key)); }
 
+    // [[browsepath PATH_CONFIG]] names a folder and brings no text: put in its
+    // path, as the GG client's link text does.
+    std::string WithPaths(std::string text) {
+        static constexpr std::string_view OPEN = "<browsepath ";
+        static constexpr std::string_view CLOSE = "</browsepath>";
+        std::size_t start = 0;
+        while ((start = text.find(OPEN, start)) != std::string::npos) {
+            const auto name_start = start + OPEN.size();
+            const auto name_end = text.find('>', name_start);
+            const auto close = text.find(CLOSE, name_start);
+            if (name_end == std::string::npos || close == std::string::npos || close < name_end)
+                break;
+            const auto name = std::string_view{text}.substr(name_start, name_end - name_start);
+            std::string path;
+            for (const auto type : {PathType::PATH_BINARY, PathType::PATH_RESOURCE, PathType::PATH_DATA_ROOT,
+                                    PathType::PATH_DATA_USER, PathType::PATH_CONFIG, PathType::PATH_SAVE})
+            {
+                if (name == PathTypeToString(type))
+                    path = PathToString(GetPath(type));
+            }
+            text.replace(start, close + CLOSE.size() - start, path);
+            start += path.size();
+        }
+        return text;
+    }
+
     // The guides describe the original client's windows: where this client has
     // its own version of a text ("..._GODOT"), that one.
     std::string ArticleText(const std::string& key) {
         if (key.empty())
             return {};
         const std::string own = key + "_GODOT";
-        return UserString(UserStringExists(own) ? own : key);
+        return WithPaths(UserString(UserStringExists(own) ? own : key));
     }
 
     void Fact(godot::Array& facts, const char* label_key, const godot::String& value) {

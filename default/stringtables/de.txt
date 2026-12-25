@@ -5868,7 +5868,7 @@ SLOT_TITLE
 Steckplatz
 
 SLOT_TEXT
-Ein Steckplatz ist eine Halterung an einem Schiffsrumpf ([[encyclopedia ENC_SHIP_HULL]]), die bestimmte Arten von Schiffsteilen ([[encyclopedia ENC_SHIP_PART]]) aufnimmt, etwa Waffen, Schilde, Panzerung, Antriebe und andere Geräte. Es gibt drei Arten: externe Steckplätze, interne Steckplätze und Kernsteckplätze. In der Beschreibung jedes Teils ([[encyclopedia ENC_SHIP_PART]]) steht, in welche es passt; manche passen in mehrere Arten. Auch in der Ansicht „[[encyclopedia DESIGN_WINDOW_ARTICLE_TITLE]]“ ist das zu sehen: Jede Art von Steckplatz hat dort eine eigene Form. Auch die Teile ([[encyclopedia ENC_SHIP_PART]]) haben dort Formen, die zeigen, in welche Steckplätze sie passen. Meist entspricht die Form eines Teils eindeutig einer Art von Steckplatz. Teile, die in mehrere Arten passen, haben Formen, die sichtbar zu all diesen Steckplätzen passen. Größere (und teurere) Rümpfe haben oft mehr Steckplätze.
+Ein Steckplatz ist eine Halterung am [[encyclopedia ENC_SHIP_HULL]], die ein [[encyclopedia ENC_SHIP_PART]] bestimmter Art aufnimmt, etwa Waffen, Schilde, Panzerung, Antriebe und andere Geräte. Es gibt drei Arten: externe Steckplätze, interne Steckplätze und Kernsteckplätze. Bei jedem [[encyclopedia ENC_SHIP_PART]] steht in der Beschreibung, in welche es passt; manche passen in mehrere Arten. Auch in der Ansicht „[[encyclopedia DESIGN_WINDOW_ARTICLE_TITLE]]“ ist das zu sehen: Jede Art von Steckplatz hat dort eine eigene Form. Auch jedes [[encyclopedia ENC_SHIP_PART]] hat dort eine Form, die zeigt, in welche Steckplätze es passt. Meist entspricht die Form eines Teils eindeutig einer Art von Steckplatz. Teile, die in mehrere Arten passen, haben Formen, die sichtbar zu all diesen Steckplätzen passen. Größere (und teurere) Rümpfe haben oft mehr Steckplätze.
 
 DETECTION_TITLE
 Aufklärungsstärke
@@ -5884,7 +5884,7 @@ Umwelt
 ENVIRONMENT_TEXT
 '''Beim Erkunden der Planetensysteme auf der Galaxiekarte trifft man auf verschiedene Umwelten: [[PT_INFERNO]], [[PT_RADIATED]], [[PT_TOXIC]], [[PT_BARREN]], [[PT_DESERT]], [[PT_TUNDRA]], [[PT_SWAMP]], [[PT_TERRAN]], [[PT_OCEAN]], [[PT_ASTEROIDS]] und [[PT_GASGIANT]].
 
-Jede Spezies ([[encyclopedia ENC_SPECIES]]) hat eigene Vorlieben. Danach richtet sich, wie gut sich jeder Planetentyp für sie eignet, in dieser Reihenfolge (von der schlechtesten zur besten Eignung):
+Jede [[encyclopedia ENC_SPECIES]] hat eigene Vorlieben. Danach richtet sich, wie gut sich jeder Planetentyp für sie eignet, in dieser Reihenfolge (von der schlechtesten zur besten Eignung):
 
 [[PE_UNINHABITABLE]] < [[PE_HOSTILE]] < [[PE_POOR]] < [[PE_ADEQUATE]] < [[PE_GOOD]]
 
@@ -6051,7 +6051,7 @@ DAMAGE_TITLE
 Schaden
 
 DAMAGE_TEXT
-'''Gibt an, um wie viel eine Waffe [[metertype METER_STRUCTURE]] eines anderen Schiffs (oder [[metertype METER_SHIELD]], [[metertype METER_DEFENSE]] und [[metertype METER_CONSTRUCTION]] eines Planeten) in einer Kampfrunde grundsätzlich verringert. Kampfrunden pro Kampf: [[value NUM_COMBAT_ROUNDS]]. Hat das Ziel Schilde ([[metertype METER_SHIELD]]), wird der Schaden jedes Treffers um deren Stärke verringert: [[metertype METER_SHIELD]].
+'''Gibt an, um wie viel eine Waffe [[metertype METER_STRUCTURE]] eines anderen Schiffs (oder [[metertype METER_SHIELD]], [[metertype METER_DEFENSE]] und [[metertype METER_CONSTRUCTION]] eines Planeten) in einer Kampfrunde grundsätzlich verringert. Kampfrunden pro Kampf: [[value NUM_COMBAT_ROUNDS]]. Hat das Zielschiff einen [[metertype METER_SHIELD]], wird der Schaden jedes Treffers um dessen Stärke verringert.
 
 Hinweis: Jäger ([[encyclopedia FIGHTER_TECHS]]) feuern von innerhalb der feindlichen Schilde und umgehen deshalb bei Schiffen: [[metertype METER_SHIELD]]. Jäger brauchen eine Runde zum Starten; die Schadensschätzung berücksichtigt das.'''
 
@@ -18333,7 +18333,7 @@ Treibstoffeffizienz
 FUEL_REFUEL_EFFICIENCY_TEXT
 '''Mit [[metertype METER_FUEL]] können Schiffe die Sternstraßen außerhalb ihrer eigenen [[metertype METER_SUPPLY]] bereisen. Jede Sternstraße außerhalb der Versorgung verbraucht Treibstoff; ein Halt im Gebiet der [[metertype METER_SUPPLY]] füllt den Tank ganz auf. Bleibt ein Schiff außerhalb befreundeter [[metertype METER_SUPPLY]] stehen, gewinnt es langsam Treibstoff zurück.
 
-Wie viel ein <encyclopedia ENC_SHIP_DESIGN>Schiffsentwurf</encyclopedia> fasst, hängt vom Rumpf ab ([[encyclopedia ENC_SHIP_HULL]]), lässt sich aber auch mit einigen Teilen erhöhen ([[encyclopedia ENC_SHIP_PART]]).
+Wie viel ein <encyclopedia ENC_SHIP_DESIGN>Schiffsentwurf</encyclopedia> fasst, hängt vom [[encyclopedia ENC_SHIP_HULL]] ab, lässt sich aber auch mit manchem [[encyclopedia ENC_SHIP_PART]] erhöhen.
 
 Rümpfe haben eine großartige (400%), gute (200%), normale (100%) oder schlechte (60%) Treibstoffeffizienz. Sie bestimmt, wie stark zusätzliche Treibstoffteile und andere Effekte auf den Treibstoff wirken. Je mehr Masse ein Rumpf hat, desto geringer ist sie gewöhnlich: Nur sehr kleine Schiffe sind sehr effizient, und riesige haben es außerhalb der [[metertype METER_SUPPLY]] schwer. Das Spiel zeigt immer den tatsächlichen Treibstoff, nachdem die Effizienz des Rumpfs eingerechnet ist.'''
 

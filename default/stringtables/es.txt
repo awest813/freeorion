@@ -5497,7 +5497,7 @@ Agresiva
 
 # AI aggression level.
 GSETUP_MANIACAL
-Maniaca
+Maníaca
 
 # Random species selection description
 GSETUP_SPECIES_RANDOM_DESC
