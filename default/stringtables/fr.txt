@@ -9565,6 +9565,10 @@ Transports qui débarquent : %1%, avec %2% troupes contre %3% défenseurs. Les a
 PLANET_INVADE_TOO_FEW
 Pas assez pour prendre la planète : il faut débarquer plus de troupes qu'il n'y en a en défense.
 
+# %1% number of rebel troops
+PLANET_INVADE_REBELS
+Des rebelles y combattent aussi (%1%). Un débarquement doit dépasser en nombre la garnison comme les rebelles.
+
 PLANET_REFUSED_HIDDEN
 Votre empire ne détecte pas assez bien cette planète : sa furtivité dépasse votre capacité de détection, ou aucun de vos détecteurs n'est à portée.
 

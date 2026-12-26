@@ -25,6 +25,10 @@ func test_an_invasion_that_cannot_win_says_so():
 	)
 	assert_true(SystemPanel.too_few_troops(entry))
 	assert_string_contains(SystemPanel.invade_tooltip(entry), tr("PLANET_INVADE_TOO_FEW"))
+	assert_does_not_have(SystemPanel.invade_tooltip(entry).split("\n"), _rebels_text("6.1"))
+	entry["rebels"] = 6.02
+	assert_has(SystemPanel.invade_tooltip(entry).split("\n"), _rebels_text("6.1"))
+	entry.erase("rebels")
 	entry["defenders"] = 6.0
 	assert_true(SystemPanel.too_few_troops(entry), "A draw doesn't take it")
 	entry["troops"] = 12.0
@@ -117,3 +121,7 @@ func test_hidden_planet_says_why_it_cannot_be_attacked():
 	assert_eq(SystemPanel.invade_tooltip(entry), tr("PLANET_REFUSED_HIDDEN"))
 	entry["state"] = "available"
 	assert_string_contains(SystemPanel.bombard_tooltip(entry), "2")
+
+
+func _rebels_text(rebels: String) -> String:
+	return tr("PLANET_INVADE_REBELS").replace("%1%", rebels)

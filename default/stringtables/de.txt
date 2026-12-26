@@ -7672,6 +7672,10 @@ Landende Truppenschiffe: %1%, mit %2% Truppen gegen %3% Verteidiger. Gelandete S
 PLANET_INVADE_TOO_FEW
 Zu wenig, um den Planeten zu erobern: Es müssen mehr Truppen landen, als ihn verteidigen.
 
+# %1% number of rebel troops
+PLANET_INVADE_REBELS
+Dort kämpfen auch Rebellen (%1%). Eine Landung muss sowohl der Garnison als auch den Rebellen überlegen sein.
+
 PLANET_REFUSED_HIDDEN
 Dein Imperium kann diesen Planeten nicht gut genug erkennen: Seine Tarnung übersteigt deine Aufklärungsstärke, oder keiner deiner Detektoren ist in Reichweite.
 

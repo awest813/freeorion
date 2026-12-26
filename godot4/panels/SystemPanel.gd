@@ -680,7 +680,7 @@ static func too_few_troops(entry: Dictionary) -> bool:
 
 
 ## The invade button's tooltip: how many ships land with how many troops, and
-## whether they are too few; or that shields keep them off.
+## whether they are too few, and any rebels there; or that shields keep them off.
 static func invade_tooltip(entry: Dictionary) -> String:
 	match entry.get("state", ""):
 		"shielded":
@@ -693,6 +693,8 @@ static func invade_tooltip(entry: Dictionary) -> String:
 		. replace("%2%", _troops_text(entry.get("troops", 0.0)))
 		. replace("%3%", _defenders_text(entry.get("defenders", 0.0)))
 	)
+	if entry.get("rebels", 0.0) > 0.0:
+		text += "\n" + _tr("PLANET_INVADE_REBELS").replace("%1%", _defenders_text(entry["rebels"]))
 	return text + ("\n" + _tr("PLANET_INVADE_TOO_FEW") if too_few_troops(entry) else "")
 
 

@@ -3262,6 +3262,11 @@ namespace {
                         CreateGroundCombatSitRep(
                             planet_id, EnemyId(empire_id, all_involved_empires), context.current_turn));
             }
+            // rebels fighting the owner while others invade are reported to the owner too
+            if (!only_rebels && planet_initial_owner_id != ALL_EMPIRES && rebels > 0.0) {
+                if (auto owner = empires.GetEmpire(planet_initial_owner_id))
+                    owner->AddSitRepEntry(CreateRebelCombatSitRep(planet_id, rebels, garrison, context.current_turn));
+            }
 
 
             // process post-combat cleanup...

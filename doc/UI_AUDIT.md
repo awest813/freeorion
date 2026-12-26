@@ -1452,6 +1452,8 @@ language lacks:
 | Every start logged that there were no species: the Pedia's start page was filled before the content was parsed. | It waits for the content. |
 | A search for servers that ended at once never showed that it was looking. | It shows for a frame at least. |
 | The Spanish, French, Russian and German texts had misspellings ("sitemas", "boléenne", "маста", "Spielressoucen"), and Russian spelled neutronium in several ways. | A dictionary check found them; they are corrected. |
+| The invade button counted only the garrison, though a landing also has to beat the planet's rebels: it promised wins that lost every ship. | It counts the stronger of the two, sends enough ships for it, and its tooltip tells of the rebels. |
+| When others invaded a planet with rebels, its owner was not told of the rebels. | Both fights are reported. |
 
 The Pedia articles and the AI's replies to a greeting and to a peace offer were read in a game. All 74
 reports sent by the game rules were then shown in the client in German, Spanish, French and Russian, with a

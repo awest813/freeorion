@@ -3941,6 +3941,10 @@ Troop ships landing: %1%, with %2% troops against %3% defenders. Ships that land
 PLANET_INVADE_TOO_FEW
 Not enough to take the planet: more troops must land than defend it.
 
+# %1% number of rebel troops
+PLANET_INVADE_REBELS
+Rebels are fighting there too (%1%). A landing has to outnumber both the garrison and the rebels.
+
 PLANET_REFUSED_HIDDEN
 Your empire can't detect this planet well enough: its stealth is above your detection strength, or none of your detectors is in range.
 

@@ -3815,6 +3815,10 @@ Naves de tropas que desembarcan: %1%, con %2% tropas contra %3% defensores. Las 
 PLANET_INVADE_TOO_FEW
 No basta para tomar el planeta: deben desembarcar más tropas de las que lo defienden.
 
+# %1% number of rebel troops
+PLANET_INVADE_REBELS
+Allí también combaten rebeldes (%1%). El desembarco debe superar en número tanto a la guarnición como a los rebeldes.
+
 PLANET_REFUSED_HIDDEN
 Tu imperio no detecta bien este planeta: su ocultación supera tu potencia de detección, o ninguno de tus detectores está a su alcance.
 

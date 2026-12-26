@@ -159,10 +159,20 @@ namespace {
         return best;
     }
 
+    // Rebels fighting the owner of \a planet (0 without any).
+    float Rebels(const Planet& planet) {
+        return planet.Unowned() ? 0.0f : Initial(planet, MeterType::METER_REBEL_TROOPS);
+    }
+
+    // The troops a landing has to outnumber: in a ground battle everyone
+    // fights everyone, so the stronger of the garrison and the rebels.
+    float Defenders(const Planet& planet)
+    { return std::max(Initial(planet, MeterType::METER_TROOPS), Rebels(planet)); }
+
     // Troop ships in the system until they outnumber the defenders.
     std::vector<const Ship*> ChooseInvasionShips(const Planet& planet, int empire_id, const ScriptingContext& context) {
         std::vector<const Ship*> ships;
-        const float defenders = Initial(planet, MeterType::METER_TROOPS);
+        const float defenders = Defenders(planet);
         float troops = 0.0f;
         for (const auto* ship : context.ContextObjects().allRaw<Ship>()) {
             if (!ship || !AvailableToInvade(*ship, planet.SystemID(), empire_id, context))
@@ -331,7 +341,8 @@ namespace {
         const auto& context = app.GetContext();
         godot::Dictionary result;
         result["state"] = "";
-        result["defenders"] = Initial(planet, MeterType::METER_TROOPS);
+        result["defenders"] = Defenders(planet);
+        result["rebels"] = Rebels(planet);
         const auto describe = [&](const std::vector<const Ship*>& ships) {
             float troops = 0.0f;
             for (const auto* ship : ships)
