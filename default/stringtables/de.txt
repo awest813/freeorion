@@ -8343,6 +8343,24 @@ Spielregeln
 GSETUP_RULE_RESET
 Zurück zum Standard
 
+TITLE_RECENT_GAMES
+Letzte Spiele
+
+TITLE_NEW_HERE
+Zum ersten Mal hier?
+
+TITLE_NEW_HERE_TEXT
+Die Anleitung für Einsteiger zeigt dir die ersten Runden: worauf du achten, was du bauen und wie du wachsen kannst.
+
+TITLE_READ_GUIDE
+Anleitung lesen
+
+TITLE_COPY_VERSION
+Klicken, um sie für einen Fehlerbericht zu kopieren.
+
+TITLE_VERSION_COPIED
+Kopiert
+
 TITLE_LOADING_GAME
 Das Spiel wird geladen …
 

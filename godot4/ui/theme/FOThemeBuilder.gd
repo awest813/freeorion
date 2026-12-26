@@ -281,9 +281,10 @@ static func _buttons(theme: Theme, t: FOTokens) -> void:
 	theme.set_stylebox("disabled", "GhostButton", ghost)
 
 	# Title-screen menu items: no box, the display face, a bar in the accent
-	# at the left and a tint when pointed at; "MenuItemPrimary" in the accent.
+	# at the left and a tint when pointed at; "MenuItemPrimary" in the accent,
+	# "MenuItemSmall" for lesser entries, "MenuCard" always tinted.
 	var display := display_font(t, t.display_spacing)
-	for variation in ["MenuItem", "MenuItemPrimary"]:
+	for variation in ["MenuItem", "MenuItemPrimary", "MenuItemSmall", "MenuCard"]:
 		theme.set_type_variation(variation, "Button")
 		var item := box(t, Color(0, 0, 0, 0), Color(0, 0, 0, 0), t.space_4, t.space_2)
 		item.set_border_width_all(0)
@@ -301,6 +302,14 @@ static func _buttons(theme: Theme, t: FOTokens) -> void:
 		theme.set_font_size("font_size", variation, t.font_size_title)
 	for color in ["font_color", "font_focus_color"]:
 		theme.set_color(color, "MenuItemPrimary", t.accent_hover)
+	theme.set_font_size("font_size", "MenuItemSmall", t.font_size_body)
+	theme.set_color("font_color", "MenuItemSmall", t.text_secondary)
+	var resting := box(t, Color(t.accent, 0.07), Color(t.accent, 0.5), t.space_4, t.space_2)
+	resting.set_border_width_all(0)
+	resting.border_width_left = t.focus_width + 1
+	resting.set_corner_radius_all(0)
+	theme.set_stylebox("normal", "MenuCard", resting)
+	theme.set_stylebox("disabled", "MenuCard", resting)
 
 	# The top bar's screen buttons: ghost buttons a little tighter, so eight
 	# names and the empire's fit across a 1280 px bar.

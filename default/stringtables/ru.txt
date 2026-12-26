@@ -10236,6 +10236,24 @@ GSETUP_TAB_RULES
 GSETUP_RULE_RESET
 Вернуть исходное значение
 
+TITLE_RECENT_GAMES
+Недавние игры
+
+TITLE_NEW_HERE
+Впервые здесь?
+
+TITLE_NEW_HERE_TEXT
+Руководство для новичков покажет первые ходы: куда смотреть, что строить и как расти.
+
+TITLE_READ_GUIDE
+Читать руководство
+
+TITLE_COPY_VERSION
+Нажмите, чтобы скопировать для сообщения об ошибке.
+
+TITLE_VERSION_COPIED
+Скопировано
+
 TITLE_LOADING_GAME
 Загрузка игры…
 

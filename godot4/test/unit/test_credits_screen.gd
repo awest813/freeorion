@@ -38,7 +38,10 @@ func test_title_offers_credits_and_website():
 		if button.text == tr("TITLE_ABOUT"):
 			button.pressed.emit()
 	assert_signal_emitted(title, "credits_requested")
-	var links := title.find_children("*", "LinkButton", true, false)
+	# (The version is one too, copying itself.)
+	var links := title.find_children("*", "LinkButton", true, false).filter(
+		func(link: LinkButton): return not link.uri.is_empty()
+	)
 	assert_eq(links.size(), 1)
 	assert_eq(links[0].uri, TitleScreen.WEBSITE)
 

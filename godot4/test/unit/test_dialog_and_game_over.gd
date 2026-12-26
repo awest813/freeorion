@@ -138,9 +138,7 @@ func test_an_eliminated_empire_cannot_end_turns():
 
 func test_a_defeated_single_player_is_told_of_the_whole_galaxy():
 	for sees_all: bool in [true, false]:
-		var dialog := GameOver.open(
-			self, "eliminated", {}, 9, {}, func() -> void: pass, sees_all
-		)
+		var dialog := GameOver.open(self, "eliminated", {}, 9, {}, func() -> void: pass, sees_all)
 		assert_eq(tr("GAME_OVER_SEES_ALL") in dialog._message.text, sees_all)
 		dialog.queue_free()
 

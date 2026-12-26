@@ -2611,6 +2611,24 @@ Game rules
 GSETUP_RULE_RESET
 Back to the default
 
+TITLE_RECENT_GAMES
+Recent games
+
+TITLE_NEW_HERE
+First time here?
+
+TITLE_NEW_HERE_TEXT
+The beginner's guide shows you your first turns: where to look, what to build and how to grow.
+
+TITLE_READ_GUIDE
+Read the guide
+
+TITLE_COPY_VERSION
+Click to copy for a bug report.
+
+TITLE_VERSION_COPIED
+Copied
+
 TITLE_LOADING_GAME
 Loading the game…
 
@@ -5304,7 +5322,7 @@ INTRO_BTN_QUICK_START
 Quick Start
 
 INTRO_BTN_MULTI_PLAYER
-Multi Player
+Multiplayer
 
 INTRO_BTN_LOAD_GAME
 Load Game
@@ -5744,10 +5762,10 @@ GAME_MENU_WINDOW_TITLE
 Menu
 
 GAME_MENU_SAVE
-Save Game
+Save game
 
 GAME_MENU_LOAD
-Load Game
+Load game
 
 GAME_MENU_RESIGN
 Exit to Menu

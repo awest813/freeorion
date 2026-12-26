@@ -210,15 +210,32 @@ func _build() -> void:
 
 
 func _save_card(save: Dictionary) -> Control:
-	var card := Button.new()
-	card.toggle_mode = true
-	card.custom_minimum_size.y = FOUi.tokens.icon_large + FOUi.tokens.space_3
-	card.set_meta("path", save.get("path", ""))
-	card.pressed.connect(_select.bind(save))
+	var button := card(save)
+	button.toggle_mode = true
+	button.pressed.connect(_select.bind(save))
+	# A double click picks it and loads it (or saves over it).
+	button.gui_input.connect(
+		func(event: InputEvent):
+			var click := event as InputEventMouseButton
+			if click and click.double_click and click.button_index == MOUSE_BUTTON_LEFT:
+				_select(save)
+				_on_action()
+	)
+	return button
+
+
+## A button showing \a save: its empire's flag and colour, turn, file and
+## time, and galaxy (all its details in the tooltip).
+## \a brief leaves the file out.
+static func card(save: Dictionary, brief := false) -> Button:
+	var t := func(key: String) -> String: return TranslationServer.translate(key)
+	var button := Button.new()
+	button.custom_minimum_size.y = FOUi.tokens.icon_large + FOUi.tokens.space_3
+	button.set_meta("path", save.get("path", ""))
 	var row := HBoxContainer.new()
 	row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 8)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	card.add_child(row)
+	button.add_child(row)
 	var swatch := ColorRect.new()
 	swatch.color = save.get("color", Color.WHITE)
 	swatch.custom_minimum_size = Vector2(FOUi.tokens.space_2, 0)
@@ -246,7 +263,7 @@ func _save_card(save: Dictionary) -> Control:
 				"%s · %s"
 				% [
 					save.get("empire", ""),
-					tr("MAP_BTN_TURN_UPDATE").replace("%1%", str(save.get("turn", 0)))
+					t.call("MAP_BTN_TURN_UPDATE").replace("%1%", str(save.get("turn", 0)))
 				]
 			)
 		)
@@ -255,25 +272,22 @@ func _save_card(save: Dictionary) -> Control:
 	var details := (
 		"%s · %s"
 		% [
-			tr("SAVES_AUTOSAVE") if save.get("auto", false) else save.get("file", ""),
+			t.call("SAVES_AUTOSAVE") if save.get("auto", false) else save.get("file", ""),
 			format_time(save.get("time", ""))
 		]
 	)
-	text.add_child(ScreenKit.label(details, "SmallLabel"))
+	if brief:
+		details = format_time(save.get("time", ""))
+	var details_label := ScreenKit.label(details, "SmallLabel")
+	# A long file name gives way (the tooltip has it).
+	details_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	text.add_child(details_label)
 	var galaxy := galaxy_summary(save)
 	if not galaxy.is_empty():
 		text.add_child(ScreenKit.label(galaxy, "SmallLabel"))
-		card.custom_minimum_size.y += FOUi.tokens.font_size_small + 4
-	card.tooltip_text = galaxy_details(save)
-	# A double click picks it and loads it (or saves over it).
-	card.gui_input.connect(
-		func(event: InputEvent):
-			var click := event as InputEventMouseButton
-			if click and click.double_click and click.button_index == MOUSE_BUTTON_LEFT:
-				_select(save)
-				_on_action()
-	)
-	return card
+		button.custom_minimum_size.y += FOUi.tokens.font_size_small + 4
+	button.tooltip_text = galaxy_details(save)
+	return button
 
 
 func _select(save: Dictionary) -> void:

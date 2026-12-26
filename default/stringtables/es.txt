@@ -2537,6 +2537,24 @@ Reglas del juego
 GSETUP_RULE_RESET
 Volver al valor predeterminado
 
+TITLE_RECENT_GAMES
+Partidas recientes
+
+TITLE_NEW_HERE
+¿Es tu primera vez?
+
+TITLE_NEW_HERE_TEXT
+La guía para principiantes te enseña los primeros turnos: dónde mirar, qué construir y cómo crecer.
+
+TITLE_READ_GUIDE
+Leer la guía
+
+TITLE_COPY_VERSION
+Haz clic para copiarla en un informe de error.
+
+TITLE_VERSION_COPIED
+Copiado
+
 TITLE_LOADING_GAME
 Cargando la partida…
 

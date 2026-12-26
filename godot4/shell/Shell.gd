@@ -157,7 +157,14 @@ func _build_menus() -> void:
 	title.quick_start_requested.connect(_start_game)
 	title.options_requested.connect(_show_options)
 	title.load_requested.connect(_show_saves)
-	saves.close_requested.connect(_show_title)
+	title.load_save_requested.connect(_load_save)
+	title.guide_requested.connect(_show_guide)
+	# Saves may have been deleted there.
+	saves.close_requested.connect(
+		func():
+			_show_title()
+			_offer_continue()
+	)
 	saves.load_started.connect(_on_load_started)
 	title.exit_requested.connect(quit)
 	title.continue_requested.connect(continue_game)
@@ -185,25 +192,14 @@ func _show_title() -> void:
 
 # Continue, when there is a save to go back to, naming it.
 func _offer_continue() -> void:
-	var newest: Array = saves.source.list_saves() if _content_ready else []
-	if newest.is_empty():
+	var all: Array = saves.source.list_saves() if _content_ready else []
+	title.set_saves(all)
+	if all.is_empty():
 		title.set_can_continue(false)
 		return
-	var save: Dictionary = newest[0]
-	(
-		title
-		. set_can_continue(
-			true,
-			(
-				"%s  ·  %s  ·  %s"
-				% [
-					save.get("empire", ""),
-					tr("MAP_BTN_TURN_UPDATE").replace("%1%", str(save.get("turn", 0))),
-					SaveLoadScreen.format_time(str(save.get("time", ""))),
-				]
-			)
-		)
-	)
+	var save: Dictionary = all[0]
+	var turn := tr("MAP_BTN_TURN_UPDATE").replace("%1%", str(save.get("turn", 0)))
+	title.set_can_continue(true, "%s  ·  %s" % [save.get("empire", ""), turn], save)
 
 
 ## Load the newest save, as the GG client's Continue.
@@ -211,10 +207,20 @@ func continue_game() -> void:
 	var newest: Array = saves.source.list_saves()
 	if newest.is_empty() or not _content_ready:
 		return
-	if saves.source.load_game(newest[0]["path"]):
-		_on_load_started(newest[0]["path"])
+	_load_save(newest[0]["path"])
+
+
+func _load_save(path: String) -> void:
+	if saves.source.load_game(path):
+		_on_load_started(path)
 	else:
 		title.show_notice(tr("SAVES_LOAD_FAILED"))
+
+
+# The Pedia at the article for new players.
+func _show_guide() -> void:
+	_show_pedia()
+	pedia.open("encyclopedia", "QUICK_START_GUIDE_TITLE")
 
 
 func _show_pedia() -> void:
@@ -291,10 +297,7 @@ func _start_from_command_line() -> void:
 		continue_game()
 	elif not str(GlobalFreeOrionNode.options_get_string("load")).is_empty():
 		var path: String = GlobalFreeOrionNode.options_get_string("load")
-		if saves.source.load_game(path):
-			_on_load_started(path)
-		else:
-			title.show_notice(tr("SAVES_LOAD_FAILED"))
+		_load_save(path)
 	elif _flag("auto-connect"):
 		_show_connect()
 		connect_screen._on_join()

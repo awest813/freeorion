@@ -10236,6 +10236,24 @@ Règles du jeu
 GSETUP_RULE_RESET
 Revenir à la valeur par défaut
 
+TITLE_RECENT_GAMES
+Parties récentes
+
+TITLE_NEW_HERE
+Première visite ?
+
+TITLE_NEW_HERE_TEXT
+Le guide du débutant vous montre les premiers tours : où regarder, que construire et comment grandir.
+
+TITLE_READ_GUIDE
+Lire le guide
+
+TITLE_COPY_VERSION
+Cliquez pour la copier dans un rapport de bogue.
+
+TITLE_VERSION_COPIED
+Copié
+
 TITLE_LOADING_GAME
 Chargement de la partie…
 
