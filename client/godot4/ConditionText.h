@@ -10,6 +10,7 @@
 #include <boost/algorithm/string/split.hpp>
 #include <boost/algorithm/string/trim.hpp>
 
+#include "Articles.h"
 #include "../ClientApp.h"
 #include "../../Empire/Empire.h"
 #include "../../universe/Conditions.h"
@@ -90,7 +91,7 @@ namespace ConditionText {
         for (auto& line : lines)
             if (std::find(said.begin(), said.end(), line) == said.end())
                 said.push_back(std::move(line));
-        return boost::join(said, "\n");
+        return Articles::Corrected(boost::join(said, "\n"));
     }
 
     /** What \a condition asks for, one line for each thing that must hold.

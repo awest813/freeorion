@@ -1,6 +1,7 @@
 #include "FOViews.h"
 #include "../orders/FOOrders.h"
 #include "../pedia/FOPedia.h"
+#include "../Articles.h"
 
 #include <set>
 #include <tuple>
@@ -706,7 +707,7 @@ godot::Array FOUniverse::get_sitreps(int turn) {
             if (!valid || !seen.insert(text).second)
                 continue;
             godot::Dictionary entry;
-            entry["text"] = ToGodot(text);
+            entry["text"] = ToGodot(Articles::Corrected(text));
             entry["icon"] = ToGodot(sitrep.GetIcon());
             entry["label"] = ToGodot(sitrep.GetLabel());
             entry["turn"] = sitrep.GetTurn();
@@ -1571,7 +1572,8 @@ godot::Array FOUniverse::get_planet_suitability(int planet_id) {
 godot::Array FOUniverse::get_playable_species() {
     godot::Array result;
     const auto* app = ClientApp::GetApp();
-    if (!app)
+    // Asked for before the content is parsed, there are none yet.
+    if (!app || !FOPedia::ContentReady())
         return result;
     try {
         for (const auto& [name, species] : app->GetSpeciesManager().AllSpecies()) {

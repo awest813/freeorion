@@ -81,7 +81,9 @@ func find_lan_servers() -> void:
 	_search = Thread.new()
 	_search.start(lobby_source.discover_lan_servers)
 	_update_buttons()
-	while _search.is_alive() and is_inside_tree():
+	# A frame at least, so that a search that ends at once still shows.
+	await get_tree().process_frame
+	while _search and _search.is_alive() and is_inside_tree():
 		await get_tree().process_frame
 	if _search == null:  # The screen was closed meanwhile.
 		return

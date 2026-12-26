@@ -1447,6 +1447,10 @@ language lacks:
 | Tab bars gone before their deferred fitting logged "Lambda capture … was freed". | Looked up by id. |
 | Titles missing: reports of blockades by monsters or nobody's ships and of settling stopped by them, three causes in monsters' breakdowns, and "Unknown". | Written in five languages. |
 | Key names ("F2", "W") were logged as missing texts at every start. | Left as they are. |
+| English texts with names put in said "a Orbital Drydock", "a Inferno environment", "a Outpost Ship". | "an" before a vowel sound in reports, the Pedia and requirements, in English only. |
+| "1 extra shots", "reduces damage by -4", "1 jumps", "been been" and a dozen misspellings in the English texts. | Put right after a dictionary check. |
+| Every start logged that there were no species: the Pedia's start page was filled before the content was parsed. | It waits for the content. |
+| A search for servers that ended at once never showed that it was looking. | It shows for a frame at least. |
 
 The Pedia articles and the AI's replies to a greeting and to a peace offer were read in a game. All 74
 reports sent by the game rules were then shown in the client in German, Spanish, French and Russian, with a

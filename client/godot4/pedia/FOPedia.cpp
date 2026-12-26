@@ -8,6 +8,7 @@
 #include <regex>
 
 #include "../../ClientApp.h"
+#include "../Articles.h"
 #include "../ConditionText.h"
 #include "../../../Empire/Empire.h"
 #include "../../../Empire/Government.h"
@@ -46,7 +47,7 @@ namespace {
     // Descriptions are stringtable keys; expand them here so GDScript gets
     // the text with its markup (UserString leaves unknown keys flagged).
     godot::String Text(const std::string& key)
-    { return key.empty() ? godot::String() : ToGodot(UserString(key)); }
+    { return key.empty() ? godot::String() : ToGodot(Articles::Corrected(UserString(key))); }
 
     // A game rule's setting in words, and numbers without trailing zeros.
     std::string RuleValue(const GameRule& rule) {
@@ -90,7 +91,7 @@ namespace {
         if (key.empty())
             return {};
         const std::string own = key + "_GODOT";
-        return WithPaths(UserString(UserStringExists(own) ? own : key));
+        return Articles::Corrected(WithPaths(UserString(UserStringExists(own) ? own : key)));
     }
 
     void Fact(godot::Array& facts, const char* label_key, const godot::String& value) {
@@ -266,7 +267,7 @@ namespace {
             if (!species->DefaultFocus().empty())
                 species_text.append("\n").append(UserString("FOCUS_PREFERENCE"))
                     .append(UserString(species->DefaultFocus()));
-            species_text.append("\n\n").append(UserString(species->Description()));
+            species_text.append("\n\n").append(Articles::Corrected(UserString(species->Description())));
             a["text"] = ToGodot(species_text);
             for (const auto& like : species->Likes())
                 LinkAnything(links, like, "likes");
@@ -323,7 +324,7 @@ namespace {
             a["title"] = ToGodot(name);
             a["icon"] = ToGodot(special->Graphic());
             // Already translated, with its effects' descriptions: not a key.
-            a["text"] = ToGodot(special->Description());
+            a["text"] = ToGodot(Articles::Corrected(special->Description()));
         } else if (kind == "shippart") {
             const auto* part = GetShipPart(name);
             if (!part)
@@ -425,6 +426,9 @@ bool FOPedia::has_article(const godot::String& kind, const godot::String& name)
 
 godot::Array FOPedia::get_index() {
     godot::Array index;
+    // The start page asks as the client starts, before there is any content.
+    if (!ContentReady())
+        return index;
     try {
         for (const auto& [name, tech] : GetTechManager())
             if (tech.Researchable())
