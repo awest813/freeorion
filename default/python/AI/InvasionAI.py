@@ -467,6 +467,8 @@ def evaluate_invasion_planet(planet_id):  # noqa: C901
     troops = planet.currentMeterValue(fo.meterType.troops)
     troop_regen = planet.currentMeterValue(fo.meterType.troops) - planet.initialMeterValue(fo.meterType.troops)
     max_troops = planet.currentMeterValue(fo.meterType.maxTroops)
+    # In ground combat everyone fights everyone: we must beat the stronger of the garrison and any rebels.
+    rebels = planet.currentMeterValue(fo.meterType.rebels)
     # TODO: refactor troop determination into function for use in mid-mission updates and also consider defender techs
     max_troops += AIDependencies.TROOPS_PER_POP * (target_pop - pop)
     system_secured = secure_system(system_id, False)
@@ -495,6 +497,7 @@ def evaluate_invasion_planet(planet_id):  # noqa: C901
         # We are in trouble anyway, so just calculate whatever approximation...
         build_time = 4
         planned_troops = troops if system_secured else min(troops + troop_regen * (max_jumps + build_time), max_troops)
+        planned_troops = max(planned_troops, rebels)
         planned_troops += 0.01  # we must attack with more troops than there are defenders
         troop_cost = math.ceil((planned_troops + _TROOPS_SAFETY_MARGIN) / 6.0) * 20 * FleetUtilsAI.get_fleet_upkeep()
     else:
@@ -505,6 +508,7 @@ def evaluate_invasion_planet(planet_id):  # noqa: C901
         build_time = design.productionTime(empire_id, loc)
         troops_per_ship = design.troopCapacity * get_species_attack_troops(species_here)
         planned_troops = troops if system_secured else min(troops + troop_regen * (max_jumps + build_time), max_troops)
+        planned_troops = max(planned_troops, rebels)
         planned_troops += 0.01  # we must attack with more troops than there are defenders
         ships_needed = math.ceil((planned_troops + _TROOPS_SAFETY_MARGIN) / float(troops_per_ship))
         troop_cost = ships_needed * cost_per_ship  # fleet upkeep is already included in query from server

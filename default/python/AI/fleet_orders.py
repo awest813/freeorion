@@ -460,7 +460,12 @@ class OrderInvade(AIFleetOrder):
         overkill_margin = 2  # TODO: get from character module; allows a handful of extra troops to be immediately
         #                            defending planet
         # invasion orders processed before regen takes place, so use initialMeterValue() here
-        troops_wanted = planet.initialMeterValue(fo.meterType.troops) + overkill_margin
+        # we must beat the stronger of the garrison and any rebels
+        defenders = max(
+            planet.initialMeterValue(fo.meterType.troops),
+            planet.initialMeterValue(fo.meterType.rebels),
+        )
+        troops_wanted = defenders + overkill_margin
         troops_already_assigned = 0  # TODO: get from other fleets in same system
         troops_assigned = 0
         # Todo: evaluate all local troop ships (including other fleets) before using any, make sure base invasion troops

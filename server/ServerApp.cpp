@@ -3816,10 +3816,11 @@ namespace {
         return std::pair{empires_blockaded_by_fleets, fleet_owner_and_blockading_fleets};
     }
 
-    // for each input fleet that is obstructive, pick one or no ship in that fleet to
-    // reveal to an empire that the fleet is blockading. pick no ships if there is already
-    // an armed visible ship in the fleet. otherwise, pick the lowest-stealth armed ship
-    // in the fleet. do not pick any ships in aggressive fleets, as these will reveal
+    // for each input fleet that is obstructive, pick the lowest-stealth armed ship in
+    // that fleet to reveal to an empire that the fleet is blockading. ships that are
+    // already visible are also picked: they may be so only because they were revealed
+    // last turn, and visibilities are determined anew each turn. revealing never lowers
+    // a visibility. do not pick any ships in aggressive fleets, as these will reveal
     // themselves in combat, rather than by this mechanism.
     auto GetShipsToRevealForEmpiresBlockadedByFleets(
         const std::map<int, std::vector<int>>& empires_blockaded_by_fleets, const ScriptingContext& context)
@@ -3847,44 +3848,31 @@ namespace {
         for (const auto& [empire_id, fleet_ids] : empires_blockaded_by_fleets) {
             const auto fleets = objs.findRaw<Fleet>(fleet_ids);
 
-            const auto id_is_visible = [empire_id{empire_id}, &context](int id)
-            { return context.ContextVis(id, empire_id) >= Visibility::VIS_BASIC_VISIBILITY; };
-            const auto id_not_visible = [id_is_visible](int id)
-            { return !id_is_visible(id); };
-
             // intentionally excluding aggressive fleets
             for (const Fleet* fleet : fleets | range_filter(not_null) | range_filter(is_obstructive)) {
                 DebugLogger(combat) << "   finding ship to reveal for obstructive fleet: "
                                     << fleet->Name() << " (" << fleet->ID()
                                     << ") ship ids: " << to_string(fleet->ShipIDs());
 
-                // if there is already a blockade-capable visible ship, don't need to reveal anything
-                auto vis_ships_rng = fleet->ShipIDs()
-                    | range_filter(id_is_visible)
-                    | range_transform(id_to_ship);
-                if (range_any_of(vis_ships_rng, is_potential_blockader))
-                    continue; // don't need to reveal anything. blockaded empire can see a blockade-capable ship
-
-                // find blockade-capable not-visible ship that has the lowest stealth
-                auto not_vis_blockade_capable_ships_and_stealths_rng = fleet->ShipIDs()
-                    | range_filter(id_not_visible)
+                // find blockade-capable ship that has the lowest stealth
+                auto blockade_capable_ships_and_stealths_rng = fleet->ShipIDs()
                     | range_transform(id_to_ship)
                     | range_filter(is_potential_blockader)
                     | range_transform(ship_to_ship_and_stealth);
 
                 static constexpr auto second_less = [](const auto& l, const auto& r) noexcept -> bool
                 { return l.second < r.second; };
-                const auto it = range_min_element(not_vis_blockade_capable_ships_and_stealths_rng, second_less);
+                const auto it = range_min_element(blockade_capable_ships_and_stealths_rng, second_less);
 
                 static_assert(std::is_same_v<std::decay_t<decltype(*it)>, std::pair<const Ship*, float>>);
-                if (it != not_vis_blockade_capable_ships_and_stealths_rng.end()) {
+                if (it != blockade_capable_ships_and_stealths_rng.end()) {
                     const auto& [ship, stealth] = *it;
                     static_assert(std::is_same_v<std::decay_t<decltype(ship)>, const Ship*>);
                     retval[empire_id].push_back(ship->ID());
-                    DebugLogger(combat) << "      picked lowest stealth not-visible blockade capable ship in fleet: "
+                    DebugLogger(combat) << "      picked lowest stealth blockade capable ship in fleet: "
                                         << ship->Name() << " (id: " << ship->ID() << " stealth: " << stealth << ")";
                 } else {
-                    DebugLogger(combat) << "      no not-visible blockade capable ships in fleet!";
+                    DebugLogger(combat) << "      no blockade capable ships in fleet!";
                 }
             }
         }
@@ -4075,7 +4063,6 @@ namespace {
             LogPathAndRoute(fleet, move_path, context.ContextObjects());
 
 
-        // if a blocking fleet has no armed and already-visible-to-the-blockaded-empire ships,
         // mark lowest-stealth armed ship in blocking fleets as visible to moving fleet owner
         auto [empires_blockaded_by_fleets, fleet_owner_and_blockading_fleets] =
             GetBlockadingObjectsForEmpires(fleets_move_pathes, context);
