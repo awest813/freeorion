@@ -82,6 +82,14 @@ func refresh() -> void:
 	_update_action()
 
 
+## Where the keyboard starts: the first save listed.
+func start_control() -> Control:
+	for card in _list.get_children():
+		if card is Button and not card.is_queued_for_deletion():
+			return card
+	return null
+
+
 ## Sort \a saves by \a key (a SORTS key), as the GG save list's columns.
 static func sort_saves(saves: Array, key: String) -> void:
 	saves.sort_custom(

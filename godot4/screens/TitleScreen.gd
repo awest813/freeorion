@@ -54,6 +54,8 @@ var _side: PanelContainer
 var _side_list: VBoxContainer
 var _side_filled := false
 var _menu_shown := true
+## The entry another screen was opened from, focused again after it.
+var _left_from: Control
 var _ready_for_content := false
 ## What hides while another menu screen shows over the splash.
 var _chrome: Array[Control] = []
@@ -156,10 +158,16 @@ static func short_version(full: String) -> String:
 ## the other menu screens (options, setup, saves...).
 func set_menu_shown(shown: bool) -> void:
 	visible = true
+	if _menu_shown and not shown and is_inside_tree():
+		var owner_now := get_viewport().gui_get_focus_owner()
+		_left_from = owner_now if owner_now and is_ancestor_of(owner_now) else null
+	var back := shown and not _menu_shown
 	_menu_shown = shown
 	for control in _chrome:
 		control.visible = shown
 	_update_side()
+	if back:
+		_refocus.call_deferred()
 
 
 ## Show a status line instead of the menu, e.g. while a game starts.
@@ -184,6 +192,21 @@ func show_notice(message: String) -> void:
 	_status.text = message
 	_status.visible = not message.is_empty()
 	_update_side()
+
+
+# Back from another screen: where the keyboard left the menu, else its lead.
+func _refocus() -> void:
+	if not _menu_shown or not _menu.visible or not is_inside_tree():
+		return
+	var target: Control = _continue if _continue.visible else _new_game
+	if (
+		is_instance_valid(_left_from)
+		and not _left_from.is_queued_for_deletion()
+		and _left_from.is_visible_in_tree()
+		and not (_left_from is BaseButton and _left_from.disabled)
+	):
+		target = _left_from
+	target.grab_focus()
 
 
 # The recent games show with the menu, where there is room.

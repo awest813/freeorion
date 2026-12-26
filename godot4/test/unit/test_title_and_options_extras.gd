@@ -94,6 +94,24 @@ func test_new_players_are_shown_the_guide():
 	assert_signal_emitted(title, "guide_requested")
 
 
+func test_the_menu_takes_the_focus_back():
+	var title := TitleScreen.new()
+	add_child_autofree(title)
+	title.set_content_ready(true)
+	title.set_can_continue(true, "Terran Imperium · Turn 3")
+	await wait_process_frames(1)
+	title._load.grab_focus()
+	title.set_menu_shown(false)
+	title.set_menu_shown(true)
+	await wait_process_frames(1)
+	assert_true(title._load.has_focus(), "where it was left")
+	title.set_menu_shown(false)
+	title._load.disabled = true
+	title.set_menu_shown(true)
+	await wait_process_frames(1)
+	assert_true(title._continue.has_focus(), "else the lead")
+
+
 func test_short_version():
 	assert_eq(
 		TitleScreen.short_version("v0.5.1+ some/branch [build 2026-11-18.a2d2c66] CMake"),

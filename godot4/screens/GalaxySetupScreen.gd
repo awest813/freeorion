@@ -208,6 +208,11 @@ func changed_rules() -> Dictionary:
 	return changed
 
 
+## Where the keyboard starts: Enter starts the game as set up.
+func start_control() -> Control:
+	return _start
+
+
 func _build() -> void:
 	var margin := MarginContainer.new()
 	add_child(margin)

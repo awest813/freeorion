@@ -162,8 +162,8 @@ func _build_menus() -> void:
 	# Saves may have been deleted there.
 	saves.close_requested.connect(
 		func():
-			_show_title()
 			_offer_continue()
+			_show_title()
 	)
 	saves.load_started.connect(_on_load_started)
 	title.exit_requested.connect(quit)
@@ -217,6 +217,23 @@ func _load_save(path: String) -> void:
 		title.show_notice(tr("SAVES_LOAD_FAILED"))
 
 
+# Show \a screen over the splash. It takes the keyboard focus, which would
+# else be lost with the menu: at start_control() where it names one.
+func _open(screen: Control) -> void:
+	title.set_menu_shown(false)
+	screen.visible = true
+	FOUi.fade_in(screen)
+	var focus := func():
+		if not is_instance_valid(screen) or not screen.is_visible_in_tree():
+			return
+		var start: Control = screen.start_control() if screen.has_method("start_control") else null
+		if start:
+			start.grab_focus()
+		else:
+			ScreenKit.focus_first(screen)
+	focus.call_deferred()
+
+
 # The Pedia at the article for new players.
 func _show_guide() -> void:
 	_show_pedia()
@@ -224,9 +241,7 @@ func _show_guide() -> void:
 
 
 func _show_pedia() -> void:
-	title.set_menu_shown(false)
-	pedia.visible = true
-	FOUi.fade_in(pedia)
+	_open(pedia)
 
 
 # Alt+Enter (hotkey "fullscreen") toggles fullscreen, in the menus and in game.
@@ -238,16 +253,12 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 func _show_credits() -> void:
 	credits.refresh()
-	title.set_menu_shown(false)
-	credits.visible = true
-	FOUi.fade_in(credits)
+	_open(credits)
 
 
 func _show_saves() -> void:
 	saves.refresh()
-	title.set_menu_shown(false)
-	saves.visible = true
-	FOUi.fade_in(saves)
+	_open(saves)
 
 
 func _on_load_started(_path: String) -> void:
@@ -257,16 +268,12 @@ func _on_load_started(_path: String) -> void:
 
 func _show_setup() -> void:
 	setup.refresh()
-	title.set_menu_shown(false)
-	setup.visible = true
-	FOUi.fade_in(setup)
+	_open(setup)
 
 
 func _show_options() -> void:
 	options.refresh()
-	title.set_menu_shown(false)
-	options.visible = true
-	FOUi.fade_in(options)
+	_open(options)
 
 
 func _start_game() -> void:
@@ -407,10 +414,8 @@ func _show_connect() -> void:
 	if not _content_ready:
 		return
 	connect_screen.refresh()
-	title.set_menu_shown(false)
 	lobby.visible = false
-	connect_screen.visible = true
-	FOUi.fade_in(connect_screen)
+	_open(connect_screen)
 
 
 ## Host a multiplayer game on a server started here; the lobby opens once
@@ -438,12 +443,10 @@ func _on_mp_joined(_player_id: int) -> void:
 	if game:
 		return
 	connect_screen.visible = false
-	title.set_menu_shown(false)
-	lobby.visible = true
 	lobby_source.request_saves()
 	lobby.refresh()
 	lobby.refresh_chat()
-	FOUi.fade_in(lobby)
+	_open(lobby)
 
 
 # The server went back to its lobby (a dedicated server's host left): leave

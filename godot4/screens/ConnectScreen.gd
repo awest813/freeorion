@@ -223,6 +223,11 @@ func _on_host() -> void:
 	host_requested.emit(player_name())
 
 
+## Where the keyboard starts: Enter joins the server remembered.
+func start_control() -> Control:
+	return join_button
+
+
 func _on_join() -> void:
 	if join_button.disabled:
 		return
