@@ -3,8 +3,8 @@ extends VBoxContainer
 ## Multiplayer chat: the messages so far (each sender in their empire's
 ## colour) over a line to type in. Enter sends; Up and Down go through what
 ## was sent before, Tab completes the word typed from `completions` (as
-## GG's messages window). The owner passes the lines and does the sending
-## (LobbyScreen, GameShell's chat window).
+## GG's messages window), or else goes to the next control. The owner passes
+## the lines and does the sending (LobbyScreen, GameShell's chat window).
 
 signal message_sent(text: String)
 
@@ -160,8 +160,10 @@ func _on_input_key(event: InputEvent) -> void:
 			recall(-1 if key.keycode == KEY_UP else 1)
 			input.accept_event()
 		KEY_TAB:
-			if completions.is_valid():
+			var caret := input.caret_column
+			var typed := caret > 0 and input.text[caret - 1] != " "
+			if completions.is_valid() and typed and not key.shift_pressed:
 				var before := input.text.length()
-				input.text = complete(input.text, input.caret_column, completions.call())
-				input.caret_column += input.text.length() - before
-			input.accept_event()
+				input.text = complete(input.text, caret, completions.call())
+				input.caret_column = caret + input.text.length() - before
+				input.accept_event()

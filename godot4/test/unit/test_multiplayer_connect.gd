@@ -119,10 +119,10 @@ func test_dropping_and_retyping_players():
 	add_child_autofree(list)
 	list.show_lobby(source.lobby_data, 1, true, true)
 	watch_signals(list)
-	list._drop(3)
+	list._drop({"id": 3})
 	var players: Array = get_signal_parameters(list, "players_edited")[0]
 	assert_eq(players.size(), 2)
-	list._edit(2, {"client_type": "observer"})
+	list._edit({"id": 2}, {"client_type": "observer"})
 	players = get_signal_parameters(list, "players_edited")[0]
 	assert_eq(players[1]["client_type"], "observer")
 	assert_eq(
@@ -221,3 +221,54 @@ func test_lobby_fits_the_smallest_window():
 		float(FOWindow.MIN_SIZE.x),
 		"A long save name is cut short"
 	)
+
+
+func _two_ais() -> Dictionary:
+	var ai := {"player_id": -1, "client_type": "ai", "color": Color.RED, "species": "SP_HUMAN"}
+	return {
+		"new_game": true,
+		"players":
+		[
+			{"player_id": 1, "client_type": "player", "player_name": "Me", "empire_name": "Mine"},
+			ai.merged({"empire_name": "First"}),
+			ai.merged({"empire_name": "Second"}),
+		]
+	}
+
+
+func test_ai_players_are_edited_and_dropped_one_by_one():
+	var list := LobbyPlayerList.new()
+	add_child_autofree(list)
+	list.show_lobby(_two_ais(), 1, true, true)
+	var sent := []
+	list.players_edited.connect(func(players): sent.push_back(players))
+	var name_edit: LineEdit = list._rows.get_child(2).get_child(2)
+	name_edit.text = "Renamed"
+	name_edit.text_submitted.emit("Renamed")
+	var names := func(players): return players.map(func(p): return p["empire_name"])
+	assert_eq(names.call(sent[-1]), ["Mine", "First", "Renamed"])
+	# A second edit before the server answers still finds it.
+	var type: OptionButton = list._rows.get_child(2).get_child(0)
+	type.select(type.item_count - 1)
+	type.item_selected.emit(type.item_count - 1)
+	assert_eq(names.call(sent[-1]), ["Mine", "First"], "only that one is dropped")
+
+
+func test_the_focus_and_typing_survive_a_change_by_others():
+	var list := LobbyPlayerList.new()
+	add_child_autofree(list)
+	var lobby := _two_ais()
+	list.show_lobby(lobby, 1, true, true)
+	watch_signals(list)
+	var edit: LineEdit = list._rows.get_child(0).get_child(2)
+	edit.grab_focus()
+	edit.text = "Half ty"
+	edit.caret_column = 4
+	list.show_lobby(lobby, 1, true, true)
+	edit = list._rows.get_child(0).get_child(2)
+	assert_true(edit.has_focus())
+	assert_eq([edit.text, edit.caret_column], ["Half ty", 4])
+	assert_signal_not_emitted(list, "players_edited", "not sent half typed")
+	list._rows.get_child(2).get_child(0).grab_focus()
+	list.show_lobby(lobby, 1, true, true)
+	assert_true(list._rows.get_child(2).get_child(0).has_focus())

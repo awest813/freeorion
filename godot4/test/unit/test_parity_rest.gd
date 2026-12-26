@@ -149,6 +149,21 @@ func test_chat_history_and_tab_completion():
 	assert_eq(ChatPanel.complete("/pm Ali", 7, words), "/pm Alice ")
 	assert_eq(ChatPanel.complete("Al", 2, words), "Al", "Alice or Albert: no more in common")
 	assert_eq(ChatPanel.complete("/pe", 3, words), "/pedia ")
+	# Tab completes a word, else it leaves the line.
+	chat.completions = func(): return words
+	var tab := InputEventKey.new()
+	tab.keycode = KEY_TAB
+	tab.physical_keycode = KEY_TAB
+	tab.pressed = true
+	chat.input.text = "/pe"
+	chat.input.caret_column = 3
+	chat.input.grab_focus()
+	get_viewport().push_input(tab)
+	assert_eq(chat.input.text, "/pedia ")
+	assert_true(chat.input.has_focus())
+	chat.input.clear()
+	get_viewport().push_input(tab.duplicate())
+	assert_false(chat.input.has_focus())
 
 
 func test_wars_between_other_empires_are_logged():

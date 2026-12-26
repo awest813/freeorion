@@ -38,6 +38,7 @@ var _can_setup := false
 var _rows: VBoxContainer
 # The players last sent to the server, until it sends the lobby back.
 var _sent: Array = []
+var _rebuilding := false
 
 
 func _init() -> void:
@@ -52,24 +53,38 @@ func _init() -> void:
 ## every row, \a can_setup also AI rows (and adds AIs).
 func show_lobby(lobby: Dictionary, my_id: int, is_host: bool, can_setup: bool) -> void:
 	_sent = []
-	# Keep what is being typed into an empire name across the rebuild.
-	var typing := {}
-	var focused := get_viewport().gui_get_focus_owner() if is_inside_tree() else null
-	if focused is LineEdit and _rows.is_ancestor_of(focused):
-		typing = {
-			"player_id": focused.get_meta("player_id", -2),
-			"text": focused.text,
-			"caret": focused.caret_column,
-		}
 	_lobby = lobby
 	_my_id = my_id
 	_is_host = is_host
 	_can_setup = can_setup
-	ScreenKit.clear(_rows)
+	# Rebuilding would close a list someone is picking from: wait for it.
+	for picker: OptionButton in _rows.find_children("*", "OptionButton", true, false):
+		var popup := picker.get_popup()
+		if popup.visible and not picker.is_queued_for_deletion():
+			if not popup.popup_hide.is_connected(_rebuild_later):
+				popup.popup_hide.connect(_rebuild_later)
+			return
+	_rebuild()
+
+
+func _rebuild_later() -> void:
+	_rebuild.call_deferred()
+
+
+func _rebuild() -> void:
+	var lobby := _lobby
+	var can_setup := _can_setup
+	var focus := _focused_cell()
+	_rebuilding = true
+	for old in _rows.get_children():
+		_rows.remove_child(old)
+		old.queue_free()
+	_rebuilding = false
 	var new_game: bool = lobby.get("new_game", true)
 	var player_rows: Array[HBoxContainer] = []
 	for player: Dictionary in lobby.get("players", []):
-		player_rows.push_back(_player_row(player, new_game))
+		player_rows.push_back(_player_row(player, new_game, player_rows.size()))
+		player_rows[-1].set_meta("key", "player %s" % player.get("player_id", -1))
 		_rows.add_child(player_rows[-1])
 	_align_columns(player_rows)
 	if not new_game:
@@ -81,13 +96,59 @@ func show_lobby(lobby: Dictionary, my_id: int, is_host: bool, can_setup: bool) -
 		add_ai.theme_type_variation = "GhostButton"
 		add_ai.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 		add_ai.pressed.connect(add_ai_player)
+		add_ai.set_meta("key", "add")
 		_rows.add_child(add_ai)
-	if not typing.is_empty():
-		for edit in _rows.find_children("*", "LineEdit", true, false):
-			if edit.get_meta("player_id", -3) == typing["player_id"]:
-				edit.text = typing["text"]
-				edit.grab_focus()
-				edit.caret_column = typing["caret"]
+	_focus_cell(focus)
+
+
+# Which cell has the keyboard focus, to find it again after a rebuild:
+# {row, key, column} and, in an empire name, what is being typed.
+func _focused_cell() -> Dictionary:
+	var focused := get_viewport().gui_get_focus_owner() if is_inside_tree() else null
+	if focused == null or not _rows.is_ancestor_of(focused):
+		return {}
+	var row: Control = focused
+	var cell: Control = focused
+	while row.get_parent() != _rows:
+		cell = row
+		row = row.get_parent()
+	var found := {
+		"row": row.get_index(),
+		"key": row.get_meta("key", ""),
+		"column": cell.get_index() if row != focused else -1,
+	}
+	if focused is LineEdit:
+		found["text"] = focused.text
+		found["caret"] = focused.caret_column
+	return found
+
+
+func _focus_cell(cell: Dictionary) -> void:
+	if cell.is_empty() or _rows.get_child_count() == 0:
+		return
+	# The same player's row, else (they were dropped) the one now in its place.
+	var row: Control = _rows.get_child(mini(cell["row"], _rows.get_child_count() - 1))
+	var same_player := false
+	if row.get_meta("key", "") == cell["key"]:
+		same_player = true
+	else:
+		for other: Control in _rows.get_children():
+			if other.get_meta("key", "") == cell["key"]:
+				row = other
+				same_player = true
+				break
+	var target: Control = row
+	if cell["column"] >= 0 and cell["column"] < row.get_child_count():
+		target = row.get_child(cell["column"])
+	if target.focus_mode != FOCUS_ALL or (target is BaseButton and target.disabled):
+		target = ScreenKit.first_focusable(row, true)
+	if target == null:
+		return
+	if same_player and target is LineEdit and cell.has("text"):
+		target.text = cell["text"]
+	target.grab_focus()
+	if same_player and target is LineEdit and cell.has("caret"):
+		target.caret_column = cell["caret"]
 
 
 ## Whether this player may change \a player's row.
@@ -124,11 +185,20 @@ func add_ai_player() -> void:
 				"player_name": "",
 				"empire_name": "",
 				"color": color,
-				"species": species[0]["name"] if not species.is_empty() else "",
+				"species": _species_for_ai(players),
 			}
 		)
 	)
 	_emit_players(players)
+
+
+# A random species for a new AI player, one no player has yet if there is any.
+func _species_for_ai(players: Array) -> String:
+	var used := players.map(func(p): return p.get("species", ""))
+	var all := species.map(func(s): return s["name"])
+	var free := all.filter(func(name): return not name in used)
+	var from := all if free.is_empty() else free
+	return "" if from.is_empty() else from.pick_random()
 
 
 ## Saved empires nobody has taken over yet (loaded game).
@@ -202,34 +272,64 @@ func _emit_players(players: Array) -> void:
 	players_edited.emit(players)
 
 
-func _edit(player_id: int, changes: Dictionary) -> void:
+# Who a row's edits are for: {id, row, name}. AI players all have the id -1,
+# so they are told apart by their empire's name (the server keeps names
+# unique), else by their row.
+func _who(player: Dictionary, row: int) -> Dictionary:
+	return {
+		"id": player.get("player_id", -1),
+		"row": row,
+		"name": player.get("empire_name", ""),
+	}
+
+
+# The index in \a players of \a who (_who()), or -1.
+static func _find_player(players: Array, who: Dictionary) -> int:
+	var id: int = who.get("id", -1)
+	var row: int = who.get("row", -1)
+	var ids := players.map(func(p): return p.get("player_id", -1))
+	if id >= 0:
+		return ids.find(id)
+	for i in players.size():
+		if ids[i] == id and players[i].get("empire_name", "") == who.get("name", ""):
+			return i
+	return row if row >= 0 and row < players.size() and ids[row] == id else -1
+
+
+func _edit(who: Dictionary, changes: Dictionary) -> void:
 	var players := _players_copy()
-	for player: Dictionary in players:
-		if player.get("player_id", -1) == player_id:
-			player.merge(changes, true)
+	var index := _find_player(players, who)
+	if index < 0:
+		return
+	players[index].merge(changes, true)
 	_emit_players(players)
 
 
-func _drop(player_id: int) -> void:
-	_emit_players(_players_copy().filter(func(p): return p.get("player_id", -1) != player_id))
+func _drop(who: Dictionary) -> void:
+	var players := _players_copy()
+	var index := _find_player(players, who)
+	if index < 0:
+		return
+	players.remove_at(index)
+	_emit_players(players)
 
 
-func _on_type_picked(index: int, picker: OptionButton, player_id: int) -> void:
+func _on_type_picked(index: int, picker: OptionButton, who: Dictionary) -> void:
 	var type: String = picker.get_item_metadata(index)
 	if type == DROP:
-		_drop(player_id)
+		_drop(who)
 	else:
-		_edit(player_id, {"client_type": type})
+		_edit(who, {"client_type": type})
 
 
-func _on_empire_picked(index: int, picker: OptionButton, player_id: int) -> void:
+func _on_empire_picked(index: int, picker: OptionButton, who: Dictionary) -> void:
 	var empire_id: int = picker.get_item_metadata(index)
 	var changes := {"save_empire_id": empire_id}
 	for empire: Dictionary in _lobby.get("save_empires", []):
 		if empire.get("empire_id", -1) == empire_id:
 			changes["empire_name"] = empire.get("empire_name", "")
 			changes["color"] = empire.get("color", Color.WHITE)
-	_edit(player_id, changes)
+	_edit(who, changes)
 
 
 func _add_ai_for(empire: Dictionary) -> void:
@@ -264,13 +364,14 @@ func _align_columns(rows: Array[HBoxContainer]) -> void:
 			row.get_child(column).custom_minimum_size.x = width
 
 
-func _player_row(player: Dictionary, new_game: bool) -> HBoxContainer:
+func _player_row(player: Dictionary, new_game: bool, index: int) -> HBoxContainer:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", FOUi.tokens.space_2)
 	var player_id: int = player.get("player_id", -1)
+	var who := _who(player, index)
 	var editable := can_edit(player)
 	var type: String = player.get("client_type", "")
-	row.add_child(_type_cell(type, player_id, editable and (_is_host or type == "ai")))
+	row.add_child(_type_cell(type, who, editable and (_is_host or type == "ai")))
 	var name_label := ScreenKit.label(player.get("player_name", ""))
 	name_label.custom_minimum_size.x = NAME_WIDTH
 	name_label.clip_text = true
@@ -283,9 +384,9 @@ func _player_row(player: Dictionary, new_game: bool) -> HBoxContainer:
 	row.add_child(name_label)
 	var plays := type in ["player", "ai"]
 	if plays and new_game:
-		_add_new_game_cells(row, player, editable)
+		_add_new_game_cells(row, player, who, editable)
 	elif plays:
-		_add_load_game_cells(row, player, editable)
+		_add_load_game_cells(row, player, who, editable)
 	else:
 		var spacer := Control.new()
 		spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -307,7 +408,7 @@ func _player_row(player: Dictionary, new_game: bool) -> HBoxContainer:
 	return row
 
 
-func _type_cell(type: String, player_id: int, editable: bool) -> Control:
+func _type_cell(type: String, who: Dictionary, editable: bool) -> Control:
 	if not editable:
 		var label := ScreenKit.label(tr(TYPE_LABELS.get(type, "PLAYER")), "SecondaryLabel")
 		label.custom_minimum_size.x = TYPE_WIDTH
@@ -321,33 +422,34 @@ func _type_cell(type: String, player_id: int, editable: bool) -> Control:
 		if option == type:
 			picker.select(picker.item_count - 1)
 	# The host can't drop themselves; leaving does that.
-	if player_id != _my_id:
+	if who["id"] != _my_id:
 		picker.add_item(tr("DROP_PLAYER"))
 		picker.set_item_metadata(picker.item_count - 1, DROP)
-	picker.item_selected.connect(_on_type_picked.bind(picker, player_id))
+	picker.item_selected.connect(_on_type_picked.bind(picker, who))
 	return picker
 
 
-func _add_new_game_cells(row: HBoxContainer, player: Dictionary, editable: bool) -> void:
-	var player_id: int = player.get("player_id", -1)
+func _add_new_game_cells(
+	row: HBoxContainer, player: Dictionary, who: Dictionary, editable: bool
+) -> void:
 	var empire := LineEdit.new()
 	empire.text = player.get("empire_name", "")
 	empire.editable = editable
 	empire.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	empire.max_length = 64
 	empire.placeholder_text = tr("GSETUP_EMPIRE_NAME")
-	empire.set_meta("player_id", player_id)
 	var commit := func(_t := ""):
-		if empire.text.strip_edges() != player.get("empire_name", ""):
-			_edit(player_id, {"empire_name": empire.text.strip_edges()})
+		# (A rebuild takes the focus too; what is typed moves to the new row.)
+		if not _rebuilding and empire.text.strip_edges() != player.get("empire_name", ""):
+			_edit(who, {"empire_name": empire.text.strip_edges()})
 	empire.text_submitted.connect(commit)
 	empire.focus_exited.connect(commit)
 	row.add_child(empire)
-	row.add_child(_color_picker(player, editable))
-	row.add_child(_species_picker(player, editable))
+	row.add_child(_color_picker(player, who, editable))
+	row.add_child(_species_picker(player, who, editable))
 
 
-func _color_picker(player: Dictionary, editable: bool) -> OptionButton:
+func _color_picker(player: Dictionary, who: Dictionary, editable: bool) -> OptionButton:
 	var picker := OptionButton.new()
 	picker.tooltip_text = tr("GSETUP_EMPIRE_COLOR")
 	picker.disabled = not editable
@@ -360,13 +462,11 @@ func _color_picker(player: Dictionary, editable: bool) -> OptionButton:
 		picker.set_item_metadata(picker.item_count - 1, color)
 		if color == current:
 			picker.select(picker.item_count - 1)
-	picker.item_selected.connect(
-		func(i): _edit(player.get("player_id", -1), {"color": picker.get_item_metadata(i)})
-	)
+	picker.item_selected.connect(func(i): _edit(who, {"color": picker.get_item_metadata(i)}))
 	return picker
 
 
-func _species_picker(player: Dictionary, editable: bool) -> OptionButton:
+func _species_picker(player: Dictionary, who: Dictionary, editable: bool) -> OptionButton:
 	var picker := OptionButton.new()
 	picker.custom_minimum_size.x = SPECIES_WIDTH
 	picker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -393,14 +493,13 @@ func _species_picker(player: Dictionary, editable: bool) -> OptionButton:
 		if entry["name"] == current:
 			picker.select(index)
 			picker.tooltip_text = (picker.text + "\n" + traits).strip_edges()
-	picker.item_selected.connect(
-		func(i): _edit(player.get("player_id", -1), {"species": picker.get_item_metadata(i)})
-	)
+	picker.item_selected.connect(func(i): _edit(who, {"species": picker.get_item_metadata(i)}))
 	return picker
 
 
-func _add_load_game_cells(row: HBoxContainer, player: Dictionary, editable: bool) -> void:
-	var player_id: int = player.get("player_id", -1)
+func _add_load_game_cells(
+	row: HBoxContainer, player: Dictionary, who: Dictionary, editable: bool
+) -> void:
 	var current: int = player.get("save_empire_id", -1)
 	var picker := OptionButton.new()
 	picker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -427,7 +526,7 @@ func _add_load_game_cells(row: HBoxContainer, player: Dictionary, editable: bool
 		if empire_id == current:
 			picker.select(picker.item_count - 1)
 			original = empire.get("player_name", "")
-	picker.item_selected.connect(_on_empire_picked.bind(picker, player_id))
+	picker.item_selected.connect(_on_empire_picked.bind(picker, who))
 	row.add_child(picker)
 	var was := ScreenKit.label(
 		tr("MP_ORIGINAL_PLAYER").replace("%1%", original) if not original.is_empty() else "",

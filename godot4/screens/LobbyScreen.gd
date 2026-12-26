@@ -87,6 +87,12 @@ func refresh() -> void:
 	_update_ready()
 
 
+## Where the keyboard starts: the players (not Start, so that one Enter too
+## many doesn't start a game).
+func start_control() -> Control:
+	return ScreenKit.first_focusable(players)
+
+
 ## The server's saves arrived: list them anew.
 func saves_changed() -> void:
 	_saves = []
