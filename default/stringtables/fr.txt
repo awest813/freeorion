@@ -4451,6 +4451,9 @@ MAP_BTN_TURN_TOOLTIP_DESC_MP
 MAP_BTN_TURN_TOOLTIP_DESC_OBS
 Les spectateurs ne peuvent pas lancer le traitement d'un tour.
 
+TOPBAR_WATCH_TIP
+Votre empire a été éliminé. Terminez le tour pour voir ce que deviennent les autres.
+
 TOPBAR_ELIMINATED_TIP
 Votre empire a été éliminé. Les tours continuent sans lui.
 

@@ -6514,6 +6514,9 @@ MAP_BTN_TURN_TOOLTIP_DESC_MP
 MAP_BTN_TURN_TOOLTIP_DESC_OBS
 Observers are unable to start turn processing.
 
+TOPBAR_WATCH_TIP
+Your empire has been eliminated. End the turn to see how the others fare.
+
 TOPBAR_ELIMINATED_TIP
 Your empire has been eliminated. The turns go on without it.
 

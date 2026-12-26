@@ -6283,6 +6283,9 @@ MAP_BTN_TURN_TOOLTIP_DESC_MP
 MAP_BTN_TURN_TOOLTIP_DESC_OBS
 Los observadores no pueden iniciar el procesamiento de un turno.
 
+TOPBAR_WATCH_TIP
+Tu imperio ha sido eliminado. Termina el turno para ver cómo les va a los demás.
+
 TOPBAR_ELIMINATED_TIP
 Tu imperio ha sido eliminado. Los turnos siguen sin él.
 

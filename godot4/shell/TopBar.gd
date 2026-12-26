@@ -73,6 +73,8 @@ var role := "player"
 var order_count_provider: Callable = func() -> int: return FOOrders.get_order_count()
 ## Returns TurnReadiness.check()'s warnings; the game's by default.
 var readiness_provider: Callable = _game_readiness
+## Whether nobody else plays (an eliminated player then still sets the pace).
+var single_player_provider: Callable = _game_is_single_player
 ## Whether the screen buttons show only their icons (no room for names).
 var compact: bool:
 	get:
@@ -228,10 +230,14 @@ func _update_turn_controls() -> void:
 			_end_turn.tooltip_text = tr("MAP_BTN_TURN_TOOLTIP_DESC_OBS")
 		"moderator":
 			_end_turn.tooltip_text = tr("MAP_BTN_TURN_TOOLTIP_DESC_MOD")
-	# The server no longer waits for an eliminated empire.
+	# In multiplayer the server no longer waits for an eliminated empire; a
+	# single player watches on turn by turn.
 	if _resources.get("eliminated", false):
-		_end_turn.disabled = true
-		_end_turn.tooltip_text = tr("TOPBAR_ELIMINATED_TIP")
+		if not single_player_provider.call():
+			_end_turn.disabled = true
+			_end_turn.tooltip_text = tr("TOPBAR_ELIMINATED_TIP")
+		elif not _waiting:
+			_end_turn.tooltip_text = tr("TOPBAR_WATCH_TIP")
 
 
 ## Messages that came in while the chat was closed, as a count on its button.
@@ -685,8 +691,19 @@ func _current_turn() -> int:
 	)
 
 
+func _game_is_single_player() -> bool:
+	return (
+		follow_game
+		and is_instance_valid(GlobalFreeOrionNode)
+		and GlobalFreeOrionNode.get_single_player_game()
+	)
+
+
 func _game_readiness() -> Array:
 	if not follow_game or not is_instance_valid(GlobalFreeOrionNode) or not TurnReadiness.enabled():
+		return []
+	# Nothing is left to see to once the empire is gone.
+	if _resources.get("eliminated", false):
 		return []
 	return TurnReadiness.check(TurnReadiness.gather())
 

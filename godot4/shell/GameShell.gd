@@ -835,6 +835,8 @@ func check_game_over(resources: Dictionary, silently := false) -> void:
 		_announced[outcome] = true
 		if silently:
 			continue
+		# The end is worth reading before more turns run by.
+		top_bar.set_auto_end_turn(false)
 		var id: int = FOUniverse.get_empire_id() if follow_game else -1
 		var stats := resources.duplicate()
 		stats["planets"] = (

@@ -3281,6 +3281,14 @@ sc::result WaitingForTurnEnd::react(const TurnOrders& msg) {
         }
 
         int empire_id = empire->EmpireID();
+        if (empire->Eliminated() && server.m_single_player_game) {
+            // the defeated player watches on: no orders, just the next turn
+            empire->SetAutoTurn(0);
+            empire->SetReady(true);
+            sender->SendMessage(TurnProgressMessage(Message::TurnProgressPhase::WAITING_FOR_PLAYERS));
+            post_event(CheckTurnEndConditions());
+            return discard_event();
+        }
         if (empire->Eliminated()) {
             ErrorLogger(FSM) << "WaitingForTurnEnd::react(TurnOrders&) received orders from player " << empire->PlayerName() << "(id: "
                              << player_id << ") who controls empire " << empire_id
@@ -3486,7 +3494,7 @@ sc::result WaitingForTurnEnd::react(const RevokeReadiness& msg) {
         }
 
         const int empire_id = empire->EmpireID();
-        if (empire->Eliminated()) {
+        if (empire->Eliminated() && !server.m_single_player_game) {
             ErrorLogger(FSM) << "WaitingForTurnEnd::react(RevokeReadiness&) received orders from player " << empire->PlayerName() << "(id: "
                              << player_id << ") who controls empire " << empire_id
                              << " but empire was eliminated";

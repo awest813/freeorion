@@ -2163,6 +2163,18 @@ bool ServerApp::AllOrdersReceived() {
         else
             all_orders_received = false;
     }
+
+    // A defeated single player has no orders to give, but watches the game go
+    // on turn by turn: without them the turns would run by unread.
+    if (m_single_player_game) {
+        for (const auto& player : m_networking.EstablishedPlayerConnections() | range_filter(Networking::is_human)) {
+            const auto empire = m_empires.GetEmpire(PlayerEmpireID(player->PlayerID()));
+            if (empire && empire->Eliminated() && !empire->Ready()) {
+                DebugLogger() << " ... waiting for the player of eliminated empire id: " << empire->EmpireID();
+                all_orders_received = false;
+            }
+        }
+    }
     return all_orders_received;
 }
 

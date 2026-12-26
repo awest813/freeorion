@@ -4457,6 +4457,9 @@ MAP_BTN_TURN_TOOLTIP_DESC_MP
 MAP_BTN_TURN_TOOLTIP_DESC_OBS
 Наблюдатели не могут начать обработку хода.
 
+TOPBAR_WATCH_TIP
+Ваша империя уничтожена. Завершите ход, чтобы увидеть, что будет с остальными.
+
 TOPBAR_ELIMINATED_TIP
 Ваша империя уничтожена. Ходы идут без неё.
 

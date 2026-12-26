@@ -3747,6 +3747,9 @@ MAP_BTN_TURN_TOOLTIP_DESC_SP
 MAP_BTN_TURN_TOOLTIP_DESC_OBS
 Beobachter können die Auswertung der Runde nicht starten.
 
+TOPBAR_WATCH_TIP
+Dein Imperium wurde ausgelöscht. Beende die Runde, um zu sehen, wie es den anderen ergeht.
+
 TOPBAR_ELIMINATED_TIP
 Dein Imperium wurde ausgelöscht. Die Runden gehen ohne es weiter.
 
