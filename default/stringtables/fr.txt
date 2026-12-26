@@ -2904,13 +2904,13 @@ OPTIONS_DB_AI_LOG_DIR
 Définit le chemin du dossier dans lequel les clients IA créent les fichiers log.
 
 OPTIONS_DB_AI_CONFIG_TRAIT_AGGRESSION_FORCED
-Valeur boléenne pour test d'IA indiquant si toutes les IAs ont forcément le même Niveau d'Agressivité.
+Valeur booléenne pour test d'IA indiquant si toutes les IAs ont forcément le même Niveau d'Agressivité.
 
 OPTIONS_DB_AI_CONFIG_TRAIT_AGGRESSION_FORCED_VALUE
 Valeur forcée pour le Niveau d'Agressivité. Une valeur de 0 à 5.
 
 OPTIONS_DB_AI_CONFIG_TRAIT_EMPIREID_FORCED
-Valeur boléenne pour le test d'IA indiquant si toutes les IAs ont forcément le même Niveau selon l'EmpireID.
+Valeur booléenne pour le test d'IA indiquant si toutes les IAs ont forcément le même Niveau selon l'EmpireID.
 
 OPTIONS_DB_AI_CONFIG_TRAIT_EMPIREID_FORCED_VALUE
 Valeur forcée pour le Niveau selon l'EmpireID. Une valeur de 0 à 39.
@@ -11761,7 +11761,7 @@ Préfèrent les Planètes [[PT_TUNDRA]].
 SP_HHHOH_DESC
 '''Description:
 Les Hhhoh sont d'énormes créatures à sang chaud, mesurant dans les 16 mètres de long (patte/queue incluse), 6 mètres de large, 5 mètres et demi de haut, et atteignant un poids de 5 tonnes. Leur corps est recouvert d'une épaisse couche de fourrure blanche.
-Les Hhhoh se déplacent à l'aide de leurs deux puissantes pattes avant, tandis que leur unique patte arrière sert de balancier pour soutenir leur corps trappu et massif. Ils sont également munis de 4 appendices en forme de trompe, mesurant chacun 8 mètres de long, et dotés de 4 griffes préhensiles acérées qu'ils utilisent pour manipuler les objets. Quand ils n'en ont pas l'utilité, les Hhhoh replient ces trompes sous leur abdomen et les enfouissent dans de larges poches de graisse afin de conserver la chaleur. Ces organismes sont omnivores, mais la chasse et l'élevage n'est pas une pratique répandue.
+Les Hhhoh se déplacent à l'aide de leurs deux puissantes pattes avant, tandis que leur unique patte arrière sert de balancier pour soutenir leur corps trapu et massif. Ils sont également munis de 4 appendices en forme de trompe, mesurant chacun 8 mètres de long, et dotés de 4 griffes préhensiles acérées qu'ils utilisent pour manipuler les objets. Quand ils n'en ont pas l'utilité, les Hhhoh replient ces trompes sous leur abdomen et les enfouissent dans de larges poches de graisse afin de conserver la chaleur. Ces organismes sont omnivores, mais la chasse et l'élevage n'est pas une pratique répandue.
 
 Comportement:
 Les Hhhoh se considèrent comme des pragmatiques sociables. Les anciens sont vénérés et respectés, et peuvent atteindre un âge de 230 ans. Leur particularité physique et leur physiologie font que cette espèce a une aversion pour les comportements hâtifs et les décisions précipitées.
@@ -11902,7 +11902,7 @@ SP_GEORGE  # translated
 George
 
 SP_GEORGE_GAMEPLAY_DESC
-'''Entité unique élémentaire, télépathique, constituée de millions de centipèdes.
+'''Entité unique élémentaire, télépathique, constituée de millions de mille-pattes.
 Préfèrent les Planètes [[PT_TUNDRA]].
 [[encyclopedia LITHIC_SPECIES_TITLE]], [[encyclopedia TELEPATHIC_TITLE]]
 '''
@@ -11911,7 +11911,7 @@ SP_GEORGE_DESC
 '''George est une entité unique télépathique, constituée de multiples organismes mobiles télépathiques.
 
 Description:
-Les organismes constituant George sont des centipèdes de 2.5m de long et 0.5m de hauteur, à la peau très lisse et dotés d'un groupe de 6 tentacules/antennes à l'avant du corps, afin de manipuler des objets. Ces organismes ne peuvent ni penser ni agir de leur propre chef, l'esprit de George résultant de la focalisation de toutes les communications télépathiques (sur toute distance) des unités qui le composent.
+Les organismes constituant George sont des mille-pattes de 2.5m de long et 0.5m de hauteur, à la peau très lisse et dotés d'un groupe de 6 tentacules/antennes à l'avant du corps, afin de manipuler des objets. Ces organismes ne peuvent ni penser ni agir de leur propre chef, l'esprit de George résultant de la focalisation de toutes les communications télépathiques (sur toute distance) des unités qui le composent.
 En raison de ses facultés télépathiques, George partage une vision commune avec tout autre George dans l'univers, quel que soit l'empire d'appartenance.
 '''
 
@@ -12835,7 +12835,7 @@ FORTRESS_SPECIAL_DESC
 La défense de cette planète fut conçue par l'une des anciennes civilisations de Précurseurs. Elle comprend des boucliers planétaires solides, des armements redoutables et des équipements de détection performants, l'ensemble permettant de faire face à tout type de siège. Les installations sont encore totalement fonctionnelles et étonnamment très simples d'utilisation.'''
 
 ECCENTRIC_ORBIT_SPECIAL
-Orbite Excentrissime
+Orbite Excentrique
 
 ECCENTRIC_ORBIT_SPECIAL_DESC
 '''Augmente de [[value ECCENTRIC_ORBIT_TARGET_RESEARCH_FLAT]] la [[metertype METER_TARGET_RESEARCH]], mais réduit l'[[metertype METER_SUPPLY]] ([[value ECCENTRIC_ORBIT_MAX_SUPPLY_FLAT]]).

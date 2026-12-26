@@ -1451,6 +1451,7 @@ language lacks:
 | "1 extra shots", "reduces damage by -4", "1 jumps", "been been" and a dozen misspellings in the English texts. | Put right after a dictionary check. |
 | Every start logged that there were no species: the Pedia's start page was filled before the content was parsed. | It waits for the content. |
 | A search for servers that ended at once never showed that it was looking. | It shows for a frame at least. |
+| The Spanish, French, Russian and German texts had misspellings ("sitemas", "boléenne", "маста", "Spielressoucen"), and Russian spelled neutronium in several ways. | A dictionary check found them; they are corrected. |
 
 The Pedia articles and the AI's replies to a greeting and to a peace offer were read in a game. All 74
 reports sent by the game rules were then shown in the client in German, Spanish, French and Russian, with a

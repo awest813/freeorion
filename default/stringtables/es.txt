@@ -1583,7 +1583,7 @@ OPTIONS_DB_SINGLEPLAYER
 Inicia el servidor en modo un jugador. Esto solo permite conectar clientes en localhost.
 
 OPTIONS_DB_HOSTLESS
-Inicia el servidor en modo sin host. El servidor acepta jugadores en un lobby multijugador, y vuelve a dicho lobby al terminar la sessión de juego.
+Inicia el servidor en modo sin host. El servidor acepta jugadores en un lobby multijugador, y vuelve a dicho lobby al terminar la sesión de juego.
 
 OPTIONS_DB_SKIP_CHECKSUM
 Evita comparar los checksum de los directorios de recursos. Esto permite un inicio más rápido cuando cliente y servidor están en la misma máquina, utilizando el mismo directorio para los recursos.
@@ -1592,7 +1592,7 @@ Evita comparar los checksum de los directorios de recursos. Esto permite un inic
 #* <not translated 1970-01-01 01:00:00>
 
 OPTIONS_DB_GENERATE_CONFIG_XML
-Genera un archivo config.xml a partir de las opciones de configuración por defecto, las que se encuentren en el archivo config.xml existente y las que se den por la terminal. Esto sobreescribe el actual archivo config.xml, si existe.
+Genera un archivo config.xml a partir de las opciones de configuración por defecto, las que se encuentren en el archivo config.xml existente y las que se den por la terminal. Esto sobrescribe el actual archivo config.xml, si existe.
 
 #*OPTIONS_DB_VERSION_STRING
 #* <not translated 1970-01-01 01:00:00>
@@ -4525,7 +4525,7 @@ OPTIONS_DB_UI_PLANET_STATUS_NO_SUPPLY
 %1% está desconectado del grupo de suministros. La industria generada aquí solo se podrá usar aquí.
 
 OPTIONS_DB_UI_SYSTEM_CIRCLES
-Habilita o deshabilita los círculos alrededor de los sitemas.
+Habilita o deshabilita los círculos alrededor de los sistemas.
 
 OPTIONS_DB_UI_SYSTEM_CIRCLE_SIZE
 Establece el tamaño de los círculos alrededor de los sistemas en el mapa, relativo al tamaño del icono de sistema.
@@ -4653,7 +4653,7 @@ OPTIONS_DB_UI_PROD_QUEUE_LOCATION
 Establece si se debe o no mostrar la localización de los elementos en la cola de producción
 
 OPTIONS_DB_GAMESETUP_SEED
-'''Semilla usada para generar la galaxia aleatoreamente.
+'''Semilla usada para generar la galaxia aleatoriamente.
 Las galaxias generadas con las mismas opciones y la misma semilla serán idénticas.'''
 
 OPTIONS_DB_GAMESETUP_UID
@@ -4699,7 +4699,7 @@ Esta opción afecta a los monstruos errantes pero no a los Guardianes generados 
 OPTIONS_DB_GAMESETUP_NATIVE_FREQUENCY
 '''Frecuencia de nativos en la galaxia.
 
-Algunos nativos pueden ser tecnológicamente avanzados y pueden crear naves guardían para proteger su mundo de origen, estos aparecerán incluso si la frecuencia de Monstruos está asignada a valor Ninguna.
+Algunos nativos pueden ser tecnológicamente avanzados y pueden crear naves guardián para proteger su mundo de origen, estos aparecerán incluso si la frecuencia de Monstruos está asignada a valor Ninguna.
 '''
 
 OPTIONS_DB_GAMESETUP_AI_MAX_AGGRESSION
@@ -4726,7 +4726,7 @@ OPTIONS_DB_GAMESETUP_NUM_AI_PLAYERS
 
 Es mejor tener al menos un jugador por cada 15-30 sistemas en el juego, jugar con más o menos IAs que esto puede llevar a problemas de balanceo.
 
-Números muy grandes de IAs pueden causar ralentizaciones, especialmente en estadíos avanzados de la partida.'''
+Números muy grandes de IAs pueden causar ralentizaciones, especialmente en estadios avanzados de la partida.'''
 
 OPTIONS_DB_UI_TECH_LAYOUT_HORZ_SPACING
 El espaciado horizontal a ser introducido entre tecnologías en el árbol tecnológico, en múltiplos del ancho de una sola teoría tecnológica.
@@ -4819,7 +4819,7 @@ OPTIONS_DB_AUTOSAVE_INTERVAL
 Segundos desde el último inicio de turno o guardado automático hasta el siguiente guardado automático. Evita perder órdenes si el servidor falla. 0 lo desactiva.
 
 OPTIONS_DB_UI_MOUSE_LR_SWAP
-Intercambia los resultados de clickar los botones derecho e izquierdo del ratón.
+Intercambia los resultados de hacer clic con los botones derecho e izquierdo del ratón.
 
 OPTIONS_DB_MUSIC_VOLUME
 El volumen (de 0 a 255) en el que la música se reproduce.
@@ -4870,7 +4870,7 @@ OPTIONS_DB_AUTO_QUIT
 Sale solo al completar los turnos indicados en --auto-advance-n-turns (cero por defecto); útil para pruebas, sobre todo con --quickstart o --load.
 
 OPTIONS_DB_BINARY_SERIALIZATION
-Usar serialización binaria para guardar el juego. La serialización binartia es más rápida para guardar y cargar partidas,pero puede no ser posible cargar el archivo en un sistema operativo distinto.
+Usar serialización binaria para guardar el juego. La serialización binaria es más rápida para guardar y cargar partidas, pero puede no ser posible cargar el archivo en un sistema operativo distinto.
 
 OPTIONS_DB_SERVER_BINARY_SERIALIZATION
 El servidor usará serialización binaria la interacción cliente-servidor si la versión del cliente es igual a la del servidor. La serialización binaria se transfiere más rápidamente, pero puede resultar incompatible entre distintos sistemas operativos y arquitecturas.
@@ -5686,7 +5686,7 @@ SAVE_REALLY_DELETE
 
 # %1% entered path to the save game file that should be overwritten.
 SAVE_REALLY_OVERRIDE
-¿Confirma la sobreescritura de %1%?
+¿Confirma la sobrescritura de %1%?
 
 
 ##
@@ -16891,7 +16891,7 @@ GRO_GENOME_BANK
 Banco de Genomas
 
 GRO_GENOME_BANK_DESC
-Las desconocidas variables en los cálculos genómicos para cualquier especie siguen siendo severos para todos incluso para las más simples reparaciones, sin mencionar los cambios que una modificación genética puede potencialmente tener en una gran bioesfera de múltiples especies. Para darse cuenta de los beneficios de la medicina genética, es necesario colectar una masiva base de datos genómica para todas las especies de todos los mundos conocidos.
+Las desconocidas variables en los cálculos genómicos para cualquier especie siguen siendo severos para todos incluso para las más simples reparaciones, sin mencionar los cambios que una modificación genética puede potencialmente tener en una gran biosfera de múltiples especies. Para darse cuenta de los beneficios de la medicina genética, es necesario colectar una masiva base de datos genómica para todas las especies de todos los mundos conocidos.
 
 GRO_INDUSTRY_CLONE
 Clonación Industrial
@@ -16934,7 +16934,7 @@ GRO_GAIA_TRANS
 Transformación de Gaia
 
 GRO_GAIA_TRANS_DESC
-Teóricamente es posible predecir completamente la ecología de un solo planeta mapeando la red de interdependencia biológica, tanto sensible como no sensible, en algoritmos fractales. Aunque en la práctica, solo puede ser realizado construyendo una vasta red planetaria ejecutando un programa de ordenador dedicado a regular la bioesfera del planeta entero. Este ordenador se convertirá, en efecto, en el cerebro de un nuevo tipo de vida – un solo organismo planetario, con ciudadanos inteligentes como parte de su fábrica, sujetos a la gran voluntad.
+Teóricamente es posible predecir completamente la ecología de un solo planeta mapeando la red de interdependencia biológica, tanto sensible como no sensible, en algoritmos fractales. Aunque en la práctica, solo puede ser realizado construyendo una vasta red planetaria ejecutando un programa de ordenador dedicado a regular la biosfera del planeta entero. Este ordenador se convertirá, en efecto, en el cerebro de un nuevo tipo de vida – un solo organismo planetario, con ciudadanos inteligentes como parte de su fábrica, sujetos a la gran voluntad.
 
 GRO_GAIA_TRANS_SHORT_DESC
 Permite la Transformación de Gaia

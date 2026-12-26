@@ -2452,7 +2452,7 @@ OPTIONS_DB_SHOW_FLEET_ETA
 Zeige voraussichtliche Ankunftszeit fahrender Flotten in Flottenfenster
 
 OPTIONS_DB_UI_SYSTEM_SELECTION_INDICATOR_SIZE
-Setzt die Grösse des Systemauswahlindikators (relativ zum System Symbol).
+Setzt die Größe des Systemauswahlindikators (relativ zum System Symbol).
 
 OPTIONS_DB_UI_SYSTEM_SELECTION_INDICATOR_FPS
 Setzt die Drehgeschwindigkeit (in Umdrehungen pro Minute) für die Animationen des Systemauswahlindikators.
@@ -2542,7 +2542,7 @@ OPTIONS_DB_SERVER_SAVE_DIR
 Der öffentlich zugängliche Ordner für Spielstände auf dem Server.
 
 OPTIONS_DB_RESOURCE_DIR
-Setzt das Stammverzeichnis für die Spielressoucen (Spielinhalte und Daten).
+Setzt das Stammverzeichnis für die Spielressourcen (Spielinhalte und Daten).
 
 OPTIONS_DB_LOG_LEVEL
 Setzt den Grad ab dem Meldungen im Log aufgezeichnet werden. (Grade in abfallender Gesprächigkeit: DEBUG, INFO, NOTICE, WARN, ERROR, CRIT, ALERT, FATAL, EMERG)
@@ -14586,7 +14586,7 @@ Die Wirkung setzt eine Stabilität von [[value PRO_FUSION_GEN_MIN_STABILITY]] vo
 
 Fusionskraftwerke sind teuer in Bau und Unterhalt, machen sich auf Industriewelten mit ihrem ständig wachsenden Energiebedarf aber leicht bezahlt. Die alten Kernspaltungskraftwerke gehören bald der Vergangenheit an.
 
-Explosive beziehungsweise unkontrollierte thermonukleare Reaktionen sind recht einfach auszulösen, von kleinen taktischen Sprengköpfen hin zu unvorstellbaren stellaren Höllenfeuern. Kontrollierbare, stabile und in der Praxis einsetzbare Energieerzeugung ist um einiges schwieriger zu erreichen. Die Kontrolle des Fusionsprozesses bleibt nichtdestotrotz erstrebenswert, da er nahezu unbegrenzt Energie erzeugt und eventuell keine Abfallprodukte anfallen.'''
+Explosive beziehungsweise unkontrollierte thermonukleare Reaktionen sind recht einfach auszulösen, von kleinen taktischen Sprengköpfen hin zu unvorstellbaren stellaren Höllenfeuern. Kontrollierbare, stabile und in der Praxis einsetzbare Energieerzeugung ist um einiges schwieriger zu erreichen. Die Kontrolle des Fusionsprozesses bleibt dennoch erstrebenswert, da er nahezu unbegrenzt Energie erzeugt und eventuell keine Abfallprodukte anfallen.'''
 
 PRO_NANOTECH_PROD
 Nanotechnische Produktion
@@ -15851,7 +15851,7 @@ SHP_SPINAL_ANTIMATTER
 Spinale Antimateriekanone
 
 SHP_SPINAL_ANTIMATTER_DESC
-Ein gigantisches Massenkatapult, welches sich durch die Längsachse des Schiffes zieht und schwere Projektile aus Antimaterie feuert. Benötigt einen Kern[[encyclopedia SLOT_TITLE]] zur Installation.
+Ein gigantisches Massenkatapult, welches sich durch die Längsachse des Schiffes zieht und schwere Projektile aus Antimaterie feuert. Benötigt einen Kern-[[encyclopedia SLOT_TITLE]] zur Installation.
 
 SHP_ROOT_ARMOR
 Panzerplatten
