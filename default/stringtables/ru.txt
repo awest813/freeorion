@@ -10926,6 +10926,16 @@ SITREP_FLEET_BLOCKADED_BY_MONSTERS
 SITREP_FLEET_BLOCKADED_NEUTRAL
 В %system%: флот %fleet% был принужден к остановке блокадой.
 
+# Several fleets at once; %rawtext:count% is how many
+SITREP_FLEETS_BLOCKADED
+В %system%: блокада (%empire:blockader%) остановила флоты (%empire:blockaded%): %rawtext:count%.
+
+SITREP_FLEETS_BLOCKADED_BY_MONSTERS
+%system%: монстры остановили флоты (%empire:blockaded%): %rawtext:count%.
+
+SITREP_FLEETS_BLOCKADED_NO_EMPIRE
+В %system%: блокада остановила флоты: %rawtext:count%.
+
 SITREP_FLEET_BLOCKADED_LABEL
 Флот блокирован
 

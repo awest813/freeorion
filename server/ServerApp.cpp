@@ -3968,6 +3968,16 @@ namespace {
             return fleet_ids_owner_empire_ids;
         };
 
+        // fleets of an empire halted at a system by the same blockader (none if
+        // the recipient can't see any) are reported together to each recipient
+        struct Blockade {
+            int system_id;
+            int blockaded_empire_id;
+            std::optional<int> blockading_empire_id;
+            auto operator<=>(const Blockade&) const = default;
+        };
+        std::map<int, std::map<Blockade, std::vector<int>>> recipient_blockades;
+
         for (const auto& [fleet_id_owner_id, blockading_fleet_ids] : fleet_owner_and_blockading_fleets) {
             const auto [blockaded_fleet_id, blockaded_fleet_owner_id] = fleet_id_owner_id;
             static_assert(std::is_same_v<std::decay_t<decltype(blockaded_fleet_id)>, int>);
@@ -3986,20 +3996,37 @@ namespace {
                 if (context.ContextVis(blockaded_fleet_id, recipient_empire_id) < Visibility::VIS_PARTIAL_VISIBILITY)
                     continue;
 
-                // every (blockading fleet) X (blockaded fleet) X (recipient empire) generates a separate sitrep
-                for (const auto &[blockading_fleet_id, blockading_empire_id] : blockading_fleets_and_empire_ids) {
-                    if (context.ContextVis(blockading_fleet_id, recipient_empire_id) >= Visibility::VIS_PARTIAL_VISIBILITY) {
-                        // if the blockading fleet is also visible, include that info
-                        recipient_empire->AddSitRepEntry(
-                            CreateFleetBlockadedSitRep(blockaded_fleet->SystemID(), blockaded_fleet_id,
-                                                       blockaded_fleet_owner_id, blockading_empire_id, context));
-                    } else {
-                        // otherwise, just indicate that the blockade occurred
-                        recipient_empire->AddSitRepEntry(
-                            CreateFleetBlockadedSitRep(blockaded_fleet->SystemID(), blockaded_fleet_id,
-                                                       blockaded_fleet_owner_id, context));
-                    }
+                // which of the blockading empires can the recipient see?
+                std::set<std::optional<int>> seen_blockading_empire_ids;
+                for (const auto& [blockading_fleet_id, blockading_empire_id] : blockading_fleets_and_empire_ids) {
+                    if (context.ContextVis(blockading_fleet_id, recipient_empire_id) >= Visibility::VIS_PARTIAL_VISIBILITY)
+                        seen_blockading_empire_ids.insert(blockading_empire_id);
                 }
+                if (seen_blockading_empire_ids.empty() && !blockading_fleets_and_empire_ids.empty())
+                    seen_blockading_empire_ids.insert(std::nullopt); // just indicate that the blockade occurred
+
+                for (const auto& blockading_empire_id : seen_blockading_empire_ids) {
+                    recipient_blockades[recipient_empire_id][
+                        {blockaded_fleet->SystemID(), blockaded_fleet_owner_id, blockading_empire_id}]
+                        .push_back(blockaded_fleet_id);
+                }
+            }
+        }
+
+        for (const auto& [recipient_empire_id, blockades] : recipient_blockades) {
+            auto recipient_empire = context.GetEmpire(recipient_empire_id);
+            if (!recipient_empire)
+                continue;
+            for (const auto& [blockade, fleet_ids] : blockades) {
+                const auto& [system_id, blockaded_empire_id, blockading_empire_id] = blockade;
+                recipient_empire->AddSitRepEntry(
+                    fleet_ids.size() > 1 ?
+                        CreateFleetsBlockadedSitRep(system_id, fleet_ids.size(), blockaded_empire_id,
+                                                    blockading_empire_id, context) :
+                    blockading_empire_id ?
+                        CreateFleetBlockadedSitRep(system_id, fleet_ids.front(), blockaded_empire_id,
+                                                   *blockading_empire_id, context) :
+                        CreateFleetBlockadedSitRep(system_id, fleet_ids.front(), blockaded_empire_id, context));
             }
         }
     }

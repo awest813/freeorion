@@ -680,6 +680,28 @@ SitRepEntry CreateFleetBlockadedSitRep(int system_id, int blockaded_fleet_id,
     return sitrep;
 }
 
+SitRepEntry CreateFleetsBlockadedSitRep(int system_id, std::size_t blockaded_fleets, int blockaded_empire_id,
+                                        std::optional<int> blockading_empire_id, const ScriptingContext& context)
+{
+    const bool anonymous = !blockading_empire_id || blockaded_empire_id == ALL_EMPIRES;
+    SitRepEntry sitrep(
+        anonymous ? UserStringNop("SITREP_FLEETS_BLOCKADED_NO_EMPIRE") :
+        *blockading_empire_id == ALL_EMPIRES ?
+        UserStringNop("SITREP_FLEETS_BLOCKADED_BY_MONSTERS") : UserStringNop("SITREP_FLEETS_BLOCKADED"),
+        context.current_turn + 1,
+        "icons/sitrep/blockade.png",
+        blockading_empire_id ?
+        UserStringNop("SITREP_FLEET_BLOCKADED_LABEL") : UserStringNop("SITREP_FLEET_BLOCKADED_NO_EMPIRE_LABEL"),
+        true);
+    sitrep.AddVariable(VarText::SYSTEM_ID_TAG, std::to_string(system_id));
+    sitrep.AddVariable("count",                std::to_string(blockaded_fleets));
+    if (!anonymous) {
+        sitrep.AddVariable("blockaded",        std::to_string(blockaded_empire_id));
+        sitrep.AddVariable("blockader",        std::to_string(*blockading_empire_id));
+    }
+    return sitrep;
+}
+
 SitRepEntry CreateEmpireEliminatedSitRep(int empire_id, int current_turn) {
     SitRepEntry sitrep(
         UserStringNop("SITREP_EMPIRE_ELIMINATED"),

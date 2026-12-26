@@ -9,6 +9,7 @@
 #include "../util/ranges.h"
 
 #include <cstdint>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -233,6 +234,11 @@ private:
     int blockading_empire_id, const ScriptingContext& context);
 [[nodiscard]] FO_COMMON_API SitRepEntry CreateFleetBlockadedSitRep(
     int system_id, int blockaded_fleet_id, int blockaded_empire_id, const ScriptingContext& context);
+/** Several fleets of one empire halted at the same system. Without a
+  * \a blockading_empire_id, the recipient doesn't know who did it. */
+[[nodiscard]] FO_COMMON_API SitRepEntry CreateFleetsBlockadedSitRep(
+    int system_id, std::size_t blockaded_fleets, int blockaded_empire_id,
+    std::optional<int> blockading_empire_id, const ScriptingContext& context);
 
 [[nodiscard]] SitRepEntry               CreateEmpireEliminatedSitRep(int empire_id, int current_turn);
 [[nodiscard]] SitRepEntry               CreateVictorySitRep(std::string reason_string, int empire_id, int current_turn);

@@ -10729,6 +10729,16 @@ En %system%: unos monstruos detuvieron la flota %fleet% (%empire:blockaded%).
 SITREP_FLEET_BLOCKADED_NEUTRAL
 En %system%: un bloqueo detuvo la flota %fleet%.
 
+# Several fleets at once; %rawtext:count% is how many
+SITREP_FLEETS_BLOCKADED
+En %system%: un bloqueo de %empire:blockader% detuvo %rawtext:count% flotas de %empire:blockaded%.
+
+SITREP_FLEETS_BLOCKADED_BY_MONSTERS
+En %system%: unos monstruos detuvieron %rawtext:count% flotas (%empire:blockaded%).
+
+SITREP_FLEETS_BLOCKADED_NO_EMPIRE
+En %system%: un bloqueo detuvo %rawtext:count% flotas.
+
 SITREP_FLEET_BLOCKADED_LABEL
 Flota bloqueada
 

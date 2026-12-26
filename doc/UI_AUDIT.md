@@ -1456,6 +1456,7 @@ language lacks:
 | When others invaded a planet with rebels, its owner was not told of the rebels. | Both fights are reported. |
 | The AI, too, counted only the garrison when it planned a landing. | It counts the stronger of the garrison and the rebels. |
 | A stealthy blockader was revealed only every other turn, and its reports went from naming its empire to naming nobody. | It is revealed on each turn it blockades. |
+| Each fleet halted by a blockade got its own line, once per blockading fleet. | One line per system and blockading empire, with how many fleets. |
 
 The Pedia articles and the AI's replies to a greeting and to a peace offer were read in a game. All 74
 reports sent by the game rules were then shown in the client in German, Spanish, French and Russian, with a

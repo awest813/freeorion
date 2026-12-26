@@ -9033,6 +9033,16 @@ Bei %system%: Die Flotte %fleet% von %empire:blockaded% wurde von Monstern angeh
 SITREP_FLEET_BLOCKADED_NEUTRAL
 Bei %system%: Die Flotte %fleet% wurde durch eine Blockade angehalten.
 
+# Several fleets at once; %rawtext:count% is how many
+SITREP_FLEETS_BLOCKADED
+Bei %system%: %rawtext:count% Flotten von %empire:blockaded% wurden durch eine Blockade von %empire:blockader% angehalten.
+
+SITREP_FLEETS_BLOCKADED_BY_MONSTERS
+Bei %system%: %rawtext:count% Flotten von %empire:blockaded% wurden von Monstern angehalten.
+
+SITREP_FLEETS_BLOCKADED_NO_EMPIRE
+Bei %system%: %rawtext:count% Flotten wurden durch eine Blockade angehalten.
+
 SITREP_FLEET_BLOCKADED_LABEL
 Flotte blockiert
 
