@@ -2633,6 +2633,9 @@ Derrota
 GAME_OVER_DEFEAT
 Tu imperio ha sido eliminado.
 
+GAME_OVER_SEES_ALL
+Si sigues mirando, ahora ves toda la galaxia.
+
 GAME_OVER_SUMMARY
 Turno %1% · planetas: %2% · naves: %3% · población: %4%
 

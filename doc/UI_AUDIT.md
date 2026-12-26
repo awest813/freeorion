@@ -1458,6 +1458,7 @@ language lacks:
 | A stealthy blockader was revealed only every other turn, and its reports went from naming its empire to naming nobody. | It is revealed on each turn it blockades. |
 | Each fleet halted by a blockade got its own line, once per blockading fleet. | One line per system and blockading empire, with how many fleets. |
 | After a defeat in single player the turns ran on by themselves, about one a second: the report on how the empire fell was gone before it could be read. Automatic turns also ran on behind the victory dialog | Fixed: the server waits for the defeated single player's End turn (also in a loaded game), automatic turns stop when the game is won or lost, and the end-of-turn check no longer warns about an empire that is gone. In multiplayer the turns still go on without the defeated |
+| "Keep watching" after a defeat showed nothing: an empire without planets and ships sees none of the others | Fixed for single player: the whole galaxy is shown to the defeated player, and the defeat dialog says so. In multiplayer they still see nothing, as they could tell others |
 
 The Pedia articles and the AI's replies to a greeting and to a peace offer were read in a game. All 74
 reports sent by the game rules were then shown in the client in German, Spanish, French and Russian, with a

@@ -4467,11 +4467,24 @@ void ServerApp::UpdateMonsterTravelRestrictions() {
     }
 }
 
+void ServerApp::UpdateVisibilities() {
+    m_universe.UpdateEmpireObjectVisibilities(m_context);
+
+    // A defeated single player watches the others play on, but has nothing
+    // left to see them with. Not in multiplayer, where they could tell others.
+    if (!m_single_player_game)
+        return;
+    for (const auto& [empire_id, empire] : m_empires) {
+        if (empire->Eliminated() && !Networking::is_ai(GetEmpireClientType(empire_id)))
+            m_universe.RevealAllObjects(empire_id);
+    }
+}
+
 void ServerApp::PostCombatProcessTurns() {
     ScopedTimer timer("ServerApp::PostCombatProcessTurns");
 
     // post-combat visibility update
-    m_universe.UpdateEmpireObjectVisibilities(m_context);
+    UpdateVisibilities();
     m_universe.UpdateEmpireLatestKnownObjectsAndVisibilityTurns(m_context.current_turn);
 
 
@@ -4516,7 +4529,7 @@ void ServerApp::PostCombatProcessTurns() {
 
     // now that we've had combat and applied Effects, update visibilities again, prior
     //  to updating system obstructions below.
-    m_universe.UpdateEmpireObjectVisibilities(m_context);
+    UpdateVisibilities();
     m_universe.UpdateEmpireLatestKnownObjectsAndVisibilityTurns(m_context.current_turn);
 
     UpdateEmpireSupply(m_context, m_supply_manager, false);
@@ -4631,7 +4644,7 @@ void ServerApp::PostCombatProcessTurns() {
     m_universe.UpdateEmpireLatestKnownObjectsAndVisibilityTurns(m_context.current_turn);
 
     // post-production and meter-effects visibility update
-    m_universe.UpdateEmpireObjectVisibilities(m_context);
+    UpdateVisibilities();
 
     m_universe.UpdateEmpireStaleObjectKnowledge(m_empires);
 
@@ -4652,7 +4665,7 @@ void ServerApp::PostCombatProcessTurns() {
 
 
     // new turn visibility update
-    m_universe.UpdateEmpireObjectVisibilities(m_context);
+    UpdateVisibilities();
 
 
     DebugLogger() << "ServerApp::PostCombatProcessTurns applying Newly Added Techs";

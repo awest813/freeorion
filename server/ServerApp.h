@@ -149,6 +149,9 @@ public:
       * eliminated or victorious empires / players, sends new turn updates. */
     void PostCombatProcessTurns();
 
+    /** Updates what each empire sees. A defeated single player sees everything. */
+    void UpdateVisibilities();
+
     /** Determines if any empires are eliminated (for the first time this turn,
       * skipping any which were also eliminated previously) and if any empires
       * are thereby victorious. */

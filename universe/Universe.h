@@ -312,6 +312,10 @@ public:
       * For ship object ids, also sets the ship's design to be known to the empire. */
     void SetEmpireObjectVisibility(int empire_id, int object_id, Visibility vis);
 
+    /** Makes every object and special fully visible to empire \a empire_id,
+      * until visibilities are next updated. */
+    void RevealAllObjects(int empire_id);
+
     /** Sets visibility for indicated \a empire_id for the indicated \a special */
     void SetEmpireSpecialVisibility(int empire_id, int object_id,
                                     const std::string& special_name, bool visible = true);

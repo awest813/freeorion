@@ -2242,6 +2242,14 @@ void Universe::SetEmpireObjectVisibility(int empire_id, int object_id, Visibilit
     }
 }
 
+void Universe::RevealAllObjects(int empire_id) {
+    for (const auto* obj : m_objects.allRaw()) {
+        SetEmpireObjectVisibility(empire_id, obj->ID(), Visibility::VIS_FULL_VISIBILITY);
+        for (const auto& special_name : obj->Specials() | range_keys)
+            SetEmpireSpecialVisibility(empire_id, obj->ID(), special_name);
+    }
+}
+
 void Universe::SetEmpireSpecialVisibility(int empire_id, int object_id,
                                           const std::string& special_name,
                                           bool visible)

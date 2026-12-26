@@ -848,7 +848,9 @@ func check_game_over(resources: Dictionary, silently := false) -> void:
 				"name": FOUniverse.get_empire_name(id), "color": FOUniverse.get_empire_color(id)
 			}
 		var turn: int = GlobalFreeOrionNode.get_current_turn() if follow_game else 0
-		GameOver.open(self, outcome, empire, turn, stats, leave_requested.emit.bind("title", ""))
+		var sees_all: bool = top_bar.single_player_provider.call()
+		var quit := leave_requested.emit.bind("title", "")
+		GameOver.open(self, outcome, empire, turn, stats, quit, sees_all)
 
 
 ## Before the turn ends: list \a issues (TurnReadiness.check()), each going

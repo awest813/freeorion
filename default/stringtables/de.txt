@@ -8439,6 +8439,9 @@ Niederlage
 GAME_OVER_DEFEAT
 Dein Imperium wurde ausgelöscht.
 
+GAME_OVER_SEES_ALL
+Wenn du weiter zusiehst, siehst du jetzt die ganze Galaxie.
+
 GAME_OVER_SUMMARY
 Runde %1% · Planeten: %2% · Schiffe: %3% · Bevölkerung: %4%
 

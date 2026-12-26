@@ -10332,6 +10332,9 @@ Défaite
 GAME_OVER_DEFEAT
 Votre empire a été éliminé.
 
+GAME_OVER_SEES_ALL
+Si vous continuez à regarder, vous voyez désormais toute la galaxie.
+
 GAME_OVER_SUMMARY
 Tour %1% · planètes : %2% · astronefs : %3% · population : %4%
 

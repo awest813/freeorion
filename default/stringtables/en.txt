@@ -2710,6 +2710,9 @@ Defeat
 GAME_OVER_DEFEAT
 Your empire has been eliminated.
 
+GAME_OVER_SEES_ALL
+If you keep watching, you now see the whole galaxy.
+
 GAME_OVER_SUMMARY
 Turn %1% · planets: %2% · ships: %3% · population: %4%
 

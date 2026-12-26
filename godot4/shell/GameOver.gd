@@ -10,18 +10,28 @@ const FLAG_SIZE := 96
 
 ## Open over \a parent for \a outcome ("won" or "eliminated") of the empire
 ## \a empire (name, colour) on turn \a turn with \a stats ({planets, ships,
-## population}); \a quit leaves the game.
+## population}); \a quit leaves the game. \a sees_all: watching on shows the
+## whole galaxy (a defeated single player).
 static func open(
-	parent: Node, outcome: String, empire: Dictionary, turn: int, stats: Dictionary, quit: Callable
+	parent: Node,
+	outcome: String,
+	empire: Dictionary,
+	turn: int,
+	stats: Dictionary,
+	quit: Callable,
+	sees_all := false
 ) -> FODialog:
 	var t := func(key: String) -> String: return TranslationServer.translate(key)
 	var won := outcome == "won"
+	var message: String = t.call("GAME_OVER_VICTORY" if won else "GAME_OVER_DEFEAT")
+	if sees_all and not won:
+		message += " " + t.call("GAME_OVER_SEES_ALL")
 	var dialog := (
 		FODialog
 		. open_on(
 			parent,
 			t.call("GAME_OVER_VICTORY_TITLE" if won else "GAME_OVER_DEFEAT_TITLE"),
-			t.call("GAME_OVER_VICTORY" if won else "GAME_OVER_DEFEAT"),
+			message,
 			[
 				[t.call("MENU_QUIT_TO_TITLE"), "GhostButton", quit],
 				[

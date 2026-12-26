@@ -10332,6 +10332,9 @@ GAME_OVER_DEFEAT_TITLE
 GAME_OVER_DEFEAT
 Ваша империя уничтожена.
 
+GAME_OVER_SEES_ALL
+Продолжив наблюдение, вы увидите всю галактику.
+
 GAME_OVER_SUMMARY
 Ход %1% · планеты: %2% · корабли: %3% · население: %4%
 
