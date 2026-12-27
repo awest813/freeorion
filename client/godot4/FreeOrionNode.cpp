@@ -741,7 +741,7 @@ void FreeOrionNode::HandleMessage(Message&& msg) {
                 }
             }
             if (pm)
-                entry.text = "(" + UserString("MESSAGES_WHISPER") + ") " + entry.text;
+                entry.text = UserString("MESSAGES_WHISPER") + " " + entry.text;
             FOMultiplayer::AddChat(std::move(entry));
             call_deferred("emit_signal", "chat_received");
             break;

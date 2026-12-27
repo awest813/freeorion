@@ -2771,6 +2771,15 @@ sc::result PlayingGame::react(const Diplomacy& msg) {
     DiplomaticMessage diplo_message;
     try {
         ExtractDiplomacyMessageData(message, diplo_message);
+        // Players speak only for their own empire.
+        const PlayerConnectionPtr& sender = msg.m_player_connection;
+        const int empire_id = server.PlayerEmpireID(sender->PlayerID());
+        if (empire_id == ALL_EMPIRES || diplo_message.SenderEmpireID() != empire_id) {
+            ErrorLogger(FSM) << "PlayingGame::react(Diplomacy): player " << sender->PlayerName()
+                             << " of empire " << empire_id << " sent a message in the name of empire "
+                             << diplo_message.SenderEmpireID() << "; ignoring it";
+            return discard_event();
+        }
         server.Empires().HandleDiplomaticMessage(diplo_message);
     } catch (...) {}
 

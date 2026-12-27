@@ -110,10 +110,11 @@ def greet_on_first_turn(diplomatic_corp):
     if fo.currentTurn() != 1:
         return
 
-    human_player = fo.empirePlayerID(1)
     greet = diplomatic_corp.get_first_turn_greet_message()
     trait_name = get_trait_name_aggression(get_aistate().character)
-    fo.sendChatMessage(human_player, f"{fo.getEmpire().name} ({trait_name}): [[{greet}]]")
+    for player_id in map(fo.empirePlayerID, fo.allEmpireIDs()):
+        if player_id != -1 and not fo.playerIsAI(player_id):
+            fo.sendChatMessage(player_id, f"{fo.getEmpire().name} ({trait_name}): [[{greet}]]")
 
 
 def replay_turn_after_load():
