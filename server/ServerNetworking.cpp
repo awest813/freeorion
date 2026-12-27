@@ -16,6 +16,8 @@
 
 #include <thread>
 
+#include "../network/KeepAlive.h"
+
 using boost::asio::ip::tcp;
 using boost::asio::ip::udp;
 using namespace Networking;
@@ -187,6 +189,8 @@ void PlayerConnection::Start() {
         m_is_local_connection = false;
         ErrorLogger(network) << "PlayerConnection::Start remote endpont error: " << err.what();
     }
+    // Clients read in a thread of their own, so they always take what is sent.
+    SetKeepAlive(*m_socket, true);
     AsyncReadMessage();
 }
 

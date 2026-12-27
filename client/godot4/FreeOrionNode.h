@@ -2,6 +2,7 @@
 #define _FreeOrionNode_h_
 
 #include <atomic>
+#include <chrono>
 #include <memory>
 #include <optional>
 
@@ -106,6 +107,11 @@ private:
       * with auto-quit, saves and then quits (as the GG client). */
     void AutoAdvance();
     std::atomic<bool> m_parsing_done = false; ///< content parsed, so checksums can be compared
+    /** In multiplayer, gives the server the orders changed since the last
+      * time every few seconds: they are kept if the connection drops. */
+    void SendNewOrders();
+    std::chrono::steady_clock::time_point m_orders_sent;
+
     SaveGameUIData m_ui_data;              ///< sent with each turn's orders
     std::optional<SaveGameUIData> m_loaded_ui_data; ///< from the loaded save, if any
     godot::Ref<godot::Thread> m_parsing_thread;

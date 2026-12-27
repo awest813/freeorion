@@ -217,6 +217,8 @@ void FreeOrionNode::_process(double) {
         HandleMessage(std::move(*msg));
     } while (m_app && !m_app->Quitting() && std::chrono::steady_clock::now() < deadline);
 
+    SendNewOrders();
+
     // The server went away mid-game (crashed or was killed).
     if (m_app && m_app->GameStarted() && !m_app->Quitting() && !m_app->Networking().IsConnected())
         AbortGame(UserString("SERVER_LOST"));
@@ -340,6 +342,19 @@ void FreeOrionNode::start_turn() {
         m_ui_data.ordered_ship_hull_and_obsolete.emplace_back(hull, std::pair{true, 1});
     m_ui_data.fleets_exploring = FOExplore::Exploring();
     m_app->StartTurn(m_ui_data);
+    // The server has them all now: none left for SendNewOrders().
+    m_app->Orders().ExtractChanges();
+}
+
+void FreeOrionNode::SendNewOrders() {
+    constexpr auto INTERVAL = std::chrono::seconds(2);
+    if (!m_app || !m_app->GameStarted() || m_app->SinglePlayerGame() || m_app->Quitting())
+        return;
+    const auto now = std::chrono::steady_clock::now();
+    if (now - m_orders_sent < INTERVAL)
+        return;
+    m_orders_sent = now;
+    m_app->SendPartialOrders();
 }
 
 // The GG client stores the map window's screen offset in map_left/top; this

@@ -2,6 +2,7 @@ target_sources(freeorioncommon
     PUBLIC
         ${CMAKE_CURRENT_LIST_DIR}/Message.h
         ${CMAKE_CURRENT_LIST_DIR}/MessageQueue.h
+        ${CMAKE_CURRENT_LIST_DIR}/KeepAlive.h
         ${CMAKE_CURRENT_LIST_DIR}/Networking.h
     PRIVATE
         ${CMAKE_CURRENT_LIST_DIR}/Message.cpp

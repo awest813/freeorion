@@ -1466,6 +1466,8 @@ language lacks:
 | The lobby's ready button read "Accept" and "Decline" | Now "Ready" and "Not ready", as the messages about it say, in all five languages |
 | Two observers in one lobby: the second was refused, as both have no empire name or colour | Fixed on the server |
 | Multiplayer: one player's dropped connection ended the game for everyone | Fixed: a hosted game waits (server option `network.server.unconn-human-empire-players.max` 0), the top bar and Empires say for whom, and the dropped player is offered to rejoin, with their empire. The server stops once only AIs are left. Tested with Toxiproxy (lag, cut and dead lines) and killed clients |
+| Multiplayer: orders given since the last ended turn were lost when the connection dropped | Fixed: the client gives the server new orders every 2 seconds, and gets them back on rejoining |
+| Multiplayer: a line that went dead without closing went unnoticed for hours | Fixed: both sides notice within about a minute (TCP keep-alive), and the player is offered to rejoin. Played with a firewall dropping one player's traffic |
 | When the host left, the others were told a player had lost their connection | The message names both causes |
 
 The Pedia articles and the AI's replies to a greeting and to a peace offer were read in a game. All 74

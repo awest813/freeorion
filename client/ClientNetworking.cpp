@@ -17,6 +17,7 @@
 #   undef SendMessage
 #endif
 
+#include "../network/KeepAlive.h"
 #include "../network/Networking.h"
 #include "../util/Logger.h"
 #include "../util/OptionsDB.h"
@@ -349,7 +350,10 @@ void ClientNetworking::Impl::LaunchNetworkThread(const ClientNetworking* const s
     // keep alive is an OS dependent option that will keep the TCP connection alive and
     // then deliver an OS dependent error when/if the other side of the connection
     // times out or closes.
-    m_socket.set_option(boost::asio::socket_base::keep_alive(true));
+    // (A server on this computer may be too busy with a turn to read for long.)
+    boost::system::error_code address_error;
+    const auto server_address = m_socket.remote_endpoint(address_error).address();
+    Networking::SetKeepAlive(m_socket, server_address != boost::asio::ip::address_v4::loopback());
 
     DebugLogger(network) << "ConnectToServer() : starting networking thread";
     boost::thread net_thread(boost::bind(&ClientNetworking::Impl::NetworkingThread, this, self->shared_from_this()));
