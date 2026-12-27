@@ -272,3 +272,47 @@ func test_the_focus_and_typing_survive_a_change_by_others():
 	list._rows.get_child(2).get_child(0).grab_focus()
 	list.show_lobby(lobby, 1, true, true)
 	assert_true(list._rows.get_child(2).get_child(0).has_focus())
+
+
+func _loaded_lobby() -> Dictionary:
+	return {
+		"new_game": false,
+		"save_game": "a.mps",
+		"players":
+		[
+			{"player_id": 1, "client_type": "player", "player_name": "Alice"},
+			{"player_id": 2, "client_type": "player", "player_name": "Bob"},
+			{"player_id": 3, "client_type": "player", "player_name": "Newcomer"},
+			{"player_id": 4, "client_type": "observer", "player_name": "Carol"},
+		],
+		"save_empires":
+		[
+			{"empire_id": 7, "player_name": "Bob", "empire_name": "Bobland", "color": Color.RED},
+			{"empire_id": 8, "player_name": "Alice", "empire_name": "Alicia", "color": Color.BLUE},
+			{"empire_id": 9, "player_name": "Carol", "empire_name": "Carolia"},
+		],
+	}
+
+
+func test_a_loaded_game_gives_players_their_empires_back():
+	var lobby := _loaded_lobby()
+	var given := LobbyPlayerList.returned_empires(lobby, {})
+	assert_eq(given.map(func(p): return p.get("save_empire_id", -1)), [8, 7, -1, -1])
+	assert_eq(given[1]["empire_name"], "Bobland")
+	given = LobbyPlayerList.returned_empires(lobby, {2: true})
+	assert_eq(given.map(func(p): return p.get("save_empire_id", -1)), [8, -1, -1, -1])
+	assert_eq(LobbyPlayerList.returned_empires(lobby, {1: true, 2: true}), [])
+	lobby["save_empires"][1]["eliminated"] = true
+	assert_eq(LobbyPlayerList.returned_empires(lobby, {2: true}), [], "not a defeated one")
+	lobby["new_game"] = true
+	assert_eq(LobbyPlayerList.returned_empires(lobby, {}), [])
+
+
+func test_placeholder_names_and_colours_are_no_problem_in_a_loaded_game():
+	var lobby := _loaded_lobby()
+	for player: Dictionary in lobby["players"]:
+		player["empire_name"] = "Same"
+		player["color"] = Color.RED
+	assert_eq(LobbyPlayerList.data_problem(lobby), "")
+	lobby["new_game"] = true
+	assert_ne(LobbyPlayerList.data_problem(lobby), "")

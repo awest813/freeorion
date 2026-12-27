@@ -5287,10 +5287,10 @@ START_GAME_BN
 Iniciar partida
 
 READY_BN
-Aceptar
+Listo
 
 NOT_READY_BN
-Rechazar
+No listo
 
 MP_GAME_ENDED_CONCEDED
 Te rendiste: tu imperio se ha retirado de la partida.

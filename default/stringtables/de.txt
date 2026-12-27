@@ -2954,10 +2954,10 @@ START_GAME_BN
 Spiel starten
 
 READY_BN
-Annehmen
+Bereit
 
 NOT_READY_BN
-Ablehnen
+Nicht bereit
 
 MP_GAME_ENDED_CONCEDED
 Du hast aufgegeben: Dein Imperium wurde aus dem Spiel genommen.

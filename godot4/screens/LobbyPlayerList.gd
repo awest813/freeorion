@@ -211,6 +211,53 @@ static func unassigned_empires(lobby: Dictionary) -> Array:
 	)
 
 
+## Whether \a player's empire name and colour are an empire's: observers have
+## none, and in a loaded game they are placeholders until one is picked.
+static func has_empire(player: Dictionary, lobby: Dictionary) -> bool:
+	return (
+		player.get("client_type", "") in ["player", "ai"]
+		and (lobby.get("new_game", true) or player.get("save_empire_id", -1) >= 0)
+	)
+
+
+## \a lobby's players with those who played a saved empire of the loaded game
+## (by name) given it back, but for those in \a seen (player ids: they had it
+## and chose otherwise), or [] when there is nothing to give.
+static func returned_empires(lobby: Dictionary, seen: Dictionary) -> Array:
+	if lobby.get("new_game", true):
+		return []
+	var free := unassigned_empires(lobby)
+	var players := []
+	var given := false
+	for player: Dictionary in lobby.get("players", []):
+		players.push_back(player)
+		var id: int = player.get("player_id", -1)
+		if (
+			seen.has(id)
+			or player.get("client_type", "") != "player"
+			or player.get("save_empire_id", -1) >= 0
+		):
+			continue
+		for empire: Dictionary in free:
+			if empire.get("eliminated", false):
+				continue
+			if empire.get("player_name", "") == player.get("player_name", ""):
+				players[-1] = player.merged(_taking(empire), true)
+				free.erase(empire)
+				given = true
+				break
+	return players if given else []
+
+
+# What changes for a player who takes over the saved \a empire.
+static func _taking(empire: Dictionary) -> Dictionary:
+	return {
+		"save_empire_id": empire.get("empire_id", -1),
+		"empire_name": empire.get("empire_name", ""),
+		"color": empire.get("color", Color.WHITE),
+	}
+
+
 ## Whether \a lobby can start as far as names and colours go: each empire
 ## played (not observed) has a name, and names and colours are unique.
 static func player_data_acceptable(lobby: Dictionary) -> bool:
@@ -218,7 +265,7 @@ static func player_data_acceptable(lobby: Dictionary) -> bool:
 	var colours := {}
 	var count := 0
 	for player: Dictionary in lobby.get("players", []):
-		if not player.get("client_type", "") in ["player", "ai"]:
+		if not has_empire(player, lobby):
 			continue
 		count += 1
 		var empire_name: String = player.get("empire_name", "")
@@ -237,7 +284,7 @@ static func data_problem(lobby: Dictionary) -> String:
 	var names := {}
 	var colours := {}
 	for player: Dictionary in lobby.get("players", []):
-		if not player.get("client_type", "") in ["player", "ai"]:
+		if not has_empire(player, lobby):
 			continue
 		var empire_name: String = str(player.get("empire_name", "")).strip_edges()
 		if empire_name.is_empty():
@@ -327,8 +374,7 @@ func _on_empire_picked(index: int, picker: OptionButton, who: Dictionary) -> voi
 	var changes := {"save_empire_id": empire_id}
 	for empire: Dictionary in _lobby.get("save_empires", []):
 		if empire.get("empire_id", -1) == empire_id:
-			changes["empire_name"] = empire.get("empire_name", "")
-			changes["color"] = empire.get("color", Color.WHITE)
+			changes = _taking(empire)
 	_edit(who, changes)
 
 

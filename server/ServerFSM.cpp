@@ -1272,6 +1272,16 @@ sc::result MPLobby::react(const AuthResponse& msg) {
     return discard_event();
 }
 
+namespace {
+    /** Whether \a psd's empire name and colour are those of an empire in the
+      * game. Observers have none, and before a player of a loaded game picks a
+      * saved empire theirs are only placeholders: neither can be in the way of
+      * another player's. */
+    bool HasEmpireIdentity(const PlayerSetupData& psd, bool new_game) noexcept {
+        return !Networking::is_mod_or_obs(psd) && (new_game || psd.save_game_empire_id != ALL_EMPIRES);
+    }
+}
+
 sc::result MPLobby::react(const LobbyUpdate& msg) {
     TraceLogger(FSM) << "(ServerFSM) MPLobby.LobbyUpdate";
     ServerApp& server = Server();
@@ -1331,6 +1341,21 @@ sc::result MPLobby::react(const LobbyUpdate& msg) {
             }
         }
 
+        // back from a loaded game to a new one, the placeholders count again:
+        // clear those already used, for new ones to be assigned below
+        if (incoming_lobby_data.new_game && !m_lobby_data->new_game) {
+            std::set<EmpireColor> used_colors;
+            std::set<std::string> used_names;
+            for (auto& psd : incoming_lobby_data.players | range_values) {
+                if (Networking::is_mod_or_obs(psd))
+                    continue;
+                if (!used_colors.insert(psd.empire_color).second)
+                    psd.empire_color = CLR_ZERO;
+                if (!used_names.insert(psd.empire_name).second)
+                    psd.empire_name.clear();
+            }
+        }
+
         // assign unique names / colours to any lobby entry that lacks them, or
         // remove empire / colours from observers
         for (auto& psd: incoming_lobby_data.players | range_values) {
@@ -1380,8 +1405,9 @@ sc::result MPLobby::react(const LobbyUpdate& msg) {
         std::set<std::string> psd_names;
         std::set<int> psd_ids;
         for (auto& [incoming_player_id, incoming_player] : incoming_lobby_data.players) {
-            if (psd_colors.contains(incoming_player.empire_color) ||
-                psd_names.contains(incoming_player.empire_name) ||
+            const bool has_empire = HasEmpireIdentity(incoming_player, incoming_lobby_data.new_game);
+            if ((has_empire && (psd_colors.contains(incoming_player.empire_color) ||
+                                psd_names.contains(incoming_player.empire_name))) ||
                 psd_names.contains(incoming_player.player_name))
             {
                 has_collision = true;
@@ -1389,8 +1415,10 @@ sc::result MPLobby::react(const LobbyUpdate& msg) {
                                 << incoming_player.player_name << "(" << incoming_player_id << ")";
                 break;
             } else {
-                psd_colors.emplace(incoming_player.empire_color);
-                psd_names.emplace(incoming_player.empire_name);
+                if (has_empire) {
+                    psd_colors.emplace(incoming_player.empire_color);
+                    psd_names.emplace(incoming_player.empire_name);
+                }
                 psd_names.emplace(incoming_player.player_name);
             }
 
@@ -1640,15 +1668,18 @@ sc::result MPLobby::react(const LobbyUpdate& msg) {
                     if (k_player.first == sender->PlayerID())
                         continue;
 
-                    psd_colors.emplace(k_player.second.empire_color);
-                    psd_names.emplace(k_player.second.empire_name);
+                    if (HasEmpireIdentity(k_player.second, m_lobby_data->new_game)) {
+                        psd_colors.emplace(k_player.second.empire_color);
+                        psd_names.emplace(k_player.second.empire_name);
+                    }
                     psd_names.emplace(k_player.second.player_name);
                 }
 
                 // if we have collision or unallowed client type
                 // unset ready flag and ignore changes
-                if (psd_colors.contains(j_player.second.empire_color) ||
-                    psd_names.contains(j_player.second.empire_name) ||
+                const bool has_empire = HasEmpireIdentity(j_player.second, m_lobby_data->new_game);
+                if ((has_empire && (psd_colors.contains(j_player.second.empire_color) ||
+                                    psd_names.contains(j_player.second.empire_name))) ||
                     psd_names.contains(j_player.second.player_name) ||
                     (Networking::is_human(j_player.second) && !sender->HasAuthRole(Networking::RoleType::ROLE_CLIENT_TYPE_PLAYER)) ||
                     (Networking::is_mod(j_player.second) && !sender->HasAuthRole(Networking::RoleType::ROLE_CLIENT_TYPE_MODERATOR)) ||

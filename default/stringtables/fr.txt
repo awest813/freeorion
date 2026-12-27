@@ -3398,10 +3398,10 @@ START_GAME_BN
 Lancer partie
 
 READY_BN
-Accepter
+Prêt
 
 NOT_READY_BN
-Refuser
+Pas prêt
 
 MP_GAME_ENDED_CONCEDED
 Vous avez abandonné : votre empire a été retiré de la partie.

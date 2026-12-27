@@ -47,6 +47,9 @@ var _info: Label
 var _progress := ""
 var _lobby := {}
 var _saves: Array = []
+## The save and the players (ids) whose empires were given back.
+var _returned_for := ""
+var _returned := {}
 
 
 func _init() -> void:
@@ -71,6 +74,8 @@ func refresh() -> void:
 		players.species = source.playable_species()
 		players.colors = source.empire_colors()
 	players.show_lobby(_lobby, source.player_id(), is_host, can_setup)
+	if is_host:
+		_return_empires()
 
 	new_game_button.set_pressed_no_signal(new_game)
 	load_game_button.set_pressed_no_signal(not new_game)
@@ -85,6 +90,22 @@ func refresh() -> void:
 	_fill_save(can_setup)
 	_info.text = tr("MP_SETTINGS_LOCKED") if not can_setup else ""
 	_update_ready()
+
+
+# In a loaded game the host gives everyone the empire they played, once for
+# each save and player: they can still pick another.
+func _return_empires() -> void:
+	var file: String = "" if _lobby.get("new_game", true) else _lobby.get("save_game", "")
+	if file != _returned_for:
+		_returned_for = file
+		_returned.clear()
+	if file.is_empty() or _lobby.get("save_empires", []).is_empty():
+		return
+	var given := LobbyPlayerList.returned_empires(_lobby, _returned)
+	for player: Dictionary in _lobby.get("players", []):
+		_returned[player.get("player_id", -1)] = true
+	if not given.is_empty():
+		source.send_lobby.call_deferred({"players": given})
 
 
 ## Where the keyboard starts: the players (not Start, so that one Enter too
@@ -240,6 +261,8 @@ func _fill_save(editable: bool) -> void:
 	_save_label.text = file if not file.is_empty() else tr("MP_SAVE_NONE")
 	_save_label.tooltip_text = file
 	save_picker.visible = editable
+	# The picker already says which save.
+	_save_label.visible = not editable
 	if not editable or _lobby.get("new_game", true):
 		return
 	if _saves.is_empty():
@@ -352,6 +375,8 @@ func _build_game_kind(parent: VBoxContainer) -> void:
 	parent.add_child(save_box)
 	_save_label = ScreenKit.label("", "SecondaryLabel")
 	_save_label.clip_text = true
+	_save_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	_save_label.mouse_filter = Control.MOUSE_FILTER_PASS
 	save_box.add_child(_save_label)
 	save_picker = OptionButton.new()
 	save_picker.fit_to_longest_item = false

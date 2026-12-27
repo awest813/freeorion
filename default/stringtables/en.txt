@@ -5457,10 +5457,10 @@ START_GAME_BN
 Start game
 
 READY_BN
-Accept
+Ready
 
 NOT_READY_BN
-Decline
+Not ready
 
 MP_GAME_ENDED_CONCEDED
 You conceded: your empire was removed from the game.

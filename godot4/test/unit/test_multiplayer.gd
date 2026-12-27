@@ -73,6 +73,7 @@ func test_loading_a_save_in_the_lobby():
 	assert_false(screen._galaxy_grid.visible)
 	assert_true(screen.save_picker.visible)
 	assert_eq(screen.save_picker.item_count, 3)
+	assert_false(screen._save_label.visible, "the picker says which save")
 	screen.save_picker.select(2)
 	screen.save_picker.item_selected.emit(2)
 	assert_eq(source.sent[-1], {"save_game": "auto/autosave.mps"})

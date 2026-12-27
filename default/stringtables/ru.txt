@@ -3398,10 +3398,10 @@ START_GAME_BN
 Запуск игры
 
 READY_BN
-Принять
+Готов
 
 NOT_READY_BN
-Отклонить
+Не готов
 
 MP_GAME_ENDED_CONCEDED
 Вы сдались: ваша империя удалена из игры.
