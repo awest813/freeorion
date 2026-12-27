@@ -67,6 +67,15 @@ func _ready() -> void:
 	diplomacy(FODiplomacy.get_empires())
 
 
+## The players of \a empires whose connection dropped.
+static func away_players(empires: Array) -> PackedStringArray:
+	var names := PackedStringArray()
+	for empire: Dictionary in empires:
+		if empire.get("client_type", "") == "away":
+			names.push_back(empire.get("player", ""))
+	return names
+
+
 ## The server reported \a message: \a fatal ones (the game ends) in a
 ## dialog, others in the log and a toast, so several don't stack up.
 func server_error(message: String, fatal: bool) -> void:
@@ -78,8 +87,10 @@ func server_error(message: String, fatal: bool) -> void:
 	toast.show_text(message)
 
 
-## Players' status changed (ready, playing): the empires list shows it.
+## Players' status changed (ready, playing, gone): the empires list shows it,
+## and the top bar whom the game waits for.
 func players_changed() -> void:
+	_shell.top_bar.away = away_players(FODiplomacy.get_empires())
 	if _shell.empires_screen.visible:
 		_shell.empires_screen.refresh()
 

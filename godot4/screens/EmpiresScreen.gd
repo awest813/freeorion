@@ -212,6 +212,8 @@ static func status_text(empire: Dictionary) -> String:
 	# Other human players: whether they have ended the turn.
 	if empire.get("client_type", "") == "player":
 		parts.push_back(_tr("MP_TURN_DONE" if empire.get("ready", false) else "MP_TURN_PLAYING"))
+	elif empire.get("client_type", "") == "away":
+		parts.push_back(_tr("MP_AWAY"))
 	return " · ".join(parts)
 
 
@@ -338,6 +340,8 @@ static func player_marks(empire: Dictionary) -> Array:
 				marks.push_back(["icons/ready.png", "MP_TURN_DONE"])
 			else:
 				marks.push_back(["icons/not_ready.png", "MP_TURN_PLAYING"])
+		"away":
+			marks.push_back(["icons/planet_status_warning.png", "MP_AWAY"])
 	if empire.get("won", false):
 		marks.push_back(["icons/sitrep/victory.png", "EMPIRES_WON"])
 	elif empire.get("eliminated", false):

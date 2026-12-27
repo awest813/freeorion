@@ -28,6 +28,10 @@ var _leaving: Array = []
 ## Why the game ended, shown on the title once it's back.
 var _notice := ""
 var _notice_title := "GAME_ABORTED_TITLE"
+## The game joined last: join_game()'s arguments, to offer it again when the
+## connection drops.
+var _joined: Array = []
+var _can_rejoin := false
 
 
 func _ready() -> void:
@@ -358,8 +362,12 @@ func _on_game_ended() -> void:
 		_:
 			title.set_busy("")
 	if not _notice.is_empty():
-		FODialog.open_on(self, tr(_notice_title), _notice, [[tr("OK"), "PrimaryButton"]])
+		var choices := [[tr("OK"), "PrimaryButton"]]
+		if _can_rejoin:
+			choices = [[tr("MP_REJOIN"), "PrimaryButton", _rejoin], [tr("CANCEL"), "GhostButton"]]
+		FODialog.open_on(self, tr(_notice_title), _notice, choices)
 		_notice = ""
+		_can_rejoin = false
 
 
 # While a game is generated or loaded, the title says what the server does.
@@ -377,6 +385,11 @@ func _on_turn_progress(_phase: String, text: String) -> void:
 func _on_game_aborted(message: String) -> void:
 	_notice = message
 	_notice_title = "GAME_ABORTED_TITLE"
+	# Only the connection is gone: the game may well go on, and wait.
+	if game and not _joined.is_empty() and message == tr("SERVER_LOST"):
+		_can_rejoin = true
+		_notice_title = "MP_AWAY"
+		_notice += "\n\n" + tr("MP_REJOIN_HINT")
 	if game:
 		leave_game("title")
 	else:
@@ -421,6 +434,7 @@ func _show_connect() -> void:
 ## Host a multiplayer game on a server started here; the lobby opens once
 ## the server answers (mp_joined).
 func host_game(player_name: String) -> void:
+	_joined = []
 	var error: String = lobby_source.host_game(player_name)
 	if not error.is_empty():
 		connect_screen.set_status(tr(error))
@@ -429,12 +443,22 @@ func host_game(player_name: String) -> void:
 ## Join the multiplayer game at \a address.
 func join_game(address: String, player_name: String, client_type: String) -> void:
 	var error: String = lobby_source.join_game(address, player_name, client_type)
+	_joined = [address, player_name, client_type]
 	if not error.is_empty():
 		connect_screen.set_status(tr(error))
 
 
+# Join the game the connection was lost to again: the server knows the player
+# by name (and cookie) and gives them their empire and orders back.
+func _rejoin() -> void:
+	_show_connect()
+	connect_screen.set_status(tr("MP_CONNECTING").replace("%1%", _joined[0]))
+	join_game.callv(_joined)
+
+
 ## Leave the lobby (and the server), back to the connect screen.
 func leave_lobby() -> void:
+	_joined = []
 	lobby_source.leave()
 	_show_connect()
 

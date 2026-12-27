@@ -75,6 +75,12 @@ var order_count_provider: Callable = func() -> int: return FOOrders.get_order_co
 var readiness_provider: Callable = _game_readiness
 ## Whether nobody else plays (an eliminated player then still sets the pace).
 var single_player_provider: Callable = _game_is_single_player
+## Multiplayer: the players whose connection dropped. The game goes on, but a
+## turn can't end before they are back.
+var away := PackedStringArray():
+	set(players):
+		away = players
+		_update_turn_controls()
 ## Whether the screen buttons show only their icons (no room for names).
 var compact: bool:
 	get:
@@ -195,13 +201,18 @@ func _update_turn_controls() -> void:
 	var turn_text := (
 		tr("MAP_BTN_TURN_UPDATE").replace("%1%", str(_turn_number)) if _turn_number >= 1 else ""
 	)
-	if _waiting and not _phase_text.is_empty():
+	# (Whom it waits for, below, says more than that it waits.)
+	if _waiting and not _phase_text.is_empty() and (away.is_empty() or _phase != WAITING_PHASE):
 		turn_text += "  ·  " + _phase_text
 	var left := turn_seconds_left()
 	if left >= 0:
 		turn_text += "  ·  " + tr("TOPBAR_TURN_TIMEOUT").replace("%1%", timeout_text(left))
-	_turn.text = turn_text
 	_turn.tooltip_text = turn_text
+	if not away.is_empty():
+		var names := ", ".join(away)
+		turn_text += "  ·  " + tr("TOPBAR_AWAY").replace("%1%", names)
+		_turn.tooltip_text = turn_text + "\n" + tr("TOPBAR_AWAY_TIP").replace("%1%", names)
+	_turn.text = turn_text
 	if _busy:
 		_busy.visible = _waiting
 	if _waiting:

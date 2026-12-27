@@ -2109,6 +2109,21 @@ No se pudieron guardar las opciones.
 TOPBAR_END_TURN
 Terminar turno
 
+MP_REJOIN
+Volver a unirse
+
+MP_REJOIN_HINT
+Si la partida sigue en marcha, te espera: vuelve a unirte para continuar donde estabas.
+
+MP_AWAY
+Conexión perdida
+
+TOPBAR_AWAY
+esperando a %1%
+
+TOPBAR_AWAY_TIP
+Se perdió la conexión con %1%. Los turnos no pueden terminar hasta que vuelva a unirse. Para seguir sin %1%, guarda la partida y cárgala en una nueva sala multijugador con un jugador de IA en su lugar.
+
 TOPBAR_WAITING
 Esperando…
 
@@ -5296,7 +5311,7 @@ MP_GAME_ENDED_CONCEDED
 Te rendiste: tu imperio se ha retirado de la partida.
 
 MP_GAME_ENDED_PLAYER_LEFT
-Un jugador perdió la conexión con el servidor, así que este terminó la partida.
+El anfitrión salió o un jugador perdió la conexión, así que el servidor terminó la partida.
 
 MP_SERVER_ADDRESS
 Dirección del servidor

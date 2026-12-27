@@ -2166,6 +2166,21 @@ The options couldn't be saved.
 TOPBAR_END_TURN
 End turn
 
+MP_REJOIN
+Rejoin
+
+MP_REJOIN_HINT
+If the game is still running, it waits for you: rejoin to go on where you were.
+
+MP_AWAY
+Connection lost
+
+TOPBAR_AWAY
+waiting for %1%
+
+TOPBAR_AWAY_TIP
+The connection to %1% was lost. Turns can't end until they rejoin. To go on without them, save the game and load it in a new multiplayer lobby with an AI player in their place.
+
 TOPBAR_WAITING
 Waiting…
 
@@ -5466,7 +5481,7 @@ MP_GAME_ENDED_CONCEDED
 You conceded: your empire was removed from the game.
 
 MP_GAME_ENDED_PLAYER_LEFT
-A player lost their connection to the server, so the server ended the game.
+The host left or a player lost their connection, so the server ended the game.
 
 MP_SERVER_ADDRESS
 Server address

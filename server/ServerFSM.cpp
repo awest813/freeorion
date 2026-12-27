@@ -362,6 +362,17 @@ void ServerFSM::HandleNonLobbyDisconnection(const Disconnection& d) {
         must_quit = true;
     }
 
+    // Stop a server started for its host's game once only AIs are left: nobody
+    // would play it, nor stop it.
+    if (!m_server.IsHostless()) {
+        const auto is_someone = [&player_connection](const auto& other)
+        { return other != player_connection && !Networking::is_ai(other); };
+        if (range_none_of(m_server.m_networking.EstablishedPlayerConnections(), is_someone)) {
+            InfoLogger(FSM) << "No human player, observer or moderator is left; server terminating.";
+            must_quit = true;
+        }
+    }
+
     m_server.Networking().CleanupCookies();
 
     if (must_quit) {

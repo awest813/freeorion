@@ -150,6 +150,9 @@ void GodotClientApp::StartServer() {
             if (m_single_player_game) {
                 args.append("--singleplayer");
                 args.append("--skip-checksum");
+            } else {
+                args.append("--network.server.unconn-human-empire-players.max");
+                args.append("0");
             }
             plugin->call("startServer", args);
         } else
@@ -198,6 +201,11 @@ void GodotClientApp::StartServer() {
     if (m_single_player_game) {
         args.emplace_back("--singleplayer");
         args.emplace_back("--skip-checksum");
+    } else {
+        // By default the server ends the game for everyone when one player's
+        // connection drops. Have it go on, and wait for them to rejoin.
+        args.emplace_back("--network.server.unconn-human-empire-players.max");
+        args.emplace_back("0");
     }
 #  ifdef FREEORION_MACOSX
     args.emplace_back("--testing");

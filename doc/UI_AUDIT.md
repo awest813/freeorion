@@ -1465,6 +1465,8 @@ language lacks:
 | Loading a saved multiplayer game: players had to find and pick their own empire, and picking it could be refused without a word, as the placeholder names and colours of players without an empire counted as taken | Fixed: the host's lobby gives players the empire they played (they can still pick another); placeholders no longer count, on the server either |
 | The lobby's ready button read "Accept" and "Decline" | Now "Ready" and "Not ready", as the messages about it say, in all five languages |
 | Two observers in one lobby: the second was refused, as both have no empire name or colour | Fixed on the server |
+| Multiplayer: one player's dropped connection ended the game for everyone | Fixed: a hosted game waits (server option `network.server.unconn-human-empire-players.max` 0), the top bar and Empires say for whom, and the dropped player is offered to rejoin, with their empire. The server stops once only AIs are left. Tested with Toxiproxy (lag, cut and dead lines) and killed clients |
+| When the host left, the others were told a player had lost their connection | The message names both causes |
 
 The Pedia articles and the AI's replies to a greeting and to a peace offer were read in a game. All 74
 reports sent by the game rules were then shown in the client in German, Spanish, French and Russian, with a

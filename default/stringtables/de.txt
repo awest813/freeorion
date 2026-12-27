@@ -1984,6 +1984,21 @@ Die Optionen konnten nicht gespeichert werden.
 TOPBAR_END_TURN
 Runde beenden
 
+MP_REJOIN
+Wieder beitreten
+
+MP_REJOIN_HINT
+Falls das Spiel noch läuft, wartet es auf dich: Tritt wieder bei, um dort weiterzuspielen, wo du warst.
+
+MP_AWAY
+Verbindung verloren
+
+TOPBAR_AWAY
+wartet auf %1%
+
+TOPBAR_AWAY_TIP
+Die Verbindung zu %1% ist abgebrochen. Bis zum Wiederbeitritt kann keine Runde enden. Um ohne %1% weiterzuspielen, speichere das Spiel und lade es in einer neuen Mehrspieler-Lobby mit einem KI-Spieler als Ersatz.
+
 TOPBAR_WAITING
 Warten …
 
@@ -2963,7 +2978,7 @@ MP_GAME_ENDED_CONCEDED
 Du hast aufgegeben: Dein Imperium wurde aus dem Spiel genommen.
 
 MP_GAME_ENDED_PLAYER_LEFT
-Ein Spieler hat die Verbindung zum Server verloren, daher hat der Server das Spiel beendet.
+Der Gastgeber hat das Spiel verlassen oder ein Spieler hat die Verbindung verloren, daher hat der Server das Spiel beendet.
 
 MP_SERVER_ADDRESS
 Serveradresse

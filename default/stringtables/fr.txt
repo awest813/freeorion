@@ -2169,6 +2169,21 @@ Les options n'ont pas pu être enregistrées.
 TOPBAR_END_TURN
 Finir le tour
 
+MP_REJOIN
+Rejoindre à nouveau
+
+MP_REJOIN_HINT
+Si la partie est encore en cours, elle vous attend : rejoignez-la pour reprendre où vous en étiez.
+
+MP_AWAY
+Connexion perdue
+
+TOPBAR_AWAY
+en attente de %1%
+
+TOPBAR_AWAY_TIP
+La connexion avec %1% a été perdue. Aucun tour ne peut se terminer avant son retour. Pour continuer sans %1%, sauvegardez la partie et chargez-la dans un nouveau salon multijoueur avec un joueur IA à sa place.
+
 TOPBAR_WAITING
 En attente…
 
@@ -3407,7 +3422,7 @@ MP_GAME_ENDED_CONCEDED
 Vous avez abandonné : votre empire a été retiré de la partie.
 
 MP_GAME_ENDED_PLAYER_LEFT
-Un joueur a perdu sa connexion au serveur, qui a donc mis fin à la partie.
+L'hôte est parti ou un joueur a perdu sa connexion : le serveur a donc mis fin à la partie.
 
 MP_SERVER_ADDRESS
 Adresse du serveur

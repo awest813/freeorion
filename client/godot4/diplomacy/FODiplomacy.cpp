@@ -1,4 +1,5 @@
 #include "FODiplomacy.h"
+#include "../GodotClientApp.h"
 
 #include <cmath>
 
@@ -158,6 +159,9 @@ godot::Array FODiplomacy::get_empires() {
             default: break;
             }
         }
+        // Nobody plays it: their connection dropped, and the game waits.
+        if (client_type.is_empty() && !GodotClientApp::GetApp()->SinglePlayerGame() && !empire->Eliminated())
+            client_type = "away";
         entry["client_type"] = client_type;
         const bool other = id != self && self != ALL_EMPIRES;
         entry["status"] = other ? ToGodot(StatusName(empires.GetDiplomaticStatus(self, id))) : godot::String();

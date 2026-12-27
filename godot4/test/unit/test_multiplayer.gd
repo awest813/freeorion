@@ -247,3 +247,26 @@ func test_loaded_game_waits_for_my_empire_before_ready():
 	source.lobby_data["players"][0]["save_empire_id"] = 3
 	screen.refresh()
 	assert_false(screen.ready_button.disabled, "Picked")
+
+
+# A dropped player ------------------------------------------------------
+
+
+func test_a_dropped_player_is_named_while_the_game_waits():
+	var empires := [
+		{"id": 1, "player": "Alice", "client_type": "player", "own": true},
+		{"id": 2, "player": "Bob", "client_type": "away", "status": "war"},
+		{"id": 3, "player": "AI_1", "client_type": "ai", "status": "war"},
+	]
+	assert_eq(MessageLog.away_players(empires), PackedStringArray(["Bob"]))
+	assert_string_contains(EmpiresScreen.status_text(empires[1]), tr("MP_AWAY"))
+	assert_eq(EmpiresScreen.player_marks(empires[1])[0][1], "MP_AWAY")
+	var bar := TopBar.new()
+	bar.follow_game = false
+	add_child_autofree(bar)
+	var waiting := tr("TOPBAR_AWAY").replace("%1%", "Bob")
+	bar.away = PackedStringArray(["Bob"])
+	assert_string_contains(bar._turn.text, waiting)
+	assert_string_contains(bar._turn.tooltip_text, tr("TOPBAR_AWAY_TIP").replace("%1%", "Bob"))
+	bar.away = PackedStringArray()
+	assert_false(waiting in bar._turn.text)
